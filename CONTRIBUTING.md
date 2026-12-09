@@ -123,7 +123,12 @@ Only visible when Python is selected.
 
 ## Adding Notes for the DSA Sheet
 
-DSA Sheet problem notes are Markdown files with a specialized structure for multi-language solutions and per-language content overrides. The full authoring reference (every frontmatter field, section type, per-language overrides, multiple solutions, etc.) lives in [`client/src/data/resources/AUTHORING.md`](client/src/data/resources/AUTHORING.md). **Please read that file before writing your first note.** This section is a quickstart summary.
+DSA Sheet problem notes are Markdown files with a specialized structure for multi-language solutions and per-language sections. **Please read both of these before writing your first note:**
+
+- [`.agents/skills/author-dsa-notes/SKILL.md`](.agents/skills/author-dsa-notes/SKILL.md), the authoring standard: what a note must contain, how to get the problem statement and starter code, how to verify the code, and when a note is done.
+- [`client/src/data/resources/AUTHORING.md`](client/src/data/resources/AUTHORING.md), the format reference: every frontmatter field, section type, per-language sections, multiple solutions, etc.
+
+This section is a quickstart summary.
 
 ### File Location & Naming
 
@@ -131,34 +136,58 @@ DSA Sheet problem notes are Markdown files with a specialized structure for mult
 client/src/data/resources/<NN-step-slug>/<url-friendly-title>.md
 ```
 
-The filename (without `.md`) is the slug and must match `slugify(problem.title)`. Files are picked up automatically — just drop one into the matching step folder.
+The filename (without `.md`) is the slug and must match `slugify(problem.title)`. Every problem on the sheet already has a file, empty until its note is written, and tests check that the sheet and the files match.
 
 ### Quickstart Template
 
-```yaml
+````markdown
 ---
-time: O(n)
-space: O(1)
-concepts:
-  - Two pointers
-  - Sliding window
+tutorials:
+  - dsa/dsa-time-complexity | Time Complexity
 ---
+
+## Overview
+
+## Concepts
+
+## Approach
+
+## Solution
+
+Time: O(n)
+Space: O(1)
+
+```cpp
+
 ```
 
-### Sections (all optional)
+```java
 
-| Section         | Purpose                                                                         |
-| --------------- | ------------------------------------------------------------------------------- |
-| `## Overview`   | Introductory prose describing the problem                                       |
-| `## Approach`   | Strategy / algorithm explanation                                                |
-| `## Concepts`   | Bullet list of key concepts (supports inline markdown)                          |
-| `## Complexity` | `Time: O(n)` / `Space: O(1)` format                                             |
-| `## Solution`   | Fenced code blocks tagged with language (`cpp`, `java`, `python`, `javascript`) |
+```
+
+```python
+
+```
+
+```javascript
+
+```
+````
+
+### Sections
+
+| Section         | Purpose                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| `## Overview`   | The problem in plain words, a worked example, and what the constraints imply                       |
+| `## Concepts`   | What to know first, one bullet each (supports inline markdown)                                     |
+| `## Approach`   | Hints, the key idea, the solution with a dry run, then pitfalls and likely interview follow-ups    |
+| `## Complexity` | Only with two or more solutions: a table comparing them                                            |
+| `## Solution`   | `Time:` / `Space:` lines, then one code block per language (`cpp`, `java`, `python`, `javascript`) |
 
 ### Key Features
 
 - **Language switcher**: Solutions are authored as separate fenced code blocks per language — the UI swaps them based on the user's selection.
-- **Per-language overrides**: Append `(Language)` to _any_ section heading (except Solution) to replace it when that language is selected — e.g. `## Approach (C++)`, `## Concepts (Python)`.
+- **Per-language sections**: Append `(Language)` to a section heading (except Solution) to add content shown below the shared section when that language is selected — e.g. `## Approach (C++)`, `## Concepts (Python)`. Use `(Language, replace)` to show it instead of the shared section.
 - **Multiple solutions**: Use `## Solution: Brute Force` / `## Solution: Optimized` to author alternate approaches, each with their own code fences and optional per-solution complexity.
 - **Tutorial links**: Add a `tutorials:` list in frontmatter to link to related lessons (format: `course-slug/lesson-slug`).
 

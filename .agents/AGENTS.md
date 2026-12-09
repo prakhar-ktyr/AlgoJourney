@@ -27,7 +27,7 @@ client/src/
 │   ├── courses/          # Markdown lessons organized by topic
 │   ├── problemResources.js # DSA notes registry (auto-discovers via import.meta.glob)
 │   ├── resources/        # Markdown problem notes organized by step
-│   ├── striversSheet.js  # DSA sheet data (455 problems, fixed dataset)
+│   ├── striversSheet.js  # DSA sheet data (475 problems, fixed dataset)
 │   └── topics.js         # Topic/category registry (mirrors server enums)
 └── test/                 # Test setup (jest-dom matchers)
 ```
@@ -42,11 +42,24 @@ client/src/
 
 ### Data Flow Patterns
 
-- **Content auto-discovery**: `courses.js` and `problemResources.js` use Vite's `import.meta.glob` to auto-discover `.md` files. New content files are picked up automatically — never import them manually. The folder structure must match the expected pattern.
+- **Content auto-discovery**: `courses.js` and `problemResources.js` use Vite's `import.meta.glob` to auto-discover `.md` files. New content files are picked up automatically — never import them manually. The folder structure must match the expected pattern. Every sheet problem has a notes file (empty until written), and tests fail when the sheet and the files don't match or a note contains text the page would never show.
 - **Client–server enum mirroring**: `data/topics.js` defines `TUTORIAL_CATEGORIES` and `ALL_TOPICS` on the client; `models/Tutorial.js` and `models/DSAQuestion.js` define matching enums on the server. These must stay in sync when modified.
 - **State management**: React Context for shared UI state (`ReaderModeContext`). No Redux or Zustand. Keep it this way unless a clear need emerges.
 - **Persistence via localStorage**: Used for DSA progress (`dsa-progress`), language preference (`preferred-language`), and reader mode settings (`reader-mode-prefs`). Follow this pattern for new user preferences.
-- **Markdown rendering**: `components/Markdown.jsx` is a custom parser/renderer (not react-markdown). See `data/courses/AUTHORING.md` for supported syntax. Don't assume standard markdown features work — verify against the renderer.
+- **Markdown rendering**: `components/Markdown.jsx` is a custom parser/renderer (not react-markdown). See `data/courses/AUTHORING.md` (lessons) and `data/resources/AUTHORING.md` (problem notes) for supported syntax. Don't assume standard markdown features work — verify against the renderer.
+
+## Skills
+
+Step-by-step guides for common tasks live in `.agents/skills/<name>/SKILL.md`. Read the matching one before starting the task.
+
+| Task                                           | Skill                |
+| ---------------------------------------------- | -------------------- |
+| Write, edit or review a DSA sheet problem note | `author-dsa-notes`   |
+| Write or edit a course lesson                  | `author-lesson`      |
+| Add an Express API route                       | `add-api-route`      |
+| Add a React page                               | `add-client-page`    |
+| Add a Mongoose model                           | `add-mongoose-model` |
+| Write or run tests                             | `testing`            |
 
 ## Conventions
 
