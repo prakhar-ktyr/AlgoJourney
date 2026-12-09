@@ -2,6 +2,8 @@
 
 Problem notes live as `.md` files under `client/src/data/resources/<step-folder>/`. They are **picked up automatically** via Vite's `import.meta.glob` — just drop a file into the right folder and it will appear on the corresponding problem page.
 
+This guide covers the file format. For what a note must contain, how to get the problem statement and starter code, and how to verify the code, see the authoring standard in [`.agents/skills/author-dsa-notes/SKILL.md`](../../../../.agents/skills/author-dsa-notes/SKILL.md).
+
 ---
 
 ## File Location & Naming
@@ -21,6 +23,7 @@ resources/03-solve-problems-on-arrays-easy-medium-hard/trapping-rain-water.md
 - The **filename** (without `.md`) is the slug. It must match `slugify(problem.title)` from `lib/slugify.js`, which is also what the routing layer uses.
 - A frontmatter `slug:` field can override the filename-derived slug if a title ever needs to change without renaming the file.
 - **Empty placeholder files** (no frontmatter, no sections) are treated as "not yet authored" — the UI shows a "coming soon" state rather than a blank page.
+- **Every problem on the sheet has a file**, empty until its note is written. Tests fail if a problem has no file, if a file matches no problem, or if two problems share a title (they would share one page).
 
 ---
 
@@ -43,18 +46,20 @@ tutorials:
 ```
 
 | Field       | Type   | Description                                                                                                                                                                                                             |
-| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `time`      | String | Default time complexity (e.g. `O(n log n)`)                                                                                                                                                                             |
 | `space`     | String | Default space complexity (e.g. `O(1)`)                                                                                                                                                                                  |
 | `slug`      | String | Override the slug derived from the filename                                                                                                                                                                             |
 | `concepts`  | List   | Fallback concept list when no `## Concepts` section exists in the body. **Inline markdown is not supported** in frontmatter bullets — use a `## Concepts` section in the body instead if you need bold/code formatting. |
-| `tutorials` | List   | Links to tutorial lessons. Format: `course-slug/lesson-slug`. Optionally append `                                                                                                                                       | Custom Label` for a display name override. |
+| `tutorials` | List   | Links to tutorial lessons. Format: `course-slug/lesson-slug`, optionally followed by `\| Custom Label` for a display name override. A test checks that each lesson exists.                                              |
+
+Notes that follow the authoring standard use only `tutorials`: concepts go in a `## Concepts` section, and time and space go on each solution. Any other field is ignored by the page, and a test rejects it.
 
 ---
 
 ## Sections
 
-All sections are optional. Order does not matter. The parser splits on `## ` headings.
+All sections are optional. Order does not matter. The parser splits on `## ` headings outside code blocks. Any other `##` heading, and any text before the first one, is never shown; tests check for both.
 
 | Section         | Purpose                                   |
 | --------------- | ----------------------------------------- |
@@ -103,8 +108,9 @@ Place fenced code blocks inside `## Solution`, tagged with the language:
 
 Only these four languages appear in the language selector dropdown.
 
-- **Omitting a language** causes the UI to show "A \<lang\> solution hasn't been written yet."
+- **Omitting a language** causes the UI to show "A \<lang\> solution hasn't been written yet." Written notes must include all four; a test checks every solution.
 - **Omitting `## Solution` entirely** (or including no code fences) hides the Solution heading completely — no fallback message is shown.
+- **Only code is shown.** Prose, a code block without a supported language tag, or a second block in the same language under a `## Solution` heading is never displayed (the last block per language wins). A test fails on any of these. Put explanations in `## Approach`.
 
 ---
 
@@ -145,7 +151,7 @@ Space: O(1)
 ```
 ````
 
-They render as a small caption under the approach heading. If **every** solution declares its own complexity, the top-level Complexity section is hidden to avoid duplication. Mixing — some solutions with their own complexity, others without — keeps the global section visible as the default for the unannotated ones.
+They render as a small caption under the approach heading. If **every** solution declares its own complexity, a top-level Complexity section that holds only `Time:` / `Space:` lines is hidden to avoid duplication; one with more content, such as a table comparing the solutions, still shows. Mixing — some solutions with their own complexity, others without — keeps the global section visible as the default for the unannotated ones.
 
 ---
 
@@ -162,37 +168,29 @@ Space: O(1)
 Optional explanation shown below the summary.
 ```
 
-Frontmatter `time` / `space` fields are the simpler alternative; use the section form when you need a per-language override or when you want to add a language-agnostic explanation, proof, or intuition beneath the complexity summary. Any prose after the leading `Time:` / `Space:` lines is rendered below them.
+Frontmatter `time` / `space` fields are the simpler alternative; use the section form when you need a per-language section or when you want to add a language-agnostic explanation, proof, or intuition beneath the complexity summary. Any prose after the leading `Time:` / `Space:` lines is rendered below them.
 
 ---
 
-## Per-Language Overrides
+## Per-Language Sections
 
-Append a language name in parentheses to **any** section heading to make that section appear **only** when the matching language is selected in the dropdown. The generic version (no suffix) is always the fallback.
+Append a language name in parentheses to a section heading to add content that is shown **only** when that language is selected in the dropdown. It appears **below** the shared section (the one with no suffix), under a "_Language_ specifics" sub-heading. Write the explanation once in the shared section, and use language sections for syntax, library calls and quirks that apply to one language only.
 
 **Supported on:** Overview, Approach, Concepts, Complexity.
 **Not supported on:** Solution (language selection there is handled by the code fence tag).
 
 ```markdown
-## Overview
-
-Generic overview shown for all languages.
-
-## Overview (Java)
-
-Replaces the generic Overview when Java is selected.
-
 ## Approach
 
-Generic approach.
+The idea, the steps and a dry run. Shown for every language.
 
 ## Approach (C++)
 
-Replaces the generic Approach when C++ is selected.
+Shown below the shared Approach when C++ is selected, under "C++ specifics".
 
 ## Approach (Python)
 
-Replaces the generic Approach when Python is selected.
+Shown below the shared Approach when Python is selected, under "Python specifics".
 
 ## Concepts (C++)
 
@@ -201,13 +199,29 @@ Replaces the generic Approach when Python is selected.
 
 ## Complexity (Python)
 
-Time: O(1)
-Space: O(1)
+Space: O(n)
+
+Slicing copies the list, so the Python version needs extra space.
 ```
 
 Language names are case-insensitive and accept the same aliases as code fences (`cpp`, `c++`, `py`, `js`, etc.).
 
-The per-language section **completely replaces** the generic one for that language — there is no merging. If you want to extend the default, copy the default text into the override and add to it.
+- If there is **no shared section**, the language section is shown on its own, without a sub-heading.
+- In **Complexity**, a language's `Time:` / `Space:` lines take the place of the shared values, and its explanation is added below the shared one.
+
+### Replacing the shared section
+
+Add `replace` when a language needs different content **instead of** the shared section, for example when the sheet links that language to a different problem:
+
+```markdown
+## Overview
+
+Multiply two integers **A** and **B** and return the result.
+
+## Overview (Java, replace)
+
+Java readers see only this: given a String `S` and an Integer `N`, print them in a specific format.
+```
 
 ---
 
@@ -233,17 +247,19 @@ Fenced code blocks inside prose sections (e.g. inside `## Approach`) render as s
 
 Use `:::details` when you want to tuck away a derivation, proof, or optional deep-dive without breaking the main flow:
 
-````markdown
+```markdown
 :::details Why is this $O(\log n)$?
 Extra explanation, lists, code, and math all work here.
 
 $$T(n) = T(n/2) + O(1)$$
 :::
-````
+```
 
 ---
 
 ## Complete Example
+
+This example shows the format features in one file. To keep it short, its solution has only two languages; a written note needs all four.
 
 ````markdown
 ---
@@ -257,7 +273,7 @@ tutorials:
 
 Multiply two integers **A** and **B** and return the result.
 
-## Overview (Java)
+## Overview (Java, replace)
 
 Given a String `S` and an Integer `N`, print them in a specific format.
 
@@ -299,12 +315,8 @@ Space: O(1)
 ```cpp
 int solve(int A, int B) { return A * B; }
 ```
-````
 
 ```python
 def solve(A, B): return A * B
 ```
-
-```
-
-```
+````

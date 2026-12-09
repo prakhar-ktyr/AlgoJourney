@@ -3090,10 +3090,10 @@ const STRIVERS_SHEET = [
             gfgLink: "https://www.geeksforgeeks.org/problems/partitions-with-given-difference/1",
           },
           {
-            title: "Assign Cookies",
+            title: "0/1 Knapsack (DP - 19)",
             difficulty: "Hard",
-            lcLink: "https://leetcode.com/problems/assign-cookies/",
-            gfgLink: "https://practice.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+            lcLink: null,
+            gfgLink: "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
           },
           {
             title: "Minimum Coins (DP - 20)",

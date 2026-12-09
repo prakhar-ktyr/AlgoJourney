@@ -201,12 +201,14 @@
  *   are static illustrations embedded in the explanation text.
  *
  * -----------------------------------------------------------------------------
- * PER-LANGUAGE OVERRIDES  (optional)
+ * PER-LANGUAGE SECTIONS  (optional)
  * -----------------------------------------------------------------------------
  *
- *   Append a language name in parentheses to any section heading to make that
- *   section appear ONLY when the matching language is selected in the dropdown.
- *   The generic version (no suffix) is always the fallback.
+ *   Append a language name in parentheses to any section heading to add
+ *   content that appears ONLY when the matching language is selected in the
+ *   dropdown. It is shown BELOW the shared section (the one with no suffix),
+ *   under a "<Language> specifics" sub-heading, so the shared explanation is
+ *   written once and each language adds its own syntax and quirks.
  *
  *   Supported on: Overview, Approach, Concepts, Complexity.
  *   NOT supported on: Solution (language selection there is handled by the
@@ -219,9 +221,15 @@
  *     ## Concepts (Java)
  *     ## Complexity (JavaScript) ← or (js)
  *
- *   The per-language section completely REPLACES the generic one for that
- *   language — there is no merging.  If you want to extend the default, copy
- *   the default text into the override and add to it.
+ *   If there is no shared section, the language section is shown on its own.
+ *
+ *   To show a language section INSTEAD of the shared one (for example when
+ *   that language links to a different problem), add `replace`:
+ *
+ *     ## Overview (Java, replace)
+ *
+ *   In Complexity, a language's Time / Space lines always take the place of
+ *   the shared values; its explanation is added below the shared one.
  *
  * -----------------------------------------------------------------------------
  * COMPLETE EXAMPLE WITH ALL FEATURES
@@ -327,8 +335,69 @@ function parseFrontmatter(text) {
 }
 
 /**
+ * Read the text of a `## ` heading: its title without the language suffix,
+ * its lowercase section name, and the language and `replace` flag from a
+ * "(C++)" or "(C++, replace)" suffix. Anything else in the parentheses, such
+ * as "(Optimal)", leaves the heading as it is.
+ */
+function parseHeading(text) {
+  const title = text.trim();
+  const langMatch = title.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (langMatch) {
+    const [tag, ...flags] = langMatch[2].split(",").map((part) => part.trim().toLowerCase());
+    const lang = normalizeLanguage(tag);
+    if (lang && flags.every((flag) => flag === "replace")) {
+      const base = langMatch[1].trim();
+      return { title: base, name: base.toLowerCase(), lang, replace: flags.length > 0 };
+    }
+  }
+  return { title, name: title.toLowerCase(), lang: null, replace: false };
+}
+
+// Exported for unit tests. Not part of the public API.
+export function __parseHeading(text) {
+  return parseHeading(text);
+}
+
+/**
+ * Find the `## ` heading lines of a note, skipping fenced code blocks so that a
+ * line such as a Python `## comment` inside code does not start a new section.
+ * Each match has the shape of a regex match: `[0]` is the line, `[1]` the
+ * heading text and `index` its offset in `body`.
+ */
+function findHeadings(body) {
+  const headings = [];
+  let fence = null;
+  let offset = 0;
+  for (const line of body.split("\n")) {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      // A fence closes with the same character, at least as many times, and nothing after it.
+      const closes =
+        marker &&
+        marker[1][0] === fence[0] &&
+        marker[1].length >= fence.length &&
+        !marker[2].trim();
+      if (closes) fence = null;
+    } else if (marker) {
+      fence = marker[1];
+    } else {
+      const heading = line.match(/^##\s+(.+?)\r?$/);
+      if (heading) {
+        const match = [heading[0], heading[1]];
+        match.index = offset;
+        headings.push(match);
+      }
+    }
+    offset += line.length + 1;
+  }
+  return headings;
+}
+
+/**
  * Split the markdown body at `##` headings, separating generic sections from
- * per-language ones (identified by a `(Lang)` suffix on the heading).
+ * per-language ones (identified by a `(Lang)` or `(Lang, replace)` suffix on
+ * the heading). Each per-language section is stored as `{ content, replace }`.
  *
  * `## Solution` headings are special: they may appear multiple times, each
  * representing an alternate approach. The text after `Solution` (optionally
@@ -340,20 +409,10 @@ function parseSections(body) {
   const generic = {};
   const byLang = {};
   const solutionSections = [];
-  const headings = [...body.matchAll(/^##\s+(.+)$/gm)];
+  const headings = findHeadings(body);
   for (let i = 0; i < headings.length; i++) {
     const h = headings[i];
-    let title = h[1].trim();
-    let lang = null;
-    const langMatch = title.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
-    if (langMatch) {
-      const normalized = normalizeLanguage(langMatch[2]);
-      if (normalized) {
-        title = langMatch[1].trim();
-        lang = normalized;
-      }
-    }
-    const name = title.toLowerCase();
+    const { title, name, lang, replace } = parseHeading(h[1]);
     const start = h.index + h[0].length;
     const end = i + 1 < headings.length ? headings[i + 1].index : body.length;
     const content = body.slice(start, end).trim();
@@ -367,7 +426,7 @@ function parseSections(body) {
     }
     if (lang) {
       if (!byLang[lang]) byLang[lang] = {};
-      byLang[lang][name] = content;
+      byLang[lang][name] = { content, replace };
     } else {
       generic[name] = content;
     }
@@ -375,15 +434,32 @@ function parseSections(body) {
   return { generic, byLang, solutionSections };
 }
 
+/**
+ * Read the code fences of a solution body into `{ [language]: code }`. Also
+ * returns `unshown`: everything the page will not display, i.e. text outside
+ * the fences, fences without a supported language tag, and a language's
+ * earlier fence when it appears twice (the last one wins). `null` when empty.
+ */
 function parseSolutions(text) {
-  const out = {};
+  const code = {};
+  const fenceByLang = {};
+  const unshown = [];
   const re = /```([A-Za-z+]+)\r?\n([\s\S]*?)```/g;
+  let last = 0;
   for (const m of text.matchAll(re)) {
+    unshown.push(text.slice(last, m.index));
+    last = m.index + m[0].length;
     const lang = normalizeLanguage(m[1]);
-    if (!lang) continue;
-    out[lang] = m[2].replace(/\r?\n$/, "");
+    if (!lang) {
+      unshown.push(m[0]);
+      continue;
+    }
+    if (fenceByLang[lang]) unshown.push(fenceByLang[lang]);
+    fenceByLang[lang] = m[0];
+    code[lang] = m[2].replace(/\r?\n$/, "");
   }
-  return out;
+  unshown.push(text.slice(last));
+  return { code, unshown: unshown.join("\n").trim() || null };
 }
 
 function parseConceptsSection(text) {
@@ -457,6 +533,11 @@ function extractSolutionComplexity(text) {
 }
 
 // Exported for unit tests. Not part of the public API.
+export function __parseFrontmatter(text) {
+  return parseFrontmatter(text);
+}
+
+// Exported for unit tests. Not part of the public API.
 export function __buildResource(raw, path) {
   return buildResource(raw, path);
 }
@@ -484,23 +565,29 @@ function buildResource(raw, path) {
     space: (typeof meta.space === "string" ? meta.space : null) || fallbackComplexity.space || null,
     body: fallbackComplexity.body || null,
   };
+  // The `## Concepts` section wins; the frontmatter list is only a fallback
+  // for notes that have no such section.
   const concepts =
-    Array.isArray(meta.concepts) && meta.concepts.length
+    parseConceptsSection(generic.concepts) ||
+    (Array.isArray(meta.concepts) && meta.concepts.length
       ? conceptsListToMarkdown(meta.concepts)
-      : parseConceptsSection(generic.concepts);
+      : null);
 
+  // Per-language sections, each `{ content, replace }` (Complexity also
+  // carries its parsed time/space/body). They are layered onto the shared
+  // sections in `resolveResource`.
   const languages = {};
   for (const [lang, sections] of Object.entries(byLang)) {
-    const override = {};
-    if (sections.overview) override.intro = sections.overview;
-    if (sections.approach) override.approach = sections.approach;
-    const overrideConcepts = parseConceptsSection(sections.concepts);
-    if (overrideConcepts) override.concepts = overrideConcepts;
-    const overrideComplexity = parseComplexitySection(sections.complexity);
-    if (overrideComplexity) {
-      override.complexity = { ...complexity, ...overrideComplexity };
+    const own = {};
+    if (sections.overview?.content) own.intro = sections.overview;
+    if (sections.approach?.content) own.approach = sections.approach;
+    const ownConcepts = parseConceptsSection(sections.concepts?.content);
+    if (ownConcepts) own.concepts = { content: ownConcepts, replace: sections.concepts.replace };
+    const ownComplexity = parseComplexitySection(sections.complexity?.content);
+    if (ownComplexity) {
+      own.complexity = { ...ownComplexity, replace: sections.complexity.replace };
     }
-    if (Object.keys(override).length) languages[lang] = override;
+    if (Object.keys(own).length) languages[lang] = own;
   }
 
   // Each `## Solution` heading becomes its own solution entry. Code fences
@@ -509,10 +596,13 @@ function buildResource(raw, path) {
   // are stripped from the body before code fences are parsed.
   const solutions = solutionSections.map((section) => {
     const { complexity: solComplexity, rest } = extractSolutionComplexity(section.content);
+    const { code, unshown } = parseSolutions(rest);
     return {
       title: section.title,
       complexity: solComplexity,
-      code: parseSolutions(rest),
+      code,
+      // Text the page never displays; the authored-notes tests require it to be empty.
+      unshown,
     };
   });
 
@@ -561,14 +651,45 @@ export function getProblemResource(slug) {
 }
 
 /**
- * Resolve a problem's content for a specific language, applying any
- * per-language overrides declared in the markdown source. Returns a flat
- * shape that the UI can render without having to reason about fallbacks.
+ * Layer the selected language's section onto the shared one. Returns
+ * `{ shared, specific }`: `shared` is shown for every language and
+ * `specific` only for this one, below it. A `replace` section hides the
+ * shared text for this language.
+ */
+function layerSection(shared, own) {
+  return { shared: own?.replace ? null : shared || null, specific: own?.content || null };
+}
+
+/**
+ * Complexity layers like the other sections, except that the language's
+ * Time / Space lines take the place of the shared values.
+ */
+function layerComplexity(shared, own) {
+  return {
+    time: own?.time || shared?.time || null,
+    space: own?.space || shared?.space || null,
+    body: layerSection(shared?.body, own && { content: own.body, replace: own.replace }),
+  };
+}
+
+// Exported for unit tests. Not part of the public API.
+export function __resolveResource(resource, language) {
+  return resolveResource(resource, language);
+}
+
+/**
+ * Resolve a problem's content for a specific language. Overview, Concepts,
+ * Approach and the Complexity explanation come back as `{ shared, specific }`
+ * (see `layerSection`); everything else is flat, so the UI never has to
+ * reason about fallbacks.
  */
 export function resolveProblemResource(slug, language) {
   const resource = getProblemResource(slug);
-  if (!resource) return null;
-  const override = resource.languages?.[language] ?? {};
+  return resource ? resolveResource(resource, language) : null;
+}
+
+function resolveResource(resource, language) {
+  const own = resource.languages?.[language] ?? {};
   const solutions = (resource.solutions ?? []).map((entry) => ({
     title: entry.title,
     complexity: entry.complexity ?? null,
@@ -579,10 +700,10 @@ export function resolveProblemResource(slug, language) {
   );
   return {
     slug: resource.slug,
-    intro: override.intro ?? resource.intro,
-    concepts: override.concepts ?? resource.concepts,
-    approach: override.approach ?? resource.approach,
-    complexity: override.complexity ?? resource.complexity,
+    intro: layerSection(resource.intro, own.intro),
+    concepts: layerSection(resource.concepts, own.concepts),
+    approach: layerSection(resource.approach, own.approach),
+    complexity: layerComplexity(resource.complexity, own.complexity),
     solutions,
     availableLanguages,
     tutorials: resource.tutorials ?? [],

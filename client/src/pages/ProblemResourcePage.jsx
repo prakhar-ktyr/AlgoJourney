@@ -34,6 +34,33 @@ function findProblemBySlug(slug) {
   return null;
 }
 
+/** True when a `{ shared, specific }` section has anything to show. */
+function hasText(content) {
+  return !!(content?.shared || content?.specific);
+}
+
+/**
+ * Render a section's shared text, then the selected language's own part.
+ * The language part gets a sub-heading only when shared text sits above it.
+ */
+function LayeredMarkdown({ content, language, className = "" }) {
+  const { shared, specific } = content;
+  return (
+    <div className={className}>
+      {shared && <Markdown source={shared} />}
+      {specific &&
+        (shared ? (
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-100 mb-2">{language} specifics</h3>
+            <Markdown source={specific} />
+          </div>
+        ) : (
+          <Markdown source={specific} />
+        ))}
+    </div>
+  );
+}
+
 function readStoredLanguage() {
   try {
     const stored = localStorage.getItem(LANG_STORAGE_KEY);
@@ -91,11 +118,9 @@ export default function ProblemResourcePage() {
   // If every solution declares its own complexity, the top-level Complexity
   // section becomes redundant — hide it to avoid duplication.
   const everySolutionHasComplexity = solutions.length > 0 && solutions.every((s) => s.complexity);
-  const hasGlobalComplexitySummary =
-    !!resolved?.complexity && (resolved.complexity.time || resolved.complexity.space);
-  const hasGlobalComplexityBody = !!resolved?.complexity?.body;
+  const hasGlobalComplexitySummary = !!(resolved?.complexity?.time || resolved?.complexity?.space);
+  const hasGlobalComplexityBody = hasText(resolved?.complexity?.body);
   const showGlobalComplexity =
-    !!resolved?.complexity &&
     (hasGlobalComplexitySummary || hasGlobalComplexityBody) &&
     (!everySolutionHasComplexity || hasGlobalComplexityBody);
 
@@ -163,10 +188,10 @@ export default function ProblemResourcePage() {
 
         {resource ? (
           <article className="space-y-10">
-            {resolved.intro && (
+            {hasText(resolved.intro) && (
               <section>
                 <h2 className="text-xl font-semibold text-white mb-3">Overview</h2>
-                <Markdown source={resolved.intro} />
+                <LayeredMarkdown content={resolved.intro} language={language} />
               </section>
             )}
 
@@ -197,17 +222,17 @@ export default function ProblemResourcePage() {
               </section>
             )}
 
-            {resolved.concepts && (
+            {hasText(resolved.concepts) && (
               <section>
                 <h2 className="text-xl font-semibold text-white mb-3">Concepts to Review</h2>
-                <Markdown source={resolved.concepts} />
+                <LayeredMarkdown content={resolved.concepts} language={language} />
               </section>
             )}
 
-            {resolved.approach && (
+            {hasText(resolved.approach) && (
               <section>
                 <h2 className="text-xl font-semibold text-white mb-3">Approach</h2>
-                <Markdown source={resolved.approach} />
+                <LayeredMarkdown content={resolved.approach} language={language} />
               </section>
             )}
 
@@ -230,9 +255,10 @@ export default function ProblemResourcePage() {
                     )}
                   </ul>
                 )}
-                {resolved.complexity.body && (
-                  <Markdown
-                    source={resolved.complexity.body}
+                {hasGlobalComplexityBody && (
+                  <LayeredMarkdown
+                    content={resolved.complexity.body}
+                    language={language}
                     className={hasGlobalComplexitySummary ? "mt-4" : ""}
                   />
                 )}

@@ -43,12 +43,45 @@ describe("ProblemResourcePage", () => {
   it("swaps per-language prose sections when the language changes", async () => {
     const user = userEvent.setup();
     renderAt("user-input-output");
-    // C++ approach override mentions the iostream library.
+    // The C++ part of the approach mentions the iostream library.
     expect(screen.getAllByText(/iostream/i).length).toBeGreaterThan(0);
     await user.selectOptions(screen.getByLabelText("Select code snippet language"), "Python");
-    // Python override replaces the approach copy.
+    // The Python part takes the place of the C++ part.
     expect(screen.getAllByText(/arbitrary precision/i).length).toBeGreaterThan(0);
     expect(screen.queryAllByText(/iostream/i)).toHaveLength(0);
+  });
+
+  it("shows the shared approach together with the selected language's part", async () => {
+    const user = userEvent.setup();
+    renderAt("if-else-statements");
+    // Shared text, shown for every language.
+    expect(screen.getByText("A Crucial Beginner Trap:")).toBeInTheDocument();
+    // The C++ part, under its own sub-heading.
+    expect(screen.getByRole("heading", { name: "C++ specifics" })).toBeInTheDocument();
+    expect(screen.getByText(/we construct our logic using/)).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText("Select code snippet language"), "Python");
+    expect(screen.getByText("A Crucial Beginner Trap:")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Python specifics" })).toBeInTheDocument();
+    expect(screen.queryByText(/we construct our logic using/)).not.toBeInTheDocument();
+  });
+
+  it("shows a replacing language section instead of the shared one", async () => {
+    const user = userEvent.setup();
+    renderAt("user-input-output");
+    expect(screen.getByText(/calculate and return their mathematical product/)).toBeInTheDocument();
+    // GFG links Java to a different problem, so the Java sections replace the shared ones.
+    await user.selectOptions(screen.getByLabelText("Select code snippet language"), "Java");
+    expect(screen.getByText("Formatted Output")).toBeInTheDocument();
+    expect(screen.queryByText(/calculate and return their mathematical product/)).toBeNull();
+    expect(screen.queryByText(/applying the multiplication operator/)).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Java specifics" })).toBeNull();
+  });
+
+  it("shows the ## Concepts section rather than the shorter frontmatter list", () => {
+    renderAt("median-of-2-sorted-arrays");
+    expect(screen.getByText("Sentinel values:")).toBeInTheDocument();
+    expect(screen.queryByText("Median definition (odd vs even length)")).toBeNull();
   });
 
   it("persists the selected language across mounts", async () => {
