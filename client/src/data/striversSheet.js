@@ -2321,7 +2321,7 @@ const STRIVERS_SHEET = [
           {
             title: "Top View of Binary Tree",
             difficulty: "Easy",
-            lcLink: "https://practice.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+            lcLink: null,
             gfgLink: "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
           },
           {
