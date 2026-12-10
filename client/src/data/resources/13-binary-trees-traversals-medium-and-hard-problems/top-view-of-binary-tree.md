@@ -119,7 +119,7 @@ Replace only when the new depth is **strictly** smaller. A DFS that goes left fi
 > Don't keep the first node a DFS meets in each column. DFS can reach a low node of a column before the high one, as the dry run above shows for node 5. Use BFS, or track depth and replace when a higher node turns up.
 
 - **Ties at the same column and depth:** in `[1, 2, 3, N, 4, 7, N, N, 5, N, 8, N, 6, N, 9]`, nodes 6 and 9 are both at column 2 and depth 4. Keeping the left one gives `[2, 1, 3, 6]`. A DFS that replaces on `<=` gives `[2, 1, 3, 9]`.
-- **Negative columns:** columns left of the root are negative, so you can't use them as array indexes directly. Use a map, or shift every column by n − 1 (columns range from −(n − 1) to n − 1).
+- **Negative columns:** columns left of the root are negative, so you can't use them as array indexes directly. Use a map, or shift every column by the smallest one, as in the last follow-up.
 - **Deep trees:** a chain of $10^5$ nodes makes the recursive DFS $10^5$ calls deep, more than Java, Python or JavaScript allow by default (see the language sections). The BFS has no recursion, so it's the safer one to submit.
 
 ### Interview follow-ups
@@ -127,7 +127,7 @@ Replace only when the new depth is **strictly** smaller. A DFS that goes left fi
 - **How would you get the bottom view?** Same BFS, but let every node overwrite its column's value instead of skipping columns already seen. Each column then ends with the last node BFS meets there, which is the lowest one. Bottom View of Binary Tree is the next problem in this sheet.
 - **What about the left or right view?** Group by depth instead of by column: the left view is the first node of each BFS level, and the right view is the last. Right/Left View of Binary Tree comes right after Bottom View.
 - **How is this different from Vertical Order Traversal?** That problem returns every node of each column, sorted by row and then by value. The top view keeps only the highest node of each column, so it never needs to sort.
-- **Can you avoid the hash map?** Yes. Columns range from −(n − 1) to n − 1, so an array of size 2n − 1, indexed by `col + n - 1`, works the same way. It's still O(n) space, but it skips hashing.
+- **Can you avoid the hash map?** Yes, with one extra pass: find the smallest and largest column first, then use an array of size `maxCol - minCol + 1`, indexed by `col - minCol`. It's still O(n) time and space, but it skips hashing.
 
 ## Approach (C++)
 
@@ -136,7 +136,6 @@ Replace only when the new depth is **strictly** smaller. A DFS that goes left fi
 
 ## Approach (Java)
 
-- GFG compiles your `Solution` together with its hidden driver, which already declares top-level classes named `Node`, `NodeHd` and `Main`. A top-level class with one of those names in your code fails with a duplicate class error, so nest helpers inside `Solution`, like the `record Item` in the BFS version.
 - Java's default call stack overflows after a few thousand nested calls, far short of $10^5$, so the recursive DFS throws `StackOverflowError` on a long chain.
 
 ## Approach (Python)
