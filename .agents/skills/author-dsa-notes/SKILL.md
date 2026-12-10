@@ -31,7 +31,11 @@ Run it for the chosen platform's link only, once per language: `cpp`, `java`, `p
 
 - Use the starter code in all four languages, so every solution has the exact signature the learner submits.
 - A locked LeetCode problem stops the downloader with "This problem has no starter code to download". Treat the problem as having no LeetCode link and move on to the next platform. Do the same for any problem you can't download. Don't ask for or set `DSA_COOKIE`, and never paste cookies into a chat.
-- GFG downloads include GFG's driver `main()`, so you can run a solution the way GFG judges it. They leave out GFG's separate constraints and expected time and space. Take those from the statement when it has them, and never make them up.
+- A GFG download has two parts. Only its end is what the learner sees in GFG's editor: the `Solution` class to fill in, often after a commented definition of a type it uses, such as `Node`. Everything above that is GFG's hidden driver, which is compiled with the learner's code and runs it.
+  - Write the note from the visible part only: use its signature and names, and don't mention classes, imports or helpers that exist only in the driver.
+  - A Python solution imports what it uses, such as `deque`, because the learner can't see the driver's imports.
+  - Use the driver only to run your solutions the way GFG judges them.
+- GFG downloads leave out GFG's separate constraints and expected time and space. Take those from the statement when it has them, and never make them up.
 - Code360 offers no JavaScript. Write the JavaScript solution with the C++ function's name and parameters, and say so in `## Approach (JavaScript)`.
 - Don't fetch problem pages any other way: GFG serves an empty JavaScript shell and Code360 blocks scripted requests.
 
