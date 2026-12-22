@@ -53,12 +53,12 @@ $$+ |\Psi^+\rangle_{12}(\alpha|1\rangle_3 + \beta|0\rangle_3) + |\Psi^-\rangle_{
 
 Alice measures qubits 1 and 2 in the Bell basis. She gets one of four outcomes with equal probability $\frac{1}{4}$. This collapses Bob's qubit (qubit 3) into a state related to $|\psi\rangle$:
 
-| Alice's Result | Bob's State | Correction |
-|---|---|---|
+| Alice's Result    | Bob's State                          | Correction    |
+| ----------------- | ------------------------------------ | ------------- |
 | $\|\Phi^+\rangle$ | $\alpha\|0\rangle + \beta\|1\rangle$ | $I$ (nothing) |
-| $\|\Phi^-\rangle$ | $\alpha\|0\rangle - \beta\|1\rangle$ | $Z$ |
-| $\|\Psi^+\rangle$ | $\alpha\|1\rangle + \beta\|0\rangle$ | $X$ |
-| $\|\Psi^-\rangle$ | $\alpha\|1\rangle - \beta\|0\rangle$ | $XZ$ |
+| $\|\Phi^-\rangle$ | $\alpha\|0\rangle - \beta\|1\rangle$ | $Z$           |
+| $\|\Psi^+\rangle$ | $\alpha\|1\rangle + \beta\|0\rangle$ | $X$           |
+| $\|\Psi^-\rangle$ | $\alpha\|1\rangle - \beta\|0\rangle$ | $XZ$          |
 
 ### Step 4: Classical Communication and Correction
 
@@ -83,12 +83,12 @@ Superdense coding is the "dual" of teleportation — it uses 1 qubit + shared en
 3. Alice sends her qubit to Bob
 4. Bob performs a Bell measurement to decode the 2 bits
 
-| Message | Alice's Operation | Resulting State |
-|---|---|---|
-| 00 | $I$ | $\|\Phi^+\rangle$ |
-| 01 | $X$ | $\|\Psi^+\rangle$ |
-| 10 | $Z$ | $\|\Phi^-\rangle$ |
-| 11 | $XZ$ | $\|\Psi^-\rangle$ |
+| Message | Alice's Operation | Resulting State   |
+| ------- | ----------------- | ----------------- |
+| 00      | $I$               | $\|\Phi^+\rangle$ |
+| 01      | $X$               | $\|\Psi^+\rangle$ |
+| 10      | $Z$               | $\|\Phi^-\rangle$ |
+| 11      | $XZ$              | $\|\Psi^-\rangle$ |
 
 This is remarkable: classical information theory says 1 bit can carry at most 1 bit of information. But with pre-shared entanglement, 1 qubit carries 2 classical bits.
 
@@ -162,7 +162,7 @@ counts = result.get_counts()
 print("Teleportation results:", counts)
 ```
 
-> **Note:** In a real teleportation experiment, we would use `c_if` or dynamic circuits for classical conditioning. The circuit above uses quantum-controlled gates as an equivalent simulation.
+> **Note:** In a real teleportation experiment, we would use a dynamic circuit, where `if_test` applies a gate only if a measurement gave 1. The circuit above uses quantum-controlled gates as an equivalent simulation.
 
 ## Key Takeaways
 

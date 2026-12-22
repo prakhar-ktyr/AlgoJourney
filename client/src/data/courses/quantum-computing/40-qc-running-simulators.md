@@ -81,7 +81,7 @@ for shots in [100, 1000, 10000]:
     job = sampler.run([qc], shots=shots)
     result = job.result()
     counts = result[0].data.c.get_counts()
-    
+
     p_000 = counts.get('000', 0) / shots
     p_111 = counts.get('111', 0) / shots
     print(f"Shots={shots:>5}: P(000)={p_000:.3f}, P(111)={p_111:.3f}")
@@ -131,9 +131,9 @@ for obs in observables:
     print(f"⟨{obs.paulis[0]}⟩ = {ev:.4f}")
 
 # Output:
-# ⟨ZZZ⟩ = 1.0000  (perfect correlation)
+# ⟨ZZZ⟩ = 0.0000  (+1 for |000⟩ and -1 for |111⟩ cancel out)
 # ⟨XXX⟩ = 1.0000  (GHZ property)
-# ⟨ZZI⟩ = 1.0000  
+# ⟨ZZI⟩ = 1.0000  (the qubits always agree)
 # ⟨IZZ⟩ = 1.0000
 ```
 
@@ -160,14 +160,14 @@ print(counts)  # {'000': ~512, '111': ~512}
 
 ### Aer Simulation Methods
 
-| Method | Description | Max Qubits |
-|--------|-------------|------------|
-| `statevector` | Full state simulation | ~30 |
-| `density_matrix` | Mixed state simulation | ~15 |
-| `matrix_product_state` | MPS for weakly entangled states | ~100+ |
-| `stabilizer` | Clifford circuits only | ~1000+ |
-| `extended_stabilizer` | Near-Clifford circuits | ~60 |
-| `automatic` | Auto-selects best method | varies |
+| Method                 | Description                     | Max Qubits |
+| ---------------------- | ------------------------------- | ---------- |
+| `statevector`          | Full state simulation           | ~30        |
+| `density_matrix`       | Mixed state simulation          | ~15        |
+| `matrix_product_state` | MPS for weakly entangled states | ~100+      |
+| `stabilizer`           | Clifford circuits only          | ~1000+     |
+| `extended_stabilizer`  | Near-Clifford circuits          | ~60        |
+| `automatic`            | Auto-selects best method        | varies     |
 
 ```python
 # Matrix Product State for large circuits
@@ -235,7 +235,7 @@ print("Ideal:", {k: v for k, v in sorted(ideal_counts.items())})
 print("Noisy:", {k: v for k, v in sorted(noisy_counts.items())})
 
 # Ideal: {'000': 5000, '111': 5000}
-# Noisy: {'000': 4750, '001': 45, '010': 50, '011': 30, 
+# Noisy: {'000': 4750, '001': 45, '010': 50, '011': 30,
 #          '100': 55, '101': 35, '110': 40, '111': 4695}
 ```
 
@@ -260,6 +260,7 @@ realistic_noise.add_all_qubit_quantum_error(thermal_2q, ['cx'])
 ```
 
 The thermal relaxation channel models:
+
 - **$T_1$ decay**: excited state $|1\rangle$ decays to $|0\rangle$ with rate $1/T_1$
 - **$T_2$ dephasing**: coherence decays with rate $1/T_2$ (always $T_2 \leq 2T_1$)
 
@@ -312,46 +313,46 @@ from qiskit_aer.noise import NoiseModel, depolarizing_error
 
 def simulation_workflow(qc_parametric, params, shots=4096):
     """Complete simulation workflow: ideal → noisy → analysis."""
-    
+
     # 1. Bind parameters
     qc = qc_parametric.assign_parameters(params)
-    
+
     # 2. Ideal statevector (ground truth)
     qc_no_meas = qc.remove_final_measurements(inplace=False)
     sv_ideal = Statevector.from_instruction(qc_no_meas)
-    
+
     # 3. Ideal sampling
     sampler = StatevectorSampler()
     job = sampler.run([qc], shots=shots)
     ideal_counts = job.result()[0].data.c.get_counts()
-    
+
     # 4. Noisy simulation
     noise = NoiseModel()
     noise.add_all_qubit_quantum_error(depolarizing_error(0.005, 1), ['h', 'x', 'rx', 'ry'])
     noise.add_all_qubit_quantum_error(depolarizing_error(0.02, 2), ['cx'])
-    
+
     noisy_sim = AerSimulator(noise_model=noise)
     noisy_counts = noisy_sim.run(qc, shots=shots).result().get_counts()
-    
+
     # 5. Compute fidelity metrics
     print(f"Ideal probabilities: {sv_ideal.probabilities_dict()}")
     print(f"Ideal counts: {ideal_counts}")
     print(f"Noisy counts: {noisy_counts}")
-    
+
     return ideal_counts, noisy_counts
 ```
 
 ## Choosing the Right Simulator
 
-| Scenario | Recommended Approach |
-|----------|---------------------|
-| Debug small circuit (< 20 qubits) | `Statevector` |
-| Sample measurement outcomes | `StatevectorSampler` |
-| Compute expectation values | `StatevectorEstimator` |
-| Study noise effects | `AerSimulator` + `NoiseModel` |
-| Large weakly-entangled circuits | `AerSimulator(method='mps')` |
-| Clifford-only circuits | `AerSimulator(method='stabilizer')` |
-| Mixed-state evolution | `AerSimulator(method='density_matrix')` |
+| Scenario                          | Recommended Approach                    |
+| --------------------------------- | --------------------------------------- |
+| Debug small circuit (< 20 qubits) | `Statevector`                           |
+| Sample measurement outcomes       | `StatevectorSampler`                    |
+| Compute expectation values        | `StatevectorEstimator`                  |
+| Study noise effects               | `AerSimulator` + `NoiseModel`           |
+| Large weakly-entangled circuits   | `AerSimulator(method='mps')`            |
+| Clifford-only circuits            | `AerSimulator(method='stabilizer')`     |
+| Mixed-state evolution             | `AerSimulator(method='density_matrix')` |
 
 ## Performance Tips
 
@@ -400,4 +401,4 @@ sv_after_cx = result.data()['after_cx']
 
 ---
 
-**Next Lesson:** [Quantum Measurements in Code](41-qc-quantum-measurements-code.md)
+**Next Lesson:** [Quantum Measurements in Code](/tutorials/quantum-computing/qc-measurements-in-code)

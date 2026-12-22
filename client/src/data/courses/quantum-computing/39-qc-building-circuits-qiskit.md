@@ -247,7 +247,6 @@ Apply any unitary matrix as a gate:
 
 ```python
 from qiskit.quantum_info import Operator
-from qiskit.extensions import UnitaryGate
 
 # Define a custom 2x2 unitary
 sqrt_x = np.array([
@@ -309,7 +308,8 @@ qc2.h(0)
 qc2.measure(0, 0)
 
 # Conditional operations (classical feedback)
-qc2.x(1).c_if(0, 1)  # Apply X to qubit 1 if classical bit 0 == 1
+with qc2.if_test((0, 1)):  # If classical bit 0 == 1
+    qc2.x(1)  # Apply X to qubit 1
 
 # Reset qubit to |0⟩
 qc3 = QuantumCircuit(1)
@@ -427,4 +427,4 @@ print(f"Feature map params: {feature_map.num_parameters}")
 
 ---
 
-**Next Lesson:** [Running on Simulators](40-qc-running-simulators.md)
+**Next Lesson:** [Running on Simulators](/tutorials/quantum-computing/qc-running-simulators)

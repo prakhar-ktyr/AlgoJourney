@@ -131,41 +131,41 @@ from qiskit.primitives import StatevectorSampler
 def grovers_algorithm(target: str, n_qubits: int = 2) -> QuantumCircuit:
     """
     Implement Grover's algorithm for a given target state.
-    
+
     Args:
         target: Binary string representing the target (e.g., '11')
         n_qubits: Number of qubits
     """
     qc = QuantumCircuit(n_qubits, n_qubits)
-    
+
     # Step 1: Initialize superposition
     qc.h(range(n_qubits))
     qc.barrier()
-    
+
     # Calculate optimal iterations
     import math
     N = 2 ** n_qubits
     iterations = max(1, int(math.pi / 4 * math.sqrt(N)))
-    
+
     for _ in range(iterations):
         # Step 2: Oracle - phase flip on target
         # Flip qubits where target has '0'
         for i, bit in enumerate(reversed(target)):
             if bit == '0':
                 qc.x(i)
-        
+
         # Multi-controlled Z gate
         qc.h(n_qubits - 1)
         qc.mcx(list(range(n_qubits - 1)), n_qubits - 1)
         qc.h(n_qubits - 1)
-        
+
         # Undo flips
         for i, bit in enumerate(reversed(target)):
             if bit == '0':
                 qc.x(i)
-        
+
         qc.barrier()
-        
+
         # Step 3: Diffusion operator
         qc.h(range(n_qubits))
         qc.x(range(n_qubits))
@@ -175,7 +175,7 @@ def grovers_algorithm(target: str, n_qubits: int = 2) -> QuantumCircuit:
         qc.x(range(n_qubits))
         qc.h(range(n_qubits))
         qc.barrier()
-    
+
     # Measure
     qc.measure(range(n_qubits), range(n_qubits))
     return qc
@@ -188,18 +188,18 @@ print(qc.draw())
 sampler = StatevectorSampler()
 job = sampler.run([qc], shots=1024)
 result = job.result()
-counts = result[0].data.meas.get_counts()
+counts = result[0].data.c.get_counts()  # c is the circuit's classical register
 print(f"Results: {counts}")
 # Expected: {'11': 1024} (100% probability)
 ```
 
 ## Complexity Analysis
 
-| Property | Classical | Quantum (Grover's) |
-|----------|-----------|---------------------|
-| Query complexity | $O(N)$ | $O(\sqrt{N})$ |
-| Space | $O(\log N)$ | $O(\log N)$ |
-| Success probability | 1 (deterministic) | $\geq 1 - 1/N$ |
+| Property            | Classical         | Quantum (Grover's) |
+| ------------------- | ----------------- | ------------------ |
+| Query complexity    | $O(N)$            | $O(\sqrt{N})$      |
+| Space               | $O(\log N)$       | $O(\log N)$        |
+| Success probability | 1 (deterministic) | $\geq 1 - 1/N$     |
 
 Grover's algorithm is **provably optimal** — no quantum algorithm can solve unstructured search in fewer than $\Omega(\sqrt{N})$ queries (proved by Bennett, Bernstein, Brassard, and Vazirani, 1997).
 
@@ -222,4 +222,4 @@ Grover's algorithm is **provably optimal** — no quantum algorithm can solve un
 
 ---
 
-**Next Lesson:** [Quantum Counting and Amplitude Amplification](37-qc-amplitude-amplification.md)
+**Next Lesson:** [Quantum Counting and Amplitude Amplification](/tutorials/quantum-computing/qc-amplitude-amplification)

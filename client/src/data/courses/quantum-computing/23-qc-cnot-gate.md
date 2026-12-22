@@ -11,6 +11,7 @@ The **CNOT gate** (Controlled-NOT, also called CX gate) is the most important tw
 ## What Does CNOT Do?
 
 The CNOT gate has two inputs:
+
 - **Control qubit** — determines whether the operation happens
 - **Target qubit** — gets flipped (NOT) if the control is $|1\rangle$
 
@@ -27,11 +28,11 @@ where $\oplus$ denotes addition modulo 2 (XOR).
 ## Truth Table
 
 | Control (input) | Target (input) | Control (output) | Target (output) |
-|:-:|:-:|:-:|:-:|
-| 0 | 0 | 0 | 0 |
-| 0 | 1 | 0 | 1 |
-| 1 | 0 | 1 | 1 |
-| 1 | 1 | 1 | 0 |
+| :-------------: | :------------: | :--------------: | :-------------: |
+|        0        |       0        |        0         |        0        |
+|        0        |       1        |        0         |        1        |
+|        1        |       0        |        1         |        1        |
+|        1        |       1        |        1         |        0        |
 
 The control qubit is **never changed**. The target is flipped only when control = 1.
 
@@ -46,6 +47,7 @@ $$
 $$
 
 Reading column by column:
+
 - $|00\rangle \rightarrow |00\rangle$ (control=0, no flip)
 - $|01\rangle \rightarrow |01\rangle$ (control=0, no flip)
 - $|10\rangle \rightarrow |11\rangle$ (control=1, target flipped)
@@ -87,8 +89,8 @@ This is the **Bell state** $|\Phi^+\rangle$ — a maximally entangled state wher
 
 By varying the input, we get all four Bell states:
 
-| Input | Circuit | Bell State |
-|-------|---------|-----------|
+| Input         | Circuit                  | Bell State                                                     |
+| ------------- | ------------------------ | -------------------------------------------------------------- |
 | $\|00\rangle$ | $H \otimes I$, then CNOT | $\|\Phi^+\rangle = \frac{\|00\rangle + \|11\rangle}{\sqrt{2}}$ |
 | $\|10\rangle$ | $H \otimes I$, then CNOT | $\|\Phi^-\rangle = \frac{\|00\rangle - \|11\rangle}{\sqrt{2}}$ |
 | $\|01\rangle$ | $H \otimes I$, then CNOT | $\|\Psi^+\rangle = \frac{\|01\rangle + \|10\rangle}{\sqrt{2}}$ |
@@ -117,6 +119,7 @@ $$
 $$
 
 For CNOT, $U = X$ (the NOT/Pauli-X gate). The same pattern extends to any gate:
+
 - **CZ** (Controlled-Z): applies Z to target if control is $|1\rangle$
 - **CS** (Controlled-S): applies S to target if control is $|1\rangle$
 - **CU** (Controlled-U): applies any unitary U conditionally
@@ -223,7 +226,7 @@ for c_bit, t_bit in [(0,0), (1,0), (0,1), (1,1)]:
         qc.x(1)
     qc.h(0)
     qc.cx(0, 1)
-    
+
     state = Statevector.from_instruction(qc)
     bell_states[f"|{c_bit}{t_bit}⟩"] = state
     print(f"Input |{c_bit}{t_bit}⟩ → Bell state: {state}")
@@ -289,8 +292,10 @@ qc.h(0)
 qc.measure([0, 1], [0, 1])
 
 # Conditional corrections on qubit 2
-qc.x(2).c_if(1, 1)  # If qubit 1 measured 1
-qc.z(2).c_if(0, 1)  # If qubit 0 measured 1
+with qc.if_test((1, 1)):  # If qubit 1 measured 1
+    qc.x(2)
+with qc.if_test((0, 1)):  # If qubit 0 measured 1
+    qc.z(2)
 
 print(qc.draw())
 ```
@@ -319,4 +324,4 @@ print(qc.draw())
 
 ## Next Lesson
 
-In the next lesson, [Multi-Qubit Gates](24-qc-multi-qubit-gates), we'll explore gates that operate on three or more qubits — including the Toffoli (CCNOT), SWAP, and Fredkin gates.
+In the next lesson, [Multi-Qubit Gates](/tutorials/quantum-computing/qc-multi-qubit-gates), we'll explore gates that operate on three or more qubits — including the Toffoli (CCNOT), SWAP, and Fredkin gates.
