@@ -8,13 +8,13 @@ Smart contracts on Ethereum are immutable by default — once deployed, their co
 
 ## The Immutable Code Dilemma
 
-| Problem | Impact |
-|---------|--------|
-| Bug discovered post-deploy | Funds permanently at risk |
-| New feature needed | Must deploy entirely new contract |
-| Regulatory requirement changes | Cannot comply without migration |
-| Optimization found | Can't reduce gas costs for users |
-| State migration | Complex, expensive, error-prone |
+| Problem                        | Impact                            |
+| ------------------------------ | --------------------------------- |
+| Bug discovered post-deploy     | Funds permanently at risk         |
+| New feature needed             | Must deploy entirely new contract |
+| Regulatory requirement changes | Cannot comply without migration   |
+| Optimization found             | Can't reduce gas costs for users  |
+| State migration                | Complex, expensive, error-prone   |
 
 The challenge: how do we upgrade logic while preserving state and the contract address?
 
@@ -55,13 +55,13 @@ contract Proxy {
 
 ### Key Concept: delegatecall
 
-| Aspect | Regular call | delegatecall |
-|--------|-------------|--------------|
-| Code executed | Called contract's | Called contract's |
-| Storage used | Called contract's | Caller's (proxy) |
-| msg.sender | Proxy address | Original user |
-| msg.value | Original value | Original value |
-| Address context | Implementation | Proxy |
+| Aspect          | Regular call      | delegatecall      |
+| --------------- | ----------------- | ----------------- |
+| Code executed   | Called contract's | Called contract's |
+| Storage used    | Called contract's | Caller's (proxy)  |
+| msg.sender      | Proxy address     | Original user     |
+| msg.value       | Original value    | Original value    |
+| Address context | Implementation    | Proxy             |
 
 ---
 
@@ -107,13 +107,13 @@ contract BoxV2 {
 }
 ```
 
-| Feature | Transparent Proxy |
-|---------|------------------|
-| Admin calls | Routed to proxy (upgrade logic) |
-| User calls | Delegated to implementation |
+| Feature      | Transparent Proxy               |
+| ------------ | ------------------------------- |
+| Admin calls  | Routed to proxy (upgrade logic) |
+| User calls   | Delegated to implementation     |
 | Gas overhead | Higher (admin check every call) |
-| Complexity | Moderate |
-| Use case | Most general-purpose upgrades |
+| Complexity   | Moderate                        |
+| Use case     | Most general-purpose upgrades   |
 
 ---
 
@@ -154,13 +154,13 @@ contract BoxV1 is Initializable, UUPSUpgradeable, OwnableUpgradeable {
 }
 ```
 
-| Feature | UUPS Proxy |
-|---------|-----------|
-| Upgrade logic location | Implementation contract |
-| Gas overhead | Lower (no admin check) |
-| Risk | Can break upgrades if _authorizeUpgrade removed |
-| Complexity | Lower proxy, higher implementation |
-| Use case | Gas-sensitive applications |
+| Feature                | UUPS Proxy                                       |
+| ---------------------- | ------------------------------------------------ |
+| Upgrade logic location | Implementation contract                          |
+| Gas overhead           | Lower (no admin check)                           |
+| Risk                   | Can break upgrades if \_authorizeUpgrade removed |
+| Complexity             | Lower proxy, higher implementation               |
+| Use case               | Gas-sensitive applications                       |
 
 ---
 
@@ -179,12 +179,12 @@ Proxy B ──┼──→ Beacon ──→ Implementation V2
 Proxy C ──┘
 ```
 
-| Feature | Beacon Proxy |
-|---------|-------------|
-| Best for | Many instances of same contract |
-| Upgrade scope | All proxies at once |
-| Gas per proxy | Lower (minimal proxy code) |
-| Use case | Factory patterns, many clones |
+| Feature       | Beacon Proxy                    |
+| ------------- | ------------------------------- |
+| Best for      | Many instances of same contract |
+| Upgrade scope | All proxies at once             |
+| Gas per proxy | Lower (minimal proxy code)      |
+| Use case      | Factory patterns, many clones   |
 
 ---
 
@@ -264,24 +264,24 @@ async function main() {
 
 ## Proxy Pattern Comparison
 
-| Pattern | Gas Cost | Upgrade Scope | Complexity | Best For |
-|---------|----------|---------------|------------|----------|
-| Transparent | Higher | Single contract | Medium | General purpose |
-| UUPS | Lower | Single contract | Medium | Gas optimization |
-| Beacon | Lowest per proxy | All proxies | Higher | Factory/clones |
-| Diamond (EIP-2535) | Variable | Modular functions | Highest | Large systems |
+| Pattern            | Gas Cost         | Upgrade Scope     | Complexity | Best For         |
+| ------------------ | ---------------- | ----------------- | ---------- | ---------------- |
+| Transparent        | Higher           | Single contract   | Medium     | General purpose  |
+| UUPS               | Lower            | Single contract   | Medium     | Gas optimization |
+| Beacon             | Lowest per proxy | All proxies       | Higher     | Factory/clones   |
+| Diamond (EIP-2535) | Variable         | Modular functions | Highest    | Large systems    |
 
 ---
 
 ## Risks and Tradeoffs
 
-| Risk | Description | Mitigation |
-|------|-------------|------------|
-| Storage collision | Variables overwrite each other | Follow layout rules, use gaps |
-| Uninitialized proxy | Constructor doesn't run for proxy | Use initializer pattern |
-| Centralization | Admin can change contract logic | Timelock, multisig, governance |
-| Broken upgrade | Remove upgrade function in UUPS | Thorough testing |
-| Function clashes | Proxy and implementation share selector | Transparent proxy pattern |
+| Risk                | Description                             | Mitigation                     |
+| ------------------- | --------------------------------------- | ------------------------------ |
+| Storage collision   | Variables overwrite each other          | Follow layout rules, use gaps  |
+| Uninitialized proxy | Constructor doesn't run for proxy       | Use initializer pattern        |
+| Centralization      | Admin can change contract logic         | Timelock, multisig, governance |
+| Broken upgrade      | Remove upgrade function in UUPS         | Thorough testing               |
+| Function clashes    | Proxy and implementation share selector | Transparent proxy pattern      |
 
 ### Initializers vs Constructors
 
@@ -314,4 +314,4 @@ function initialize() public initializer {
 
 ## Next
 
-[DeFi Overview](/courses/blockchain/36-blockchain-defi-overview)
+[DeFi Overview](/tutorials/blockchain/blockchain-defi-overview)

@@ -10,13 +10,13 @@ title: Authentication Methods
 
 ## Authentication Factors
 
-| Factor | Category | Examples |
-|--------|----------|----------|
-| Something you **know** | Knowledge | Password, PIN, security question |
-| Something you **have** | Possession | Phone, hardware key, smart card |
-| Something you **are** | Inherence | Fingerprint, face, iris |
-| Somewhere you **are** | Location | IP geolocation, GPS |
-| Something you **do** | Behavior | Typing pattern, gait |
+| Factor                 | Category   | Examples                         |
+| ---------------------- | ---------- | -------------------------------- |
+| Something you **know** | Knowledge  | Password, PIN, security question |
+| Something you **have** | Possession | Phone, hardware key, smart card  |
+| Something you **are**  | Inherence  | Fingerprint, face, iris          |
+| Somewhere you **are**  | Location   | IP geolocation, GPS              |
+| Something you **do**   | Behavior   | Typing pattern, gait             |
 
 ---
 
@@ -26,14 +26,14 @@ The most common (and most attacked) authentication method.
 
 ### Best Practices for Password Systems
 
-| Practice | Implementation |
-|----------|---------------|
-| Hash with Argon2id/bcrypt | Never store plaintext |
-| Enforce minimum length (12+) | Long > complex |
-| Check against breached lists | Use Have I Been Pwned API |
-| Rate-limit login attempts | Prevent brute force |
-| Implement account lockout | Temporary lockout after N failures |
-| Never limit max password length (< 128) | Allow passphrases |
+| Practice                                | Implementation                     |
+| --------------------------------------- | ---------------------------------- |
+| Hash with Argon2id/bcrypt               | Never store plaintext              |
+| Enforce minimum length (12+)            | Long > complex                     |
+| Check against breached lists            | Use Have I Been Pwned API          |
+| Rate-limit login attempts               | Prevent brute force                |
+| Implement account lockout               | Temporary lockout after N failures |
+| Never limit max password length (< 128) | Allow passphrases                  |
 
 ```javascript
 // Checking password against breached database (k-anonymity)
@@ -64,22 +64,22 @@ Header.Payload.Signature
 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMTIzIiwiZXhwIjoxNjk5MDAwMDAwfQ.signature
 ```
 
-| Part | Contains |
-|------|----------|
-| Header | Algorithm, token type |
-| Payload | Claims (user ID, expiry, roles) |
+| Part      | Contains                                  |
+| --------- | ----------------------------------------- |
+| Header    | Algorithm, token type                     |
+| Payload   | Claims (user ID, expiry, roles)           |
 | Signature | HMAC or RSA signature of header + payload |
 
 ---
 
 ## Biometric Authentication
 
-| Method | Pros | Cons |
-|--------|------|------|
-| Fingerprint | Fast, convenient | Can be lifted from surfaces |
-| Face recognition | Contactless | Spoofable with photos (without liveness) |
-| Iris scan | Highly unique | Expensive hardware |
-| Voice | Natural | Affected by illness, environment |
+| Method           | Pros             | Cons                                     |
+| ---------------- | ---------------- | ---------------------------------------- |
+| Fingerprint      | Fast, convenient | Can be lifted from surfaces              |
+| Face recognition | Contactless      | Spoofable with photos (without liveness) |
+| Iris scan        | Highly unique    | Expensive hardware                       |
+| Voice            | Natural          | Affected by illness, environment         |
 
 > **Important**: Biometrics cannot be changed if compromised. They should be used as one factor alongside others, never alone.
 
@@ -93,11 +93,11 @@ Used in enterprise/IoT environments where devices authenticate using X.509 clien
 Client → presents client certificate → Server validates against trusted CA
 ```
 
-| Use Case | Example |
-|----------|---------|
+| Use Case          | Example                                  |
+| ----------------- | ---------------------------------------- |
 | Mutual TLS (mTLS) | Service-to-service auth in microservices |
-| Smart cards | Government/military systems |
-| IoT devices | Device identity in fleet management |
+| Smart cards       | Government/military systems              |
+| IoT devices       | Device identity in fleet management      |
 
 ---
 
@@ -105,12 +105,12 @@ Client → presents client certificate → Server validates against trusted CA
 
 Eliminates passwords entirely in favor of more secure methods.
 
-| Method | How It Works |
-|--------|-------------|
-| Magic links | One-time login link sent to email |
-| Passkeys (FIDO2) | Public key cryptography with device authenticator |
-| Push notification | Approve login on registered device |
-| Biometric + device | Fingerprint unlocks device-stored credential |
+| Method             | How It Works                                      |
+| ------------------ | ------------------------------------------------- |
+| Magic links        | One-time login link sent to email                 |
+| Passkeys (FIDO2)   | Public key cryptography with device authenticator |
+| Push notification  | Approve login on registered device                |
+| Biometric + device | Fingerprint unlocks device-stored credential      |
 
 ---
 
@@ -128,12 +128,12 @@ Authentication:
   Server verifies with stored public key
 ```
 
-| Advantage | Explanation |
-|-----------|-------------|
+| Advantage          | Explanation                         |
+| ------------------ | ----------------------------------- |
 | Phishing-resistant | Key is bound to the origin (domain) |
-| No shared secrets | Server only stores public keys |
-| No password reuse | Each site gets a unique key pair |
-| Cross-device sync | Via cloud (Apple/Google/Microsoft) |
+| No shared secrets  | Server only stores public keys      |
+| No password reuse  | Each site gets a unique key pair    |
+| Cross-device sync  | Via cloud (Apple/Google/Microsoft)  |
 
 ---
 
@@ -141,38 +141,40 @@ Authentication:
 
 SSO allows users to authenticate once and access multiple applications.
 
-| Protocol | Use Case |
-|----------|----------|
-| SAML 2.0 | Enterprise applications |
-| OAuth 2.0 + OIDC | Web and mobile apps |
-| Kerberos | Windows Active Directory |
+| Protocol         | Use Case                 |
+| ---------------- | ------------------------ |
+| SAML 2.0         | Enterprise applications  |
+| OAuth 2.0 + OIDC | Web and mobile apps      |
+| Kerberos         | Windows Active Directory |
 
 ---
 
 ## Session Management Best Practices
 
-| Practice | Reason |
-|----------|--------|
-| Generate cryptographically random session IDs | Prevent guessing |
-| Set `HttpOnly`, `Secure`, `SameSite` on cookies | Prevent XSS/CSRF theft |
-| Implement idle and absolute timeouts | Limit exposure window |
-| Invalidate sessions on logout | Prevent session reuse |
-| Rotate session ID after login | Prevent session fixation |
-| Bind sessions to device/IP (optional) | Detect hijacking |
+| Practice                                        | Reason                   |
+| ----------------------------------------------- | ------------------------ |
+| Generate cryptographically random session IDs   | Prevent guessing         |
+| Set `HttpOnly`, `Secure`, `SameSite` on cookies | Prevent XSS/CSRF theft   |
+| Implement idle and absolute timeouts            | Limit exposure window    |
+| Invalidate sessions on logout                   | Prevent session reuse    |
+| Rotate session ID after login                   | Prevent session fixation |
+| Bind sessions to device/IP (optional)           | Detect hijacking         |
 
 ```javascript
 // Express session configuration
-app.use(session({
-  secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    httpOnly: true,
-    secure: true,
-    sameSite: "strict",
-    maxAge: 3600000, // 1 hour
-  },
-}));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      maxAge: 3600000, // 1 hour
+    },
+  }),
+);
 ```
 
 ---
@@ -187,4 +189,4 @@ app.use(session({
 
 ---
 
-[Next: Multi-Factor Authentication](36-cybersecurity-mfa)
+[Next: Multi-Factor Authentication](/tutorials/cybersecurity/cybersecurity-mfa)

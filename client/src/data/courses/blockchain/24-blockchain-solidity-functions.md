@@ -27,12 +27,12 @@ function functionName(paramType paramName)
 
 Visibility determines who can call a function:
 
-| Visibility | Contract Itself | Derived Contracts | External Contracts | EOAs |
-|------------|:-:|:-:|:-:|:-:|
-| `public` | ✅ | ✅ | ✅ | ✅ |
-| `external` | ❌ (use `this.fn()`) | ❌ | ✅ | ✅ |
-| `internal` | ✅ | ✅ | ❌ | ❌ |
-| `private` | ✅ | ❌ | ❌ | ❌ |
+| Visibility |   Contract Itself    | Derived Contracts | External Contracts | EOAs |
+| ---------- | :------------------: | :---------------: | :----------------: | :--: |
+| `public`   |          ✅          |        ✅         |         ✅         |  ✅  |
+| `external` | ❌ (use `this.fn()`) |        ❌         |         ✅         |  ✅  |
+| `internal` |          ✅          |        ✅         |         ❌         |  ❌  |
+| `private`  |          ✅          |        ❌         |         ❌         |  ❌  |
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -71,12 +71,12 @@ contract VisibilityExample {
 
 ## State Mutability
 
-| Keyword | Reads State | Writes State | Receives ETH | Gas Cost |
-|---------|:-:|:-:|:-:|----------|
-| (none) | ✅ | ✅ | ❌ | Full |
-| `view` | ✅ | ❌ | ❌ | Free (if called externally) |
-| `pure` | ❌ | ❌ | ❌ | Free (if called externally) |
-| `payable` | ✅ | ✅ | ✅ | Full |
+| Keyword   | Reads State | Writes State | Receives ETH | Gas Cost                    |
+| --------- | :---------: | :----------: | :----------: | --------------------------- |
+| (none)    |     ✅      |      ✅      |      ❌      | Full                        |
+| `view`    |     ✅      |      ❌      |      ❌      | Free (if called externally) |
+| `pure`    |     ❌      |      ❌      |      ❌      | Free (if called externally) |
+| `payable` |     ✅      |      ✅      |      ✅      | Full                        |
 
 ```solidity
 contract MutabilityExample {
@@ -176,12 +176,12 @@ contract ReceiveFallback {
 }
 ```
 
-| Scenario | Function Called |
-|----------|----------------|
-| Plain ETH transfer (empty calldata) | `receive()` |
-| ETH transfer, no `receive()` defined | `fallback()` |
-| Call to non-existent function | `fallback()` |
-| Neither defined | Transaction reverts |
+| Scenario                             | Function Called     |
+| ------------------------------------ | ------------------- |
+| Plain ETH transfer (empty calldata)  | `receive()`         |
+| ETH transfer, no `receive()` defined | `fallback()`        |
+| Call to non-existent function        | `fallback()`        |
+| Neither defined                      | Transaction reverts |
 
 ---
 
@@ -237,4 +237,4 @@ contract MultiReturn {
 
 ---
 
-[Next: Solidity Inheritance & Interfaces](./25-blockchain-solidity-inheritance)
+[Next: Solidity Inheritance & Interfaces](/tutorials/blockchain/blockchain-solidity-inheritance)

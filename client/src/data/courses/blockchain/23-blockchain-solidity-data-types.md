@@ -12,14 +12,14 @@ Solidity is statically typed — every variable must have its type declared at c
 
 Value types are passed by value and always copied when assigned.
 
-| Type | Description | Example |
-|------|-------------|---------|
-| `bool` | Boolean (true/false) | `bool active = true;` |
-| `uint256` | Unsigned integer (0 to 2²⁵⁶−1) | `uint256 count = 42;` |
-| `int256` | Signed integer (−2²⁵⁵ to 2²⁵⁵−1) | `int256 temp = -10;` |
-| `address` | 20-byte Ethereum address | `address owner = msg.sender;` |
-| `address payable` | Address that can receive ETH | `address payable wallet;` |
-| `bytes1` to `bytes32` | Fixed-size byte arrays | `bytes32 hash;` |
+| Type                  | Description                      | Example                       |
+| --------------------- | -------------------------------- | ----------------------------- |
+| `bool`                | Boolean (true/false)             | `bool active = true;`         |
+| `uint256`             | Unsigned integer (0 to 2²⁵⁶−1)   | `uint256 count = 42;`         |
+| `int256`              | Signed integer (−2²⁵⁵ to 2²⁵⁵−1) | `int256 temp = -10;`          |
+| `address`             | 20-byte Ethereum address         | `address owner = msg.sender;` |
+| `address payable`     | Address that can receive ETH     | `address payable wallet;`     |
+| `bytes1` to `bytes32` | Fixed-size byte arrays           | `bytes32 hash;`               |
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -139,11 +139,11 @@ contract EnumExample {
 
 ## Data Locations
 
-| Location | Persistence | Modifiable | Gas Cost | Use Case |
-|----------|-------------|------------|----------|----------|
-| `storage` | Permanent (on-chain) | Yes | Expensive | State variables |
-| `memory` | Temporary (within function) | Yes | Moderate | Function parameters, local vars |
-| `calldata` | Temporary (read-only input) | No | Cheapest | External function parameters |
+| Location   | Persistence                 | Modifiable | Gas Cost  | Use Case                        |
+| ---------- | --------------------------- | ---------- | --------- | ------------------------------- |
+| `storage`  | Permanent (on-chain)        | Yes        | Expensive | State variables                 |
+| `memory`   | Temporary (within function) | Yes        | Moderate  | Function parameters, local vars |
+| `calldata` | Temporary (read-only input) | No         | Cheapest  | External function parameters    |
 
 ```solidity
 contract DataLocations {
@@ -171,13 +171,13 @@ contract DataLocations {
 
 ## State vs Local Variables
 
-| Feature | State Variable | Local Variable |
-|---------|---------------|----------------|
-| Declared in | Contract level | Inside functions |
-| Stored in | Blockchain (storage) | Memory/stack |
-| Persists | Between function calls | Only during execution |
-| Gas cost | High (SSTORE = 20,000 gas) | Low |
-| Default value | Zero/false/empty | Must be initialized |
+| Feature       | State Variable             | Local Variable        |
+| ------------- | -------------------------- | --------------------- |
+| Declared in   | Contract level             | Inside functions      |
+| Stored in     | Blockchain (storage)       | Memory/stack          |
+| Persists      | Between function calls     | Only during execution |
+| Gas cost      | High (SSTORE = 20,000 gas) | Low                   |
+| Default value | Zero/false/empty           | Must be initialized   |
 
 ---
 
@@ -200,11 +200,11 @@ contract ConstantsExample {
 }
 ```
 
-| Keyword | When Set | Gas for Reads | Stored In |
-|---------|----------|---------------|-----------|
-| `constant` | Compile time | Very cheap (inlined) | Bytecode |
-| `immutable` | Constructor | Very cheap (inlined) | Bytecode |
-| (neither) | Anytime | Expensive (SLOAD) | Storage slot |
+| Keyword     | When Set     | Gas for Reads        | Stored In    |
+| ----------- | ------------ | -------------------- | ------------ |
+| `constant`  | Compile time | Very cheap (inlined) | Bytecode     |
+| `immutable` | Constructor  | Very cheap (inlined) | Bytecode     |
+| (neither)   | Anytime      | Expensive (SLOAD)    | Storage slot |
 
 ---
 
@@ -219,4 +219,4 @@ contract ConstantsExample {
 
 ---
 
-[Next: Solidity Functions & Modifiers](./24-blockchain-solidity-functions)
+[Next: Solidity Functions & Modifiers](/tutorials/blockchain/blockchain-solidity-functions)

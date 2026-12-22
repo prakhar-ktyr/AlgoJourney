@@ -29,30 +29,32 @@ Solution: Consensus mechanism decides which transaction is valid
 
 ### Comparison Table
 
-| Mechanism | Energy | Speed | Decentralization | Security | Used By |
-|-----------|--------|-------|-----------------|----------|---------|
-| **Proof of Work (PoW)** | Very High | Slow (10+ min) | High | Very High | Bitcoin, Litecoin |
-| **Proof of Stake (PoS)** | Low | Fast (12 sec) | High | High | Ethereum, Cardano |
-| **Delegated PoS (DPoS)** | Very Low | Very Fast (0.5 sec) | Medium | Medium-High | EOS, TRON |
-| **Byzantine Fault Tolerance (BFT)** | Low | Fast | Low-Medium | High | Hyperledger, Tendermint |
-| **Proof of Authority (PoA)** | Very Low | Very Fast | Low | Medium | Private chains, testnets |
+| Mechanism                           | Energy    | Speed               | Decentralization | Security    | Used By                  |
+| ----------------------------------- | --------- | ------------------- | ---------------- | ----------- | ------------------------ |
+| **Proof of Work (PoW)**             | Very High | Slow (10+ min)      | High             | Very High   | Bitcoin, Litecoin        |
+| **Proof of Stake (PoS)**            | Low       | Fast (12 sec)       | High             | High        | Ethereum, Cardano        |
+| **Delegated PoS (DPoS)**            | Very Low  | Very Fast (0.5 sec) | Medium           | Medium-High | EOS, TRON                |
+| **Byzantine Fault Tolerance (BFT)** | Low       | Fast                | Low-Medium       | High        | Hyperledger, Tendermint  |
+| **Proof of Authority (PoA)**        | Very Low  | Very Fast           | Low              | Medium      | Private chains, testnets |
 
 ---
 
 ## How Each Mechanism Works (Brief)
 
 ### Proof of Work (PoW)
+
 Miners compete to solve a computational puzzle. The first to find a valid hash wins the right to add the next block and earn a reward.
 
 ```
 Miners: [M1] [M2] [M3] [M4] [M5]
         Computing... Computing... Computing...
-        
+
 M3 finds valid hash first! → M3 adds block → M3 gets reward
 Others: Verify and accept M3's block, start on next puzzle
 ```
 
 ### Proof of Stake (PoS)
+
 Validators lock up (stake) cryptocurrency as collateral. The protocol selects a validator to propose the next block based on stake size and other factors.
 
 ```
@@ -64,6 +66,7 @@ Misbehavior → Stake gets slashed (destroyed)
 ```
 
 ### Delegated Proof of Stake (DPoS)
+
 Token holders vote to elect a fixed set of delegates (block producers) who take turns producing blocks.
 
 ```
@@ -73,6 +76,7 @@ Each delegate has a time slot to produce a block
 ```
 
 ### Byzantine Fault Tolerance (BFT)
+
 Nodes go through multiple rounds of voting to agree on the next block. Requires 2/3+ honest nodes.
 
 ```
@@ -83,6 +87,7 @@ Result:  2/3+ agreement → Block committed
 ```
 
 ### Proof of Authority (PoA)
+
 Pre-approved validators (known identities) take turns producing blocks. Trust is based on reputation.
 
 ```
@@ -97,11 +102,11 @@ Identity-based trust — reputation at stake
 
 **Finality** means a transaction cannot be reversed once confirmed:
 
-| Finality Type | Description | Example | Time to Finality |
-|---------------|-------------|---------|-----------------|
-| **Probabilistic** | Becomes more final with each confirmation | Bitcoin (6 confirmations) | ~60 minutes |
-| **Absolute** | Final immediately after consensus round | Tendermint BFT | ~6 seconds |
-| **Economic** | Reversing requires losing staked funds | Ethereum PoS | ~15 minutes |
+| Finality Type     | Description                               | Example                   | Time to Finality |
+| ----------------- | ----------------------------------------- | ------------------------- | ---------------- |
+| **Probabilistic** | Becomes more final with each confirmation | Bitcoin (6 confirmations) | ~60 minutes      |
+| **Absolute**      | Final immediately after consensus round   | Tendermint BFT            | ~6 seconds       |
+| **Economic**      | Reversing requires losing staked funds    | Ethereum PoS              | ~15 minutes      |
 
 ```
 Probabilistic Finality (Bitcoin):
@@ -128,7 +133,7 @@ A backward-compatible change. Old nodes still accept new blocks, but new nodes e
 Before fork:     ───[A]───[B]───[C]───
                                        \
 After soft fork: ───[A]───[B]───[C]───[D*]───[E*]───
-                                       
+
 Old nodes: Accept D* and E* (valid under old rules too)
 New nodes: Accept D* and E* (valid under new stricter rules)
 Result:    One chain, no split
@@ -148,13 +153,13 @@ After hard fork: ───[A]───[B]───[C]───[D']───[E']�
 Two separate chains, two separate coins
 ```
 
-| Aspect | Soft Fork | Hard Fork |
-|--------|-----------|-----------|
-| Compatibility | Backward-compatible | Not compatible |
-| Chain split | No (usually) | Yes |
-| Upgrade requirement | Optional for old nodes | Mandatory |
-| Example | SegWit (Bitcoin) | Ethereum Classic split |
-| Risk | Lower | Higher (community division) |
+| Aspect              | Soft Fork              | Hard Fork                   |
+| ------------------- | ---------------------- | --------------------------- |
+| Compatibility       | Backward-compatible    | Not compatible              |
+| Chain split         | No (usually)           | Yes                         |
+| Upgrade requirement | Optional for old nodes | Mandatory                   |
+| Example             | SegWit (Bitcoin)       | Ethereum Classic split      |
+| Risk                | Lower                  | Higher (community division) |
 
 ---
 
@@ -174,32 +179,32 @@ Coined by Vitalik Buterin, the **blockchain trilemma** states that a blockchain 
      Security          Scalability
 ```
 
-| Property | Meaning | Sacrificed By |
-|----------|---------|--------------|
-| **Decentralization** | Many independent nodes participate | Solana (high hardware requirements) |
-| **Security** | Resistant to attacks and manipulation | Some fast L1 chains |
-| **Scalability** | High transaction throughput | Bitcoin (~7 TPS), Ethereum (~30 TPS) |
+| Property             | Meaning                               | Sacrificed By                        |
+| -------------------- | ------------------------------------- | ------------------------------------ |
+| **Decentralization** | Many independent nodes participate    | Solana (high hardware requirements)  |
+| **Security**         | Resistant to attacks and manipulation | Some fast L1 chains                  |
+| **Scalability**      | High transaction throughput           | Bitcoin (~7 TPS), Ethereum (~30 TPS) |
 
 **How different chains prioritize:**
 
-| Blockchain | Decentralization | Security | Scalability | Strategy |
-|-----------|:---:|:---:|:---:|------|
-| Bitcoin | ✓✓✓ | ✓✓✓ | ✗ | Layer 2 (Lightning) for speed |
-| Ethereum | ✓✓ | ✓✓✓ | ✓ | Rollups and sharding |
-| Solana | ✓ | ✓✓ | ✓✓✓ | High hardware requirements |
-| BSC | ✓ | ✓✓ | ✓✓ | Fewer validators (21) |
+| Blockchain | Decentralization | Security | Scalability | Strategy                      |
+| ---------- | :--------------: | :------: | :---------: | ----------------------------- |
+| Bitcoin    |       ✓✓✓        |   ✓✓✓    |      ✗      | Layer 2 (Lightning) for speed |
+| Ethereum   |        ✓✓        |   ✓✓✓    |      ✓      | Rollups and sharding          |
+| Solana     |        ✓         |    ✓✓    |     ✓✓✓     | High hardware requirements    |
+| BSC        |        ✓         |    ✓✓    |     ✓✓      | Fewer validators (21)         |
 
 ---
 
 ## Choosing a Consensus Mechanism
 
-| Use Case | Best Fit | Reason |
-|----------|----------|--------|
-| Global decentralized money | PoW | Maximum security and decentralization |
-| General-purpose smart contracts | PoS | Balance of speed and decentralization |
-| Enterprise / private chain | PoA or BFT | Speed and known participants |
-| High-throughput DeFi | DPoS | Very fast block times |
-| Cross-chain bridges | BFT variants | Absolute finality needed |
+| Use Case                        | Best Fit     | Reason                                |
+| ------------------------------- | ------------ | ------------------------------------- |
+| Global decentralized money      | PoW          | Maximum security and decentralization |
+| General-purpose smart contracts | PoS          | Balance of speed and decentralization |
+| Enterprise / private chain      | PoA or BFT   | Speed and known participants          |
+| High-throughput DeFi            | DPoS         | Very fast block times                 |
+| Cross-chain bridges             | BFT variants | Absolute finality needed              |
 
 ---
 
@@ -215,4 +220,4 @@ Coined by Vitalik Buterin, the **blockchain trilemma** states that a blockchain 
 
 ---
 
-[Next: Proof of Work](08-blockchain-proof-of-work)
+[Next: Proof of Work](/tutorials/blockchain/blockchain-proof-of-work)

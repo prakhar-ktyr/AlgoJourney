@@ -40,11 +40,11 @@ where $|0_L\rangle$ and $|1_L\rangle$ are multi-qubit codewords. Errors are dete
 
 Any single-qubit error can be decomposed into combinations of three Pauli errors:
 
-| Error | Operator | Effect |
-|-------|----------|--------|
-| Bit flip | $X$ | $\|0\rangle \leftrightarrow \|1\rangle$ |
-| Phase flip | $Z$ | $\|1\rangle \to -\|1\rangle$ |
-| Both | $Y = iXZ$ | Bit flip + phase flip |
+| Error      | Operator  | Effect                                  |
+| ---------- | --------- | --------------------------------------- |
+| Bit flip   | $X$       | $\|0\rangle \leftrightarrow \|1\rangle$ |
+| Phase flip | $Z$       | $\|1\rangle \to -\|1\rangle$            |
+| Both       | $Y = iXZ$ | Bit flip + phase flip                   |
 
 Because these form a basis for all $2 \times 2$ matrices, correcting $X$, $Z$, and $Y$ errors suffices to correct **any** single-qubit error (including continuous rotations).
 
@@ -66,19 +66,19 @@ $$
 
 We measure two **stabilizers** without disturbing the data:
 
-| Stabilizer | Outcome for no error | Outcome if qubit $k$ flipped |
-|------------|---------------------|------------------------------|
-| $Z_1 Z_2$ | $+1$ | Identifies if error is on qubit 1 or 2 |
-| $Z_2 Z_3$ | $+1$ | Identifies if error is on qubit 2 or 3 |
+| Stabilizer | Outcome for no error | Outcome if qubit $k$ flipped           |
+| ---------- | -------------------- | -------------------------------------- |
+| $Z_1 Z_2$  | $+1$                 | Identifies if error is on qubit 1 or 2 |
+| $Z_2 Z_3$  | $+1$                 | Identifies if error is on qubit 2 or 3 |
 
 The pair of syndrome bits $(s_1, s_2)$ pinpoints the error:
 
 | $(s_1, s_2)$ | Error |
-|---------------|-------|
-| $(0, 0)$ | None |
-| $(1, 0)$ | $X_1$ |
-| $(1, 1)$ | $X_2$ |
-| $(0, 1)$ | $X_3$ |
+| ------------ | ----- |
+| $(0, 0)$     | None  |
+| $(1, 0)$     | $X_1$ |
+| $(1, 1)$     | $X_2$ |
+| $(0, 1)$     | $X_3$ |
 
 Apply the corresponding $X$ gate to correct.
 
@@ -212,4 +212,4 @@ This circuit encodes $|1\rangle$ into $|111\rangle$, applies a bit-flip error on
 
 ---
 
-**Next Lesson:** [Surface Codes](47-qc-surface-codes.md) — the leading error correction architecture for building large-scale quantum computers.
+**Next Lesson:** [Surface Codes](/tutorials/quantum-computing/qc-surface-codes) — the leading error correction architecture for building large-scale quantum computers.

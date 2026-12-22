@@ -12,15 +12,15 @@ A **Domain-Specific Language (DSL)** is a programming language designed for a pa
 
 A DSL provides specialized notation and abstractions for a **specific domain**:
 
-| DSL | Domain | Example |
-|---|---|---|
-| SQL | Database queries | `SELECT * FROM users WHERE age > 18` |
-| CSS | Web styling | `body { color: red; }` |
-| Regex | Pattern matching | `[a-z]+@[a-z]+\\.com` |
-| HTML | Document structure | `<h1>Hello</h1>` |
-| Make | Build automation | `all: main.o utils.o` |
-| Terraform | Infrastructure | `resource "aws_instance" "web" {}` |
-| LaTeX | Typesetting | `$\int_0^1 x^2 dx$` |
+| DSL       | Domain             | Example                              |
+| --------- | ------------------ | ------------------------------------ |
+| SQL       | Database queries   | `SELECT * FROM users WHERE age > 18` |
+| CSS       | Web styling        | `body { color: red; }`               |
+| Regex     | Pattern matching   | `[a-z]+@[a-z]+\\.com`                |
+| HTML      | Document structure | `<h1>Hello</h1>`                     |
+| Make      | Build automation   | `all: main.o utils.o`                |
+| Terraform | Infrastructure     | `resource "aws_instance" "web" {}`   |
+| LaTeX     | Typesetting        | `$\int_0^1 x^2 dx$`                  |
 
 > **Key Insight:** A DSL makes common tasks in its domain simple, at the cost of being unable to do things outside that domain.
 
@@ -28,13 +28,13 @@ A DSL provides specialized notation and abstractions for a **specific domain**:
 
 ## DSL vs General-Purpose Language
 
-| Feature | DSL | General-Purpose Language |
-|---|---|---|
-| **Scope** | Narrow, one domain | Broad, many domains |
-| **Expressiveness** | High in target domain | Moderate everywhere |
-| **Learning curve** | Low for domain experts | Higher |
-| **Turing-complete?** | Often not | Yes |
-| **Examples** | SQL, CSS, regex | Python, Java, C++ |
+| Feature              | DSL                    | General-Purpose Language |
+| -------------------- | ---------------------- | ------------------------ |
+| **Scope**            | Narrow, one domain     | Broad, many domains      |
+| **Expressiveness**   | High in target domain  | Moderate everywhere      |
+| **Learning curve**   | Low for domain experts | Higher                   |
+| **Turing-complete?** | Often not              | Yes                      |
+| **Examples**         | SQL, CSS, regex        | Python, Java, C++        |
 
 ### The DSL Spectrum
 
@@ -85,11 +85,13 @@ html {
 ```
 
 **Advantages:**
+
 - No parser needed — reuse host language
 - Access to host language features (variables, functions, types)
 - IDE support comes for free
 
 **Disadvantages:**
+
 - Constrained by host language syntax
 - Error messages may be confusing
 - Non-programmers may struggle with host language boilerplate
@@ -108,9 +110,9 @@ ORDER BY name ASC;
 ```css
 /* CSS: External DSL for styling */
 .card {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 ```
 
@@ -124,11 +126,13 @@ main.o: main.c
 ```
 
 **Advantages:**
+
 - Complete freedom in syntax design
 - Can be used by non-programmers
 - Clear, domain-focused error messages
 
 **Disadvantages:**
+
 - Must build lexer, parser, evaluator from scratch
 - Tooling (IDE support, debugger) must be built separately
 - Higher development cost
@@ -416,13 +420,13 @@ Is the domain well-defined and stable?
 
 Avoid these common mistakes when designing DSLs:
 
-| Anti-Pattern | Problem | Solution |
-|---|---|---|
-| **Kitchen sink** | Adding too many features until it becomes a general-purpose language | Keep scope narrow |
-| **Bad error messages** | Cryptic parser errors confuse users | Invest in error reporting |
-| **No escape hatch** | Users can't do things the DSL doesn't support | Allow embedding host language |
-| **Inventing syntax** | Unfamiliar syntax increases learning curve | Use familiar conventions |
-| **No tooling** | No syntax highlighting, completion, or validation | Build basic tooling early |
+| Anti-Pattern           | Problem                                                              | Solution                      |
+| ---------------------- | -------------------------------------------------------------------- | ----------------------------- |
+| **Kitchen sink**       | Adding too many features until it becomes a general-purpose language | Keep scope narrow             |
+| **Bad error messages** | Cryptic parser errors confuse users                                  | Invest in error reporting     |
+| **No escape hatch**    | Users can't do things the DSL doesn't support                        | Allow embedding host language |
+| **Inventing syntax**   | Unfamiliar syntax increases learning curve                           | Use familiar conventions      |
+| **No tooling**         | No syntax highlighting, completion, or validation                    | Build basic tooling early     |
 
 ---
 
@@ -431,6 +435,7 @@ Avoid these common mistakes when designing DSLs:
 ### Exercise 1: Identify DSLs
 
 List 5 DSLs you use regularly. For each, identify:
+
 - The domain it targets
 - Whether it's internal or external
 - Whether it's Turing-complete
@@ -490,4 +495,4 @@ print(page.render())
 
 ---
 
-**Next Lesson:** [Modern Compiler Frameworks: LLVM and GCC →](63-cd-llvm-gcc.md)
+**Next Lesson:** [Modern Compiler Frameworks: LLVM and GCC →](/tutorials/compiler-design/cd-llvm-gcc)

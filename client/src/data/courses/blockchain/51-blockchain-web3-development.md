@@ -12,15 +12,15 @@ Web3 development refers to building applications that interact with blockchain n
 
 Both libraries let you interact with Ethereum-compatible blockchains, but they differ in philosophy and design.
 
-| Feature | ethers.js | web3.js |
-|---------|-----------|---------|
-| Bundle size | ~120 KB (compact) | ~590 KB (larger) |
-| Architecture | Provider + Signer separation | Single web3 instance |
-| ENS support | Built-in | Plugin required |
-| TypeScript | First-class support | Added later |
-| Maintenance | Actively maintained (v6) | Maintained by ChainSafe (v4) |
-| Learning curve | Moderate | Moderate |
-| License | MIT | LGPL-3.0 |
+| Feature        | ethers.js                    | web3.js                      |
+| -------------- | ---------------------------- | ---------------------------- |
+| Bundle size    | ~120 KB (compact)            | ~590 KB (larger)             |
+| Architecture   | Provider + Signer separation | Single web3 instance         |
+| ENS support    | Built-in                     | Plugin required              |
+| TypeScript     | First-class support          | Added later                  |
+| Maintenance    | Actively maintained (v6)     | Maintained by ChainSafe (v4) |
+| Learning curve | Moderate                     | Moderate                     |
+| License        | MIT                          | LGPL-3.0                     |
 
 For new projects, **ethers.js** is generally recommended due to its smaller size, cleaner API, and strong TypeScript support.
 
@@ -32,12 +32,12 @@ A **provider** is your gateway to the blockchain. It connects your application t
 
 ### Provider Types
 
-| Provider | Description | Use Case |
-|----------|-------------|----------|
-| Infura | Managed Ethereum nodes by ConsenSys | Production apps |
-| Alchemy | Enhanced node infrastructure + APIs | Production apps with analytics |
-| Local (Hardhat/Ganache) | Local dev blockchain | Development and testing |
-| MetaMask (browser) | User's browser wallet | Frontend DApps |
+| Provider                | Description                         | Use Case                       |
+| ----------------------- | ----------------------------------- | ------------------------------ |
+| Infura                  | Managed Ethereum nodes by ConsenSys | Production apps                |
+| Alchemy                 | Enhanced node infrastructure + APIs | Production apps with analytics |
+| Local (Hardhat/Ganache) | Local dev blockchain                | Development and testing        |
+| MetaMask (browser)      | User's browser wallet               | Frontend DApps                 |
 
 ### Connecting with ethers.js
 
@@ -45,13 +45,11 @@ A **provider** is your gateway to the blockchain. It connects your application t
 import { ethers } from "ethers";
 
 // Connect to Infura
-const infuraProvider = new ethers.JsonRpcProvider(
-  "https://mainnet.infura.io/v3/YOUR_PROJECT_ID"
-);
+const infuraProvider = new ethers.JsonRpcProvider("https://mainnet.infura.io/v3/YOUR_PROJECT_ID");
 
 // Connect to Alchemy
 const alchemyProvider = new ethers.JsonRpcProvider(
-  "https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY"
+  "https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY",
 );
 
 // Connect to local Hardhat node
@@ -70,9 +68,7 @@ Once connected, you can query on-chain data without spending gas.
 ```javascript
 import { ethers } from "ethers";
 
-const provider = new ethers.JsonRpcProvider(
-  "https://mainnet.infura.io/v3/YOUR_PROJECT_ID"
-);
+const provider = new ethers.JsonRpcProvider("https://mainnet.infura.io/v3/YOUR_PROJECT_ID");
 
 // Get the latest block number
 const blockNumber = await provider.getBlockNumber();
@@ -141,9 +137,7 @@ const ERC20_ABI = [
   "event Transfer(address indexed from, address indexed to, uint256 value)",
 ];
 
-const provider = new ethers.JsonRpcProvider(
-  "https://mainnet.infura.io/v3/YOUR_PROJECT_ID"
-);
+const provider = new ethers.JsonRpcProvider("https://mainnet.infura.io/v3/YOUR_PROJECT_ID");
 
 // Create a contract instance (read-only)
 const usdtAddress = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
@@ -169,7 +163,7 @@ const contractWithSigner = contract.connect(signer);
 // Send a transaction (costs gas)
 const tx = await contractWithSigner.transfer(
   "0xRecipientAddress",
-  ethers.parseUnits("100", 6) // USDT has 6 decimals
+  ethers.parseUnits("100", 6), // USDT has 6 decimals
 );
 await tx.wait();
 console.log("Transfer confirmed!");
@@ -228,4 +222,4 @@ window.ethereum.on("chainChanged", (chainId) => {
 
 ---
 
-[Next: Building a DApp Frontend](52-blockchain-dapp-frontend)
+[Next: Building a DApp Frontend](/tutorials/blockchain/blockchain-dapp-frontend)

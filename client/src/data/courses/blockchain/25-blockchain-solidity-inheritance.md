@@ -73,19 +73,19 @@ contract D is A, B, C {
 }
 ```
 
-| Rule | Description |
-|------|-------------|
+| Rule               | Description                                               |
+| ------------------ | --------------------------------------------------------- |
 | Linearization (C3) | Solidity resolves the inheritance order deterministically |
-| Order matters | List from most base to most derived |
-| Override all | Must override if multiple parents define same function |
+| Order matters      | List from most base to most derived                       |
+| Override all       | Must override if multiple parents define same function    |
 
 ---
 
 ## Virtual and Override
 
-| Keyword | Purpose |
-|---------|---------|
-| `virtual` | Marks a function as overridable by children |
+| Keyword    | Purpose                                              |
+| ---------- | ---------------------------------------------------- |
+| `virtual`  | Marks a function as overridable by children          |
 | `override` | Indicates the function overrides a parent's function |
 
 ```solidity
@@ -176,13 +176,13 @@ contract Square is Shape {
 
 Interfaces define a contract's external API without any implementation.
 
-| Rule | Description |
-|------|-------------|
-| No state variables | Only function signatures |
-| No constructor | Cannot be deployed |
-| No function bodies | All functions are implicitly `virtual` |
+| Rule                     | Description                                  |
+| ------------------------ | -------------------------------------------- |
+| No state variables       | Only function signatures                     |
+| No constructor           | Cannot be deployed                           |
+| No function bodies       | All functions are implicitly `virtual`       |
 | All functions `external` | Cannot be `public`, `internal`, or `private` |
-| Can inherit interfaces | `interface A is B { }` |
+| Can inherit interfaces   | `interface A is B { }`                       |
 
 ```solidity
 interface IERC20 {
@@ -278,4 +278,4 @@ contract Child2 is Base {
 
 ---
 
-[Next: Solidity Events & Error Handling](./26-blockchain-solidity-events)
+[Next: Solidity Events & Error Handling](/tutorials/blockchain/blockchain-solidity-events)

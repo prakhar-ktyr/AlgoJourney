@@ -27,14 +27,14 @@ Understanding these three architectures is fundamental:
                                            to multiple peers
 ```
 
-| Feature | Centralized | Decentralized | Distributed |
-|---------|------------|---------------|-------------|
-| Control | Single authority | Multiple authorities | No authority |
-| Failure | Single point of failure | Partial failure possible | Highly fault-tolerant |
-| Speed | Fast (direct) | Moderate | Variable |
-| Examples | Banks, Google | Federated social media | Bitcoin, BitTorrent |
-| Censorship | Easy to censor | Harder to censor | Very hard to censor |
-| Data storage | One location | Multiple locations | Replicated everywhere |
+| Feature      | Centralized             | Decentralized            | Distributed           |
+| ------------ | ----------------------- | ------------------------ | --------------------- |
+| Control      | Single authority        | Multiple authorities     | No authority          |
+| Failure      | Single point of failure | Partial failure possible | Highly fault-tolerant |
+| Speed        | Fast (direct)           | Moderate                 | Variable              |
+| Examples     | Banks, Google           | Federated social media   | Bitcoin, BitTorrent   |
+| Censorship   | Easy to censor          | Harder to censor         | Very hard to censor   |
+| Data storage | One location            | Multiple locations       | Replicated everywhere |
 
 ---
 
@@ -65,12 +65,12 @@ Blockchain operates on a **peer-to-peer** network where every participant (node)
 
 Not all nodes in a blockchain network are equal:
 
-| Node Type | Description | Storage | Use Case |
-|-----------|-------------|---------|----------|
-| **Full Node** | Stores the complete blockchain, validates all rules | Hundreds of GB | Network backbone, maximum security |
-| **Light Node** | Stores only block headers, requests data as needed | A few GB | Mobile wallets, quick verification |
-| **Archive Node** | Stores everything a full node does PLUS all historical states | Multiple TB | Block explorers, analytics |
-| **Mining/Validator Node** | Full node that also creates new blocks | Hundreds of GB+ | Block production, earning rewards |
+| Node Type                 | Description                                                   | Storage         | Use Case                           |
+| ------------------------- | ------------------------------------------------------------- | --------------- | ---------------------------------- |
+| **Full Node**             | Stores the complete blockchain, validates all rules           | Hundreds of GB  | Network backbone, maximum security |
+| **Light Node**            | Stores only block headers, requests data as needed            | A few GB        | Mobile wallets, quick verification |
+| **Archive Node**          | Stores everything a full node does PLUS all historical states | Multiple TB     | Block explorers, analytics         |
+| **Mining/Validator Node** | Full node that also creates new blocks                        | Hundreds of GB+ | Block production, earning rewards  |
 
 **Full nodes** are the most important for network health — they independently verify every transaction and block without trusting anyone.
 
@@ -79,18 +79,23 @@ Not all nodes in a blockchain network are equal:
 ## Benefits of Decentralization
 
 ### No Single Point of Failure
+
 If one node goes down, the network continues operating. Even if 50% of nodes disappear, the blockchain keeps running.
 
 ### Censorship Resistance
+
 No single entity can prevent a valid transaction from being included. If one miner refuses, another will include it.
 
 ### Trustlessness
+
 You don't need to trust any single party. The protocol's rules, enforced by thousands of nodes, guarantee correct behavior.
 
 ### Transparency
+
 Anyone can run a node and verify the entire history of the blockchain independently.
 
 ### Immutability
+
 Changing historical data would require convincing the majority of the network — practically impossible in a large decentralized system.
 
 ---
@@ -99,13 +104,13 @@ Changing historical data would require convincing the majority of the network �
 
 Decentralization isn't free — it comes with costs:
 
-| Tradeoff | Explanation |
-|----------|-------------|
-| **Speed** | Consensus among thousands of nodes is slower than a single database write |
-| **Coordination** | Upgrading the protocol requires broad agreement (governance challenges) |
-| **Storage** | Every full node stores a copy of all data — massive redundancy |
-| **Energy** | Some consensus mechanisms (PoW) consume significant energy |
-| **Complexity** | Building decentralized applications is harder than centralized ones |
+| Tradeoff         | Explanation                                                               |
+| ---------------- | ------------------------------------------------------------------------- |
+| **Speed**        | Consensus among thousands of nodes is slower than a single database write |
+| **Coordination** | Upgrading the protocol requires broad agreement (governance challenges)   |
+| **Storage**      | Every full node stores a copy of all data — massive redundancy            |
+| **Energy**       | Some consensus mechanisms (PoW) consume significant energy                |
+| **Complexity**   | Building decentralized applications is harder than centralized ones       |
 
 ---
 
@@ -114,6 +119,7 @@ Decentralization isn't free — it comes with costs:
 This is a classic computer science problem that blockchain solves:
 
 **The scenario:**
+
 - Several generals surround a city and must agree on a battle plan (attack or retreat)
 - They communicate only by messengers
 - Some generals may be **traitors** who send conflicting messages
@@ -131,6 +137,7 @@ This is a classic computer science problem that blockchain solves:
 ```
 
 **How blockchain solves it:**
+
 - Consensus mechanisms (like Proof of Work) make it computationally expensive to lie
 - Honest nodes always follow the longest valid chain
 - A traitor would need majority computational power to succeed
@@ -167,4 +174,4 @@ More Centralized ←————————————————————
 
 ---
 
-[Next: Cryptographic Hash Functions](05-blockchain-hash-functions)
+[Next: Cryptographic Hash Functions](/tutorials/blockchain/blockchain-hash-functions)

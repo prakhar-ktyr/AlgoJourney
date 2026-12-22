@@ -17,6 +17,7 @@ Image → Hand-crafted Features (SIFT, HOG, LBP) → Classifier (SVM, Random For
 ```
 
 Problems:
+
 - Features designed by humans — limited by human creativity
 - Different features needed for different tasks
 - Hard to scale to complex problems
@@ -28,6 +29,7 @@ Image → Neural Network (learns features automatically) → Prediction
 ```
 
 Advantages:
+
 - **End-to-end learning**: from raw pixels to final prediction
 - **Feature learning**: network discovers optimal features
 - **Scalable**: more data + bigger model = better performance
@@ -39,13 +41,13 @@ Advantages:
 
 In 2012, **AlexNet** won the ImageNet Large Scale Visual Recognition Challenge by a massive margin:
 
-| Year | Winner | Top-5 Error |
-|------|--------|-------------|
-| 2011 | Traditional (SIFT + SVM) | 25.8% |
-| 2012 | **AlexNet** (CNN) | **16.4%** |
-| 2014 | VGGNet | 7.3% |
-| 2015 | ResNet | 3.6% |
-| Human | — | ~5.1% |
+| Year  | Winner                   | Top-5 Error |
+| ----- | ------------------------ | ----------- |
+| 2011  | Traditional (SIFT + SVM) | 25.8%       |
+| 2012  | **AlexNet** (CNN)        | **16.4%**   |
+| 2014  | VGGNet                   | 7.3%        |
+| 2015  | ResNet                   | 3.6%        |
+| Human | —                        | ~5.1%       |
 
 This was the moment that convinced the CV community: deep learning works.
 
@@ -65,15 +67,16 @@ Where $\sigma$ is an **activation function**.
 
 ### Common Activation Functions
 
-| Function | Formula | Used For |
-|----------|---------|----------|
-| ReLU | $\max(0, x)$ | Hidden layers (most common) |
-| Sigmoid | $\frac{1}{1 + e^{-x}}$ | Binary output |
-| Softmax | $\frac{e^{x_i}}{\sum e^{x_j}}$ | Multi-class output |
+| Function | Formula                        | Used For                    |
+| -------- | ------------------------------ | --------------------------- |
+| ReLU     | $\max(0, x)$                   | Hidden layers (most common) |
+| Sigmoid  | $\frac{1}{1 + e^{-x}}$         | Binary output               |
+| Softmax  | $\frac{e^{x_i}}{\sum e^{x_j}}$ | Multi-class output          |
 
 ### Layers
 
 Neural networks stack layers of neurons:
+
 - **Input layer**: raw data (pixels)
 - **Hidden layers**: learned transformations
 - **Output layer**: predictions (class probabilities)
@@ -96,6 +99,7 @@ Where $\eta$ is the learning rate.
 ## Why CNNs for Images?
 
 Regular neural networks (fully connected) don't scale to images:
+
 - A 224×224×3 image = 150,528 inputs
 - First hidden layer of 1000 neurons = 150 million parameters!
 
@@ -371,15 +375,15 @@ show_prediction("cat.jpg", model, preprocess, categories)
 
 ## Classical CV vs Deep Learning: Decision Guide
 
-| Factor | Classical CV | Deep Learning |
-|--------|-------------|---------------|
-| **Training data** | Works with few/no images | Needs thousands+ |
-| **Compute** | CPU is fine | GPU recommended |
-| **Interpretability** | Easy to understand | Black box |
-| **Speed** | Often faster | Can be slow without GPU |
-| **Accuracy (complex)** | Limited | State-of-the-art |
-| **Custom hardware** | Runs anywhere | Needs accelerator |
-| **Domain expertise** | Required (feature design) | Less needed |
+| Factor                 | Classical CV              | Deep Learning           |
+| ---------------------- | ------------------------- | ----------------------- |
+| **Training data**      | Works with few/no images  | Needs thousands+        |
+| **Compute**            | CPU is fine               | GPU recommended         |
+| **Interpretability**   | Easy to understand        | Black box               |
+| **Speed**              | Often faster              | Can be slow without GPU |
+| **Accuracy (complex)** | Limited                   | State-of-the-art        |
+| **Custom hardware**    | Runs anywhere             | Needs accelerator       |
+| **Domain expertise**   | Required (feature design) | Less needed             |
 
 ### Use Classical CV When:
 
@@ -425,15 +429,15 @@ input_tensor = input_tensor.to(device)
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| DL revolution | End-to-end learning beats hand-crafted features |
-| ImageNet (2012) | AlexNet proved CNNs work at scale |
-| CNN advantage | Local connectivity + weight sharing |
-| PyTorch tensors | (batch, channels, H, W) format |
-| torchvision | Datasets, transforms, pretrained models |
-| Transfer learning | Reuse pretrained features for new tasks |
-| Classical vs DL | Choose based on data, compute, complexity |
+| Concept           | Key Point                                       |
+| ----------------- | ----------------------------------------------- |
+| DL revolution     | End-to-end learning beats hand-crafted features |
+| ImageNet (2012)   | AlexNet proved CNNs work at scale               |
+| CNN advantage     | Local connectivity + weight sharing             |
+| PyTorch tensors   | (batch, channels, H, W) format                  |
+| torchvision       | Datasets, transforms, pretrained models         |
+| Transfer learning | Reuse pretrained features for new tasks         |
+| Classical vs DL   | Choose based on data, compute, complexity       |
 
 ---
 
@@ -446,4 +450,4 @@ input_tensor = input_tensor.to(device)
 
 ---
 
-**Next Lesson**: [CNNs for Computer Vision →](35-cv-cnns.md)
+**Next Lesson**: [CNNs for Computer Vision →](/tutorials/computer-vision/cv-cnns)

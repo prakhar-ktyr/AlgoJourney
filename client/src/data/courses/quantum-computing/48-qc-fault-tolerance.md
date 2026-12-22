@@ -28,11 +28,11 @@ $$
 
 Threshold values depend on the error correction scheme:
 
-| Scheme | Threshold $p_{\text{th}}$ |
-|--------|---------------------------|
-| Concatenated Steane code | $\sim 10^{-5}$ |
-| Surface codes (circuit-level) | $\sim 0.6\%$ |
-| Surface codes (depolarizing) | $\sim 1.1\%$ |
+| Scheme                        | Threshold $p_{\text{th}}$ |
+| ----------------------------- | ------------------------- |
+| Concatenated Steane code      | $\sim 10^{-5}$            |
+| Surface codes (circuit-level) | $\sim 0.6\%$              |
+| Surface codes (depolarizing)  | $\sim 1.1\%$              |
 
 Surface codes have the highest thresholds, which is why they dominate practical roadmaps.
 
@@ -51,11 +51,11 @@ $$
 
 For practical fault-tolerant algorithms:
 
-| Application | Logical qubits | Code distance | Physical qubits |
-|-------------|----------------|---------------|-----------------|
-| Factor 2048-bit RSA | $\sim 4{,}000$ | $\sim 27$ | $\sim 6{,}000{,}000$ |
-| Simulate FeMoCo | $\sim 200$ | $\sim 31$ | $\sim 400{,}000$ |
-| Quantum chemistry | $\sim 100$ | $\sim 21$ | $\sim 90{,}000$ |
+| Application         | Logical qubits | Code distance | Physical qubits      |
+| ------------------- | -------------- | ------------- | -------------------- |
+| Factor 2048-bit RSA | $\sim 4{,}000$ | $\sim 27$     | $\sim 6{,}000{,}000$ |
+| Simulate FeMoCo     | $\sim 200$     | $\sim 31$     | $\sim 400{,}000$     |
+| Quantum chemistry   | $\sim 100$     | $\sim 21$     | $\sim 90{,}000$      |
 
 ## Transversal Gates
 
@@ -84,12 +84,12 @@ This means at least one gate in a universal set must be implemented non-transver
 
 A universal gate set for fault-tolerant quantum computing:
 
-| Gate | Matrix | Transversal? |
-|------|--------|-------------|
-| $H$ | $\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ | Yes (Steane) |
-| $S$ | $\begin{pmatrix}1&0\\0&i\end{pmatrix}$ | Yes (some codes) |
-| $\text{CNOT}$ | controlled-$X$ | Yes (CSS codes) |
-| $T$ | $\begin{pmatrix}1&0\\0&e^{i\pi/4}\end{pmatrix}$ | **No** |
+| Gate          | Matrix                                                    | Transversal?     |
+| ------------- | --------------------------------------------------------- | ---------------- |
+| $H$           | $\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ | Yes (Steane)     |
+| $S$           | $\begin{pmatrix}1&0\\0&i\end{pmatrix}$                    | Yes (some codes) |
+| $\text{CNOT}$ | controlled-$X$                                            | Yes (CSS codes)  |
+| $T$           | $\begin{pmatrix}1&0\\0&e^{i\pi/4}\end{pmatrix}$           | **No**           |
 
 The Clifford gates ($H$, $S$, CNOT) alone are not universal — they can be efficiently simulated classically (Gottesman-Knill theorem). Adding the $T$ gate makes the set universal.
 
@@ -152,32 +152,32 @@ A logical CNOT via lattice surgery takes $O(d)$ syndrome extraction rounds and d
 
 Current estimates for practical fault-tolerant computation:
 
-| Component | Overhead |
-|-----------|----------|
-| Physical qubits per logical qubit | $1{,}000 - 3{,}000$ |
-| Logical gate time | $d \times$ syndrome cycle $\approx 1 - 10\;\mu\text{s}$ |
-| $T$ gate cost (with distillation) | $\sim 10\times$ Clifford gate cost |
-| Total physical qubits for useful algorithm | $10^5 - 10^7$ |
+| Component                                  | Overhead                                                |
+| ------------------------------------------ | ------------------------------------------------------- |
+| Physical qubits per logical qubit          | $1{,}000 - 3{,}000$                                     |
+| Logical gate time                          | $d \times$ syndrome cycle $\approx 1 - 10\;\mu\text{s}$ |
+| $T$ gate cost (with distillation)          | $\sim 10\times$ Clifford gate cost                      |
+| Total physical qubits for useful algorithm | $10^5 - 10^7$                                           |
 
 ## Timeline and Milestones
 
-| Phase | Milestone | Status |
-|-------|-----------|--------|
-| 1. Noisy intermediate-scale (NISQ) | 50-1,000 noisy qubits | Current era |
-| 2. Early fault tolerance | First logical qubit with below-threshold errors | Achieved (2023) |
-| 3. Logical advantage | Logical qubit outperforms any constituent physical qubit | Demonstrated for memory |
-| 4. Practical fault tolerance | 100+ logical qubits, $10^6$+ $T$ gates | Target ~2030 |
-| 5. Cryptographically relevant | Factor 2048-bit RSA | Target ~2035+ |
+| Phase                              | Milestone                                                | Status                  |
+| ---------------------------------- | -------------------------------------------------------- | ----------------------- |
+| 1. Noisy intermediate-scale (NISQ) | 50-1,000 noisy qubits                                    | Current era             |
+| 2. Early fault tolerance           | First logical qubit with below-threshold errors          | Achieved (2023)         |
+| 3. Logical advantage               | Logical qubit outperforms any constituent physical qubit | Demonstrated for memory |
+| 4. Practical fault tolerance       | 100+ logical qubits, $10^6$+ $T$ gates                   | Target ~2030            |
+| 5. Cryptographically relevant      | Factor 2048-bit RSA                                      | Target ~2035+           |
 
 ## What Can We Solve with Fault Tolerance?
 
-| Problem domain | Algorithm | Qubits needed | Expected speedup |
-|---------------|-----------|---------------|-----------------|
-| Cryptanalysis | Shor's algorithm | ~4,000 logical | Exponential |
-| Chemistry | Quantum phase estimation | ~100-200 logical | Polynomial to exponential |
-| Optimization | Grover + amplitude estimation | ~1,000 logical | Quadratic |
-| Materials | Hamiltonian simulation | ~200-1,000 logical | Exponential |
-| Machine learning | Quantum linear algebra | ~100-500 logical | Depends on structure |
+| Problem domain   | Algorithm                     | Qubits needed      | Expected speedup          |
+| ---------------- | ----------------------------- | ------------------ | ------------------------- |
+| Cryptanalysis    | Shor's algorithm              | ~4,000 logical     | Exponential               |
+| Chemistry        | Quantum phase estimation      | ~100-200 logical   | Polynomial to exponential |
+| Optimization     | Grover + amplitude estimation | ~1,000 logical     | Quadratic                 |
+| Materials        | Hamiltonian simulation        | ~200-1,000 logical | Exponential               |
+| Machine learning | Quantum linear algebra        | ~100-500 logical   | Depends on structure      |
 
 ## Key Takeaways
 
@@ -197,4 +197,4 @@ Current estimates for practical fault-tolerant computation:
 
 ---
 
-**Next Lesson:** [Quantum Machine Learning](49-qc-quantum-machine-learning.md) — applying quantum computation to machine learning problems.
+**Next Lesson:** [Quantum Machine Learning](/tutorials/quantum-computing/qc-quantum-machine-learning) — applying quantum computation to machine learning problems.

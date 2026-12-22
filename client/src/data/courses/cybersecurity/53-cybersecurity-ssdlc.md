@@ -11,12 +11,12 @@ The **Secure Software Development Lifecycle (SSDLC)** integrates security practi
 The cost of fixing a security flaw increases dramatically the later it is discovered:
 
 | Phase Discovered | Relative Cost to Fix |
-|-----------------|---------------------|
-| Requirements | 1x |
-| Design | 5x |
-| Implementation | 10x |
-| Testing | 20x |
-| Production | 100x+ |
+| ---------------- | -------------------- |
+| Requirements     | 1x                   |
+| Design           | 5x                   |
+| Implementation   | 10x                  |
+| Testing          | 20x                  |
+| Production       | 100x+                |
 
 SSDLC shifts security left — addressing it early in the development process.
 
@@ -26,14 +26,14 @@ SSDLC shifts security left — addressing it early in the development process.
 
 Each traditional SDLC phase has corresponding security activities:
 
-| SDLC Phase | Security Activity |
-|-----------|-------------------|
-| Requirements | Security requirements, abuse cases, compliance needs |
-| Design | Threat modeling, secure architecture review |
-| Implementation | Secure coding, SAST, peer code review |
-| Testing | DAST, penetration testing, fuzzing |
-| Deployment | Security configuration, hardening |
-| Maintenance | Patch management, monitoring, incident response |
+| SDLC Phase     | Security Activity                                    |
+| -------------- | ---------------------------------------------------- |
+| Requirements   | Security requirements, abuse cases, compliance needs |
+| Design         | Threat modeling, secure architecture review          |
+| Implementation | Secure coding, SAST, peer code review                |
+| Testing        | DAST, penetration testing, fuzzing                   |
+| Deployment     | Security configuration, hardening                    |
+| Maintenance    | Patch management, monitoring, incident response      |
 
 ---
 
@@ -41,14 +41,14 @@ Each traditional SDLC phase has corresponding security activities:
 
 **Threat modeling** identifies potential threats to a system before code is written. STRIDE is the most popular framework:
 
-| Threat | Description | Example | Mitigation |
-|--------|-------------|---------|------------|
-| **S**poofing | Pretending to be someone else | Stolen credentials | Multi-factor authentication |
-| **T**ampering | Modifying data without authorization | SQL injection | Input validation, integrity checks |
-| **R**epudiation | Denying an action occurred | Deleting logs | Audit logging, digital signatures |
-| **I**nformation Disclosure | Exposing data to unauthorized parties | Data breach | Encryption, access controls |
-| **D**enial of Service | Making a system unavailable | DDoS attack | Rate limiting, CDN, scaling |
-| **E**levation of Privilege | Gaining unauthorized access levels | Privilege escalation | Least privilege, RBAC |
+| Threat                     | Description                           | Example              | Mitigation                         |
+| -------------------------- | ------------------------------------- | -------------------- | ---------------------------------- |
+| **S**poofing               | Pretending to be someone else         | Stolen credentials   | Multi-factor authentication        |
+| **T**ampering              | Modifying data without authorization  | SQL injection        | Input validation, integrity checks |
+| **R**epudiation            | Denying an action occurred            | Deleting logs        | Audit logging, digital signatures  |
+| **I**nformation Disclosure | Exposing data to unauthorized parties | Data breach          | Encryption, access controls        |
+| **D**enial of Service      | Making a system unavailable           | DDoS attack          | Rate limiting, CDN, scaling        |
+| **E**levation of Privilege | Gaining unauthorized access levels    | Privilege escalation | Least privilege, RBAC              |
 
 ### Threat Modeling Process
 
@@ -119,13 +119,13 @@ element.textContent = userInput;
 
 Analyzes source code **without executing** it. Runs early in development.
 
-| Tool | Language Support | Type |
-|------|-----------------|------|
-| SonarQube | Multi-language | Open Source / Commercial |
-| Semgrep | Multi-language | Open Source |
-| Checkmarx | Multi-language | Commercial |
-| Bandit | Python | Open Source |
-| ESLint Security | JavaScript | Open Source |
+| Tool            | Language Support | Type                     |
+| --------------- | ---------------- | ------------------------ |
+| SonarQube       | Multi-language   | Open Source / Commercial |
+| Semgrep         | Multi-language   | Open Source              |
+| Checkmarx       | Multi-language   | Commercial               |
+| Bandit          | Python           | Open Source              |
+| ESLint Security | JavaScript       | Open Source              |
 
 **Pros:** Fast, finds issues early, integrates into CI/CD
 **Cons:** High false positive rate, cannot find runtime issues
@@ -134,12 +134,12 @@ Analyzes source code **without executing** it. Runs early in development.
 
 Tests the **running application** from the outside, simulating attacks.
 
-| Tool | Description | Type |
-|------|-------------|------|
-| OWASP ZAP | Web app scanner | Open Source |
-| Burp Suite | Web security testing | Commercial |
-| Nikto | Web server scanner | Open Source |
-| Nuclei | Template-based scanner | Open Source |
+| Tool       | Description            | Type        |
+| ---------- | ---------------------- | ----------- |
+| OWASP ZAP  | Web app scanner        | Open Source |
+| Burp Suite | Web security testing   | Commercial  |
+| Nikto      | Web server scanner     | Open Source |
+| Nuclei     | Template-based scanner | Open Source |
 
 **Pros:** Finds runtime vulnerabilities, low false positive rate
 **Cons:** Slower, requires running application, limited code coverage
@@ -148,10 +148,10 @@ Tests the **running application** from the outside, simulating attacks.
 
 Combines SAST and DAST by instrumenting the application during testing.
 
-| Tool | Description |
-|------|-------------|
-| Contrast Security | Runtime agent-based analysis |
-| Hdiv Security | Real-time protection and testing |
+| Tool              | Description                      |
+| ----------------- | -------------------------------- |
+| Contrast Security | Runtime agent-based analysis     |
+| Hdiv Security     | Real-time protection and testing |
 
 **Pros:** Accurate results, low false positives, provides code-level detail
 **Cons:** Requires instrumentation, performance overhead
@@ -199,13 +199,13 @@ Code Commit → SAST Scan → Build → DAST Scan → Deploy → Monitor
 
 ### Shift-Left Principles
 
-| Traditional | Shift-Left |
-|------------|------------|
-| Security tested at end | Security tested throughout |
-| Security team owns it | Everyone owns security |
-| Manual reviews only | Automated + manual |
+| Traditional                 | Shift-Left                   |
+| --------------------------- | ---------------------------- |
+| Security tested at end      | Security tested throughout   |
+| Security team owns it       | Everyone owns security       |
+| Manual reviews only         | Automated + manual           |
 | Reactive (fix after breach) | Proactive (prevent breaches) |
-| Expensive fixes | Cheap, early fixes |
+| Expensive fixes             | Cheap, early fixes           |
 
 ### Practical DevSecOps Steps
 
@@ -229,4 +229,4 @@ Code Commit → SAST Scan → Build → DAST Scan → Deploy → Monitor
 
 ---
 
-[Next: Career Paths in Cybersecurity](54-cybersecurity-career-paths)
+[Next: Career Paths in Cybersecurity](/tutorials/cybersecurity/cybersecurity-career-paths)

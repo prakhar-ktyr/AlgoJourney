@@ -17,12 +17,12 @@ Given a function $f: \{0, 1\} \to \{0, 1\}$ (a 1-bit to 1-bit function), determi
 
 There are exactly 4 possible functions:
 
-| Function | $f(0)$ | $f(1)$ | Type |
-|----------|--------|--------|------|
-| $f_1$ | 0 | 0 | Constant |
-| $f_2$ | 1 | 1 | Constant |
-| $f_3$ | 0 | 1 | Balanced |
-| $f_4$ | 1 | 0 | Balanced |
+| Function | $f(0)$ | $f(1)$ | Type     |
+| -------- | ------ | ------ | -------- |
+| $f_1$    | 0      | 0      | Constant |
+| $f_2$    | 1      | 1      | Constant |
+| $f_3$    | 0      | 1      | Balanced |
+| $f_4$    | 1      | 0      | Balanced |
 
 ---
 
@@ -58,6 +58,7 @@ q_1: |0⟩─┤ X ├─┤H├─┤     ├───────────�
 ```
 
 Step by step:
+
 1. Initialize: $|0\rangle|0\rangle$
 2. Prepare ancilla: $|0\rangle|1\rangle$ (apply X to qubit 1)
 3. Apply Hadamard to both: $|+\rangle|-\rangle$
@@ -180,25 +181,25 @@ from qiskit_aer import AerSimulator
 def deutsch_algorithm(oracle_type):
     """
     Run Deutsch's algorithm to determine if a function is constant or balanced.
-    
+
     Args:
         oracle_type: 'constant_zero', 'constant_one', 'balanced_id', or 'balanced_not'
-    
+
     Returns:
         'constant' or 'balanced'
     """
     # Create circuit: 2 qubits, 1 classical bit
     qc = QuantumCircuit(2, 1)
-    
+
     # Step 1: Prepare ancilla in |1⟩
     qc.x(1)
-    
+
     # Step 2: Apply Hadamard to both qubits
     qc.h(0)
     qc.h(1)
-    
+
     qc.barrier()
-    
+
     # Step 3: Apply oracle
     if oracle_type == 'constant_zero':
         pass  # Identity
@@ -209,29 +210,29 @@ def deutsch_algorithm(oracle_type):
     elif oracle_type == 'balanced_not':
         qc.cx(0, 1)
         qc.x(1)
-    
+
     qc.barrier()
-    
+
     # Step 4: Apply Hadamard to qubit 0
     qc.h(0)
-    
+
     # Step 5: Measure qubit 0
     qc.measure(0, 0)
-    
+
     # Run the circuit
     simulator = AerSimulator()
     result = simulator.run(qc, shots=1).result()
     counts = result.get_counts()
-    
+
     # Interpret result
     measured_bit = list(counts.keys())[0]
-    
+
     print(f"Oracle: {oracle_type}")
     print(f"Circuit:\n{qc.draw('text')}")
     print(f"Measurement: {measured_bit}")
     print(f"Result: {'constant' if measured_bit == '0' else 'balanced'}")
     print()
-    
+
     return 'constant' if measured_bit == '0' else 'balanced'
 
 # Test all four oracle types
@@ -329,4 +330,4 @@ print(Operator(oracle_qc).data)
 
 ## Next Lesson
 
-In the next lesson, [Deutsch-Jozsa Algorithm](/courses/quantum-computing/deutsch-jozsa), you'll see the generalization to $n$-bit functions — where the quantum speedup becomes exponential: one query instead of up to $2^{n-1} + 1$.
+In the next lesson, [Deutsch-Jozsa Algorithm](/tutorials/quantum-computing/qc-deutsch-jozsa), you'll see the generalization to $n$-bit functions — where the quantum speedup becomes exponential: one query instead of up to $2^{n-1} + 1$.

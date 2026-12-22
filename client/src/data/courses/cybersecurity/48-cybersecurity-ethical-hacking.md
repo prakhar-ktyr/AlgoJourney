@@ -10,13 +10,13 @@ Ethical hacking uses the same techniques as malicious hackers but with **authori
 
 ## Ethical Hacking Frameworks
 
-| Framework | Full Name | Focus |
-|---|---|---|
-| PTES | Penetration Testing Execution Standard | Full pentest lifecycle |
-| OSSTMM | Open Source Security Testing Methodology Manual | Measurable security testing |
-| OWASP Testing Guide | OWASP Web Security Testing Guide | Web application testing |
-| NIST SP 800-115 | Technical Guide to Information Security Testing | Government/enterprise testing |
-| ISSAF | Information Systems Security Assessment Framework | Comprehensive assessment |
+| Framework           | Full Name                                         | Focus                         |
+| ------------------- | ------------------------------------------------- | ----------------------------- |
+| PTES                | Penetration Testing Execution Standard            | Full pentest lifecycle        |
+| OSSTMM              | Open Source Security Testing Methodology Manual   | Measurable security testing   |
+| OWASP Testing Guide | OWASP Web Security Testing Guide                  | Web application testing       |
+| NIST SP 800-115     | Technical Guide to Information Security Testing   | Government/enterprise testing |
+| ISSAF               | Information Systems Security Assessment Framework | Comprehensive assessment      |
 
 ### PTES Phases
 
@@ -50,15 +50,15 @@ The foundation of any ethical hack. The more you know about the target, the more
 
 No direct interaction with the target — the target cannot detect you.
 
-| Technique | Tools | Information Gathered |
-|---|---|---|
-| WHOIS queries | whois, DomainTools | Registration details, name servers |
-| DNS records | dig, nslookup | Subdomains, mail servers, IPs |
-| Search engines | Google, Shodan, Censys | Exposed services, documents |
-| Social media | LinkedIn, Twitter | Employee names, roles, technology stack |
-| Code repositories | GitHub, GitLab | Leaked credentials, architecture |
-| Certificate transparency | crt.sh | Subdomain discovery |
-| Archive search | Wayback Machine | Historical site content |
+| Technique                | Tools                  | Information Gathered                    |
+| ------------------------ | ---------------------- | --------------------------------------- |
+| WHOIS queries            | whois, DomainTools     | Registration details, name servers      |
+| DNS records              | dig, nslookup          | Subdomains, mail servers, IPs           |
+| Search engines           | Google, Shodan, Censys | Exposed services, documents             |
+| Social media             | LinkedIn, Twitter      | Employee names, roles, technology stack |
+| Code repositories        | GitHub, GitLab         | Leaked credentials, architecture        |
+| Certificate transparency | crt.sh                 | Subdomain discovery                     |
+| Archive search           | Wayback Machine        | Historical site content                 |
 
 ```bash
 # Passive recon commands
@@ -111,25 +111,25 @@ sqlmap -u "https://target.com/page?id=1" --batch --risk=3 --level=5
 
 ### Manual Analysis
 
-| Area | What to Look For |
-|---|---|
-| Authentication | Default creds, weak passwords, no lockout |
-| Authorization | IDOR, privilege escalation paths |
-| Input handling | Injection points, file uploads |
-| Session management | Predictable tokens, fixation |
-| Error handling | Verbose errors exposing internals |
-| Configuration | Debug modes, default settings |
-| Cryptography | Weak algorithms, improper implementation |
+| Area               | What to Look For                          |
+| ------------------ | ----------------------------------------- |
+| Authentication     | Default creds, weak passwords, no lockout |
+| Authorization      | IDOR, privilege escalation paths          |
+| Input handling     | Injection points, file uploads            |
+| Session management | Predictable tokens, fixation              |
+| Error handling     | Verbose errors exposing internals         |
+| Configuration      | Debug modes, default settings             |
+| Cryptography       | Weak algorithms, improper implementation  |
 
 ### Vulnerability Classification
 
-| Category | Examples |
-|---|---|
-| Configuration | Default credentials, unnecessary services |
-| Missing patches | Known CVEs, outdated software |
-| Design flaws | Insecure architecture decisions |
-| Implementation bugs | Buffer overflow, injection |
-| Operational | Weak processes, social engineering vectors |
+| Category            | Examples                                   |
+| ------------------- | ------------------------------------------ |
+| Configuration       | Default credentials, unnecessary services  |
+| Missing patches     | Known CVEs, outdated software              |
+| Design flaws        | Insecure architecture decisions            |
+| Implementation bugs | Buffer overflow, injection                 |
+| Operational         | Weak processes, social engineering vectors |
 
 ---
 
@@ -139,14 +139,14 @@ Turn discovered vulnerabilities into demonstrated impact. Always operate within 
 
 ### Common Exploitation Techniques
 
-| Technique | Target | Impact |
-|---|---|---|
-| SQL Injection | Database | Data extraction, auth bypass |
-| Command Injection | Operating system | Remote code execution |
-| File inclusion | Web server | Code execution, data access |
-| Buffer overflow | Application/service | Code execution, crash |
-| Credential attacks | Authentication | Account takeover |
-| Deserialization | Application | Remote code execution |
+| Technique          | Target              | Impact                       |
+| ------------------ | ------------------- | ---------------------------- |
+| SQL Injection      | Database            | Data extraction, auth bypass |
+| Command Injection  | Operating system    | Remote code execution        |
+| File inclusion     | Web server          | Code execution, data access  |
+| Buffer overflow    | Application/service | Code execution, crash        |
+| Credential attacks | Authentication      | Account takeover             |
+| Deserialization    | Application         | Remote code execution        |
 
 ### Exploitation Best Practices
 
@@ -164,13 +164,13 @@ After initial access, determine what an attacker could achieve from this foothol
 
 ### Objectives
 
-| Objective | Description |
-|---|---|
-| Privilege escalation | Gain higher-level access (user → root/admin) |
-| Lateral movement | Move to other systems in the network |
-| Data identification | Find sensitive data (PII, financial, IP) |
-| Persistence demonstration | Show how an attacker would maintain access |
-| Impact assessment | Quantify the business damage possible |
+| Objective                 | Description                                  |
+| ------------------------- | -------------------------------------------- |
+| Privilege escalation      | Gain higher-level access (user → root/admin) |
+| Lateral movement          | Move to other systems in the network         |
+| Data identification       | Find sensitive data (PII, financial, IP)     |
+| Persistence demonstration | Show how an attacker would maintain access   |
+| Impact assessment         | Quantify the business damage possible        |
 
 ### Common Post-Exploitation Actions
 
@@ -198,13 +198,13 @@ crackmapexec smb 192.168.1.0/24  # Windows network
 
 Document how persistence could be achieved, but **only implement with explicit authorization**:
 
-| Technique | Method |
-|---|---|
-| Backdoor user | Create hidden admin account |
-| SSH key | Add authorized key to user account |
-| Scheduled task | Cron job / Windows Task Scheduler |
-| Web shell | Upload to accessible web directory |
-| Service | Install malicious service/daemon |
+| Technique      | Method                             |
+| -------------- | ---------------------------------- |
+| Backdoor user  | Create hidden admin account        |
+| SSH key        | Add authorized key to user account |
+| Scheduled task | Cron job / Windows Task Scheduler  |
+| Web shell      | Upload to accessible web directory |
+| Service        | Install malicious service/daemon   |
 
 ---
 
@@ -212,14 +212,14 @@ Document how persistence could be achieved, but **only implement with explicit a
 
 ### Report Structure
 
-| Section | Audience | Content |
-|---|---|---|
+| Section           | Audience          | Content                                               |
+| ----------------- | ----------------- | ----------------------------------------------------- |
 | Executive Summary | C-suite, managers | Business risk, overall posture, top 3 critical issues |
-| Technical Summary | Security team | Attack path narrative, methodology |
-| Detailed Findings | Engineers | Each vulnerability with CVSS, evidence, remediation |
-| Risk Matrix | All | Heat map of findings by severity and likelihood |
-| Recommendations | Security/IT teams | Prioritized remediation roadmap |
-| Appendices | Technical staff | Raw output, PoC scripts, tool configurations |
+| Technical Summary | Security team     | Attack path narrative, methodology                    |
+| Detailed Findings | Engineers         | Each vulnerability with CVSS, evidence, remediation   |
+| Risk Matrix       | All               | Heat map of findings by severity and likelihood       |
+| Recommendations   | Security/IT teams | Prioritized remediation roadmap                       |
+| Appendices        | Technical staff   | Raw output, PoC scripts, tool configurations          |
 
 ### Finding Template
 
@@ -235,16 +235,19 @@ The login endpoint is vulnerable to SQL injection via the username
 parameter, allowing authentication bypass and full database extraction.
 
 **Evidence:**
+
 - Payload: `admin' OR '1'='1' --`
 - Result: Authenticated as admin without valid password
 - [Screenshot: successful_bypass.png]
 
 **Impact:**
+
 - Complete authentication bypass
 - Access to all 50,000 user records including PII
 - Ability to modify or delete database contents
 
 **Remediation:**
+
 1. Use parameterized queries / prepared statements
 2. Implement input validation (whitelist approach)
 3. Apply least-privilege database user for the application
@@ -255,24 +258,24 @@ parameter, allowing authentication bypass and full database extraction.
 
 ## Legal Considerations
 
-| Requirement | Description |
-|---|---|
-| Written authorization | Signed scope agreement from asset owner |
-| Scope boundaries | Clear definition of in/out of scope systems |
-| Data handling | Agreement on how discovered data is managed |
-| Third-party systems | Cannot test infrastructure you don't own (cloud, CDN) |
-| Compliance | Some regulations require specific testing approaches |
-| Jurisdiction | Laws vary by country (CFAA, CMA, etc.) |
-| Disclosure | Responsible disclosure timelines for found vulnerabilities |
+| Requirement           | Description                                                |
+| --------------------- | ---------------------------------------------------------- |
+| Written authorization | Signed scope agreement from asset owner                    |
+| Scope boundaries      | Clear definition of in/out of scope systems                |
+| Data handling         | Agreement on how discovered data is managed                |
+| Third-party systems   | Cannot test infrastructure you don't own (cloud, CDN)      |
+| Compliance            | Some regulations require specific testing approaches       |
+| Jurisdiction          | Laws vary by country (CFAA, CMA, etc.)                     |
+| Disclosure            | Responsible disclosure timelines for found vulnerabilities |
 
 ### Relevant Laws
 
-| Law | Jurisdiction | Key Provision |
-|---|---|---|
-| CFAA | United States | Unauthorized computer access is a federal crime |
-| CMA | United Kingdom | Unauthorized access/modification is criminal |
-| IT Act | India | Sections 43, 66 cover unauthorized access |
-| StGB §202a | Germany | Data espionage criminalized |
+| Law        | Jurisdiction   | Key Provision                                   |
+| ---------- | -------------- | ----------------------------------------------- |
+| CFAA       | United States  | Unauthorized computer access is a federal crime |
+| CMA        | United Kingdom | Unauthorized access/modification is criminal    |
+| IT Act     | India          | Sections 43, 66 cover unauthorized access       |
+| StGB §202a | Germany        | Data espionage criminalized                     |
 
 ---
 
@@ -287,4 +290,4 @@ parameter, allowing authentication bypass and full database extraction.
 
 ---
 
-[Next: Incident Response & Forensics](49-cybersecurity-incident-response)
+[Next: Incident Response & Forensics](/tutorials/cybersecurity/cybersecurity-incident-response)

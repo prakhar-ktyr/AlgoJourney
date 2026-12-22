@@ -23,15 +23,15 @@ Borrower Flow:
   Deposit 2 ETH (collateral) → Borrow up to 80% value in USDC → Pay interest
 ```
 
-| Aspect | Traditional Lending | DeFi Lending |
-|--------|-------------------|--------------|
-| Collateral | Often none (credit-based) | Always overcollateralized |
-| Approval time | Days to weeks | Instant |
-| Credit check | Required | None |
-| Interest rate | Fixed by bank | Algorithmic, variable |
-| Liquidation | Court process | Automatic smart contract |
-| Operating hours | Business hours | 24/7 |
-| Minimum amount | Often $1,000+ | Any amount |
+| Aspect          | Traditional Lending       | DeFi Lending              |
+| --------------- | ------------------------- | ------------------------- |
+| Collateral      | Often none (credit-based) | Always overcollateralized |
+| Approval time   | Days to weeks             | Instant                   |
+| Credit check    | Required                  | None                      |
+| Interest rate   | Fixed by bank             | Algorithmic, variable     |
+| Liquidation     | Court process             | Automatic smart contract  |
+| Operating hours | Business hours            | 24/7                      |
+| Minimum amount  | Often $1,000+             | Any amount                |
 
 ---
 
@@ -49,13 +49,13 @@ Example:
   Your collateral ratio: $18,000 / $10,000 = 180%
 ```
 
-| Asset | Typical Collateral Factor | Max LTV |
-|-------|--------------------------|---------|
-| ETH | 80-82.5% | 80% |
-| WBTC | 70-75% | 70% |
-| USDC | 85-87% | 85% |
-| LINK | 65-70% | 65% |
-| Volatile altcoins | 50-60% | 50% |
+| Asset             | Typical Collateral Factor | Max LTV |
+| ----------------- | ------------------------- | ------- |
+| ETH               | 80-82.5%                  | 80%     |
+| WBTC              | 70-75%                    | 70%     |
+| USDC              | 85-87%                    | 85%     |
+| LINK              | 65-70%                    | 65%     |
+| Volatile altcoins | 50-60%                    | 50%     |
 
 ---
 
@@ -112,14 +112,14 @@ After liquidation:
 
 Aave is the largest lending protocol by TVL, operating across multiple chains.
 
-| Feature | Description |
-|---------|-------------|
-| aTokens | Interest-bearing receipt (aUSDC, aETH) |
-| Variable rate | Changes with utilization |
-| Stable rate | Semi-fixed, can be rebalanced |
-| Flash loans | Uncollateralized single-tx loans |
-| E-mode | Higher LTV for correlated assets |
-| Isolation mode | Risk containment for new assets |
+| Feature        | Description                            |
+| -------------- | -------------------------------------- |
+| aTokens        | Interest-bearing receipt (aUSDC, aETH) |
+| Variable rate  | Changes with utilization               |
+| Stable rate    | Semi-fixed, can be rebalanced          |
+| Flash loans    | Uncollateralized single-tx loans       |
+| E-mode         | Higher LTV for correlated assets       |
+| Isolation mode | Risk containment for new assets        |
 
 ```javascript
 // Supply assets to Aave V3
@@ -183,12 +183,12 @@ When utilization is LOW:  → Low rates (incentivize borrowing)
 When utilization is HIGH: → High rates (incentivize supplying, discourage borrowing)
 ```
 
-| Utilization | Supply APY | Borrow APY | Market Signal |
-|-------------|-----------|------------|---------------|
-| 10% | 0.2% | 2.0% | Low demand, excess supply |
-| 50% | 1.5% | 5.0% | Balanced market |
-| 80% | 4.0% | 8.0% | High demand (optimal) |
-| 95% | 15.0% | 35.0% | Critical — kink rate kicks in |
+| Utilization | Supply APY | Borrow APY | Market Signal                 |
+| ----------- | ---------- | ---------- | ----------------------------- |
+| 10%         | 0.2%       | 2.0%       | Low demand, excess supply     |
+| 50%         | 1.5%       | 5.0%       | Balanced market               |
+| 80%         | 4.0%       | 8.0%       | High demand (optimal)         |
+| 95%         | 15.0%      | 35.0%      | Critical — kink rate kicks in |
 
 ### The Kink Model
 
@@ -198,7 +198,7 @@ Rate below kink (e.g., 80% utilization):
 
 Rate above kink:
   Borrow Rate = Base Rate + (Kink × Slope1) + ((Utilization - Kink) × Slope2)
-  
+
   Slope2 >> Slope1 (steep increase above kink)
 ```
 
@@ -208,18 +208,18 @@ This creates a sharp rate increase above the optimal utilization, incentivizing 
 
 ## Supply vs Borrow APY
 
-| Metric | Meaning | Who Earns/Pays |
-|--------|---------|----------------|
-| Supply APY | Interest earned on deposits | Suppliers earn |
-| Borrow APY | Interest paid on loans | Borrowers pay |
-| Net APY | Supply APY - protocol fee | What you actually get |
-| Spread | Borrow APY - Supply APY | Protocol revenue |
+| Metric     | Meaning                     | Who Earns/Pays        |
+| ---------- | --------------------------- | --------------------- |
+| Supply APY | Interest earned on deposits | Suppliers earn        |
+| Borrow APY | Interest paid on loans      | Borrowers pay         |
+| Net APY    | Supply APY - protocol fee   | What you actually get |
+| Spread     | Borrow APY - Supply APY     | Protocol revenue      |
 
 ```
 Why Supply APY < Borrow APY:
   - Not all deposits are borrowed (idle capital)
   - Protocol takes a reserve factor (10-20%)
-  
+
   Supply APY ≈ Borrow APY × Utilization × (1 - Reserve Factor)
 ```
 
@@ -237,13 +237,13 @@ HF = 1.0: Liquidation threshold (partial liquidation begins)
 HF < 1.0: Undercollateralized (actively being liquidated)
 ```
 
-| Health Factor | Risk Level | Recommendation |
-|---------------|-----------|----------------|
-| > 2.0 | Very safe | Conservative position |
-| 1.5 - 2.0 | Safe | Moderate risk |
-| 1.1 - 1.5 | Risky | Consider adding collateral |
-| 1.0 - 1.1 | Dangerous | Liquidation imminent |
-| < 1.0 | Liquidatable | Being liquidated |
+| Health Factor | Risk Level   | Recommendation             |
+| ------------- | ------------ | -------------------------- |
+| > 2.0         | Very safe    | Conservative position      |
+| 1.5 - 2.0     | Safe         | Moderate risk              |
+| 1.1 - 1.5     | Risky        | Consider adding collateral |
+| 1.0 - 1.1     | Dangerous    | Liquidation imminent       |
+| < 1.0         | Liquidatable | Being liquidated           |
 
 ---
 
@@ -294,4 +294,4 @@ contract FlashLoanExample {
 
 ## Next
 
-[Stablecoins](/courses/blockchain/39-blockchain-stablecoins)
+[Stablecoins](/tutorials/blockchain/blockchain-stablecoins)

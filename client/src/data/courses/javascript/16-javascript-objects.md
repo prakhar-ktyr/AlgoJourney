@@ -20,14 +20,23 @@ const user = {
 const blank = {};
 
 // From entries
-const fromEntries = Object.fromEntries([["a", 1], ["b", 2]]); // { a: 1, b: 2 }
+const fromEntries = Object.fromEntries([
+  ["a", 1],
+  ["b", 2],
+]); // { a: 1, b: 2 }
 
 // With a class (covered later)
-class User { /* ... */ }
+class User {
+  /* ... */
+}
 const u = new User();
 
 // With a prototype
-const proto = { greet() { return "hi"; } };
+const proto = {
+  greet() {
+    return "hi";
+  },
+};
 const child = Object.create(proto);
 ```
 
@@ -36,7 +45,7 @@ const child = Object.create(proto);
 Keys are always strings (or `Symbol`s). Even numeric-looking keys are stored as strings:
 
 ```javascript
-const obj = { 1: "one", "2": "two" };
+const obj = { 1: "one", 2: "two" };
 obj[1] === obj["1"]; // true
 ```
 
@@ -62,16 +71,16 @@ const update = { [field]: "ada@example.com", [`${field}Verified`]: true };
 const user = { name: "Ada", age: 36 };
 
 // Dot notation — for known, identifier-safe keys
-user.name;              // "Ada"
+user.name; // "Ada"
 user.email = "a@b.com"; // add a property
 
 // Bracket notation — for dynamic or non-identifier keys
 const k = "age";
-user[k];                // 36
+user[k]; // 36
 user["full name"] = "Ada Lovelace";
 
 // Missing properties return undefined (no error)
-user.unknown;           // undefined
+user.unknown; // undefined
 ```
 
 ## Deleting properties
@@ -110,8 +119,8 @@ const record = { [key]: 1 };
 ```javascript
 const user = { name: "Ada", age: 36, admin: true };
 
-Object.keys(user);    // ["name", "age", "admin"]
-Object.values(user);  // ["Ada", 36, true]
+Object.keys(user); // ["name", "age", "admin"]
+Object.values(user); // ["Ada", 36, true]
 Object.entries(user); // [["name", "Ada"], ["age", 36], ["admin", true]]
 
 for (const key of Object.keys(user)) console.log(key, user[key]);
@@ -131,10 +140,10 @@ Modern code rarely needs `for…in`. Reach for `Object.entries` instead.
 ## Checking for a property
 
 ```javascript
-"name" in user;            // true (also checks the prototype)
+"name" in user; // true (also checks the prototype)
 Object.hasOwn(user, "name"); // true (own properties only — modern, preferred)
 user.hasOwnProperty("name"); // true (legacy; can be shadowed)
-user.name !== undefined;     // works most of the time, fails when value IS undefined
+user.name !== undefined; // works most of the time, fails when value IS undefined
 ```
 
 `Object.hasOwn` is the safest test.
@@ -146,11 +155,11 @@ const a = { x: 1, y: 2 };
 const b = { y: 99, z: 3 };
 
 // Spread — preferred for shallow merges
-const merged = { ...a, ...b };  // { x: 1, y: 99, z: 3 }   (later keys win)
+const merged = { ...a, ...b }; // { x: 1, y: 99, z: 3 }   (later keys win)
 const copy = { ...a };
 
 // Object.assign — same behavior, mutates the first argument
-Object.assign({}, a, b);        // { x: 1, y: 99, z: 3 }
+Object.assign({}, a, b); // { x: 1, y: 99, z: 3 }
 ```
 
 Both are **shallow** — nested objects are still shared by reference:
@@ -184,14 +193,14 @@ Object.isFrozen(config); // true
 ```javascript
 const user = {};
 
-user.profile?.email;          // undefined — no error
-user.tags?.[0];               // undefined
-user.callback?.();            // not called
+user.profile?.email; // undefined — no error
+user.tags?.[0]; // undefined
+user.callback?.(); // not called
 
-const role = user.role ?? "guest";  // "guest"
+const role = user.role ?? "guest"; // "guest"
 ```
 
-These two operators (covered briefly in [Operators](javascript-operators)) make defensive code dramatically shorter.
+These two operators (covered briefly in [Operators](/tutorials/javascript/javascript-operators)) make defensive code dramatically shorter.
 
 ## Destructuring (preview)
 
@@ -216,7 +225,7 @@ const cart = {
   customer: { name: "Ada", email: "a@b.com" },
   items: [
     { sku: "A", price: 9.99, qty: 2 },
-    { sku: "B", price: 4.50, qty: 1 },
+    { sku: "B", price: 4.5, qty: 1 },
   ],
   promo: null,
 };

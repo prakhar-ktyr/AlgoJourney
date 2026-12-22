@@ -437,4 +437,4 @@ undistorted = cv2.undistort(img, camera_matrix, dist_coeffs)
 
 ---
 
-**Next Lesson**: [Stereo Vision & Depth →](32-cv-stereo-vision.md)
+**Next Lesson**: [Stereo Vision & Depth →](/tutorials/computer-vision/cv-stereo-vision)

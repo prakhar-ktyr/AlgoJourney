@@ -46,13 +46,13 @@ contract EventExample {
 
 ## Indexed Parameters
 
-| Feature | Indexed | Non-indexed |
-|---------|---------|-------------|
-| Max per event | 3 | Unlimited |
-| Stored in | Log topics | Log data |
-| Filterable | Yes | No |
-| Cost | Slightly more gas | Standard |
-| Value types | Stored directly | ABI-encoded |
+| Feature         | Indexed                  | Non-indexed |
+| --------------- | ------------------------ | ----------- |
+| Max per event   | 3                        | Unlimited   |
+| Stored in       | Log topics               | Log data    |
+| Filterable      | Yes                      | No          |
+| Cost            | Slightly more gas        | Standard    |
+| Value types     | Stored directly          | ABI-encoded |
 | Reference types | Stored as keccak256 hash | ABI-encoded |
 
 ```solidity
@@ -69,12 +69,12 @@ event Deposit(address indexed user, uint256 amount, uint256 timestamp);
 
 ## Event Gas Costs
 
-| Operation | Approximate Gas |
-|-----------|----------------|
-| Base event cost | 375 gas |
-| Per topic (indexed param) | 375 gas |
-| Per byte of data | 8 gas |
-| Storing same data in storage | 20,000+ gas |
+| Operation                    | Approximate Gas |
+| ---------------------------- | --------------- |
+| Base event cost              | 375 gas         |
+| Per topic (indexed param)    | 375 gas         |
+| Per byte of data             | 8 gas           |
+| Storing same data in storage | 20,000+ gas     |
 
 Events are ~100x cheaper than storage — use them for historical data that contracts do not need to read.
 
@@ -82,11 +82,11 @@ Events are ~100x cheaper than storage — use them for historical data that cont
 
 ## Error Handling: require, assert, revert
 
-| Function | Use Case | Refunds Gas | Error Data |
-|----------|----------|:-----------:|------------|
-| `require(condition, "msg")` | Input validation, preconditions | Yes | Error string |
-| `assert(condition)` | Internal invariants, bugs | No (pre-0.8) / Yes (0.8+) | Panic code |
-| `revert("msg")` | Complex conditional logic | Yes | Error string |
+| Function                    | Use Case                        |        Refunds Gas        | Error Data   |
+| --------------------------- | ------------------------------- | :-----------------------: | ------------ |
+| `require(condition, "msg")` | Input validation, preconditions |            Yes            | Error string |
+| `assert(condition)`         | Internal invariants, bugs       | No (pre-0.8) / Yes (0.8+) | Panic code   |
+| `revert("msg")`             | Complex conditional logic       |            Yes            | Error string |
 
 ```solidity
 contract ErrorHandling {
@@ -165,11 +165,11 @@ contract CustomErrors {
 }
 ```
 
-| Approach | Gas Cost | Data Richness |
-|----------|----------|---------------|
-| `require("string")` | ~200+ gas per char | Limited |
-| `revert CustomError()` | Fixed ~100 gas | Structured parameters |
-| Savings | ~50% cheaper | More informative |
+| Approach               | Gas Cost           | Data Richness         |
+| ---------------------- | ------------------ | --------------------- |
+| `require("string")`    | ~200+ gas per char | Limited               |
+| `revert CustomError()` | Fixed ~100 gas     | Structured parameters |
+| Savings                | ~50% cheaper       | More informative      |
 
 ---
 
@@ -205,14 +205,14 @@ contract TryCatch {
 
 ## Error Handling Best Practices
 
-| Practice | Reasoning |
-|----------|-----------|
-| Use custom errors over string messages | Cheaper and more informative |
-| Validate inputs at function start | Fail fast, save gas |
-| Use `require` for user errors | Input validation, access control |
-| Use `assert` for impossible states | Bugs only, never user input |
-| Always handle external call failures | External contracts can revert unexpectedly |
-| Emit events before state changes (CEI pattern) | Prevents reentrancy issues |
+| Practice                                       | Reasoning                                  |
+| ---------------------------------------------- | ------------------------------------------ |
+| Use custom errors over string messages         | Cheaper and more informative               |
+| Validate inputs at function start              | Fail fast, save gas                        |
+| Use `require` for user errors                  | Input validation, access control           |
+| Use `assert` for impossible states             | Bugs only, never user input                |
+| Always handle external call failures           | External contracts can revert unexpectedly |
+| Emit events before state changes (CEI pattern) | Prevents reentrancy issues                 |
 
 ---
 
@@ -227,4 +227,4 @@ contract TryCatch {
 
 ---
 
-[Next: Deploying Smart Contracts](./27-blockchain-deploying-contracts)
+[Next: Deploying Smart Contracts](/tutorials/blockchain/blockchain-deploying-contracts)

@@ -24,14 +24,14 @@ Instead of interpreting bytecode instruction by instruction, the JIT compiler id
 
 ## AOT vs JIT Compilation
 
-| Feature | AOT (Ahead-of-Time) | JIT (Just-in-Time) |
-|---|---|---|
-| **When compiled** | Before execution | During execution |
-| **Startup time** | Fast (already compiled) | Slower (compilation overhead) |
-| **Peak performance** | Good | Can be better (runtime info) |
-| **Portability** | Platform-specific binary | Portable bytecode |
-| **Optimization** | Static analysis only | Uses runtime profiling data |
-| **Examples** | C, C++, Rust, Go | Java, JavaScript, C#, Python (PyPy) |
+| Feature              | AOT (Ahead-of-Time)      | JIT (Just-in-Time)                  |
+| -------------------- | ------------------------ | ----------------------------------- |
+| **When compiled**    | Before execution         | During execution                    |
+| **Startup time**     | Fast (already compiled)  | Slower (compilation overhead)       |
+| **Peak performance** | Good                     | Can be better (runtime info)        |
+| **Portability**      | Platform-specific binary | Portable bytecode                   |
+| **Optimization**     | Static analysis only     | Uses runtime profiling data         |
+| **Examples**         | C, C++, Rust, Go         | Java, JavaScript, C#, Python (PyPy) |
 
 **AOT** knows nothing about actual runtime behavior. **JIT** can observe what the program actually does and optimize accordingly.
 
@@ -151,7 +151,7 @@ JavaScript → Parser → Bytecode (Ignition) → TurboFan JIT → Native Code
 // V8 profiles types: if add() always receives numbers,
 // TurboFan compiles a fast integer-addition path
 function add(a, b) {
-    return a + b;
+  return a + b;
 }
 ```
 
@@ -181,19 +181,19 @@ JIT compilers collect **runtime profiles** to make better optimization decisions
 
 ### What Profiles Capture
 
-| Profile Data | Optimization Enabled |
-|---|---|
-| Call frequency | Inlining decisions |
-| Branch direction | Branch prediction hints |
-| Actual types seen | Type specialization |
-| Loop trip counts | Loop unrolling decisions |
-| Memory access patterns | Cache optimization |
+| Profile Data           | Optimization Enabled     |
+| ---------------------- | ------------------------ |
+| Call frequency         | Inlining decisions       |
+| Branch direction       | Branch prediction hints  |
+| Actual types seen      | Type specialization      |
+| Loop trip counts       | Loop unrolling decisions |
+| Memory access patterns | Cache optimization       |
 
 ### Example: Type Specialization
 
 ```javascript
 function multiply(a, b) {
-    return a * b;
+  return a * b;
 }
 
 // Profile: a and b are ALWAYS integers
@@ -241,11 +241,11 @@ JIT compilers make **speculative assumptions** based on profiles. When assumptio
 
 ```javascript
 function process(x) {
-    return x.value + 1;  // JIT assumes x always has .value
+  return x.value + 1; // JIT assumes x always has .value
 }
 
-process({ value: 42 });    // Fine — matches assumption
-process({ value: 42, extra: true });  // Different shape → deoptimize!
+process({ value: 42 }); // Fine — matches assumption
+process({ value: 42, extra: true }); // Different shape → deoptimize!
 ```
 
 > **Deoptimization is expensive** but necessary for correctness. Good JIT compilers minimize it through careful speculation.
@@ -302,14 +302,14 @@ This builds a **trace tree** covering different execution paths.
 
 ## Method JIT vs Tracing JIT
 
-| Feature | Method JIT | Tracing JIT |
-|---|---|---|
-| **Compilation unit** | Entire method | Linear trace (loop iteration) |
-| **Handles branches** | Compiles all paths | Only compiles taken path |
-| **Best for** | General code | Loop-heavy code |
-| **Deoptimization** | Per-method | Per-guard in trace |
-| **Examples** | HotSpot C2, V8 TurboFan | LuaJIT, PyPy |
-| **Complexity** | Higher | Lower compiler, but trace management adds complexity |
+| Feature              | Method JIT              | Tracing JIT                                          |
+| -------------------- | ----------------------- | ---------------------------------------------------- |
+| **Compilation unit** | Entire method           | Linear trace (loop iteration)                        |
+| **Handles branches** | Compiles all paths      | Only compiles taken path                             |
+| **Best for**         | General code            | Loop-heavy code                                      |
+| **Deoptimization**   | Per-method              | Per-guard in trace                                   |
+| **Examples**         | HotSpot C2, V8 TurboFan | LuaJIT, PyPy                                         |
+| **Complexity**       | Higher                  | Lower compiler, but trace management adds complexity |
 
 ### When to Use Each
 
@@ -320,15 +320,15 @@ This builds a **trace tree** covering different execution paths.
 
 ## JIT Compilation Techniques Summary
 
-| Technique | Description |
-|---|---|
-| **Inline caching** | Cache method lookup results at call sites |
-| **On-stack replacement (OSR)** | Switch from interpreter to compiled code mid-execution |
-| **Escape analysis** | Allocate objects on stack instead of heap if they don't escape |
-| **Loop unrolling** | Duplicate loop body to reduce branch overhead |
-| **Dead code elimination** | Remove code that profiling shows is never reached |
-| **Constant folding** | Evaluate constant expressions at compile time |
-| **Type specialization** | Generate code for specific observed types |
+| Technique                      | Description                                                    |
+| ------------------------------ | -------------------------------------------------------------- |
+| **Inline caching**             | Cache method lookup results at call sites                      |
+| **On-stack replacement (OSR)** | Switch from interpreter to compiled code mid-execution         |
+| **Escape analysis**            | Allocate objects on stack instead of heap if they don't escape |
+| **Loop unrolling**             | Duplicate loop body to reduce branch overhead                  |
+| **Dead code elimination**      | Remove code that profiling shows is never reached              |
+| **Constant folding**           | Evaluate constant expressions at compile time                  |
+| **Type specialization**        | Generate code for specific observed types                      |
 
 ---
 
@@ -391,12 +391,12 @@ Explain why this JavaScript code might cause deoptimization in V8:
 
 ```javascript
 function getLength(obj) {
-    return obj.length;
+  return obj.length;
 }
 
-getLength([1, 2, 3]);      // Array
-getLength("hello");         // String
-getLength({ length: 5 });   // Plain object
+getLength([1, 2, 3]); // Array
+getLength("hello"); // String
+getLength({ length: 5 }); // Plain object
 ```
 
 ### Exercise 3: Trace Recording
@@ -417,6 +417,7 @@ Record the trace for the case where `i` is even.
 ### Exercise 4: Tier Decision
 
 A function is called 500 times. Your JIT system has these thresholds:
+
 - Tier 1 (baseline): 100 calls
 - Tier 2 (optimizing): 5,000 calls
 
@@ -445,4 +446,4 @@ For each scenario, recommend AOT or JIT and explain why:
 
 ---
 
-**Next Lesson:** [Domain-Specific Languages →](62-cd-dsl.md)
+**Next Lesson:** [Domain-Specific Languages →](/tutorials/compiler-design/cd-dsl)

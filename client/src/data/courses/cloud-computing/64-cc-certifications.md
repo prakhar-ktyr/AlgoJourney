@@ -14,13 +14,13 @@ The cloud computing job market is booming — organizations worldwide are migrat
 
 Cloud computing is one of the **fastest-growing** fields in technology:
 
-| Metric | Value |
-|--------|-------|
-| Global cloud market size (2025) | $900+ billion |
-| Projected growth rate (CAGR) | 15-20% through 2030 |
-| Unfilled cloud jobs globally | 1+ million |
-| Average salary premium | 20-30% over traditional IT |
-| Remote work opportunities | Very high |
+| Metric                          | Value                      |
+| ------------------------------- | -------------------------- |
+| Global cloud market size (2025) | $900+ billion              |
+| Projected growth rate (CAGR)    | 15-20% through 2030        |
+| Unfilled cloud jobs globally    | 1+ million                 |
+| Average salary premium          | 20-30% over traditional IT |
+| Remote work opportunities       | Very high                  |
 
 > **Key Insight:** Cloud skills are no longer optional — they are essential for modern IT professionals across all roles.
 
@@ -33,6 +33,7 @@ Cloud computing is one of the **fastest-growing** fields in technology:
 The **Cloud Architect** designs the overall cloud infrastructure and strategy for an organization.
 
 **Responsibilities:**
+
 - Design cloud solutions and architecture patterns
 - Define cloud adoption strategies and migration plans
 - Evaluate cloud services and make technology decisions
@@ -40,17 +41,18 @@ The **Cloud Architect** designs the overall cloud infrastructure and strategy fo
 - Create architecture documentation and standards
 
 **Required Skills:**
+
 - Deep knowledge of at least one major cloud platform
 - Networking, security, and infrastructure design
 - Understanding of microservices and distributed systems
 - Cost modeling and optimization
 - Strong communication and leadership
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (1-3 years) | $90,000 - $120,000 |
-| Mid-Level (3-6 years) | $130,000 - $170,000 |
-| Senior (6+ years) | $170,000 - $250,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (1-3 years)    | $90,000 - $120,000   |
+| Mid-Level (3-6 years) | $130,000 - $170,000  |
+| Senior (6+ years)     | $170,000 - $250,000+ |
 
 ---
 
@@ -59,6 +61,7 @@ The **Cloud Architect** designs the overall cloud infrastructure and strategy fo
 The **Cloud Engineer** builds, maintains, and troubleshoots cloud infrastructure.
 
 **Responsibilities:**
+
 - Provision and manage cloud resources
 - Implement Infrastructure as Code (IaC)
 - Monitor system performance and availability
@@ -66,17 +69,18 @@ The **Cloud Engineer** builds, maintains, and troubleshoots cloud infrastructure
 - Troubleshoot cloud infrastructure issues
 
 **Required Skills:**
+
 - Proficiency with cloud platforms (AWS, Azure, GCP)
 - Scripting (Python, Bash, PowerShell)
 - IaC tools (Terraform, CloudFormation, Pulumi)
 - Containerization (Docker, Kubernetes)
 - CI/CD pipelines
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (0-2 years) | $75,000 - $100,000 |
-| Mid-Level (2-5 years) | $110,000 - $150,000 |
-| Senior (5+ years) | $150,000 - $200,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (0-2 years)    | $75,000 - $100,000   |
+| Mid-Level (2-5 years) | $110,000 - $150,000  |
+| Senior (5+ years)     | $150,000 - $200,000+ |
 
 ---
 
@@ -85,6 +89,7 @@ The **Cloud Engineer** builds, maintains, and troubleshoots cloud infrastructure
 The **DevOps Engineer** bridges development and operations, focusing on automation and continuous delivery.
 
 **Responsibilities:**
+
 - Build and maintain CI/CD pipelines
 - Implement infrastructure automation
 - Manage configuration and deployment tools
@@ -92,6 +97,7 @@ The **DevOps Engineer** bridges development and operations, focusing on automati
 - Collaborate with development teams on reliability
 
 **Required Skills:**
+
 - CI/CD tools (Jenkins, GitHub Actions, GitLab CI)
 - Containerization and orchestration
 - Configuration management (Ansible, Chef, Puppet)
@@ -128,11 +134,11 @@ jobs:
           aws ecs update-service --cluster prod --service myapp
 ```
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (0-2 years) | $80,000 - $110,000 |
-| Mid-Level (2-5 years) | $120,000 - $160,000 |
-| Senior (5+ years) | $160,000 - $220,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (0-2 years)    | $80,000 - $110,000   |
+| Mid-Level (2-5 years) | $120,000 - $160,000  |
+| Senior (5+ years)     | $160,000 - $220,000+ |
 
 ---
 
@@ -141,6 +147,7 @@ jobs:
 The **Cloud Security Engineer** protects cloud infrastructure, data, and applications from threats.
 
 **Responsibilities:**
+
 - Implement cloud security policies and controls
 - Conduct security assessments and audits
 - Manage identity and access management (IAM)
@@ -148,17 +155,18 @@ The **Cloud Security Engineer** protects cloud infrastructure, data, and applica
 - Ensure compliance with regulatory standards
 
 **Required Skills:**
+
 - Cloud security services (GuardDuty, Security Center, SCC)
 - IAM and zero-trust architecture
 - Encryption and key management
 - Compliance frameworks (SOC 2, HIPAA, GDPR, PCI-DSS)
 - Security automation and DevSecOps
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (1-3 years) | $95,000 - $125,000 |
-| Mid-Level (3-6 years) | $135,000 - $175,000 |
-| Senior (6+ years) | $175,000 - $260,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (1-3 years)    | $95,000 - $125,000   |
+| Mid-Level (3-6 years) | $135,000 - $175,000  |
+| Senior (6+ years)     | $175,000 - $260,000+ |
 
 > **Note:** Cloud security is one of the highest-paying specializations due to the critical nature of the work and shortage of qualified professionals.
 
@@ -169,6 +177,7 @@ The **Cloud Security Engineer** protects cloud infrastructure, data, and applica
 The **SRE** ensures that cloud systems are reliable, scalable, and performant.
 
 **Responsibilities:**
+
 - Define and monitor Service Level Objectives (SLOs)
 - Implement reliability patterns and chaos engineering
 - Manage incident response and post-mortems
@@ -176,17 +185,18 @@ The **SRE** ensures that cloud systems are reliable, scalable, and performant.
 - Build internal tools and automation
 
 **Required Skills:**
+
 - Distributed systems design
 - Monitoring and observability (Prometheus, Grafana, Datadog)
 - Incident management and on-call practices
 - Performance tuning and capacity planning
 - Programming (Go, Python, Java)
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (1-3 years) | $100,000 - $130,000 |
-| Mid-Level (3-6 years) | $140,000 - $185,000 |
-| Senior (6+ years) | $185,000 - $270,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (1-3 years)    | $100,000 - $130,000  |
+| Mid-Level (3-6 years) | $140,000 - $185,000  |
+| Senior (6+ years)     | $185,000 - $270,000+ |
 
 ---
 
@@ -195,6 +205,7 @@ The **SRE** ensures that cloud systems are reliable, scalable, and performant.
 The **Cloud Data Engineer** builds and manages data pipelines and infrastructure in the cloud.
 
 **Responsibilities:**
+
 - Design and build data pipelines
 - Manage data lakes and data warehouses
 - Implement ETL/ELT processes
@@ -202,17 +213,18 @@ The **Cloud Data Engineer** builds and manages data pipelines and infrastructure
 - Ensure data quality and governance
 
 **Required Skills:**
+
 - Data services (Redshift, BigQuery, Synapse, Snowflake)
 - ETL tools (Spark, Airflow, dbt, Glue)
 - SQL and NoSQL databases
 - Streaming platforms (Kafka, Kinesis, Pub/Sub)
 - Data modeling and governance
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (0-2 years) | $85,000 - $115,000 |
-| Mid-Level (2-5 years) | $125,000 - $165,000 |
-| Senior (5+ years) | $165,000 - $230,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (0-2 years)    | $85,000 - $115,000   |
+| Mid-Level (2-5 years) | $125,000 - $165,000  |
+| Senior (5+ years)     | $165,000 - $230,000+ |
 
 ---
 
@@ -221,6 +233,7 @@ The **Cloud Data Engineer** builds and manages data pipelines and infrastructure
 The **Solutions Architect** works with customers to design cloud solutions that meet business requirements.
 
 **Responsibilities:**
+
 - Understand customer business requirements
 - Design technical solutions using cloud services
 - Create architecture diagrams and proposals
@@ -228,31 +241,32 @@ The **Solutions Architect** works with customers to design cloud solutions that 
 - Present solutions to stakeholders
 
 **Required Skills:**
+
 - Broad knowledge of cloud services
 - Business acumen and customer-facing skills
 - Architecture frameworks (TOGAF, AWS Well-Architected)
 - Presentation and documentation skills
 - Pre-sales and consulting experience
 
-| Experience Level | Salary Range (USD) |
-|-----------------|-------------------|
-| Junior (2-4 years) | $100,000 - $135,000 |
-| Mid-Level (4-7 years) | $140,000 - $180,000 |
-| Senior (7+ years) | $180,000 - $280,000+ |
+| Experience Level      | Salary Range (USD)   |
+| --------------------- | -------------------- |
+| Junior (2-4 years)    | $100,000 - $135,000  |
+| Mid-Level (4-7 years) | $140,000 - $180,000  |
+| Senior (7+ years)     | $180,000 - $280,000+ |
 
 ---
 
 ## Role Comparison at a Glance
 
-| Role | Focus | Coding Required | Customer-Facing | Entry Barrier |
-|------|-------|----------------|-----------------|---------------|
-| Cloud Architect | Design | Medium | Sometimes | High |
-| Cloud Engineer | Build | High | Rarely | Medium |
-| DevOps Engineer | Automate | High | Rarely | Medium |
-| Security Engineer | Protect | Medium | Sometimes | High |
-| SRE | Reliability | High | Rarely | High |
-| Data Engineer | Data | High | Rarely | Medium |
-| Solutions Architect | Consult | Low-Medium | Always | Medium-High |
+| Role                | Focus       | Coding Required | Customer-Facing | Entry Barrier |
+| ------------------- | ----------- | --------------- | --------------- | ------------- |
+| Cloud Architect     | Design      | Medium          | Sometimes       | High          |
+| Cloud Engineer      | Build       | High            | Rarely          | Medium        |
+| DevOps Engineer     | Automate    | High            | Rarely          | Medium        |
+| Security Engineer   | Protect     | Medium          | Sometimes       | High          |
+| SRE                 | Reliability | High            | Rarely          | High          |
+| Data Engineer       | Data        | High            | Rarely          | Medium        |
+| Solutions Architect | Consult     | Low-Medium      | Always          | Medium-High   |
 
 ---
 
@@ -308,6 +322,7 @@ Level 4: Specialty
 ```
 
 **Recommended Path for Beginners:**
+
 1. Cloud Practitioner → 2. Solutions Architect Associate → 3. Developer Associate → 4. Solutions Architect Professional
 
 ---
@@ -352,6 +367,7 @@ Specialty
 ```
 
 **Recommended Path for Beginners:**
+
 1. AZ-900 → 2. AZ-104 → 3. AZ-305
 
 ---
@@ -394,6 +410,7 @@ Professional
 ```
 
 **Recommended Path for Beginners:**
+
 1. Cloud Digital Leader → 2. Associate Cloud Engineer → 3. Professional Cloud Architect
 
 ---
@@ -402,30 +419,30 @@ Professional
 
 These certifications are valuable across all cloud platforms:
 
-| Certification | Focus | Difficulty | Value |
-|--------------|-------|------------|-------|
-| **CCSP** (ISC²) | Cloud Security | Advanced | Very High |
-| **CKA** (CNCF) | Kubernetes Admin | Intermediate | Very High |
-| **CKAD** (CNCF) | Kubernetes Developer | Intermediate | High |
-| **CKS** (CNCF) | Kubernetes Security | Advanced | High |
-| **Terraform Associate** (HashiCorp) | Infrastructure as Code | Intermediate | Very High |
-| **Vault Associate** (HashiCorp) | Secrets Management | Intermediate | High |
-| **CompTIA Cloud+** | Cloud Foundations | Entry-Intermediate | Medium |
-| **CCSK** (CSA) | Cloud Security Knowledge | Intermediate | Medium |
+| Certification                       | Focus                    | Difficulty         | Value     |
+| ----------------------------------- | ------------------------ | ------------------ | --------- |
+| **CCSP** (ISC²)                     | Cloud Security           | Advanced           | Very High |
+| **CKA** (CNCF)                      | Kubernetes Admin         | Intermediate       | Very High |
+| **CKAD** (CNCF)                     | Kubernetes Developer     | Intermediate       | High      |
+| **CKS** (CNCF)                      | Kubernetes Security      | Advanced           | High      |
+| **Terraform Associate** (HashiCorp) | Infrastructure as Code   | Intermediate       | Very High |
+| **Vault Associate** (HashiCorp)     | Secrets Management       | Intermediate       | High      |
+| **CompTIA Cloud+**                  | Cloud Foundations        | Entry-Intermediate | Medium    |
+| **CCSK** (CSA)                      | Cloud Security Knowledge | Intermediate       | Medium    |
 
 ---
 
 ### Certification Comparison: Which to Get First?
 
-| Factor | AWS SAA | AZ-104 | GCP ACE |
-|--------|---------|--------|---------|
-| Market demand | Highest | High | Growing |
-| Difficulty | Medium | Medium | Medium |
-| Exam cost | $150 | $165 | $200 |
-| Study time | 2-3 months | 2-3 months | 2-3 months |
-| Hands-on labs | Required | Required | Required |
-| Job postings mentioning | Most | Second | Third |
-| Free tier for practice | 12 months | 12 months | 90-day trial + always free |
+| Factor                  | AWS SAA    | AZ-104     | GCP ACE                    |
+| ----------------------- | ---------- | ---------- | -------------------------- |
+| Market demand           | Highest    | High       | Growing                    |
+| Difficulty              | Medium     | Medium     | Medium                     |
+| Exam cost               | $150       | $165       | $200                       |
+| Study time              | 2-3 months | 2-3 months | 2-3 months                 |
+| Hands-on labs           | Required   | Required   | Required                   |
+| Job postings mentioning | Most       | Second     | Third                      |
+| Free tier for practice  | 12 months  | 12 months  | 90-day trial + always free |
 
 > **Recommendation:** Start with the platform your target employer uses. If unsure, AWS has the largest market share and most job listings.
 
@@ -463,14 +480,14 @@ Phase 4: Final Review (Week 9-10)
 
 ### Study Resources by Type
 
-| Resource Type | Examples | Cost |
-|--------------|---------|------|
-| Official docs | AWS Docs, Azure Learn, GCP Docs | Free |
-| Video courses | A Cloud Guru, Stephane Maarek, Adrian Cantrill | $30-50/month |
-| Practice exams | Tutorials Dojo, Whizlabs, MeasureUp | $15-30 |
-| Hands-on labs | AWS Skill Builder, MS Learn Sandbox, Qwiklabs | Free-$50/month |
-| Books | Study guides from Sybex, O'Reilly | $30-50 |
-| Community | Reddit, Discord, LinkedIn groups | Free |
+| Resource Type  | Examples                                       | Cost           |
+| -------------- | ---------------------------------------------- | -------------- |
+| Official docs  | AWS Docs, Azure Learn, GCP Docs                | Free           |
+| Video courses  | A Cloud Guru, Stephane Maarek, Adrian Cantrill | $30-50/month   |
+| Practice exams | Tutorials Dojo, Whizlabs, MeasureUp            | $15-30         |
+| Hands-on labs  | AWS Skill Builder, MS Learn Sandbox, Qwiklabs  | Free-$50/month |
+| Books          | Study guides from Sybex, O'Reilly              | $30-50         |
+| Community      | Reddit, Discord, LinkedIn groups               | Free           |
 
 ### Top Study Tips
 
@@ -604,15 +621,15 @@ Key points to cover:
 
 ### Interview Tips
 
-| Do | Don't |
-|----|-------|
+| Do                                | Don't                              |
+| --------------------------------- | ---------------------------------- |
 | Think aloud and explain reasoning | Jump to solutions without analysis |
-| Ask clarifying questions | Make assumptions silently |
-| Consider trade-offs | Present only one option |
-| Mention security and cost | Ignore non-functional requirements |
-| Draw architecture diagrams | Only describe verbally |
-| Admit when you don't know | Bluff about unfamiliar topics |
-| Discuss monitoring and operations | Focus only on deployment |
+| Ask clarifying questions          | Make assumptions silently          |
+| Consider trade-offs               | Present only one option            |
+| Mention security and cost         | Ignore non-functional requirements |
+| Draw architecture diagrams        | Only describe verbally             |
+| Admit when you don't know         | Bluff about unfamiliar topics      |
+| Discuss monitoring and operations | Focus only on deployment           |
 
 ---
 
@@ -620,18 +637,19 @@ Key points to cover:
 
 ### Online Communities
 
-| Community | Platform | Focus |
-|-----------|----------|-------|
-| r/aws, r/azure, r/googlecloud | Reddit | General discussions |
-| AWS Community Builders | AWS | Networking, content |
-| Microsoft MVP Program | Microsoft | Technical leadership |
-| Google Developer Groups | Google | Events, learning |
-| Cloud Native Computing Foundation | CNCF | Kubernetes, cloud native |
-| DevOps Institute | Various | DevOps practices |
+| Community                         | Platform  | Focus                    |
+| --------------------------------- | --------- | ------------------------ |
+| r/aws, r/azure, r/googlecloud     | Reddit    | General discussions      |
+| AWS Community Builders            | AWS       | Networking, content      |
+| Microsoft MVP Program             | Microsoft | Technical leadership     |
+| Google Developer Groups           | Google    | Events, learning         |
+| Cloud Native Computing Foundation | CNCF      | Kubernetes, cloud native |
+| DevOps Institute                  | Various   | DevOps practices         |
 
 ### Recommended Learning Path by Experience
 
 **For Career Changers (0-1 years):**
+
 ```
 Month 1-2: Learn Linux basics and networking fundamentals
 Month 3-4: Complete a cloud fundamentals course
@@ -642,6 +660,7 @@ Month 11-12: Apply for junior cloud roles
 ```
 
 **For IT Professionals (1-3 years):**
+
 ```
 Month 1-2: Deep dive into one cloud platform
 Month 3-4: Get associate-level certification
@@ -652,6 +671,7 @@ Month 11-12: Target mid-level cloud roles
 ```
 
 **For Senior IT Professionals (3+ years):**
+
 ```
 Month 1-2: Map existing skills to cloud equivalents
 Month 3: Get associate-level certification (fast track)
@@ -716,20 +736,20 @@ Practice answering these questions (write your answers):
 
 ## Key Takeaways
 
-| Topic | Key Point |
-|-------|-----------|
-| Career demand | Cloud skills are among the most in-demand in tech |
-| Roles | Multiple career paths — choose based on your interests and strengths |
-| Certifications | Start with foundational, progress to associate, then professional |
-| Platform choice | AWS leads in market share; Azure strong in enterprise; GCP growing fast |
-| Multi-cloud | Vendor-neutral certs (CKA, Terraform) add versatility |
-| Study approach | Hands-on practice is more important than theory alone |
-| Portfolio | Build real projects that demonstrate practical skills |
-| Community | Engage with cloud communities for networking and learning |
-| Continuous learning | Cloud evolves rapidly — commit to ongoing education |
+| Topic               | Key Point                                                               |
+| ------------------- | ----------------------------------------------------------------------- |
+| Career demand       | Cloud skills are among the most in-demand in tech                       |
+| Roles               | Multiple career paths — choose based on your interests and strengths    |
+| Certifications      | Start with foundational, progress to associate, then professional       |
+| Platform choice     | AWS leads in market share; Azure strong in enterprise; GCP growing fast |
+| Multi-cloud         | Vendor-neutral certs (CKA, Terraform) add versatility                   |
+| Study approach      | Hands-on practice is more important than theory alone                   |
+| Portfolio           | Build real projects that demonstrate practical skills                   |
+| Community           | Engage with cloud communities for networking and learning               |
+| Continuous learning | Cloud evolves rapidly — commit to ongoing education                     |
 
 > **Remember:** The best time to start your cloud career journey is now. Every certification, project, and skill you build compounds over time. Focus on learning by doing, and don't wait until you feel "ready" — start building today!
 
 ---
 
-**Next Lesson:** [Cloud Computing Course Summary](65-cc-summary.md) — We will wrap up everything you have learned in this course! →
+**Next Lesson:** [Cloud Computing Course Summary](/tutorials/cloud-computing/cc-summary) — We will wrap up everything you have learned in this course! →

@@ -26,11 +26,11 @@ The three key quantum resources are:
 
 Not all quantum algorithms provide the same level of improvement:
 
-| Speedup Type | Classical | Quantum | Example |
-|-------------|-----------|---------|---------|
-| **Exponential** | $O(2^n)$ | $O(\text{poly}(n))$ | Shor's algorithm (factoring) |
-| **Polynomial** | $O(n^k)$ | $O(n^{k-j})$ | Quantum simulation |
-| **Quadratic** | $O(N)$ | $O(\sqrt{N})$ | Grover's search |
+| Speedup Type        | Classical        | Quantum             | Example                             |
+| ------------------- | ---------------- | ------------------- | ----------------------------------- |
+| **Exponential**     | $O(2^n)$         | $O(\text{poly}(n))$ | Shor's algorithm (factoring)        |
+| **Polynomial**      | $O(n^k)$         | $O(n^{k-j})$        | Quantum simulation                  |
+| **Quadratic**       | $O(N)$           | $O(\sqrt{N})$       | Grover's search                     |
 | **Superpolynomial** | $O(2^{n^{1/3}})$ | $O(\text{poly}(n))$ | Some lattice problems (conjectured) |
 
 ### Why the Type of Speedup Matters
@@ -58,6 +58,7 @@ This encodes $2^n$ inputs simultaneously in $n$ qubits.
 ### Step 2: Apply Operations (Oracle/Unitary)
 
 Apply a quantum operation that encodes the problem. This might be:
+
 - An **oracle** that marks solutions
 - A **unitary** that simulates a physical system
 - A **sequence of gates** implementing a mathematical function
@@ -65,6 +66,7 @@ Apply a quantum operation that encodes the problem. This might be:
 ### Step 3: Use Interference
 
 Apply operations that cause:
+
 - **Constructive interference** on correct/desired states (amplitudes add up)
 - **Destructive interference** on incorrect states (amplitudes cancel out)
 
@@ -130,17 +132,17 @@ P ⊆ NP  ⊆ QMA ⊆ PSPACE
 
 ## Overview of Major Quantum Algorithms
 
-| Algorithm | Problem | Speedup | Year |
-|-----------|---------|---------|------|
-| **Deutsch-Jozsa** | Constant vs balanced function | Exponential (query) | 1992 |
-| **Bernstein-Vazirani** | Find hidden string | Exponential (query) | 1993 |
-| **Simon's** | Find period of 2-to-1 function | Exponential | 1994 |
-| **Shor's** | Integer factoring | Exponential | 1994 |
-| **Grover's** | Unstructured search | Quadratic | 1996 |
-| **Quantum Phase Estimation** | Eigenvalue estimation | Exponential | 1995 |
-| **HHL** | Linear systems of equations | Exponential (conditional) | 2009 |
-| **VQE/QAOA** | Optimization/chemistry | Heuristic | 2014+ |
-| **Quantum Walk** | Graph problems | Various | 2000s |
+| Algorithm                    | Problem                        | Speedup                   | Year  |
+| ---------------------------- | ------------------------------ | ------------------------- | ----- |
+| **Deutsch-Jozsa**            | Constant vs balanced function  | Exponential (query)       | 1992  |
+| **Bernstein-Vazirani**       | Find hidden string             | Exponential (query)       | 1993  |
+| **Simon's**                  | Find period of 2-to-1 function | Exponential               | 1994  |
+| **Shor's**                   | Integer factoring              | Exponential               | 1994  |
+| **Grover's**                 | Unstructured search            | Quadratic                 | 1996  |
+| **Quantum Phase Estimation** | Eigenvalue estimation          | Exponential               | 1995  |
+| **HHL**                      | Linear systems of equations    | Exponential (conditional) | 2009  |
+| **VQE/QAOA**                 | Optimization/chemistry         | Heuristic                 | 2014+ |
+| **Quantum Walk**             | Graph problems                 | Various                   | 2000s |
 
 ### The Big Three
 
@@ -225,13 +227,13 @@ build_oracle(qc, [0, 1], 2)
 
 ## Classical vs. Quantum Thinking
 
-| Classical Approach | Quantum Approach |
-|-------------------|------------------|
-| Process inputs one at a time | Process all inputs in superposition |
-| Copy freely | No cloning — use entanglement instead |
-| Deterministic or random | Amplitudes (complex numbers) with interference |
-| Read intermediate results | Measurement destroys quantum state |
-| Optimize time OR space | Must optimize both (qubits are expensive) |
+| Classical Approach           | Quantum Approach                               |
+| ---------------------------- | ---------------------------------------------- |
+| Process inputs one at a time | Process all inputs in superposition            |
+| Copy freely                  | No cloning — use entanglement instead          |
+| Deterministic or random      | Amplitudes (complex numbers) with interference |
+| Read intermediate results    | Measurement destroys quantum state             |
+| Optimize time OR space       | Must optimize both (qubits are expensive)      |
 
 ---
 
@@ -272,4 +274,4 @@ print(state)
 
 ## Next Lesson
 
-In the next lesson, [Deutsch Algorithm](/courses/quantum-computing/deutsch-algorithm), you'll see your first complete quantum algorithm — a simple but profound demonstration that a quantum computer can answer a question with one query that classically requires two.
+In the next lesson, [Deutsch Algorithm](/tutorials/quantum-computing/qc-deutsch-algorithm), you'll see your first complete quantum algorithm — a simple but profound demonstration that a quantum computer can answer a question with one query that classically requires two.

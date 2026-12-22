@@ -231,7 +231,7 @@ A backslash before a punctuation character shows the character itself: `\*`, `\_
 [Placeholder](#)
 ```
 
-- Internal paths → React Router navigation (no page reload).
+- Internal paths → React Router navigation (no page reload). Write the full path, `/tutorials/<course-slug>/<lesson-slug>`, without the lesson's number: a relative link or a file name leads to "Page not found". A test checks that every internal link leads to an existing page.
 - External URLs → new tab with `rel="noopener noreferrer"`.
 - `[text](#)` placeholder links render as plain text (no link).
 

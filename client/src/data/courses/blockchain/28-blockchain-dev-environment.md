@@ -10,16 +10,16 @@ A proper development environment is essential for building, testing, and deployi
 
 ## Framework Comparison
 
-| Feature | Hardhat | Foundry |
-|---------|---------|---------|
-| Language | JavaScript/TypeScript | Solidity (tests too) |
-| Speed | Moderate | Very fast |
-| Testing | Mocha + Chai + ethers.js | Forge (Solidity-native) |
-| Debugging | `console.log` in Solidity | Traces + `forge debug` |
-| Fuzzing | Via plugins | Built-in |
-| Maturity | Established (2019) | Newer but growing fast |
-| Package manager | npm | Git submodules / soldeer |
-| Learning curve | Lower (JS devs) | Lower (Solidity devs) |
+| Feature         | Hardhat                   | Foundry                  |
+| --------------- | ------------------------- | ------------------------ |
+| Language        | JavaScript/TypeScript     | Solidity (tests too)     |
+| Speed           | Moderate                  | Very fast                |
+| Testing         | Mocha + Chai + ethers.js  | Forge (Solidity-native)  |
+| Debugging       | `console.log` in Solidity | Traces + `forge debug`   |
+| Fuzzing         | Via plugins               | Built-in                 |
+| Maturity        | Established (2019)        | Newer but growing fast   |
+| Package manager | npm                       | Git submodules / soldeer |
+| Learning curve  | Lower (JS devs)           | Lower (Solidity devs)    |
 
 ---
 
@@ -85,14 +85,14 @@ module.exports = {
 
 ### Common Commands
 
-| Command | Description |
-|---------|-------------|
-| `npx hardhat compile` | Compile all contracts |
-| `npx hardhat test` | Run test suite |
-| `npx hardhat node` | Start local blockchain |
-| `npx hardhat run scripts/deploy.js` | Run deployment script |
-| `npx hardhat console` | Interactive JS console |
-| `npx hardhat clean` | Clear cache and artifacts |
+| Command                             | Description               |
+| ----------------------------------- | ------------------------- |
+| `npx hardhat compile`               | Compile all contracts     |
+| `npx hardhat test`                  | Run test suite            |
+| `npx hardhat node`                  | Start local blockchain    |
+| `npx hardhat run scripts/deploy.js` | Run deployment script     |
+| `npx hardhat console`               | Interactive JS console    |
+| `npx hardhat clean`                 | Clear cache and artifacts |
 
 ---
 
@@ -151,15 +151,15 @@ sepolia = { key = "${ETHERSCAN_API_KEY}" }
 
 ### Common Commands
 
-| Command | Description |
-|---------|-------------|
-| `forge build` | Compile contracts |
-| `forge test` | Run tests |
-| `forge test -vvvv` | Run tests with full traces |
-| `forge script script/Deploy.s.sol` | Run deployment script |
-| `anvil` | Start local blockchain |
-| `cast` | CLI for interacting with contracts |
-| `forge coverage` | Check test coverage |
+| Command                            | Description                        |
+| ---------------------------------- | ---------------------------------- |
+| `forge build`                      | Compile contracts                  |
+| `forge test`                       | Run tests                          |
+| `forge test -vvvv`                 | Run tests with full traces         |
+| `forge script script/Deploy.s.sol` | Run deployment script              |
+| `anvil`                            | Start local blockchain             |
+| `cast`                             | CLI for interacting with contracts |
+| `forge coverage`                   | Check test coverage                |
 
 ---
 
@@ -189,26 +189,26 @@ anvil --block-time 12              # Auto-mine every 12s
 anvil --accounts 20                # Generate 20 test accounts
 ```
 
-| Feature | Hardhat Network | Anvil |
-|---------|----------------|-------|
-| Speed | Fast | Very fast |
-| Forking | Supported | Supported |
-| Auto-mining | Default | Default |
-| Accounts | 20 (10 ETH each) | 10 (10,000 ETH each) |
-| Console.log | Built-in | Via forge-std |
+| Feature     | Hardhat Network  | Anvil                |
+| ----------- | ---------------- | -------------------- |
+| Speed       | Fast             | Very fast            |
+| Forking     | Supported        | Supported            |
+| Auto-mining | Default          | Default              |
+| Accounts    | 20 (10 ETH each) | 10 (10,000 ETH each) |
+| Console.log | Built-in         | Via forge-std        |
 
 ---
 
 ## Essential Tools
 
-| Tool | Purpose | Install |
-|------|---------|---------|
-| MetaMask | Browser wallet | Browser extension |
-| Etherscan | Block explorer | Web-based |
-| OpenZeppelin | Audited contract library | `npm i @openzeppelin/contracts` |
-| Slither | Static analysis | `pip install slither-analyzer` |
-| Tenderly | Debugging & simulation | Web-based |
-| The Graph | Indexing & querying events | Self-hosted or hosted |
+| Tool         | Purpose                    | Install                         |
+| ------------ | -------------------------- | ------------------------------- |
+| MetaMask     | Browser wallet             | Browser extension               |
+| Etherscan    | Block explorer             | Web-based                       |
+| OpenZeppelin | Audited contract library   | `npm i @openzeppelin/contracts` |
+| Slither      | Static analysis            | `pip install slither-analyzer`  |
+| Tenderly     | Debugging & simulation     | Web-based                       |
+| The Graph    | Indexing & querying events | Self-hosted or hosted           |
 
 ---
 
@@ -223,6 +223,7 @@ ETHERSCAN_API_KEY=YOUR_API_KEY
 ```
 
 Add to `.gitignore`:
+
 ```
 .env
 node_modules/
@@ -244,4 +245,4 @@ out/
 
 ---
 
-[Next: Testing Smart Contracts](./29-blockchain-testing-contracts)
+[Next: Testing Smart Contracts](/tutorials/blockchain/blockchain-testing-contracts)

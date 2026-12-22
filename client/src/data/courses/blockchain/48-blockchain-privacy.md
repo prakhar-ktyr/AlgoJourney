@@ -28,39 +28,39 @@ This is MORE invasive than traditional banking!
 Banks keep records private; blockchains publish everything.
 ```
 
-| Aspect | Traditional Finance | Public Blockchain |
-|--------|-------------------|-------------------|
-| Transaction visibility | Bank + regulators only | Everyone, forever |
-| Balance privacy | Private | Public (if address known) |
-| Identity linkage | Account ↔ name (private) | Address ↔ pseudonymous |
-| History | Limited retention | Permanent, immutable |
-| Surveillance | Requires legal process | Anyone with a block explorer |
+| Aspect                 | Traditional Finance      | Public Blockchain            |
+| ---------------------- | ------------------------ | ---------------------------- |
+| Transaction visibility | Bank + regulators only   | Everyone, forever            |
+| Balance privacy        | Private                  | Public (if address known)    |
+| Identity linkage       | Account ↔ name (private) | Address ↔ pseudonymous       |
+| History                | Limited retention        | Permanent, immutable         |
+| Surveillance           | Requires legal process   | Anyone with a block explorer |
 
 ---
 
 ## Why Privacy Matters
 
-| Use Case | Privacy Need |
-|----------|-------------|
-| Salary payments | Employer shouldn't broadcast your salary to the world |
-| Business operations | Competitors see your supplier payments and strategy |
-| Personal safety | Wealthy addresses are targets for extortion |
-| Censorship resistance | Authoritarian regimes track dissidents |
-| Fungibility | Coins with "tainted" history get blacklisted |
-| Human rights | Donations to activists traceable by hostile governments |
+| Use Case              | Privacy Need                                            |
+| --------------------- | ------------------------------------------------------- |
+| Salary payments       | Employer shouldn't broadcast your salary to the world   |
+| Business operations   | Competitors see your supplier payments and strategy     |
+| Personal safety       | Wealthy addresses are targets for extortion             |
+| Censorship resistance | Authoritarian regimes track dissidents                  |
+| Fungibility           | Coins with "tainted" history get blacklisted            |
+| Human rights          | Donations to activists traceable by hostile governments |
 
 ---
 
 ## Privacy Techniques Overview
 
-| Technique | Privacy Level | Speed | Complexity | Example |
-|-----------|--------------|-------|------------|---------|
-| Mixing/Tumbling | Medium | Slow | Low | CoinJoin, Wasabi Wallet |
-| Ring signatures | High | Fast | Medium | Monero |
-| zk-SNARKs | Very High | Medium | High | Zcash, Tornado Cash |
-| Stealth addresses | Medium | Fast | Low | Umbra Protocol |
-| Confidential transactions | High | Fast | Medium | Liquid Network, MimbleWimble |
-| Private smart contracts | Very High | Slow | Very High | Aztec Network |
+| Technique                 | Privacy Level | Speed  | Complexity | Example                      |
+| ------------------------- | ------------- | ------ | ---------- | ---------------------------- |
+| Mixing/Tumbling           | Medium        | Slow   | Low        | CoinJoin, Wasabi Wallet      |
+| Ring signatures           | High          | Fast   | Medium     | Monero                       |
+| zk-SNARKs                 | Very High     | Medium | High       | Zcash, Tornado Cash          |
+| Stealth addresses         | Medium        | Fast   | Low        | Umbra Protocol               |
+| Confidential transactions | High          | Fast   | Medium     | Liquid Network, MimbleWimble |
+| Private smart contracts   | Very High     | Slow   | Very High  | Aztec Network                |
 
 ---
 
@@ -91,12 +91,12 @@ Anonymity set = number of equal-value participants
 More participants → harder to trace
 ```
 
-| Mixer Type | Mechanism | Trust Required |
-|------------|-----------|----------------|
-| Centralized mixer | Service pools funds | Trust operator (can steal/log) |
-| CoinJoin | Users jointly sign one tx | No trust (non-custodial) |
-| Wasabi Wallet | CoinJoin with Tor | Coordinator for coordination only |
-| JoinMarket | Market-based CoinJoin | No trust (market makers earn fees) |
+| Mixer Type        | Mechanism                 | Trust Required                     |
+| ----------------- | ------------------------- | ---------------------------------- |
+| Centralized mixer | Service pools funds       | Trust operator (can steal/log)     |
+| CoinJoin          | Users jointly sign one tx | No trust (non-custodial)           |
+| Wasabi Wallet     | CoinJoin with Tor         | Coordinator for coordination only  |
+| JoinMarket        | Market-based CoinJoin     | No trust (market makers earn fees) |
 
 ---
 
@@ -123,12 +123,12 @@ Additional Monero privacy features:
   • Dandelion++ → hidden IP of broadcaster (network privacy)
 ```
 
-| Monero Feature | Protects | Mechanism |
-|---------------|----------|-----------|
-| Ring signatures | Sender identity | Sign as one of N possible signers |
-| Stealth addresses | Receiver identity | One-time addresses per transaction |
-| RingCT | Transaction amount | Pedersen commitments (homomorphic) |
-| Dandelion++ | Network identity (IP) | Stem-and-fluff propagation |
+| Monero Feature    | Protects              | Mechanism                          |
+| ----------------- | --------------------- | ---------------------------------- |
+| Ring signatures   | Sender identity       | Sign as one of N possible signers  |
+| Stealth addresses | Receiver identity     | One-time addresses per transaction |
+| RingCT            | Transaction amount    | Pedersen commitments (homomorphic) |
+| Dandelion++       | Network identity (IP) | Stem-and-fluff propagation         |
 
 ---
 
@@ -181,13 +181,13 @@ Pool choices: 0.1, 1, 10, 100 ETH (fixed denominations)
 
 ### Tornado Cash Sanctions (2022)
 
-| Event | Impact |
-|-------|--------|
-| OFAC sanctioned Tornado Cash contracts | First time smart contracts were sanctioned |
-| Developer arrested | Alexey Pertsev charged in Netherlands |
-| GitHub repo removed | Open source code taken down |
-| RPC providers blocked | Infura/Alchemy blocked Tornado interactions |
-| Debate | Privacy tool vs money laundering enabler |
+| Event                                  | Impact                                      |
+| -------------------------------------- | ------------------------------------------- |
+| OFAC sanctioned Tornado Cash contracts | First time smart contracts were sanctioned  |
+| Developer arrested                     | Alexey Pertsev charged in Netherlands       |
+| GitHub repo removed                    | Open source code taken down                 |
+| RPC providers blocked                  | Infura/Alchemy blocked Tornado interactions |
+| Debate                                 | Privacy tool vs money laundering enabler    |
 
 ---
 
@@ -211,27 +211,27 @@ Middle ground approaches:
 └── ZK compliance proofs ("I passed KYC" without revealing identity)
 ```
 
-| Approach | Privacy | Compliance | Example |
-|----------|---------|------------|---------|
-| Fully transparent | None | Full | Ethereum (base layer) |
-| Optional privacy | User choice | Partial | Zcash (t and z addresses) |
-| Selective disclosure | High (with auditor access) | Possible | Zcash view keys |
-| Privacy pools | High (exclude sanctioned) | Possible | Vitalik's privacy pools proposal |
-| Default privacy | Full | Challenging | Monero |
-| ZK compliance | High | Full (provable) | Aztec, Espresso |
+| Approach             | Privacy                    | Compliance      | Example                          |
+| -------------------- | -------------------------- | --------------- | -------------------------------- |
+| Fully transparent    | None                       | Full            | Ethereum (base layer)            |
+| Optional privacy     | User choice                | Partial         | Zcash (t and z addresses)        |
+| Selective disclosure | High (with auditor access) | Possible        | Zcash view keys                  |
+| Privacy pools        | High (exclude sanctioned)  | Possible        | Vitalik's privacy pools proposal |
+| Default privacy      | Full                       | Challenging     | Monero                           |
+| ZK compliance        | High                       | Full (provable) | Aztec, Espresso                  |
 
 ---
 
 ## Emerging Privacy Solutions
 
-| Solution | Approach | Status |
-|----------|----------|--------|
-| Aztec Network | Private smart contracts (ZK rollup) | Testnet |
-| Railgun | On-chain privacy for DeFi (shielded balances) | Live on Ethereum |
-| Penumbra | Private PoS chain with shielded DEX | Mainnet |
-| Namada | Multi-chain privacy via shielded transfers | Mainnet |
-| Privacy Pools | Prove funds are NOT from sanctioned sources | Research/proposal |
-| ERC-5564 | Stealth address standard for Ethereum | EIP stage |
+| Solution      | Approach                                      | Status            |
+| ------------- | --------------------------------------------- | ----------------- |
+| Aztec Network | Private smart contracts (ZK rollup)           | Testnet           |
+| Railgun       | On-chain privacy for DeFi (shielded balances) | Live on Ethereum  |
+| Penumbra      | Private PoS chain with shielded DEX           | Mainnet           |
+| Namada        | Multi-chain privacy via shielded transfers    | Mainnet           |
+| Privacy Pools | Prove funds are NOT from sanctioned sources   | Research/proposal |
+| ERC-5564      | Stealth address standard for Ethereum         | EIP stage         |
 
 ---
 
@@ -239,14 +239,14 @@ Middle ground approaches:
 
 Even with privacy tools, sophisticated analysis can sometimes break privacy:
 
-| Attack | Description | Mitigation |
-|--------|-------------|------------|
-| Timing analysis | Correlate deposit/withdrawal times | Wait random intervals |
-| Amount correlation | Match unique amounts | Use fixed denomination pools |
-| Address reuse | Link multiple transactions | Use fresh addresses always |
-| IP tracking | Link transactions to IP addresses | Use Tor/VPN |
-| Dust attacks | Send tiny amounts to track spending | Don't spend dust outputs |
-| Social engineering | Phishing for address information | OpSec practices |
+| Attack             | Description                         | Mitigation                   |
+| ------------------ | ----------------------------------- | ---------------------------- |
+| Timing analysis    | Correlate deposit/withdrawal times  | Wait random intervals        |
+| Amount correlation | Match unique amounts                | Use fixed denomination pools |
+| Address reuse      | Link multiple transactions          | Use fresh addresses always   |
+| IP tracking        | Link transactions to IP addresses   | Use Tor/VPN                  |
+| Dust attacks       | Send tiny amounts to track spending | Don't spend dust outputs     |
+| Social engineering | Phishing for address information    | OpSec practices              |
 
 ---
 
@@ -263,4 +263,4 @@ Even with privacy tools, sophisticated analysis can sometimes break privacy:
 
 ---
 
-[Next: Blockchain Interoperability](49-blockchain-interoperability)
+[Next: Blockchain Interoperability](/tutorials/blockchain/blockchain-interoperability)

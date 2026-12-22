@@ -10,14 +10,14 @@ Deployment is the process of publishing your compiled contract bytecode to the b
 
 ## Deployment Overview
 
-| Step | Description |
-|------|-------------|
-| 1. Compile | Convert Solidity to bytecode + ABI |
-| 2. Choose network | Local, testnet, or mainnet |
-| 3. Fund deployer | Ensure deployer wallet has enough ETH for gas |
-| 4. Send transaction | Create transaction with bytecode in `data` field |
-| 5. Get address | Receive the deployed contract address |
-| 6. Verify source | Publish source code on Etherscan for transparency |
+| Step                | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| 1. Compile          | Convert Solidity to bytecode + ABI                |
+| 2. Choose network   | Local, testnet, or mainnet                        |
+| 3. Fund deployer    | Ensure deployer wallet has enough ETH for gas     |
+| 4. Send transaction | Create transaction with bytecode in `data` field  |
+| 5. Get address      | Receive the deployed contract address             |
+| 6. Verify source    | Publish source code on Etherscan for transparency |
 
 ---
 
@@ -31,11 +31,11 @@ Remix is the easiest way to deploy your first contract — no setup required.
 4. Go to the **Deploy & Run** tab
 5. Select environment:
 
-| Environment | Description |
-|-------------|-------------|
-| Remix VM | In-browser blockchain (instant, free) |
-| Injected Provider | MetaMask (testnet/mainnet) |
-| WalletConnect | Mobile wallets |
+| Environment       | Description                           |
+| ----------------- | ------------------------------------- |
+| Remix VM          | In-browser blockchain (instant, free) |
+| Injected Provider | MetaMask (testnet/mainnet)            |
+| WalletConnect     | Mobile wallets                        |
 
 6. Set constructor arguments (if any)
 7. Click **Deploy**
@@ -106,11 +106,11 @@ npx hardhat run scripts/deploy.js --network sepolia
 
 Before mainnet, always deploy to a testnet:
 
-| Testnet | Chain ID | ETH Source | Use Case |
-|---------|----------|------------|----------|
-| Sepolia | 11155111 | Faucets | Primary testing |
-| Holesky | 17000 | Faucets | Staking/validator testing |
-| Hardhat | 31337 | Auto-funded | Local development |
+| Testnet | Chain ID | ETH Source  | Use Case                  |
+| ------- | -------- | ----------- | ------------------------- |
+| Sepolia | 11155111 | Faucets     | Primary testing           |
+| Holesky | 17000    | Faucets     | Staking/validator testing |
+| Hardhat | 31337    | Auto-funded | Local development         |
 
 ### Hardhat Network Configuration
 
@@ -183,11 +183,11 @@ npx hardhat verify --network sepolia DEPLOYED_ADDRESS --constructor-args argumen
 module.exports = ["Hello, Blockchain!"];
 ```
 
-| Verification Method | Pros | Cons |
-|-------------------|------|------|
-| Hardhat plugin | Automated, scriptable | Requires API key |
-| Etherscan UI | No tools needed | Manual, error-prone |
-| Foundry | Fast, integrated | Requires Foundry setup |
+| Verification Method | Pros                  | Cons                   |
+| ------------------- | --------------------- | ---------------------- |
+| Hardhat plugin      | Automated, scriptable | Requires API key       |
+| Etherscan UI        | No tools needed       | Manual, error-prone    |
+| Foundry             | Fast, integrated      | Requires Foundry setup |
 
 ---
 
@@ -195,29 +195,29 @@ module.exports = ["Hello, Blockchain!"];
 
 Before deploying to mainnet:
 
-| Check | Why |
-|-------|-----|
-| All tests passing | Prevent bugs on immutable code |
-| Gas optimization reviewed | Save deployment + usage costs |
-| Access controls verified | Prevent unauthorized actions |
-| Constructor args double-checked | Cannot change after deployment |
-| Audit completed (if applicable) | Security assurance |
-| Deployer wallet funded | Need ETH for gas |
-| Network confirmed | Wrong network = lost funds |
-| Source verification planned | Build user trust |
-| Upgrade strategy decided | Immutable unless proxy pattern used |
-| Emergency pause mechanism | Circuit breaker for critical bugs |
+| Check                           | Why                                 |
+| ------------------------------- | ----------------------------------- |
+| All tests passing               | Prevent bugs on immutable code      |
+| Gas optimization reviewed       | Save deployment + usage costs       |
+| Access controls verified        | Prevent unauthorized actions        |
+| Constructor args double-checked | Cannot change after deployment      |
+| Audit completed (if applicable) | Security assurance                  |
+| Deployer wallet funded          | Need ETH for gas                    |
+| Network confirmed               | Wrong network = lost funds          |
+| Source verification planned     | Build user trust                    |
+| Upgrade strategy decided        | Immutable unless proxy pattern used |
+| Emergency pause mechanism       | Circuit breaker for critical bugs   |
 
 ---
 
 ## Deployment Costs
 
-| Factor | Impact on Cost |
-|--------|---------------|
-| Bytecode size | Larger = more expensive |
-| Constructor logic | Complex init = more gas |
-| Network congestion | Higher base fee = more ETH |
-| Storage initialization | Each slot = 20,000 gas |
+| Factor                 | Impact on Cost             |
+| ---------------------- | -------------------------- |
+| Bytecode size          | Larger = more expensive    |
+| Constructor logic      | Complex init = more gas    |
+| Network congestion     | Higher base fee = more ETH |
+| Storage initialization | Each slot = 20,000 gas     |
 
 A typical simple contract costs 0.01–0.05 ETH on mainnet; complex protocols can cost 1+ ETH.
 
@@ -234,4 +234,4 @@ A typical simple contract costs 0.01–0.05 ETH on mainnet; complex protocols ca
 
 ---
 
-[Next: Development Environment](./28-blockchain-dev-environment)
+[Next: Development Environment](/tutorials/blockchain/blockchain-dev-environment)

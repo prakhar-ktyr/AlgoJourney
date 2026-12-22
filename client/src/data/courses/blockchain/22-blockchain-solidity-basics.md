@@ -10,14 +10,14 @@ Solidity is the most popular programming language for writing smart contracts on
 
 ## What is Solidity?
 
-| Aspect | Detail |
-|--------|--------|
-| Type | High-level, statically typed |
-| Paradigm | Object-oriented, contract-oriented |
-| Compiled to | EVM bytecode |
-| File extension | `.sol` |
-| Influenced by | C++, Python, JavaScript |
-| Created by | Gavin Wood (2014) |
+| Aspect         | Detail                             |
+| -------------- | ---------------------------------- |
+| Type           | High-level, statically typed       |
+| Paradigm       | Object-oriented, contract-oriented |
+| Compiled to    | EVM bytecode                       |
+| File extension | `.sol`                             |
+| Influenced by  | C++, Python, JavaScript            |
+| Created by     | Gavin Wood (2014)                  |
 
 Solidity code runs on the Ethereum Virtual Machine (EVM). Once deployed, the compiled bytecode lives on-chain and is immutable.
 
@@ -88,14 +88,14 @@ contract MyContract {
 
 ## Key Components
 
-| Component | Purpose | Example |
-|-----------|---------|---------|
-| State variables | Persistent on-chain storage | `uint256 public count;` |
-| Constructor | Initializes contract at deploy time | `constructor() { ... }` |
-| Functions | Define contract behavior | `function add() public { ... }` |
-| Events | Log data for off-chain listeners | `event Transfer(...)` |
-| Modifiers | Reusable function guards | `modifier onlyOwner { ... }` |
-| Errors | Custom revert reasons | `error Unauthorized();` |
+| Component       | Purpose                             | Example                         |
+| --------------- | ----------------------------------- | ------------------------------- |
+| State variables | Persistent on-chain storage         | `uint256 public count;`         |
+| Constructor     | Initializes contract at deploy time | `constructor() { ... }`         |
+| Functions       | Define contract behavior            | `function add() public { ... }` |
+| Events          | Log data for off-chain listeners    | `event Transfer(...)`           |
+| Modifiers       | Reusable function guards            | `modifier onlyOwner { ... }`    |
+| Errors          | Custom revert reasons               | `error Unauthorized();`         |
 
 ---
 
@@ -144,14 +144,15 @@ contract Counter {
 
 Solidity source code must be compiled to EVM bytecode before deployment.
 
-| Tool | Command | Notes |
-|------|---------|-------|
-| solc (CLI) | `solc --bin --abi Counter.sol` | Low-level compiler |
-| Remix IDE | Click "Compile" button | Browser-based, beginner-friendly |
-| Hardhat | `npx hardhat compile` | Most popular dev framework |
-| Foundry | `forge build` | Fast, Rust-based |
+| Tool       | Command                        | Notes                            |
+| ---------- | ------------------------------ | -------------------------------- |
+| solc (CLI) | `solc --bin --abi Counter.sol` | Low-level compiler               |
+| Remix IDE  | Click "Compile" button         | Browser-based, beginner-friendly |
+| Hardhat    | `npx hardhat compile`          | Most popular dev framework       |
+| Foundry    | `forge build`                  | Fast, Rust-based                 |
 
 The compiler produces two key outputs:
+
 - **Bytecode** — deployed to the blockchain
 - **ABI (Application Binary Interface)** — JSON describing how to interact with the contract
 
@@ -161,14 +162,14 @@ The compiler produces two key outputs:
 
 Inside a function, you have access to transaction context:
 
-| Variable | Type | Description |
-|----------|------|-------------|
-| `msg.sender` | address | The account calling the function |
-| `msg.value` | uint256 | ETH sent with the call (in Wei) |
-| `msg.data` | bytes | Complete calldata |
-| `tx.origin` | address | Original EOA that started the transaction |
-| `block.timestamp` | uint256 | Current block timestamp |
-| `block.number` | uint256 | Current block number |
+| Variable          | Type    | Description                               |
+| ----------------- | ------- | ----------------------------------------- |
+| `msg.sender`      | address | The account calling the function          |
+| `msg.value`       | uint256 | ETH sent with the call (in Wei)           |
+| `msg.data`        | bytes   | Complete calldata                         |
+| `tx.origin`       | address | Original EOA that started the transaction |
+| `block.timestamp` | uint256 | Current block timestamp                   |
+| `block.number`    | uint256 | Current block number                      |
 
 ---
 
@@ -183,4 +184,4 @@ Inside a function, you have access to transaction context:
 
 ---
 
-[Next: Solidity Data Types & Variables](./23-blockchain-solidity-data-types)
+[Next: Solidity Data Types & Variables](/tutorials/blockchain/blockchain-solidity-data-types)

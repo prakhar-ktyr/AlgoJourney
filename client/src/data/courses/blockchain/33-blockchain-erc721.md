@@ -10,13 +10,13 @@ ERC-721 defines the standard for Non-Fungible Tokens (NFTs) on Ethereum. Unlike 
 
 Non-Fungible Tokens represent unique items on the blockchain. Each token has a distinct identifier and cannot be exchanged 1:1 with another token of the same contract.
 
-| Property | Fungible (ERC-20) | Non-Fungible (ERC-721) |
-|----------|-------------------|------------------------|
-| Interchangeable | Yes | No |
-| Divisible | Yes (via decimals) | No (whole units only) |
-| Unique ID | No | Yes (tokenId) |
-| Use cases | Currency, utility | Art, collectibles, deeds |
-| Example | 1 USDC = 1 USDC | CryptoPunk #7804 ≠ #3100 |
+| Property        | Fungible (ERC-20)  | Non-Fungible (ERC-721)   |
+| --------------- | ------------------ | ------------------------ |
+| Interchangeable | Yes                | No                       |
+| Divisible       | Yes (via decimals) | No (whole units only)    |
+| Unique ID       | No                 | Yes (tokenId)            |
+| Use cases       | Currency, utility  | Art, collectibles, deeds |
+| Example         | 1 USDC = 1 USDC    | CryptoPunk #7804 ≠ #3100 |
 
 ---
 
@@ -83,12 +83,12 @@ The `tokenURI` returns a URL pointing to a JSON file:
 
 ### Storage Options for Metadata
 
-| Storage | Pros | Cons |
-|---------|------|------|
-| IPFS | Decentralized, content-addressed | Needs pinning service |
-| Arweave | Permanent storage | Costs upfront payment |
-| On-chain | Fully decentralized | Expensive for large data |
-| Centralized server | Cheap, fast | Single point of failure |
+| Storage            | Pros                             | Cons                     |
+| ------------------ | -------------------------------- | ------------------------ |
+| IPFS               | Decentralized, content-addressed | Needs pinning service    |
+| Arweave            | Permanent storage                | Costs upfront payment    |
+| On-chain           | Fully decentralized              | Expensive for large data |
+| Centralized server | Cheap, fast                      | Single point of failure  |
 
 ---
 
@@ -192,12 +192,12 @@ This prevents tokens from being permanently locked in contracts that don't suppo
 
 ## NFT Marketplaces
 
-| Marketplace | Chain | Features |
-|-------------|-------|----------|
-| OpenSea | Multi-chain | Largest, auction support |
-| Blur | Ethereum | Trader-focused, aggregator |
-| Magic Eden | Solana, Multi | Low fees, cross-chain |
-| LooksRare | Ethereum | Community rewards |
+| Marketplace | Chain         | Features                   |
+| ----------- | ------------- | -------------------------- |
+| OpenSea     | Multi-chain   | Largest, auction support   |
+| Blur        | Ethereum      | Trader-focused, aggregator |
+| Magic Eden  | Solana, Multi | Low fees, cross-chain      |
+| LooksRare   | Ethereum      | Community rewards          |
 
 Marketplaces use the approval mechanism — you approve the marketplace contract, and it executes `transferFrom` when a sale occurs.
 
@@ -205,15 +205,15 @@ Marketplaces use the approval mechanism — you approve the marketplace contract
 
 ## Use Cases Beyond Art
 
-| Use Case | Description |
-|----------|-------------|
-| Gaming | In-game items, characters, land |
-| Real estate | Property deed tokenization |
-| Event tickets | Verifiable, tradeable tickets |
-| Domain names | ENS (.eth domains) |
-| Credentials | Diplomas, certifications |
-| Music | Royalty rights, limited editions |
-| Identity | Soulbound tokens (non-transferable) |
+| Use Case      | Description                         |
+| ------------- | ----------------------------------- |
+| Gaming        | In-game items, characters, land     |
+| Real estate   | Property deed tokenization          |
+| Event tickets | Verifiable, tradeable tickets       |
+| Domain names  | ENS (.eth domains)                  |
+| Credentials   | Diplomas, certifications            |
+| Music         | Royalty rights, limited editions    |
+| Identity      | Soulbound tokens (non-transferable) |
 
 ---
 
@@ -231,4 +231,4 @@ Marketplaces use the approval mechanism — you approve the marketplace contract
 
 ## Next
 
-[ERC-1155 Multi-Token Standard](/courses/blockchain/34-blockchain-erc1155)
+[ERC-1155 Multi-Token Standard](/tutorials/blockchain/blockchain-erc1155)

@@ -23,6 +23,7 @@ where $\|\cdot\|$ is the operator norm (spectral norm).
 ### Intuition
 
 Think of it like a toolkit:
+
 - With just a hammer and screwdriver, you can't build everything
 - But with a complete toolkit, you can construct anything
 - A universal gate set is the "complete toolkit" for quantum computation
@@ -92,6 +93,7 @@ where $\theta/\pi$ is irrational. Any two non-commuting rotations with irrationa
 ### 4. The IBM Gate Set: {√X, R_z(θ), CNOT}
 
 Used on IBM quantum hardware:
+
 - $\sqrt{X}$: the square root of the X gate
 - $R_z(\theta)$: arbitrary Z-rotations (implemented virtually — zero error)
 - CNOT (or ECR): the entangling gate
@@ -99,6 +101,7 @@ Used on IBM quantum hardware:
 ### 5. Ion Trap Set: {R_xx(θ), R_y(θ), R_z(θ)}
 
 Used in trapped-ion quantum computers (IonQ, Quantinuum):
+
 - $R_{xx}(\theta)$: the Mølmer–Sørensen gate (entangling)
 - Arbitrary single-qubit rotations
 
@@ -115,6 +118,7 @@ $$
 $$
 
 The Clifford group includes:
+
 - All Pauli gates ($X$, $Y$, $Z$)
 - Hadamard ($H$)
 - Phase gate ($S$)
@@ -141,10 +145,10 @@ Adding T to the Clifford gates breaks out of classical simulability and achieves
 
 This leads to the important hierarchy:
 
-| Gate Set | Computational Power | Classically Simulable? |
-|----------|-------------------|:---:|
-| Clifford only $\{H, S, \text{CNOT}\}$ | Limited | ✓ (Gottesman-Knill) |
-| Clifford + T $\{H, S, T, \text{CNOT}\}$ | Universal quantum | ✗ |
+| Gate Set                                | Computational Power | Classically Simulable? |
+| --------------------------------------- | ------------------- | :--------------------: |
+| Clifford only $\{H, S, \text{CNOT}\}$   | Limited             |  ✓ (Gottesman-Knill)   |
+| Clifford + T $\{H, S, T, \text{CNOT}\}$ | Universal quantum   |           ✗            |
 
 ---
 
@@ -184,10 +188,10 @@ Since T gates are expensive on fault-tolerant quantum computers (requiring magic
 
 Example T-counts for common operations:
 
-| Operation | T-count |
-|-----------|:-------:|
-| Toffoli gate | 7 |
-| Controlled-S | 3 |
+| Operation                                 |        T-count        |
+| ----------------------------------------- | :-------------------: |
+| Toffoli gate                              |           7           |
+| Controlled-S                              |           3           |
 | Arbitrary rotation (precision $\epsilon$) | $O(\log(1/\epsilon))$ |
 
 ### Gridsynth Algorithm
@@ -201,6 +205,7 @@ The **gridsynth** algorithm (Ross & Selinger, 2016) finds optimal or near-optima
 ### Example
 
 Approximating $R_z(\pi/5)$ to precision $10^{-3}$:
+
 - Requires approximately $3 \times \log_2(1000) \approx 30$ T gates
 - The total circuit might be ~60 gates (mix of H and T)
 
@@ -212,12 +217,12 @@ Approximating $R_z(\pi/5)$ to precision $10^{-3}$:
 
 Real quantum processors don't implement arbitrary gates directly. They have a **native gate set** determined by the hardware:
 
-| Platform | Native Gates |
-|----------|-------------|
-| IBM (superconducting) | $\sqrt{X}$, $R_z(\theta)$, CNOT (or ECR) |
+| Platform                 | Native Gates                                     |
+| ------------------------ | ------------------------------------------------ |
+| IBM (superconducting)    | $\sqrt{X}$, $R_z(\theta)$, CNOT (or ECR)         |
 | Google (superconducting) | $\sqrt{W}$, $R_z(\theta)$, $\sqrt{\text{iSWAP}}$ |
-| IonQ (trapped ion) | $R_y$, $R_z$, $R_{xx}$ |
-| Quantinuum (trapped ion) | $R_z$, $R_y$, ZZ |
+| IonQ (trapped ion)       | $R_y$, $R_z$, $R_{xx}$                           |
+| Quantinuum (trapped ion) | $R_z$, $R_y$, ZZ                                 |
 
 ### Compilation
 
@@ -231,6 +236,7 @@ Quantum **compilers** (like Qiskit's transpiler) convert circuits written with a
 ### Error Considerations
 
 Each gate introduces error, so fewer gates = less total error:
+
 - Single-qubit gate fidelity: ~99.9% (current hardware)
 - Two-qubit gate fidelity: ~99-99.5%
 - Circuit depth is limited by decoherence time
@@ -380,11 +386,11 @@ $$
 \text{Classical} \subset \text{Clifford} \subset \text{Universal Quantum}
 $$
 
-| Level | Gate Set | Power | Simulable? |
-|-------|----------|-------|:---:|
-| Classical reversible | $\{\text{Toffoli}\}$ or $\{X, \text{CNOT}, \text{Toffoli}\}$ | Classical computation | ✓ |
-| Clifford | $\{H, S, \text{CNOT}\}$ | Stabilizer states | ✓ (Gottesman-Knill) |
-| Universal quantum | $\{H, T, \text{CNOT}\}$ | All quantum computation | ✗ |
+| Level                | Gate Set                                                     | Power                   |     Simulable?      |
+| -------------------- | ------------------------------------------------------------ | ----------------------- | :-----------------: |
+| Classical reversible | $\{\text{Toffoli}\}$ or $\{X, \text{CNOT}, \text{Toffoli}\}$ | Classical computation   |          ✓          |
+| Clifford             | $\{H, S, \text{CNOT}\}$                                      | Stabilizer states       | ✓ (Gottesman-Knill) |
+| Universal quantum    | $\{H, T, \text{CNOT}\}$                                      | All quantum computation |          ✗          |
 
 ---
 
@@ -411,4 +417,4 @@ $$
 
 ## Next Lesson
 
-In the next lesson, [Quantum Circuits](26-qc-quantum-circuits), we'll learn how to combine gates into complete quantum circuits — the quantum equivalent of classical logic circuits — and understand circuit depth, width, and complexity.
+In the next lesson, [Quantum Circuits](/tutorials/quantum-computing/qc-quantum-circuits), we'll learn how to combine gates into complete quantum circuits — the quantum equivalent of classical logic circuits — and understand circuit depth, width, and complexity.

@@ -20,16 +20,16 @@ PoS: "I locked $50,000 at risk, trust my block"
 
 ## Validators vs Miners
 
-| Aspect | Miners (PoW) | Validators (PoS) |
-|--------|-------------|------------------|
-| Selection method | First to solve puzzle | Chosen by protocol (weighted random) |
-| Resource spent | Electricity + hardware | Locked capital (stake) |
-| Equipment needed | ASICs, GPUs | Standard computer + internet |
-| Entry barrier | Expensive hardware | Minimum stake amount |
-| Revenue source | Block reward + fees | Staking reward + fees |
-| Punishment | Wasted electricity | Stake gets slashed |
-| Environmental impact | Very high | Minimal |
-| Ongoing cost | Electricity bills | Opportunity cost of locked funds |
+| Aspect               | Miners (PoW)           | Validators (PoS)                     |
+| -------------------- | ---------------------- | ------------------------------------ |
+| Selection method     | First to solve puzzle  | Chosen by protocol (weighted random) |
+| Resource spent       | Electricity + hardware | Locked capital (stake)               |
+| Equipment needed     | ASICs, GPUs            | Standard computer + internet         |
+| Entry barrier        | Expensive hardware     | Minimum stake amount                 |
+| Revenue source       | Block reward + fees    | Staking reward + fees                |
+| Punishment           | Wasted electricity     | Stake gets slashed                   |
+| Environmental impact | Very high              | Minimal                              |
+| Ongoing cost         | Electricity bills      | Opportunity cost of locked funds     |
 
 ---
 
@@ -68,13 +68,13 @@ PoS: "I locked $50,000 at risk, trust my block"
 
 ### How Staking Works
 
-| Component | Description |
-|-----------|-------------|
-| **Minimum stake** | Amount required to become a validator (32 ETH for Ethereum) |
-| **Lock-up period** | Stake cannot be withdrawn immediately (varies by protocol) |
-| **Selection weight** | More stake = higher chance of being chosen |
-| **Reward rate** | Annual percentage yield on staked amount (3-15% typical) |
-| **Unbonding period** | Time to wait before withdrawing (days to weeks) |
+| Component            | Description                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| **Minimum stake**    | Amount required to become a validator (32 ETH for Ethereum) |
+| **Lock-up period**   | Stake cannot be withdrawn immediately (varies by protocol)  |
+| **Selection weight** | More stake = higher chance of being chosen                  |
+| **Reward rate**      | Annual percentage yield on staked amount (3-15% typical)    |
+| **Unbonding period** | Time to wait before withdrawing (days to weeks)             |
 
 ### Staking Example (Ethereum)
 
@@ -113,12 +113,12 @@ User deposits ETH → Staking Protocol (Lido, Rocket Pool)
 
 **Slashing** is the penalty for validator misbehavior — part or all of the stake is destroyed:
 
-| Offense | Penalty | Description |
-|---------|---------|-------------|
-| **Double voting** | Severe slash (1+ ETH) | Voting for two different blocks at same height |
-| **Surround voting** | Severe slash | Making contradictory attestations |
-| **Prolonged inactivity** | Gradual leak | Being offline when needed (inactivity penalty) |
-| **Proposer equivocation** | Severe slash | Proposing two blocks for same slot |
+| Offense                   | Penalty               | Description                                    |
+| ------------------------- | --------------------- | ---------------------------------------------- |
+| **Double voting**         | Severe slash (1+ ETH) | Voting for two different blocks at same height |
+| **Surround voting**       | Severe slash          | Making contradictory attestations              |
+| **Prolonged inactivity**  | Gradual leak          | Being offline when needed (inactivity penalty) |
+| **Proposer equivocation** | Severe slash          | Proposing two blocks for same slot             |
 
 ```
 Normal operation:
@@ -126,7 +126,7 @@ Normal operation:
 
 Misbehavior detected:
   Double voting found → SLASH! → Lose 1-32 ETH
-  
+
 Correlation penalty:
   If many validators misbehave simultaneously:
   → Slash increases proportionally
@@ -153,31 +153,31 @@ PoS naive:  Can validate BOTH forks for free (nothing at stake)
 
 **Solutions implemented:**
 
-| Solution | How It Works |
-|----------|-------------|
-| **Slashing** | Validators caught voting on multiple forks lose their stake |
-| **Finality gadgets** | Once finalized, blocks cannot be reverted |
-| **Checkpoints** | Periodic irreversible checkpoints prevent long-range attacks |
-| **Weak subjectivity** | New nodes must start from a recent trusted checkpoint |
+| Solution              | How It Works                                                 |
+| --------------------- | ------------------------------------------------------------ |
+| **Slashing**          | Validators caught voting on multiple forks lose their stake  |
+| **Finality gadgets**  | Once finalized, blocks cannot be reverted                    |
+| **Checkpoints**       | Periodic irreversible checkpoints prevent long-range attacks |
+| **Weak subjectivity** | New nodes must start from a recent trusted checkpoint        |
 
 ---
 
 ## PoW vs PoS Comparison
 
-| Criteria | Proof of Work | Proof of Stake |
-|----------|--------------|----------------|
-| Energy usage | ~150 TWh/year (Bitcoin) | ~0.01 TWh/year (Ethereum) |
-| Hardware | Specialized ASICs | Consumer hardware |
-| Security model | Energy expenditure | Economic stake |
-| Attack cost | Buy 51% hash power | Buy 33-51% of total stake |
-| Finality | Probabilistic (~60 min) | Economic (~15 min) |
-| TPS | ~7 (Bitcoin) | ~30 (Ethereum base layer) |
-| Centralization risk | Mining pools, ASIC manufacturers | Large stakers, exchanges |
-| Minimum to participate | Thousands (ASIC) | 32 ETH (~$50K+ varies) |
-| Sybil resistance | Expensive to fake work | Expensive to fake stake |
-| Environmental | Criticized heavily | Environmentally friendly |
-| Track record | 15+ years (Bitcoin) | ~3 years (Ethereum post-Merge) |
-| Revenue model | Block reward + fees | Staking reward + fees |
+| Criteria               | Proof of Work                    | Proof of Stake                 |
+| ---------------------- | -------------------------------- | ------------------------------ |
+| Energy usage           | ~150 TWh/year (Bitcoin)          | ~0.01 TWh/year (Ethereum)      |
+| Hardware               | Specialized ASICs                | Consumer hardware              |
+| Security model         | Energy expenditure               | Economic stake                 |
+| Attack cost            | Buy 51% hash power               | Buy 33-51% of total stake      |
+| Finality               | Probabilistic (~60 min)          | Economic (~15 min)             |
+| TPS                    | ~7 (Bitcoin)                     | ~30 (Ethereum base layer)      |
+| Centralization risk    | Mining pools, ASIC manufacturers | Large stakers, exchanges       |
+| Minimum to participate | Thousands (ASIC)                 | 32 ETH (~$50K+ varies)         |
+| Sybil resistance       | Expensive to fake work           | Expensive to fake stake        |
+| Environmental          | Criticized heavily               | Environmentally friendly       |
+| Track record           | 15+ years (Bitcoin)              | ~3 years (Ethereum post-Merge) |
+| Revenue model          | Block reward + fees              | Staking reward + fees          |
 
 ---
 
@@ -197,14 +197,14 @@ Before Merge (PoW):          After Merge (PoS):
 
 **Key statistics from The Merge:**
 
-| Metric | Before (PoW) | After (PoS) | Change |
-|--------|-------------|-------------|--------|
-| Energy consumption | ~78 TWh/year | ~0.01 TWh/year | -99.95% |
-| New ETH issued/day | ~13,000 ETH | ~1,700 ETH | -87% |
-| Hardware needed | GPUs/ASICs | Regular PC | Much less |
-| Block time | ~13 seconds | 12 seconds | Consistent |
-| Validators | 0 | 500,000+ | New role |
-| Finality | ~6 minutes | ~15 minutes | Different model |
+| Metric             | Before (PoW) | After (PoS)    | Change          |
+| ------------------ | ------------ | -------------- | --------------- |
+| Energy consumption | ~78 TWh/year | ~0.01 TWh/year | -99.95%         |
+| New ETH issued/day | ~13,000 ETH  | ~1,700 ETH     | -87%            |
+| Hardware needed    | GPUs/ASICs   | Regular PC     | Much less       |
+| Block time         | ~13 seconds  | 12 seconds     | Consistent      |
+| Validators         | 0            | 500,000+       | New role        |
+| Finality           | ~6 minutes   | ~15 minutes    | Different model |
 
 ---
 
@@ -236,14 +236,14 @@ Before Merge (PoW):          After Merge (PoS):
 
 ## Advantages and Disadvantages of PoS
 
-| Advantages | Disadvantages |
-|-----------|---------------|
-| 99.95% less energy than PoW | "Rich get richer" concern |
-| Lower barrier to entry (no ASICs) | Less battle-tested than PoW |
-| Economic penalties deter attacks | Nothing-at-stake (needs slashing) |
-| Faster finality possible | Long-range attack vulnerability |
-| More scalable (easier to shard) | Minimum stake can be expensive |
-| Aligns incentives (validators own the asset) | Complexity of implementation |
+| Advantages                                   | Disadvantages                     |
+| -------------------------------------------- | --------------------------------- |
+| 99.95% less energy than PoW                  | "Rich get richer" concern         |
+| Lower barrier to entry (no ASICs)            | Less battle-tested than PoW       |
+| Economic penalties deter attacks             | Nothing-at-stake (needs slashing) |
+| Faster finality possible                     | Long-range attack vulnerability   |
+| More scalable (easier to shard)              | Minimum stake can be expensive    |
+| Aligns incentives (validators own the asset) | Complexity of implementation      |
 
 ---
 
@@ -259,4 +259,4 @@ Before Merge (PoW):          After Merge (PoS):
 
 ---
 
-[Next: Other Consensus Algorithms](10-blockchain-other-consensus)
+[Next: Other Consensus Algorithms](/tutorials/blockchain/blockchain-other-consensus)

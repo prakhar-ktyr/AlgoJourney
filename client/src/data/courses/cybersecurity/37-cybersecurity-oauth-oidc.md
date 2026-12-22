@@ -10,10 +10,10 @@ title: OAuth 2.0 & OpenID Connect
 
 ## Authorization vs Authentication
 
-| Concept | Question Answered | Protocol |
-|---------|-------------------|----------|
-| **Authentication** | Who are you? | OpenID Connect |
-| **Authorization** | What can you access? | OAuth 2.0 |
+| Concept            | Question Answered    | Protocol       |
+| ------------------ | -------------------- | -------------- |
+| **Authentication** | Who are you?         | OpenID Connect |
+| **Authorization**  | What can you access? | OAuth 2.0      |
 
 OAuth 2.0 alone does NOT authenticate users — it only grants access tokens. OIDC adds ID tokens that prove the user's identity.
 
@@ -21,25 +21,25 @@ OAuth 2.0 alone does NOT authenticate users — it only grants access tokens. OI
 
 ## OAuth 2.0 Roles
 
-| Role | Description | Example |
-|------|-------------|---------|
-| **Resource Owner** | The user who owns the data | You |
-| **Client** | Application requesting access | A third-party app |
-| **Authorization Server** | Issues tokens after user consent | Google, Auth0 |
-| **Resource Server** | Hosts the protected resources | Google Drive API |
+| Role                     | Description                      | Example           |
+| ------------------------ | -------------------------------- | ----------------- |
+| **Resource Owner**       | The user who owns the data       | You               |
+| **Client**               | Application requesting access    | A third-party app |
+| **Authorization Server** | Issues tokens after user consent | Google, Auth0     |
+| **Resource Server**      | Hosts the protected resources    | Google Drive API  |
 
 ---
 
 ## OAuth 2.0 Grant Types
 
-| Grant Type | Use Case | Security Level |
-|------------|----------|----------------|
-| **Authorization Code** | Server-side web apps | High |
-| **Authorization Code + PKCE** | SPAs, mobile apps | High |
-| **Client Credentials** | Machine-to-machine | High (no user) |
-| **Device Code** | Smart TVs, CLI tools | Medium |
-| **Implicit** (deprecated) | Was used for SPAs | Low — do not use |
-| **Resource Owner Password** (deprecated) | Legacy apps | Low — do not use |
+| Grant Type                               | Use Case             | Security Level   |
+| ---------------------------------------- | -------------------- | ---------------- |
+| **Authorization Code**                   | Server-side web apps | High             |
+| **Authorization Code + PKCE**            | SPAs, mobile apps    | High             |
+| **Client Credentials**                   | Machine-to-machine   | High (no user)   |
+| **Device Code**                          | Smart TVs, CLI tools | Medium           |
+| **Implicit** (deprecated)                | Was used for SPAs    | Low — do not use |
+| **Resource Owner Password** (deprecated) | Legacy apps          | Low — do not use |
 
 ---
 
@@ -90,12 +90,12 @@ curl -X POST https://auth.example.com/token \
 
 OIDC extends OAuth 2.0 with:
 
-| Addition | Purpose |
-|----------|---------|
-| **ID Token** | JWT proving the user's identity |
-| **UserInfo endpoint** | Fetch user profile data |
-| **Standard scopes** | `openid`, `profile`, `email` |
-| **Discovery** | `.well-known/openid-configuration` endpoint |
+| Addition              | Purpose                                     |
+| --------------------- | ------------------------------------------- |
+| **ID Token**          | JWT proving the user's identity             |
+| **UserInfo endpoint** | Fetch user profile data                     |
+| **Standard scopes**   | `openid`, `profile`, `email`                |
+| **Discovery**         | `.well-known/openid-configuration` endpoint |
 
 ### ID Token Structure
 
@@ -114,22 +114,22 @@ OIDC extends OAuth 2.0 with:
 
 ### Access Token vs ID Token
 
-| Token | Purpose | Audience | Format |
-|-------|---------|----------|--------|
-| Access Token | Authorize API access | Resource server | Opaque string or JWT |
-| ID Token | Prove user identity | Client application | Always JWT |
-| Refresh Token | Get new access tokens | Authorization server | Opaque string |
+| Token         | Purpose               | Audience             | Format               |
+| ------------- | --------------------- | -------------------- | -------------------- |
+| Access Token  | Authorize API access  | Resource server      | Opaque string or JWT |
+| ID Token      | Prove user identity   | Client application   | Always JWT           |
+| Refresh Token | Get new access tokens | Authorization server | Opaque string        |
 
 ---
 
 ## Token Storage Best Practices
 
-| Environment | Recommended Storage |
-|-------------|-------------------|
-| Server-side app | Encrypted server session |
-| SPA (browser) | Memory only (not localStorage) |
-| Mobile app | OS secure storage (Keychain/Keystore) |
-| Refresh tokens | HttpOnly secure cookie or server-side |
+| Environment     | Recommended Storage                   |
+| --------------- | ------------------------------------- |
+| Server-side app | Encrypted server session              |
+| SPA (browser)   | Memory only (not localStorage)        |
+| Mobile app      | OS secure storage (Keychain/Keystore) |
+| Refresh tokens  | HttpOnly secure cookie or server-side |
 
 > **Never** store tokens in `localStorage` — it's accessible to any JavaScript on the page (XSS vulnerable).
 
@@ -137,14 +137,14 @@ OIDC extends OAuth 2.0 with:
 
 ## Common OAuth/OIDC Vulnerabilities
 
-| Vulnerability | Description | Mitigation |
-|---------------|-------------|------------|
-| **CSRF on callback** | Attacker injects their auth code | Use `state` parameter |
-| **Code interception** | Auth code stolen in transit | Use PKCE |
-| **Open redirect** | Manipulated `redirect_uri` | Strict URI validation |
-| **Token leakage** | Tokens in URL fragments or logs | Use authorization code flow |
-| **Insufficient scope** | Over-privileged tokens | Request minimal scopes |
-| **ID token misuse** | Using ID token as API credential | Use access token for APIs |
+| Vulnerability           | Description                       | Mitigation                            |
+| ----------------------- | --------------------------------- | ------------------------------------- |
+| **CSRF on callback**    | Attacker injects their auth code  | Use `state` parameter                 |
+| **Code interception**   | Auth code stolen in transit       | Use PKCE                              |
+| **Open redirect**       | Manipulated `redirect_uri`        | Strict URI validation                 |
+| **Token leakage**       | Tokens in URL fragments or logs   | Use authorization code flow           |
+| **Insufficient scope**  | Over-privileged tokens            | Request minimal scopes                |
+| **ID token misuse**     | Using ID token as API credential  | Use access token for APIs             |
 | **Refresh token theft** | Attacker obtains long-lived token | Rotate refresh tokens, bind to device |
 
 ---
@@ -154,14 +154,16 @@ OIDC extends OAuth 2.0 with:
 ```javascript
 import { auth } from "express-openid-connect";
 
-app.use(auth({
-  authRequired: false,
-  auth0Logout: true,
-  issuerBaseURL: process.env.ISSUER_BASE_URL,
-  baseURL: process.env.BASE_URL,
-  clientID: process.env.CLIENT_ID,
-  secret: process.env.SESSION_SECRET,
-}));
+app.use(
+  auth({
+    authRequired: false,
+    auth0Logout: true,
+    issuerBaseURL: process.env.ISSUER_BASE_URL,
+    baseURL: process.env.BASE_URL,
+    clientID: process.env.CLIENT_ID,
+    secret: process.env.SESSION_SECRET,
+  }),
+);
 
 // Protected route
 app.get("/profile", requiresAuth(), (req, res) => {
@@ -181,4 +183,4 @@ app.get("/profile", requiresAuth(), (req, res) => {
 
 ---
 
-[Next: Role-Based Access Control](38-cybersecurity-rbac)
+[Next: Role-Based Access Control](/tutorials/cybersecurity/cybersecurity-rbac)

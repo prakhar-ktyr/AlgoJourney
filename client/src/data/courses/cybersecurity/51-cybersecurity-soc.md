@@ -21,13 +21,13 @@ A SOC combines people, processes, and technology to continuously monitor and imp
 
 SOC teams are typically organized into tiers based on skill level and responsibility:
 
-| Role | Tier | Responsibilities |
-|------|------|-----------------|
-| SOC Analyst (Tier 1) | L1 | Monitor alerts, initial triage, escalate confirmed incidents |
-| SOC Analyst (Tier 2) | L2 | Deep-dive investigation, correlate events, determine scope |
-| SOC Analyst (Tier 3) | L3 | Threat hunting, advanced forensics, malware analysis |
-| SOC Manager | — | Oversee operations, staffing, reporting to leadership |
-| SOC Engineer | — | Maintain and tune tools, build detection rules, automate workflows |
+| Role                 | Tier | Responsibilities                                                   |
+| -------------------- | ---- | ------------------------------------------------------------------ |
+| SOC Analyst (Tier 1) | L1   | Monitor alerts, initial triage, escalate confirmed incidents       |
+| SOC Analyst (Tier 2) | L2   | Deep-dive investigation, correlate events, determine scope         |
+| SOC Analyst (Tier 3) | L3   | Threat hunting, advanced forensics, malware analysis               |
+| SOC Manager          | —    | Oversee operations, staffing, reporting to leadership              |
+| SOC Engineer         | —    | Maintain and tune tools, build detection rules, automate workflows |
 
 ### Tier 1 — Alert Monitoring & Triage
 
@@ -51,14 +51,14 @@ SOC teams are typically organized into tiers based on skill level and responsibi
 
 ## SOC Tools
 
-| Tool Category | Examples | Purpose |
-|--------------|----------|---------|
-| SIEM | Splunk, Microsoft Sentinel, QRadar | Log aggregation, correlation, alerting |
-| EDR | CrowdStrike, SentinelOne, Carbon Black | Endpoint detection and response |
-| SOAR | Palo Alto XSOAR, Swimlane | Automate playbooks and response |
-| Threat Intel | MISP, VirusTotal, AlienVault OTX | Enrich alerts with context |
-| Ticketing | Jira, ServiceNow | Track incidents through resolution |
-| Network Monitoring | Zeek, Wireshark, Suricata | Inspect network traffic |
+| Tool Category      | Examples                               | Purpose                                |
+| ------------------ | -------------------------------------- | -------------------------------------- |
+| SIEM               | Splunk, Microsoft Sentinel, QRadar     | Log aggregation, correlation, alerting |
+| EDR                | CrowdStrike, SentinelOne, Carbon Black | Endpoint detection and response        |
+| SOAR               | Palo Alto XSOAR, Swimlane              | Automate playbooks and response        |
+| Threat Intel       | MISP, VirusTotal, AlienVault OTX       | Enrich alerts with context             |
+| Ticketing          | Jira, ServiceNow                       | Track incidents through resolution     |
+| Network Monitoring | Zeek, Wireshark, Suricata              | Inspect network traffic                |
 
 ---
 
@@ -100,14 +100,14 @@ Playbooks can be manual or automated using SOAR tools.
 
 Measuring SOC performance helps identify gaps and justify investments:
 
-| Metric | Full Name | What It Measures |
-|--------|-----------|-----------------|
-| MTTD | Mean Time to Detect | Average time from breach to detection |
-| MTTR | Mean Time to Respond | Average time from detection to containment |
-| MTTC | Mean Time to Contain | Average time to fully contain a threat |
-| False Positive Rate | — | Percentage of alerts that are not real threats |
-| Alert Volume | — | Total alerts processed per day/week |
-| Escalation Rate | — | Percentage of alerts escalated to Tier 2+ |
+| Metric              | Full Name            | What It Measures                               |
+| ------------------- | -------------------- | ---------------------------------------------- |
+| MTTD                | Mean Time to Detect  | Average time from breach to detection          |
+| MTTR                | Mean Time to Respond | Average time from detection to containment     |
+| MTTC                | Mean Time to Contain | Average time to fully contain a threat         |
+| False Positive Rate | —                    | Percentage of alerts that are not real threats |
+| Alert Volume        | —                    | Total alerts processed per day/week            |
+| Escalation Rate     | —                    | Percentage of alerts escalated to Tier 2+      |
 
 Lower MTTD and MTTR values indicate a more effective SOC.
 
@@ -115,14 +115,14 @@ Lower MTTD and MTTR values indicate a more effective SOC.
 
 ## Building vs Outsourcing a SOC
 
-| Factor | In-House SOC | Outsourced (MSSP) |
-|--------|-------------|-------------------|
-| Cost | High upfront (staff, tools, infrastructure) | Predictable monthly fee |
-| Control | Full control over operations | Less direct control |
-| Customization | Tailored to organization | Standardized offerings |
-| Staffing | Must recruit and retain talent | Provider handles staffing |
-| 24/7 Coverage | Expensive to maintain | Included in service |
-| Best For | Large enterprises with budget | SMBs or as a supplement |
+| Factor        | In-House SOC                                | Outsourced (MSSP)         |
+| ------------- | ------------------------------------------- | ------------------------- |
+| Cost          | High upfront (staff, tools, infrastructure) | Predictable monthly fee   |
+| Control       | Full control over operations                | Less direct control       |
+| Customization | Tailored to organization                    | Standardized offerings    |
+| Staffing      | Must recruit and retain talent              | Provider handles staffing |
+| 24/7 Coverage | Expensive to maintain                       | Included in service       |
+| Best For      | Large enterprises with budget               | SMBs or as a supplement   |
 
 Many organizations use a **hybrid model** — handling critical operations in-house while outsourcing Tier 1 monitoring to a Managed Security Service Provider (MSSP).
 
@@ -139,4 +139,4 @@ Many organizations use a **hybrid model** — handling critical operations in-ho
 
 ---
 
-[Next: Compliance & Regulations](52-cybersecurity-compliance)
+[Next: Compliance & Regulations](/tutorials/cybersecurity/cybersecurity-compliance)

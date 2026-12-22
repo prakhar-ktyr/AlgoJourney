@@ -21,12 +21,12 @@ Bitcoin (UTXO):    Address A owns: UTXO1 ($200) + UTXO2 ($150) + UTXO3 ($150)
 
 ### Key UTXO Rules
 
-| Rule | Description |
-|------|-------------|
-| A UTXO can only be spent once | Prevents double-spending |
-| An entire UTXO must be consumed | You cannot partially spend a UTXO |
+| Rule                             | Description                               |
+| -------------------------------- | ----------------------------------------- |
+| A UTXO can only be spent once    | Prevents double-spending                  |
+| An entire UTXO must be consumed  | You cannot partially spend a UTXO         |
 | Change is returned as a new UTXO | Similar to getting change from a $20 bill |
-| UTXOs are locked by scripts | Only the owner can unlock and spend them |
+| UTXOs are locked by scripts      | Only the owner can unlock and spend them  |
 
 ---
 
@@ -47,11 +47,11 @@ A Bitcoin transaction consists of these components:
   ],
   "outputs": [
     {
-      "value": 0.05000000,
+      "value": 0.05,
       "scriptPubKey": "OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG"
     },
     {
-      "value": 0.04990000,
+      "value": 0.0499,
       "scriptPubKey": "OP_DUP OP_HASH160 <changePubKeyHash> OP_EQUALVERIFY OP_CHECKSIG"
     }
   ],
@@ -61,18 +61,18 @@ A Bitcoin transaction consists of these components:
 
 ### Inputs
 
-| Field | Purpose |
-|-------|---------|
-| txid | Hash of the previous transaction containing the UTXO |
-| vout | Index of the specific output being spent |
-| scriptSig | Unlocking script (proof of ownership) |
-| sequence | Used for RBF (Replace-By-Fee) and timelocks |
+| Field     | Purpose                                              |
+| --------- | ---------------------------------------------------- |
+| txid      | Hash of the previous transaction containing the UTXO |
+| vout      | Index of the specific output being spent             |
+| scriptSig | Unlocking script (proof of ownership)                |
+| sequence  | Used for RBF (Replace-By-Fee) and timelocks          |
 
 ### Outputs
 
-| Field | Purpose |
-|-------|---------|
-| value | Amount of BTC being sent (in satoshis) |
+| Field        | Purpose                                          |
+| ------------ | ------------------------------------------------ |
+| value        | Amount of BTC being sent (in satoshis)           |
 | scriptPubKey | Locking script (conditions to spend this output) |
 
 ---
@@ -102,12 +102,12 @@ The fee is implicitly defined — it is the difference between what you spend an
 
 ### Fee Estimation
 
-| Priority | Target Confirmation | Typical Fee Rate |
-|----------|-------------------|-----------------|
-| High | Next block (~10 min) | 50+ sat/vB |
-| Medium | Within 3 blocks (~30 min) | 20-50 sat/vB |
-| Low | Within 6+ blocks (~1 hour) | 5-20 sat/vB |
-| Economy | Eventually | 1-5 sat/vB |
+| Priority | Target Confirmation        | Typical Fee Rate |
+| -------- | -------------------------- | ---------------- |
+| High     | Next block (~10 min)       | 50+ sat/vB       |
+| Medium   | Within 3 blocks (~30 min)  | 20-50 sat/vB     |
+| Low      | Within 6+ blocks (~1 hour) | 5-20 sat/vB      |
+| Economy  | Eventually                 | 1-5 sat/vB       |
 
 Fee rates are measured in **satoshis per virtual byte (sat/vB)**.
 
@@ -127,13 +127,13 @@ The mempool (memory pool) is where unconfirmed transactions wait:
 
 ## Confirmations
 
-| Confirmations | Security Level | Use Case |
-|---------------|---------------|----------|
-| 0 (unconfirmed) | Very low | Small, trusted payments |
-| 1 | Low | Small purchases |
-| 3 | Medium | Standard transactions |
-| 6 | High | Large amounts (industry standard) |
-| 60+ | Very high | Exchange deposits |
+| Confirmations   | Security Level | Use Case                          |
+| --------------- | -------------- | --------------------------------- |
+| 0 (unconfirmed) | Very low       | Small, trusted payments           |
+| 1               | Low            | Small purchases                   |
+| 3               | Medium         | Standard transactions             |
+| 6               | High           | Large amounts (industry standard) |
+| 60+             | Very high      | Exchange deposits                 |
 
 Each confirmation means another block has been mined on top of the block containing your transaction, making reversal exponentially harder.
 
@@ -160,12 +160,12 @@ Modern wallets generate a **new change address** for each transaction to improve
 
 ## Transaction Types
 
-| Type | Description |
-|------|-------------|
-| P2PKH | Pay to Public Key Hash (legacy, starts with 1) |
-| P2SH | Pay to Script Hash (starts with 3) |
+| Type   | Description                                               |
+| ------ | --------------------------------------------------------- |
+| P2PKH  | Pay to Public Key Hash (legacy, starts with 1)            |
+| P2SH   | Pay to Script Hash (starts with 3)                        |
 | P2WPKH | Pay to Witness Public Key Hash (SegWit, starts with bc1q) |
-| P2TR | Pay to Taproot (starts with bc1p) |
+| P2TR   | Pay to Taproot (starts with bc1p)                         |
 
 ---
 
@@ -182,4 +182,4 @@ Modern wallets generate a **new change address** for each transaction to improve
 
 ## Next
 
-[Bitcoin Mining →](13-blockchain-bitcoin-mining)
+[Bitcoin Mining →](/tutorials/blockchain/blockchain-bitcoin-mining)

@@ -99,7 +99,7 @@ When syndrome defects are detected, a classical **decoder** must determine which
 3. Find the minimum-weight perfect matching — the pairing of defects that maximizes the likelihood of the actual error pattern
 4. Apply correction operators along the matched paths
 
-The key insight is that we don't need to identify the *exact* error — we only need to find a correction in the same **equivalence class** (same logical effect). Two error chains are equivalent if they differ by a stabilizer.
+The key insight is that we don't need to identify the _exact_ error — we only need to find a correction in the same **equivalence class** (same logical effect). Two error chains are equivalent if they differ by a stabilizer.
 
 $$
 P(\text{logical error}) \sim \left(\frac{p}{p_{\text{th}}}\right)^{d/2}
@@ -112,12 +112,12 @@ where $p$ is the physical error rate, $p_{\text{th}}$ is the threshold, and $d$ 
 The **code distance** $d$ is the minimum number of physical errors needed to cause a logical error — equivalently, the minimum weight of a logical operator (a chain of errors spanning the lattice from one boundary to the other).
 
 | Code distance $d$ | Data qubits $\sim d^2$ | Logical error rate (at $p = 0.1\%$) |
-|---|---|---|
-| 3 | 9 | $\sim 10^{-2}$ |
-| 5 | 25 | $\sim 10^{-4}$ |
-| 7 | 49 | $\sim 10^{-6}$ |
-| 9 | 81 | $\sim 10^{-8}$ |
-| 11 | 121 | $\sim 10^{-10}$ |
+| ----------------- | ---------------------- | ----------------------------------- |
+| 3                 | 9                      | $\sim 10^{-2}$                      |
+| 5                 | 25                     | $\sim 10^{-4}$                      |
+| 7                 | 49                     | $\sim 10^{-6}$                      |
+| 9                 | 81                     | $\sim 10^{-8}$                      |
+| 11                | 121                    | $\sim 10^{-10}$                     |
 
 Each increase in $d$ by 2 yields roughly two orders of magnitude improvement — but at the cost of more physical qubits.
 
@@ -140,11 +140,11 @@ The **threshold theorem** for surface codes states:
 
 The exact threshold depends on the noise model:
 
-| Noise model | Threshold |
-|------------|-----------|
+| Noise model              | Threshold    |
+| ------------------------ | ------------ |
 | Independent depolarizing | $\sim 1.1\%$ |
-| Circuit-level noise | $\sim 0.6\%$ |
-| Phenomenological | $\sim 3.3\%$ |
+| Circuit-level noise      | $\sim 0.6\%$ |
+| Phenomenological         | $\sim 3.3\%$ |
 
 Current superconducting qubit error rates are approaching $\sim 0.1\% - 0.5\%$, which is below threshold — making surface codes experimentally viable.
 
@@ -161,12 +161,12 @@ Performing gates on encoded logical qubits is nontrivial:
 
 ## Current Experimental Progress
 
-| Year | Milestone |
-|------|-----------|
-| 2021 | Google demonstrated exponential suppression of errors with increasing code distance (up to $d = 5$) |
-| 2023 | Google's Willow chip: below-threshold performance at $d = 3, 5, 7$ |
-| 2024 | Multiple groups demonstrated real-time decoding and repeated syndrome extraction |
-| 2025+ | Targets: $d = 11$+ surface codes, first logical algorithms |
+| Year  | Milestone                                                                                           |
+| ----- | --------------------------------------------------------------------------------------------------- |
+| 2021  | Google demonstrated exponential suppression of errors with increasing code distance (up to $d = 5$) |
+| 2023  | Google's Willow chip: below-threshold performance at $d = 3, 5, 7$                                  |
+| 2024  | Multiple groups demonstrated real-time decoding and repeated syndrome extraction                    |
+| 2025+ | Targets: $d = 11$+ surface codes, first logical algorithms                                          |
 
 The trajectory shows steady progress toward the $d \sim 20$+ codes needed for practical fault tolerance.
 
@@ -188,4 +188,4 @@ The trajectory shows steady progress toward the $d \sim 20$+ codes needed for pr
 
 ---
 
-**Next Lesson:** [Fault-Tolerant Quantum Computing](48-qc-fault-tolerance.md) — how to perform reliable computation on error-corrected logical qubits.
+**Next Lesson:** [Fault-Tolerant Quantum Computing](/tutorials/quantum-computing/qc-fault-tolerance) — how to perform reliable computation on error-corrected logical qubits.

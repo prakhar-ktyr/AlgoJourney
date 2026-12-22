@@ -10,13 +10,13 @@ The Bitcoin network is a decentralized peer-to-peer (P2P) system where thousands
 
 ## Node Types
 
-| Node Type | Description | Storage | Validates |
-|-----------|-------------|---------|-----------|
-| Full Node | Stores entire blockchain, enforces all rules | ~600 GB+ | Everything |
-| Pruned Node | Full validation but discards old block data | ~10 GB | Everything |
-| Light Node (SPV) | Only downloads block headers | ~50 MB | Headers + Merkle proofs |
-| Mining Node | Full node + mining capability | ~600 GB+ | Everything + creates blocks |
-| Archive Node | Full node + transaction index | ~800 GB+ | Everything + fast lookups |
+| Node Type        | Description                                  | Storage  | Validates                   |
+| ---------------- | -------------------------------------------- | -------- | --------------------------- |
+| Full Node        | Stores entire blockchain, enforces all rules | ~600 GB+ | Everything                  |
+| Pruned Node      | Full validation but discards old block data  | ~10 GB   | Everything                  |
+| Light Node (SPV) | Only downloads block headers                 | ~50 MB   | Headers + Merkle proofs     |
+| Mining Node      | Full node + mining capability                | ~600 GB+ | Everything + creates blocks |
+| Archive Node     | Full node + transaction index                | ~800 GB+ | Everything + fast lookups   |
 
 ---
 
@@ -35,21 +35,21 @@ Full Node Responsibilities:
 
 ### Why Run a Full Node?
 
-| Reason | Explanation |
-|--------|-------------|
-| Sovereignty | Verify your own transactions without trusting anyone |
-| Privacy | No need to query third-party servers about your addresses |
-| Network health | More nodes = more decentralized and resilient |
-| Vote with your node | Enforce the rules YOU agree with |
+| Reason              | Explanation                                               |
+| ------------------- | --------------------------------------------------------- |
+| Sovereignty         | Verify your own transactions without trusting anyone      |
+| Privacy             | No need to query third-party servers about your addresses |
+| Network health      | More nodes = more decentralized and resilient             |
+| Vote with your node | Enforce the rules YOU agree with                          |
 
 ### Popular Full Node Software
 
-| Software | Language | Notes |
-|----------|----------|-------|
-| Bitcoin Core | C++ | Reference implementation |
-| btcd | Go | Alternative implementation |
-| Libbitcoin | C++ | Developer library + node |
-| Bitcoin Knots | C++ | Bitcoin Core fork with extra features |
+| Software      | Language | Notes                                 |
+| ------------- | -------- | ------------------------------------- |
+| Bitcoin Core  | C++      | Reference implementation              |
+| btcd          | Go       | Alternative implementation            |
+| Libbitcoin    | C++      | Developer library + node              |
+| Bitcoin Knots | C++      | Bitcoin Core fork with extra features |
 
 ---
 
@@ -67,12 +67,12 @@ SPV Verification:
 Trust assumption: miners are honest (cannot verify rules independently)
 ```
 
-| Aspect | Full Node | SPV Node |
-|--------|-----------|----------|
-| Storage | ~600 GB | ~50 MB |
-| Bandwidth | High | Low |
-| Validation | Complete | Header-only |
-| Trust model | Trustless | Trusts miners |
+| Aspect       | Full Node       | SPV Node         |
+| ------------ | --------------- | ---------------- |
+| Storage      | ~600 GB         | ~50 MB           |
+| Bandwidth    | High            | Low              |
+| Validation   | Complete        | Header-only      |
+| Trust model  | Trustless       | Trusts miners    |
 | Suitable for | Desktop, server | Mobile, embedded |
 
 ---
@@ -92,12 +92,12 @@ When a new node joins the network:
 
 ### Connection Details
 
-| Parameter | Value |
-|-----------|-------|
-| Default max connections | 125 (8 outbound + 117 inbound) |
-| Default port | 8333 (mainnet), 18333 (testnet) |
-| Protocol | TCP with custom binary protocol |
-| Network magic bytes | 0xF9BEB4D9 (mainnet) |
+| Parameter               | Value                           |
+| ----------------------- | ------------------------------- |
+| Default max connections | 125 (8 outbound + 117 inbound)  |
+| Default port            | 8333 (mainnet), 18333 (testnet) |
+| Protocol                | TCP with custom binary protocol |
+| Network magic bytes     | 0xF9BEB4D9 (mainnet)            |
 
 ---
 
@@ -115,11 +115,11 @@ Time ~10s:   Block reaches nearly all nodes
 
 ### Propagation Optimizations
 
-| Technique | Description |
-|-----------|-------------|
+| Technique               | Description                                                          |
+| ----------------------- | -------------------------------------------------------------------- |
 | Compact Blocks (BIP152) | Send block header + short tx IDs; receiver reconstructs from mempool |
-| FIBRE | Fast Internet Bitcoin Relay Engine — optimized relay network |
-| Headers-first sync | Download headers first, then request full blocks in parallel |
+| FIBRE                   | Fast Internet Bitcoin Relay Engine — optimized relay network         |
+| Headers-first sync      | Download headers first, then request full blocks in parallel         |
 
 ---
 
@@ -136,13 +136,13 @@ Mempool Policies (defaults, configurable):
   Expiry:              14 days (336 hours)
 ```
 
-| Mempool Event | Description |
-|---------------|-------------|
-| Transaction arrives | Validated against rules, added if valid |
-| Block mined | Confirmed transactions removed from mempool |
-| Mempool full | Lowest-fee transactions evicted |
-| Transaction expired | Removed after 14 days without confirmation |
-| Double-spend detected | Conflicting transaction rejected |
+| Mempool Event         | Description                                 |
+| --------------------- | ------------------------------------------- |
+| Transaction arrives   | Validated against rules, added if valid     |
+| Block mined           | Confirmed transactions removed from mempool |
+| Mempool full          | Lowest-fee transactions evicted             |
+| Transaction expired   | Removed after 14 days without confirmation  |
+| Double-spend detected | Conflicting transaction rejected            |
 
 ---
 
@@ -152,23 +152,23 @@ BIPs are the formal process for proposing changes to Bitcoin:
 
 ### BIP Types
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| Standards Track | Protocol changes, network rules | BIP141 (SegWit) |
-| Informational | Design issues, guidelines | BIP32 (HD Wallets) |
-| Process | Procedures, decision-making | BIP1 (BIP Purpose/Guidelines) |
+| Type            | Purpose                         | Example                       |
+| --------------- | ------------------------------- | ----------------------------- |
+| Standards Track | Protocol changes, network rules | BIP141 (SegWit)               |
+| Informational   | Design issues, guidelines       | BIP32 (HD Wallets)            |
+| Process         | Procedures, decision-making     | BIP1 (BIP Purpose/Guidelines) |
 
 ### Notable BIPs
 
-| BIP | Title | Impact |
-|-----|-------|--------|
-| BIP16 | Pay to Script Hash (P2SH) | Enabled complex scripts with simple addresses |
-| BIP32 | HD Wallets | Hierarchical key derivation |
-| BIP39 | Mnemonic Seed Phrases | Human-readable wallet backups |
-| BIP44 | Multi-Account HD | Standard derivation paths |
-| BIP141 | Segregated Witness (SegWit) | Fixed malleability, increased capacity |
-| BIP340 | Schnorr Signatures | Key aggregation, batch validation |
-| BIP341 | Taproot | Privacy and script efficiency |
+| BIP    | Title                       | Impact                                        |
+| ------ | --------------------------- | --------------------------------------------- |
+| BIP16  | Pay to Script Hash (P2SH)   | Enabled complex scripts with simple addresses |
+| BIP32  | HD Wallets                  | Hierarchical key derivation                   |
+| BIP39  | Mnemonic Seed Phrases       | Human-readable wallet backups                 |
+| BIP44  | Multi-Account HD            | Standard derivation paths                     |
+| BIP141 | Segregated Witness (SegWit) | Fixed malleability, increased capacity        |
+| BIP340 | Schnorr Signatures          | Key aggregation, batch validation             |
+| BIP341 | Taproot                     | Privacy and script efficiency                 |
 
 ### BIP Lifecycle
 
@@ -181,14 +181,14 @@ Draft → Proposed → Final (accepted into protocol)
 
 ## Network Statistics (approximate)
 
-| Metric | Value |
-|--------|-------|
-| Full nodes (reachable) | ~15,000–20,000 |
+| Metric                  | Value           |
+| ----------------------- | --------------- |
+| Full nodes (reachable)  | ~15,000–20,000  |
 | Total nodes (estimated) | ~50,000–100,000 |
-| Countries with nodes | 100+ |
-| Blockchain size | ~600 GB |
-| Average block interval | ~10 minutes |
-| Average block size | ~1.5 MB |
+| Countries with nodes    | 100+            |
+| Blockchain size         | ~600 GB         |
+| Average block interval  | ~10 minutes     |
+| Average block size      | ~1.5 MB         |
 
 ---
 
@@ -206,4 +206,4 @@ Draft → Proposed → Final (accepted into protocol)
 
 ## Next
 
-[Bitcoin Limitations & Scaling →](17-blockchain-bitcoin-limitations)
+[Bitcoin Limitations & Scaling →](/tutorials/blockchain/blockchain-bitcoin-limitations)

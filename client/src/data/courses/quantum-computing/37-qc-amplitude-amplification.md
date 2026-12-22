@@ -4,11 +4,11 @@ title: "Quantum Counting and Amplitude Amplification"
 
 # Quantum Counting and Amplitude Amplification
 
-Amplitude amplification is a powerful generalization of Grover's algorithm that works even when the initial state is not a uniform superposition. Quantum counting combines amplitude amplification with Quantum Phase Estimation to determine the *number* of solutions without finding them explicitly.
+Amplitude amplification is a powerful generalization of Grover's algorithm that works even when the initial state is not a uniform superposition. Quantum counting combines amplitude amplification with Quantum Phase Estimation to determine the _number_ of solutions without finding them explicitly.
 
 ## Amplitude Amplification: The General Framework
 
-In Grover's algorithm, we started from $|\psi_0\rangle = H^{\otimes n}|0\rangle^{\otimes n}$. Amplitude amplification generalizes this to *any* initial state prepared by an operator $\mathcal{A}$:
+In Grover's algorithm, we started from $|\psi_0\rangle = H^{\otimes n}|0\rangle^{\otimes n}$. Amplitude amplification generalizes this to _any_ initial state prepared by an operator $\mathcal{A}$:
 
 $$
 |\psi\rangle = \mathcal{A}|0\rangle = \sqrt{a}|\psi_{\text{good}}\rangle + \sqrt{1-a}|\psi_{\text{bad}}\rangle
@@ -25,6 +25,7 @@ Q = -\mathcal{A} S_0 \mathcal{A}^{-1} S_f
 $$
 
 where:
+
 - $S_f = I - 2\sum_{x \in \text{good}} |x\rangle\langle x|$ is the oracle (marks good states)
 - $S_0 = I - 2|0\rangle\langle 0|$ reflects about $|0\rangle$
 
@@ -107,18 +108,18 @@ def exponential_grover_search(oracle, n_qubits):
     N = 2 ** n_qubits
     k = 1
     lam = 6 / 5  # growth factor
-    
+
     while True:
         # Choose random number of iterations in [0, k)
         j = random.randint(0, int(k) - 1)
-        
+
         # Run Grover with j iterations
         result = run_grover(oracle, n_qubits, iterations=j)
-        
+
         # Check if result is a solution
         if oracle(result):
             return result
-        
+
         # Increase upper bound
         k = min(lam * k, math.sqrt(N))
 ```
@@ -136,7 +137,7 @@ import numpy as np
 def quantum_counting_circuit(n_search: int, n_count: int, target: str) -> QuantumCircuit:
     """
     Quantum counting circuit to estimate number of solutions.
-    
+
     Args:
         n_search: Number of search qubits
         n_count: Number of counting (ancilla) qubits
@@ -144,14 +145,14 @@ def quantum_counting_circuit(n_search: int, n_count: int, target: str) -> Quantu
     """
     total_qubits = n_count + n_search
     qc = QuantumCircuit(total_qubits, n_count)
-    
+
     # Initialize counting register in superposition
     qc.h(range(n_count))
-    
+
     # Initialize search register in uniform superposition
     qc.h(range(n_count, total_qubits))
     qc.barrier()
-    
+
     # Controlled Grover iterates: controlled-G^(2^j)
     for j in range(n_count):
         power = 2 ** j
@@ -160,12 +161,12 @@ def quantum_counting_circuit(n_search: int, n_count: int, target: str) -> Quantu
             controlled_oracle(qc, j, n_count, n_search, target)
             # Controlled diffusion
             controlled_diffusion(qc, j, n_count, n_search)
-    
+
     qc.barrier()
-    
+
     # Inverse QFT on counting register
     qc.append(QFT(n_count, inverse=True), range(n_count))
-    
+
     # Measure counting register
     qc.measure(range(n_count), range(n_count))
     return qc
@@ -173,18 +174,18 @@ def quantum_counting_circuit(n_search: int, n_count: int, target: str) -> Quantu
 def controlled_oracle(qc, control, n_count, n_search, target):
     """Apply controlled phase oracle."""
     search_qubits = list(range(n_count, n_count + n_search))
-    
+
     # Flip qubits where target has '0'
     for i, bit in enumerate(reversed(target)):
         if bit == '0':
             qc.x(search_qubits[i])
-    
+
     # Multi-controlled Z with control qubit
     all_targets = [control] + search_qubits
     qc.h(search_qubits[-1])
     qc.mcx(all_targets[:-1], search_qubits[-1])
     qc.h(search_qubits[-1])
-    
+
     for i, bit in enumerate(reversed(target)):
         if bit == '0':
             qc.x(search_qubits[i])
@@ -192,7 +193,7 @@ def controlled_oracle(qc, control, n_count, n_search, target):
 def controlled_diffusion(qc, control, n_count, n_search):
     """Apply controlled diffusion operator."""
     search_qubits = list(range(n_count, n_count + n_search))
-    
+
     qc.h(search_qubits)
     qc.x(search_qubits)
     qc.h(search_qubits[-1])
@@ -243,12 +244,12 @@ Find the minimum of an unsorted list in $O(\sqrt{N})$ time using amplitude ampli
 
 ## Comparison Table
 
-| Method | Queries | Requires knowing $M$? |
-|--------|---------|----------------------|
-| Classical search | $O(N/M)$ | No |
-| Grover (known $M$) | $O(\sqrt{N/M})$ | Yes |
-| Exponential search | $O(\sqrt{N/M})$ | No |
-| Quantum counting | $O(\sqrt{N})$ | Outputs $M$ |
+| Method             | Queries         | Requires knowing $M$? |
+| ------------------ | --------------- | --------------------- |
+| Classical search   | $O(N/M)$        | No                    |
+| Grover (known $M$) | $O(\sqrt{N/M})$ | Yes                   |
+| Exponential search | $O(\sqrt{N/M})$ | No                    |
+| Quantum counting   | $O(\sqrt{N})$   | Outputs $M$           |
 
 ## Key Takeaways
 
@@ -269,4 +270,4 @@ Find the minimum of an unsorted list in $O(\sqrt{N})$ time using amplitude ampli
 
 ---
 
-**Next Lesson:** [Introduction to Qiskit](38-qc-intro-qiskit.md)
+**Next Lesson:** [Introduction to Qiskit](/tutorials/quantum-computing/qc-intro-qiskit)

@@ -12,27 +12,27 @@ Infrastructure as Code (IaC) defines cloud resources in version-controlled confi
 
 IaC tools translate human-readable configuration into cloud infrastructure:
 
-| Tool | Language | Provider |
-|---|---|---|
-| Terraform | HCL | Multi-cloud |
-| CloudFormation | JSON/YAML | AWS |
-| Bicep | Bicep DSL | Azure |
-| Pulumi | Python/TypeScript/Go | Multi-cloud |
-| Ansible | YAML | Multi-platform |
-| CDK | TypeScript/Python | AWS |
+| Tool           | Language             | Provider       |
+| -------------- | -------------------- | -------------- |
+| Terraform      | HCL                  | Multi-cloud    |
+| CloudFormation | JSON/YAML            | AWS            |
+| Bicep          | Bicep DSL            | Azure          |
+| Pulumi         | Python/TypeScript/Go | Multi-cloud    |
+| Ansible        | YAML                 | Multi-platform |
+| CDK            | TypeScript/Python    | AWS            |
 
 ---
 
 ## Security Risks in IaC
 
-| Risk | Example | Impact |
-|---|---|---|
-| Hardcoded secrets | API keys in `.tf` files | Credential exposure via version control |
-| Overly permissive IAM | `Action: "*"` on all resources | Full account compromise |
-| Public resources | S3 bucket with public ACL | Data breach |
-| Missing encryption | Unencrypted RDS instance | Data exposure |
-| Insecure defaults | Default VPC, default security groups | Unintended access |
-| Drift | Manual changes not in code | Unknown security posture |
+| Risk                  | Example                              | Impact                                  |
+| --------------------- | ------------------------------------ | --------------------------------------- |
+| Hardcoded secrets     | API keys in `.tf` files              | Credential exposure via version control |
+| Overly permissive IAM | `Action: "*"` on all resources       | Full account compromise                 |
+| Public resources      | S3 bucket with public ACL            | Data breach                             |
+| Missing encryption    | Unencrypted RDS instance             | Data exposure                           |
+| Insecure defaults     | Default VPC, default security groups | Unintended access                       |
+| Drift                 | Manual changes not in code           | Unknown security posture                |
 
 ---
 
@@ -42,13 +42,13 @@ Static analysis tools scan IaC templates for misconfigurations before they reach
 
 ### Popular Scanners
 
-| Tool | Supported IaC | License |
-|---|---|---|
-| Checkov | Terraform, CloudFormation, K8s, Helm | Open source |
-| tfsec | Terraform | Open source |
-| KICS | Terraform, CloudFormation, Ansible, Docker | Open source |
-| Terrascan | Terraform, K8s, Helm | Open source |
-| Snyk IaC | Terraform, CloudFormation, K8s | Commercial |
+| Tool      | Supported IaC                              | License     |
+| --------- | ------------------------------------------ | ----------- |
+| Checkov   | Terraform, CloudFormation, K8s, Helm       | Open source |
+| tfsec     | Terraform                                  | Open source |
+| KICS      | Terraform, CloudFormation, Ansible, Docker | Open source |
+| Terrascan | Terraform, K8s, Helm                       | Open source |
+| Snyk IaC  | Terraform, CloudFormation, K8s             | Commercial  |
 
 ### Running Checkov
 
@@ -119,12 +119,12 @@ resource "aws_db_instance" "main" {
 
 ### Secure Alternatives
 
-| Method | Description |
-|---|---|
-| Environment variables | `TF_VAR_db_password` |
-| Secret manager reference | Pull from AWS Secrets Manager / Vault |
-| Encrypted tfvars | Encrypt sensitive variable files (SOPS) |
-| CI/CD secrets | Inject from pipeline secret store |
+| Method                   | Description                             |
+| ------------------------ | --------------------------------------- |
+| Environment variables    | `TF_VAR_db_password`                    |
+| Secret manager reference | Pull from AWS Secrets Manager / Vault   |
+| Encrypted tfvars         | Encrypt sensitive variable files (SOPS) |
+| CI/CD secrets            | Inject from pipeline secret store       |
 
 ```hcl
 # Reference secret from AWS Secrets Manager
@@ -202,12 +202,12 @@ main = rule {
 
 ### Comparison
 
-| Feature | OPA/Rego | Sentinel | AWS SCP |
-|---|---|---|---|
-| Scope | Any JSON/IaC | Terraform Cloud | AWS Organizations |
-| Language | Rego | Sentinel | JSON policy |
-| Enforcement | Pre-deploy | Pre-apply | API-level |
-| Open source | Yes | No | N/A |
+| Feature     | OPA/Rego     | Sentinel        | AWS SCP           |
+| ----------- | ------------ | --------------- | ----------------- |
+| Scope       | Any JSON/IaC | Terraform Cloud | AWS Organizations |
+| Language    | Rego         | Sentinel        | JSON policy       |
+| Enforcement | Pre-deploy   | Pre-apply       | API-level         |
+| Open source | Yes          | No              | N/A               |
 
 ---
 
@@ -240,7 +240,7 @@ jobs:
         with:
           directory: terraform/
           framework: terraform
-          soft_fail: false  # Fail the build on findings
+          soft_fail: false # Fail the build on findings
 
   tfsec:
     runs-on: ubuntu-latest
@@ -258,12 +258,12 @@ jobs:
 
 The Terraform state file contains sensitive data and must be protected:
 
-| Risk | Mitigation |
-|---|---|
-| State contains secrets in plaintext | Use encrypted remote backend |
-| State stored locally | Store in S3 + DynamoDB (locking) |
-| Unauthorized state access | Restrict backend bucket IAM |
-| State tampering | Enable versioning on state bucket |
+| Risk                                | Mitigation                        |
+| ----------------------------------- | --------------------------------- |
+| State contains secrets in plaintext | Use encrypted remote backend      |
+| State stored locally                | Store in S3 + DynamoDB (locking)  |
+| Unauthorized state access           | Restrict backend bucket IAM       |
+| State tampering                     | Enable versioning on state bucket |
 
 ```hcl
 # Secure remote backend configuration
@@ -291,4 +291,4 @@ terraform {
 
 ---
 
-[Next: Logging & SIEM](45-cybersecurity-logging-siem)
+[Next: Logging & SIEM](/tutorials/cybersecurity/cybersecurity-logging-siem)

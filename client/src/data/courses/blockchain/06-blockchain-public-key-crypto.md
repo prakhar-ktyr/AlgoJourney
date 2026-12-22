@@ -27,11 +27,11 @@ The magic: you can encrypt with one key and only decrypt with the other. In bloc
 
 Every blockchain user has a key pair that acts as their identity:
 
-| Component | Analogy | Purpose |
-|-----------|---------|---------|
+| Component   | Analogy                    | Purpose                            |
+| ----------- | -------------------------- | ---------------------------------- |
 | Private key | Password / Signature stamp | Sign transactions, prove ownership |
-| Public key | Username / Mailing address | Receive funds, verify signatures |
-| Address | Shortened mailing address | Human-friendly identifier |
+| Public key  | Username / Mailing address | Receive funds, verify signatures   |
+| Address     | Shortened mailing address  | Human-friendly identifier          |
 
 **Important:** The private key generates the public key, and the public key generates the address. This is a **one-way** process:
 
@@ -49,6 +49,7 @@ Cannot derive:  ✗ address → public key → private key (impossible)
 Blockchain (Bitcoin and Ethereum) uses **Elliptic Curve Digital Signature Algorithm (ECDSA)** with a specific curve called **secp256k1**.
 
 **Why elliptic curves?**
+
 - Smaller keys with equivalent security to RSA
 - A 256-bit EC key ≈ 3072-bit RSA key in security strength
 - Faster signing and verification
@@ -64,13 +65,13 @@ Key sizes:
   Compressed:  257 bits (33 bytes) — x coordinate + sign bit
 ```
 
-| Property | Value |
-|----------|-------|
-| Curve | secp256k1 |
-| Key size | 256 bits |
-| Used by | Bitcoin, Ethereum, many others |
-| Security level | ~128 bits (very secure) |
-| Signature size | 64-72 bytes |
+| Property       | Value                          |
+| -------------- | ------------------------------ |
+| Curve          | secp256k1                      |
+| Key size       | 256 bits                       |
+| Used by        | Bitcoin, Ethereum, many others |
+| Security level | ~128 bits (very secure)        |
+| Signature size | 64-72 bytes                    |
 
 ---
 
@@ -161,14 +162,14 @@ Determines:     whether the private key holder signed this
 
 ### How It Works Step-by-Step
 
-| Step | Action | Who |
-|------|--------|-----|
-| 1 | Alice wants to send 1 BTC to Bob | Alice |
-| 2 | She creates a transaction message | Alice |
-| 3 | She signs it with her private key | Alice |
-| 4 | She broadcasts transaction + signature to network | Alice |
-| 5 | Nodes verify signature against Alice's public key | Network |
-| 6 | If valid, transaction is accepted into mempool | Network |
+| Step | Action                                            | Who     |
+| ---- | ------------------------------------------------- | ------- |
+| 1    | Alice wants to send 1 BTC to Bob                  | Alice   |
+| 2    | She creates a transaction message                 | Alice   |
+| 3    | She signs it with her private key                 | Alice   |
+| 4    | She broadcasts transaction + signature to network | Alice   |
+| 5    | Nodes verify signature against Alice's public key | Network |
+| 6    | If valid, transaction is accepted into mempool    | Network |
 
 ---
 
@@ -184,6 +185,7 @@ No middleman needed. Math replaces trust.
 ```
 
 **Ownership rules:**
+
 - Whoever holds the private key controls the funds at that address
 - A valid signature is the ONLY way to spend funds
 - No one can forge a signature without the private key
@@ -222,25 +224,25 @@ A wallet is simply a tool that manages your key pairs:
 
 **Hierarchical Deterministic (HD) Wallets:**
 
-| Feature | Description |
-|---------|-------------|
-| One seed | All keys derived from a single seed phrase |
-| Infinite accounts | Can generate unlimited addresses |
-| Backup | Only need to store 12/24 words |
-| Deterministic | Same seed always produces same keys |
-| Hierarchical | Organized in a tree structure |
+| Feature           | Description                                |
+| ----------------- | ------------------------------------------ |
+| One seed          | All keys derived from a single seed phrase |
+| Infinite accounts | Can generate unlimited addresses           |
+| Backup            | Only need to store 12/24 words             |
+| Deterministic     | Same seed always produces same keys        |
+| Hierarchical      | Organized in a tree structure              |
 
 ---
 
 ## Security Considerations
 
-| Threat | Protection |
-|--------|-----------|
-| Private key theft | Hardware wallets, encrypted storage |
+| Threat             | Protection                                        |
+| ------------------ | ------------------------------------------------- |
+| Private key theft  | Hardware wallets, encrypted storage               |
 | Brute-force attack | 2^256 possible keys (more than atoms in universe) |
-| Quantum computing | Post-quantum cryptography research ongoing |
-| Phishing | Never enter seed phrase on websites |
-| Clipboard malware | Verify addresses before sending |
+| Quantum computing  | Post-quantum cryptography research ongoing        |
+| Phishing           | Never enter seed phrase on websites               |
+| Clipboard malware  | Verify addresses before sending                   |
 
 ---
 
@@ -256,4 +258,4 @@ A wallet is simply a tool that manages your key pairs:
 
 ---
 
-[Next: Consensus Mechanisms Overview](07-blockchain-consensus-overview)
+[Next: Consensus Mechanisms Overview](/tutorials/blockchain/blockchain-consensus-overview)

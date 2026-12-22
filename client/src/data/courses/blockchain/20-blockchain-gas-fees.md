@@ -21,11 +21,11 @@ Analogy:
 
 ## Gas Limit vs Gas Price
 
-| Concept | Definition | Set By |
-|---------|-----------|--------|
-| Gas Limit | Maximum gas units you're willing to consume | User (sender) |
-| Gas Price | Amount of ETH paid per gas unit | User (market-driven) |
-| Gas Used | Actual gas consumed by the transaction | Determined by execution |
+| Concept   | Definition                                  | Set By                  |
+| --------- | ------------------------------------------- | ----------------------- |
+| Gas Limit | Maximum gas units you're willing to consume | User (sender)           |
+| Gas Price | Amount of ETH paid per gas unit             | User (market-driven)    |
+| Gas Used  | Actual gas consumed by the transaction      | Determined by execution |
 
 ### Basic Formula (Pre-EIP-1559)
 
@@ -54,17 +54,17 @@ If Gas Used > Gas Limit:
 
 ## Common Gas Costs
 
-| Operation | Gas Cost | Notes |
-|-----------|----------|-------|
-| ETH transfer | 21,000 | Fixed base cost |
-| ERC-20 transfer | ~65,000 | Depends on contract |
-| ERC-20 approve | ~46,000 | Depends on contract |
-| Uniswap swap | ~150,000 | Multi-contract interaction |
-| NFT mint | ~100,000–250,000 | Varies widely |
-| Contract deployment | ~1,000,000–5,000,000+ | Depends on code size |
-| Storage write (new) | 20,000 | Most expensive opcode |
-| Storage write (update) | 5,000 | Updating existing value |
-| Storage read | 2,100 | Cold access |
+| Operation              | Gas Cost              | Notes                      |
+| ---------------------- | --------------------- | -------------------------- |
+| ETH transfer           | 21,000                | Fixed base cost            |
+| ERC-20 transfer        | ~65,000               | Depends on contract        |
+| ERC-20 approve         | ~46,000               | Depends on contract        |
+| Uniswap swap           | ~150,000              | Multi-contract interaction |
+| NFT mint               | ~100,000–250,000      | Varies widely              |
+| Contract deployment    | ~1,000,000–5,000,000+ | Depends on code size       |
+| Storage write (new)    | 20,000                | Most expensive opcode      |
+| Storage write (update) | 5,000                 | Updating existing value    |
+| Storage read           | 2,100                 | Cold access                |
 
 ---
 
@@ -91,11 +91,11 @@ Max Fee:      Maximum total fee user is willing to pay
 
 ### How Base Fee Works
 
-| Block Fullness | Base Fee Adjustment |
-|---------------|-------------------|
-| > 50% full | Base fee increases (up to 12.5% per block) |
-| = 50% full | Base fee stays the same |
-| < 50% full | Base fee decreases (up to 12.5% per block) |
+| Block Fullness | Base Fee Adjustment                        |
+| -------------- | ------------------------------------------ |
+| > 50% full     | Base fee increases (up to 12.5% per block) |
+| = 50% full     | Base fee stays the same                    |
+| < 50% full     | Base fee decreases (up to 12.5% per block) |
 
 ```text
 Target block size: 15M gas (50% of 30M max)
@@ -123,33 +123,33 @@ Impact: When burn > issuance, ETH supply decreases (deflationary)
 
 ### EIP-1559 Transaction Fields
 
-| Field | Description | Typical Value |
-|-------|-------------|---------------|
-| maxFeePerGas | Maximum total fee (base + priority) | Current base fee × 2 + priority |
-| maxPriorityFeePerGas | Tip to validator | 1-3 Gwei (normal), 10+ Gwei (urgent) |
-| gasLimit | Max gas units to consume | Depends on operation |
+| Field                | Description                         | Typical Value                        |
+| -------------------- | ----------------------------------- | ------------------------------------ |
+| maxFeePerGas         | Maximum total fee (base + priority) | Current base fee × 2 + priority      |
+| maxPriorityFeePerGas | Tip to validator                    | 1-3 Gwei (normal), 10+ Gwei (urgent) |
+| gasLimit             | Max gas units to consume            | Depends on operation                 |
 
 ### Priority Levels
 
-| Priority | maxPriorityFeePerGas | Expected Wait |
-|----------|---------------------|---------------|
-| Low | 0.5-1 Gwei | 5+ minutes |
-| Medium | 1-2 Gwei | 1-3 minutes |
-| High | 3-5 Gwei | Next block (~12s) |
-| Urgent | 10+ Gwei | Guaranteed next block |
+| Priority | maxPriorityFeePerGas | Expected Wait         |
+| -------- | -------------------- | --------------------- |
+| Low      | 0.5-1 Gwei           | 5+ minutes            |
+| Medium   | 1-2 Gwei             | 1-3 minutes           |
+| High     | 3-5 Gwei             | Next block (~12s)     |
+| Urgent   | 10+ Gwei             | Guaranteed next block |
 
 ---
 
 ## Why Fees Spike
 
-| Cause | Example |
-|-------|---------|
-| NFT mint events | Popular collection launches overwhelm block space |
-| DeFi liquidations | Market crashes trigger cascading liquidations |
-| Token launches | New tokens cause a rush to buy |
-| Airdrop claims | Thousands claim simultaneously |
-| Network congestion | Sustained high demand exceeds capacity |
-| MEV bots | Bots compete for profitable transaction ordering |
+| Cause              | Example                                           |
+| ------------------ | ------------------------------------------------- |
+| NFT mint events    | Popular collection launches overwhelm block space |
+| DeFi liquidations  | Market crashes trigger cascading liquidations     |
+| Token launches     | New tokens cause a rush to buy                    |
+| Airdrop claims     | Thousands claim simultaneously                    |
+| Network congestion | Sustained high demand exceeds capacity            |
+| MEV bots           | Bots compete for profitable transaction ordering  |
 
 ### Historical Fee Spikes
 
@@ -166,25 +166,25 @@ Extreme:    1000+ Gwei (NFT mints, market crashes)
 
 ### For Users
 
-| Strategy | Savings |
-|----------|---------|
-| Time transactions (low activity periods) | 50-80% |
-| Use Layer 2 solutions (Arbitrum, Optimism) | 90-95% |
-| Batch operations when possible | Variable |
-| Set appropriate gas limits | Avoid overpaying |
+| Strategy                                               | Savings          |
+| ------------------------------------------------------ | ---------------- |
+| Time transactions (low activity periods)               | 50-80%           |
+| Use Layer 2 solutions (Arbitrum, Optimism)             | 90-95%           |
+| Batch operations when possible                         | Variable         |
+| Set appropriate gas limits                             | Avoid overpaying |
 | Use EIP-1559 properly (set max fee, not just priority) | Avoid overpaying |
 
 ### For Developers (Solidity)
 
-| Optimization | Description |
-|-------------|-------------|
-| Pack storage variables | Multiple uint128 in one 256-bit slot |
+| Optimization                       | Description                           |
+| ---------------------------------- | ------------------------------------- |
+| Pack storage variables             | Multiple uint128 in one 256-bit slot  |
 | Use `calldata` instead of `memory` | Cheaper for read-only function params |
-| Cache storage reads | Read once, store in local variable |
-| Short-circuit conditions | Put cheaper checks first |
-| Use events instead of storage | Logs are much cheaper than SSTORE |
-| Minimize on-chain data | Store hashes, not full data |
-| Use mappings over arrays | Direct access vs iteration |
+| Cache storage reads                | Read once, store in local variable    |
+| Short-circuit conditions           | Put cheaper checks first              |
+| Use events instead of storage      | Logs are much cheaper than SSTORE     |
+| Minimize on-chain data             | Store hashes, not full data           |
+| Use mappings over arrays           | Direct access vs iteration            |
 
 ```solidity
 // Bad: Multiple storage reads
@@ -205,10 +205,10 @@ function good() public view returns (uint256) {
 
 Gas tokens were a mechanism to "store" gas when prices were low and use it when prices were high:
 
-| Token | Mechanism | Status |
-|-------|-----------|--------|
+| Token       | Mechanism                                                   | Status     |
+| ----------- | ----------------------------------------------------------- | ---------- |
 | CHI (1inch) | Create contracts at low gas, destroy for refund at high gas | Deprecated |
-| GST2 | Similar create/destroy pattern | Deprecated |
+| GST2        | Similar create/destroy pattern                              | Deprecated |
 
 > **Note**: EIP-3529 (London upgrade, 2021) removed most gas refund mechanics, making gas tokens obsolete.
 
@@ -216,13 +216,13 @@ Gas tokens were a mechanism to "store" gas when prices were low and use it when 
 
 ## Layer 2 Fee Comparison
 
-| Network | Average Swap Fee | Relative to L1 |
-|---------|-----------------|----------------|
-| Ethereum L1 | $5-50+ | 1× (baseline) |
-| Arbitrum | $0.10-0.50 | ~100× cheaper |
-| Optimism | $0.10-0.50 | ~100× cheaper |
-| zkSync Era | $0.05-0.30 | ~150× cheaper |
-| Polygon PoS | $0.01-0.05 | ~500× cheaper |
+| Network     | Average Swap Fee | Relative to L1 |
+| ----------- | ---------------- | -------------- |
+| Ethereum L1 | $5-50+           | 1× (baseline)  |
+| Arbitrum    | $0.10-0.50       | ~100× cheaper  |
+| Optimism    | $0.10-0.50       | ~100× cheaper  |
+| zkSync Era  | $0.05-0.30       | ~150× cheaper  |
+| Polygon PoS | $0.01-0.05       | ~500× cheaper  |
 
 ---
 
@@ -241,4 +241,4 @@ Gas tokens were a mechanism to "store" gas when prices were low and use it when 
 
 ## Next
 
-[Smart Contracts & Solidity →](21-blockchain-smart-contracts)
+[Ethereum Accounts & State →](/tutorials/blockchain/blockchain-ethereum-accounts)

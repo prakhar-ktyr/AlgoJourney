@@ -10,13 +10,13 @@ Smart contracts are immutable once deployed and often handle real money. Compreh
 
 ## Why Testing Matters
 
-| Reason | Impact |
-|--------|--------|
-| Immutable code | Cannot fix bugs after deployment |
-| Financial risk | Exploits drain real funds (billions lost historically) |
-| Gas optimization | Tests verify optimizations don't break logic |
-| Complex interactions | Multi-contract systems need integration tests |
-| Upgrade safety | Proxy upgrades must preserve storage layout |
+| Reason               | Impact                                                 |
+| -------------------- | ------------------------------------------------------ |
+| Immutable code       | Cannot fix bugs after deployment                       |
+| Financial risk       | Exploits drain real funds (billions lost historically) |
+| Gas optimization     | Tests verify optimizations don't break logic           |
+| Complex interactions | Multi-contract systems need integration tests          |
+| Upgrade safety       | Proxy upgrades must preserve storage layout            |
 
 ---
 
@@ -99,8 +99,9 @@ describe("Vault", function () {
     });
 
     it("should revert if insufficient balance", async function () {
-      await expect(vault.connect(user1).withdraw(ethers.parseEther("5.0")))
-        .to.be.revertedWithCustomError(vault, "InsufficientBalance");
+      await expect(
+        vault.connect(user1).withdraw(ethers.parseEther("5.0")),
+      ).to.be.revertedWithCustomError(vault, "InsufficientBalance");
     });
   });
 });
@@ -168,14 +169,14 @@ contract VaultTest is Test {
 
 ## Testing Patterns
 
-| Pattern | Description | When to Use |
-|---------|-------------|-------------|
-| Unit tests | Test individual functions | Every function |
-| Integration tests | Test multi-contract interactions | DeFi protocols |
-| Fork tests | Test against real mainnet state | Integrations with deployed contracts |
-| Fuzz tests | Random inputs to find edge cases | Math operations, parsing |
-| Invariant tests | Properties that must always hold | Token supplies, balances |
-| Gas snapshots | Track gas usage changes | Optimization work |
+| Pattern           | Description                      | When to Use                          |
+| ----------------- | -------------------------------- | ------------------------------------ |
+| Unit tests        | Test individual functions        | Every function                       |
+| Integration tests | Test multi-contract interactions | DeFi protocols                       |
+| Fork tests        | Test against real mainnet state  | Integrations with deployed contracts |
+| Fuzz tests        | Random inputs to find edge cases | Math operations, parsing             |
+| Invariant tests   | Properties that must always hold | Token supplies, balances             |
+| Gas snapshots     | Track gas usage changes          | Optimization work                    |
 
 ---
 
@@ -210,11 +211,11 @@ forge coverage
 forge coverage --report lcov  # For IDE integration
 ```
 
-| Coverage Level | Target |
-|---------------|--------|
-| Minimum acceptable | 80% |
-| Good | 90%+ |
-| Critical contracts (DeFi) | 95%+ |
+| Coverage Level            | Target |
+| ------------------------- | ------ |
+| Minimum acceptable        | 80%    |
+| Good                      | 90%+   |
+| Critical contracts (DeFi) | 95%+   |
 
 ---
 
@@ -233,9 +234,9 @@ forge snapshot --diff  # Compare against previous snapshot
 Sample output:
 
 | Function | Min Gas | Avg Gas | Max Gas |
-|----------|---------|---------|---------|
-| deposit | 43,210 | 43,210 | 43,210 |
-| withdraw | 28,450 | 30,120 | 31,800 |
+| -------- | ------- | ------- | ------- |
+| deposit  | 43,210  | 43,210  | 43,210  |
+| withdraw | 28,450  | 30,120  | 31,800  |
 
 ---
 
@@ -267,4 +268,4 @@ forge test -vvvv                     # Full execution traces
 
 ---
 
-[Next: Smart Contract Security](./30-blockchain-contract-security)
+[Next: Smart Contract Security](/tutorials/blockchain/blockchain-contract-security)

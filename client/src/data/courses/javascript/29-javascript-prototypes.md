@@ -13,14 +13,16 @@ Every JavaScript object has an internal link, written `[[Prototype]]`, to anothe
 ```javascript
 const animal = {
   eats: true,
-  walk() { console.log("walking"); },
+  walk() {
+    console.log("walking");
+  },
 };
 
 const rabbit = Object.create(animal);
 rabbit.jumps = true;
 
-rabbit.eats;   // true   — found on `animal`
-rabbit.jumps;  // true   — found on `rabbit`
+rabbit.eats; // true   — found on `animal`
+rabbit.jumps; // true   — found on `rabbit`
 rabbit.walk(); // "walking" — found on `animal`
 ```
 
@@ -50,22 +52,30 @@ User.prototype.greet = function () {
 };
 
 const u = new User("Ada");
-u.greet();                                // "Hi, Ada"
+u.greet(); // "Hi, Ada"
 Object.getPrototypeOf(u) === User.prototype; // true
-u instanceof User;                         // true
+u instanceof User; // true
 ```
 
 This is how JavaScript inheritance actually works. The `class` syntax just bundles all of the above into a friendlier form.
 
 ```javascript
 class User {
-  constructor(name) { this.name = name; }
-  greet() { return `Hi, ${this.name}`; }
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    return `Hi, ${this.name}`;
+  }
 }
 
 // equivalent to:
-function User(name) { this.name = name; }
-User.prototype.greet = function () { return `Hi, ${this.name}`; };
+function User(name) {
+  this.name = name;
+}
+User.prototype.greet = function () {
+  return `Hi, ${this.name}`;
+};
 ```
 
 ## The chain in action
@@ -86,8 +96,8 @@ When you call `rex.eat()`, the engine starts at `rex`, sees nothing, climbs to `
 Every value has a prototype chain ending at `Object.prototype` (objects), `Array.prototype` → `Object.prototype` (arrays), `Function.prototype` → `Object.prototype` (functions), and so on. That's why every array has `map`, every function has `bind`, every object has `toString`.
 
 ```javascript
-Array.prototype.map === [].map;             // true
-Object.prototype.toString.call([]);          // "[object Array]"
+Array.prototype.map === [].map; // true
+Object.prototype.toString.call([]); // "[object Array]"
 ```
 
 ## Don't extend built-in prototypes
@@ -96,7 +106,9 @@ It's tempting to add helpers to `Array.prototype`, but it conflicts with future 
 
 ```javascript
 // ❌ Don't do this
-Array.prototype.first = function () { return this[0]; };
+Array.prototype.first = function () {
+  return this[0];
+};
 ```
 
 In 2014 a popular library added `Array.prototype.contains`; ECMAScript later picked the same name for a slightly different method, and chaos ensued. Use plain functions or your own classes instead.
@@ -108,10 +120,10 @@ In 2014 a popular library added `Array.prototype.contains`; ECMAScript later pic
 ```javascript
 const dict = Object.create(null);
 dict.foo = 1;
-dict.toString;  // undefined — no inherited methods
+dict.toString; // undefined — no inherited methods
 ```
 
-(Or use a `Map`, which is designed for this — see [Map and Set](javascript-map-set).)
+(Or use a `Map`, which is designed for this — see [Map and Set](/tutorials/javascript/javascript-map-set).)
 
 ## Own vs inherited properties
 
@@ -123,7 +135,7 @@ obj.b = 2;
 Object.hasOwn(obj, "a"); // false — inherited
 Object.hasOwn(obj, "b"); // true  — own
 
-Object.keys(obj);        // ["b"] — own enumerable only
+Object.keys(obj); // ["b"] — own enumerable only
 for (const k in obj) console.log(k); // "b" then "a" — inherited too
 ```
 
@@ -139,20 +151,26 @@ function inherit(Child, Parent) {
   Child.prototype.constructor = Child;
 }
 
-function Animal(name) { this.name = name; }
-Animal.prototype.eat = function () { console.log(`${this.name} eats`); };
+function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.eat = function () {
+  console.log(`${this.name} eats`);
+};
 
 function Dog(name, breed) {
-  Animal.call(this, name);   // super constructor
+  Animal.call(this, name); // super constructor
   this.breed = breed;
 }
 inherit(Dog, Animal);
-Dog.prototype.bark = function () { console.log("woof"); };
+Dog.prototype.bark = function () {
+  console.log("woof");
+};
 
 const r = new Dog("Rex", "Lab");
-r.eat();   // Rex eats
-r.bark();  // woof
-r instanceof Dog;    // true
+r.eat(); // Rex eats
+r.bark(); // woof
+r instanceof Dog; // true
 r instanceof Animal; // true
 ```
 

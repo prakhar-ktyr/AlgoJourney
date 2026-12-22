@@ -10,16 +10,16 @@ Decentralized Finance (DeFi) recreates traditional financial services — lendin
 
 DeFi replaces banks, brokers, and exchanges with transparent smart contracts on public blockchains. Anyone with a wallet can access financial services without KYC, credit checks, or minimum balances.
 
-| Aspect | Traditional Finance (TradFi) | DeFi |
-|--------|------------------------------|------|
-| Access | Bank account required | Wallet only |
-| Hours | Business hours | 24/7/365 |
-| Intermediary | Banks, brokers | Smart contracts |
-| Custody | Institution holds funds | User holds funds |
-| Transparency | Opaque | Open-source, auditable |
-| Speed | Days (settlements) | Minutes (on-chain) |
-| Permissioning | KYC/AML required | Permissionless |
-| Composability | Siloed systems | "Money Legos" |
+| Aspect        | Traditional Finance (TradFi) | DeFi                   |
+| ------------- | ---------------------------- | ---------------------- |
+| Access        | Bank account required        | Wallet only            |
+| Hours         | Business hours               | 24/7/365               |
+| Intermediary  | Banks, brokers               | Smart contracts        |
+| Custody       | Institution holds funds      | User holds funds       |
+| Transparency  | Opaque                       | Open-source, auditable |
+| Speed         | Days (settlements)           | Minutes (on-chain)     |
+| Permissioning | KYC/AML required             | Permissionless         |
+| Composability | Siloed systems               | "Money Legos"          |
 
 ---
 
@@ -27,12 +27,12 @@ DeFi replaces banks, brokers, and exchanges with transparent smart contracts on 
 
 TVL measures the total assets deposited in DeFi protocols. It's the primary metric for DeFi adoption.
 
-| Period | Approximate TVL | Key Event |
-|--------|----------------|-----------|
-| Jan 2020 | $600M | DeFi Summer begins |
-| Nov 2021 | $180B | All-time high |
-| Jun 2022 | $40B | Terra/UST collapse, bear market |
-| 2024 | $90B+ | Recovery, L2 growth |
+| Period   | Approximate TVL | Key Event                       |
+| -------- | --------------- | ------------------------------- |
+| Jan 2020 | $600M           | DeFi Summer begins              |
+| Nov 2021 | $180B           | All-time high                   |
+| Jun 2022 | $40B            | Terra/UST collapse, bear market |
+| 2024     | $90B+           | Recovery, L2 growth             |
 
 ```javascript
 // Fetching TVL data from DeFi Llama API
@@ -40,9 +40,7 @@ const response = await fetch("https://api.llama.fi/protocols");
 const protocols = await response.json();
 
 // Sort by TVL
-const topProtocols = protocols
-  .sort((a, b) => b.tvl - a.tvl)
-  .slice(0, 5);
+const topProtocols = protocols.sort((a, b) => b.tvl - a.tvl).slice(0, 5);
 
 topProtocols.forEach((p) => {
   console.log(`${p.name}: $${(p.tvl / 1e9).toFixed(2)}B`);
@@ -53,15 +51,15 @@ topProtocols.forEach((p) => {
 
 ## Key DeFi Protocols
 
-| Protocol | Category | Description | Chain |
-|----------|----------|-------------|-------|
-| Uniswap | DEX | Automated market maker | Ethereum, L2s |
-| Aave | Lending | Borrow/lend crypto assets | Multi-chain |
-| MakerDAO | Stablecoin | DAI stablecoin issuer | Ethereum |
-| Lido | Staking | Liquid staking (stETH) | Ethereum |
-| Curve | DEX | Stablecoin-optimized AMM | Multi-chain |
-| Compound | Lending | Algorithmic interest rates | Ethereum |
-| Synthetix | Derivatives | Synthetic assets | Ethereum, Optimism |
+| Protocol  | Category    | Description                | Chain              |
+| --------- | ----------- | -------------------------- | ------------------ |
+| Uniswap   | DEX         | Automated market maker     | Ethereum, L2s      |
+| Aave      | Lending     | Borrow/lend crypto assets  | Multi-chain        |
+| MakerDAO  | Stablecoin  | DAI stablecoin issuer      | Ethereum           |
+| Lido      | Staking     | Liquid staking (stETH)     | Ethereum           |
+| Curve     | DEX         | Stablecoin-optimized AMM   | Multi-chain        |
+| Compound  | Lending     | Algorithmic interest rates | Ethereum           |
+| Synthetix | Derivatives | Synthetic assets           | Ethereum, Optimism |
 
 ---
 
@@ -85,12 +83,12 @@ DeFi is built in layers, each composable with the others:
 └─────────────────────────────────────────┘
 ```
 
-| Layer | Purpose | Examples |
-|-------|---------|----------|
-| Settlement | Transaction finality, security | Ethereum, Arbitrum, Polygon |
-| Asset | Tokenized value representation | USDC, WETH, aTokens |
-| Protocol | Financial logic and rules | Uniswap, Aave, Maker |
-| Application | User-facing interfaces | MetaMask, Zapper, DeBank |
+| Layer       | Purpose                        | Examples                    |
+| ----------- | ------------------------------ | --------------------------- |
+| Settlement  | Transaction finality, security | Ethereum, Arbitrum, Polygon |
+| Asset       | Tokenized value representation | USDC, WETH, aTokens         |
+| Protocol    | Financial logic and rules      | Uniswap, Aave, Maker        |
+| Application | User-facing interfaces         | MetaMask, Zapper, DeBank    |
 
 ---
 
@@ -144,28 +142,28 @@ contract FlashLoanArbitrage {
 
 ## DeFi vs CeFi Comparison
 
-| Feature | CeFi (Coinbase, Binance) | DeFi |
-|---------|--------------------------|------|
-| Custody | Exchange holds keys | You hold keys |
-| Account recovery | Customer support | No recovery possible |
-| Regulation | Licensed, regulated | Largely unregulated |
-| Products | Limited selection | Unlimited composability |
-| Insurance | FDIC (fiat), some crypto | Smart contract coverage (Nexus) |
-| Privacy | Full KYC required | Pseudonymous |
+| Feature          | CeFi (Coinbase, Binance) | DeFi                            |
+| ---------------- | ------------------------ | ------------------------------- |
+| Custody          | Exchange holds keys      | You hold keys                   |
+| Account recovery | Customer support         | No recovery possible            |
+| Regulation       | Licensed, regulated      | Largely unregulated             |
+| Products         | Limited selection        | Unlimited composability         |
+| Insurance        | FDIC (fiat), some crypto | Smart contract coverage (Nexus) |
+| Privacy          | Full KYC required        | Pseudonymous                    |
 
 ---
 
 ## DeFi Risks
 
-| Risk Type | Description | Example |
-|-----------|-------------|---------|
-| Smart contract risk | Bugs in protocol code | Harvest Finance exploit ($34M) |
-| Impermanent loss | LP value < holding | Providing volatile pair liquidity |
-| Oracle manipulation | Price feed attacks | Flash loan oracle exploits |
-| Rug pulls | Developers steal funds | Anonymous team drains liquidity |
-| Regulatory risk | Government crackdowns | Tornado Cash sanctions |
-| Liquidation risk | Collateral value drops | Cascading DeFi liquidations |
-| Systemic risk | Protocol dependencies | UST depeg → contagion |
+| Risk Type           | Description            | Example                           |
+| ------------------- | ---------------------- | --------------------------------- |
+| Smart contract risk | Bugs in protocol code  | Harvest Finance exploit ($34M)    |
+| Impermanent loss    | LP value < holding     | Providing volatile pair liquidity |
+| Oracle manipulation | Price feed attacks     | Flash loan oracle exploits        |
+| Rug pulls           | Developers steal funds | Anonymous team drains liquidity   |
+| Regulatory risk     | Government crackdowns  | Tornado Cash sanctions            |
+| Liquidation risk    | Collateral value drops | Cascading DeFi liquidations       |
+| Systemic risk       | Protocol dependencies  | UST depeg → contagion             |
 
 ### Risk Mitigation Checklist
 
@@ -202,7 +200,7 @@ await aavePool.supply(
   USDC_ADDRESS,
   ethers.parseUnits("1000", 6),
   signer.address,
-  0 // referral code
+  0, // referral code
 );
 
 console.log("Deposited 1000 USDC into Aave!");
@@ -225,4 +223,4 @@ console.log("Deposited 1000 USDC into Aave!");
 
 ## Next
 
-[Decentralized Exchanges](/courses/blockchain/37-blockchain-dex)
+[Decentralized Exchanges](/tutorials/blockchain/blockchain-dex)

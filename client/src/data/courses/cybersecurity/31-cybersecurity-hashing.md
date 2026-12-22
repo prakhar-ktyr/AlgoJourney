@@ -10,27 +10,27 @@ A **hash function** takes an input of any size and produces a fixed-size output 
 
 ## Properties of Cryptographic Hash Functions
 
-| Property | Description |
-|----------|-------------|
-| **One-way** | Cannot reverse the hash to recover the original input |
-| **Deterministic** | Same input always produces the same output |
-| **Avalanche effect** | A tiny change in input drastically changes the output |
+| Property                | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| **One-way**             | Cannot reverse the hash to recover the original input        |
+| **Deterministic**       | Same input always produces the same output                   |
+| **Avalanche effect**    | A tiny change in input drastically changes the output        |
 | **Collision-resistant** | Extremely hard to find two inputs that produce the same hash |
-| **Fixed output size** | Output length is constant regardless of input size |
+| **Fixed output size**   | Output length is constant regardless of input size           |
 
 ---
 
 ## Common Hashing Algorithms
 
-| Algorithm | Output Size | Status | Use Case |
-|-----------|-------------|--------|----------|
-| MD5 | 128 bits | Broken — do not use for security | Legacy checksums |
-| SHA-1 | 160 bits | Deprecated | Git commits (non-security) |
-| SHA-256 | 256 bits | Secure | File integrity, blockchain |
-| SHA-3 | 224–512 bits | Secure | Modern alternative to SHA-2 |
-| bcrypt | 184 bits | Secure | Password hashing |
-| Argon2 | Configurable | Secure (recommended) | Password hashing |
-| scrypt | Configurable | Secure | Password hashing, key derivation |
+| Algorithm | Output Size  | Status                           | Use Case                         |
+| --------- | ------------ | -------------------------------- | -------------------------------- |
+| MD5       | 128 bits     | Broken — do not use for security | Legacy checksums                 |
+| SHA-1     | 160 bits     | Deprecated                       | Git commits (non-security)       |
+| SHA-256   | 256 bits     | Secure                           | File integrity, blockchain       |
+| SHA-3     | 224–512 bits | Secure                           | Modern alternative to SHA-2      |
+| bcrypt    | 184 bits     | Secure                           | Password hashing                 |
+| Argon2    | Configurable | Secure (recommended)             | Password hashing                 |
+| scrypt    | Configurable | Secure                           | Password hashing, key derivation |
 
 ---
 
@@ -95,11 +95,11 @@ hash("password" + "x9Kp2m") → completely different hash
 hash("password" + "Qr7nLw") → another different hash
 ```
 
-| Technique | Vulnerable to Rainbow Tables? |
-|-----------|-------------------------------|
-| Plain hash (e.g., SHA-256 of password) | Yes |
-| Hash + unique salt per user | No |
-| bcrypt / Argon2 (auto-salting) | No |
+| Technique                              | Vulnerable to Rainbow Tables? |
+| -------------------------------------- | ----------------------------- |
+| Plain hash (e.g., SHA-256 of password) | Yes                           |
+| Hash + unique salt per user            | No                            |
+| bcrypt / Argon2 (auto-salting)         | No                            |
 
 Modern password hashing algorithms like bcrypt and Argon2 automatically generate and store a unique salt with each hash.
 
@@ -107,13 +107,13 @@ Modern password hashing algorithms like bcrypt and Argon2 automatically generate
 
 ## Choosing the Right Algorithm
 
-| Scenario | Recommended Algorithm |
-|----------|----------------------|
-| Password storage | Argon2id (preferred), bcrypt, scrypt |
-| File integrity / checksums | SHA-256 or SHA-3 |
-| Digital signatures | SHA-256 or SHA-3 |
-| HMAC (message auth) | SHA-256 |
-| Non-security hashing | MurmurHash, xxHash |
+| Scenario                   | Recommended Algorithm                |
+| -------------------------- | ------------------------------------ |
+| Password storage           | Argon2id (preferred), bcrypt, scrypt |
+| File integrity / checksums | SHA-256 or SHA-3                     |
+| Digital signatures         | SHA-256 or SHA-3                     |
+| HMAC (message auth)        | SHA-256                              |
+| Non-security hashing       | MurmurHash, xxHash                   |
 
 ---
 
@@ -127,4 +127,4 @@ Modern password hashing algorithms like bcrypt and Argon2 automatically generate
 
 ---
 
-[Next: Digital Signatures & Certificates](32-cybersecurity-digital-signatures)
+[Next: Digital Signatures & Certificates](/tutorials/cybersecurity/cybersecurity-digital-signatures)

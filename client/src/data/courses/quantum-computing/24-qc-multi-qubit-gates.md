@@ -26,8 +26,8 @@ $$
 
 ### Truth Table
 
-| Input | Output |
-|:-----:|:------:|
+|     Input     |    Output     |
+| :-----------: | :-----------: |
 | $\|00\rangle$ | $\|00\rangle$ |
 | $\|01\rangle$ | $\|10\rangle$ |
 | $\|10\rangle$ | $\|01\rangle$ |
@@ -50,6 +50,7 @@ $$
 $$
 
 **Proof by example:** Starting with $|10\rangle$:
+
 1. $\text{CNOT}_{01}|10\rangle = |11\rangle$ (control=q0=1, flip q1)
 2. $\text{CNOT}_{10}|11\rangle = |01\rangle$ (control=q1=1, flip q0)
 3. $\text{CNOT}_{01}|01\rangle = |01\rangle$ (control=q0=0, no flip)
@@ -77,15 +78,15 @@ The target qubit is flipped **only when both controls are** $|1\rangle$.
 ### Truth Table
 
 | $a$ (ctrl1) | $b$ (ctrl2) | $c$ (target in) | $c$ (target out) |
-|:-:|:-:|:-:|:-:|
-| 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 |
-| 0 | 1 | 0 | 0 |
-| 0 | 1 | 1 | 1 |
-| 1 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 1 |
-| 1 | 1 | 0 | **1** |
-| 1 | 1 | 1 | **0** |
+| :---------: | :---------: | :-------------: | :--------------: |
+|      0      |      0      |        0        |        0         |
+|      0      |      0      |        1        |        1         |
+|      0      |      1      |        0        |        0         |
+|      0      |      1      |        1        |        1         |
+|      1      |      0      |        0        |        0         |
+|      1      |      0      |        1        |        1         |
+|      1      |      1      |        0        |      **1**       |
+|      1      |      1      |        1        |      **0**       |
 
 Only the last two rows show a change — when both controls are 1.
 
@@ -138,15 +139,15 @@ $$
 ### Truth Table
 
 | $c$ (ctrl) | $a$ (in) | $b$ (in) | $c$ (out) | $a$ (out) | $b$ (out) |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 | 1 | 1 |
-| 1 | 0 | 0 | 1 | 0 | 0 |
-| 1 | 0 | 1 | 1 | **1** | **0** |
-| 1 | 1 | 0 | 1 | **0** | **1** |
-| 1 | 1 | 1 | 1 | 1 | 1 |
+| :--------: | :------: | :------: | :-------: | :-------: | :-------: |
+|     0      |    0     |    0     |     0     |     0     |     0     |
+|     0      |    0     |    1     |     0     |     0     |     1     |
+|     0      |    1     |    0     |     0     |     1     |     0     |
+|     0      |    1     |    1     |     0     |     1     |     1     |
+|     1      |    0     |    0     |     1     |     0     |     0     |
+|     1      |    0     |    1     |     1     |   **1**   |   **0**   |
+|     1      |    1     |    0     |     1     |   **0**   |   **1**   |
+|     1      |    1     |    1     |     1     |     1     |     1     |
 
 ### Properties
 
@@ -186,6 +187,7 @@ The Fredkin gate can be built from **2 CNOT gates and 1 Toffoli gate**, or appro
 ## Universal Gate Sets Including Toffoli
 
 The set $\{H, \text{Toffoli}\}$ is **universal for quantum computation**:
+
 - Toffoli handles all classical reversible logic
 - Hadamard provides superposition and quantum interference
 
@@ -272,7 +274,7 @@ def quantum_and(a, b):
     # Target qubit 2 starts as |0⟩
     qc.ccx(0, 1, 2)  # qubit2 = a AND b
     qc.measure(2, 0)
-    
+
     simulator = AerSimulator()
     result = simulator.run(qc, shots=1).result()
     return int(list(result.get_counts().keys())[0])
@@ -360,11 +362,11 @@ print("Decomposition == Toffoli:", op_decomp.equiv(op_toffoli))
 
 ## Summary Table
 
-| Gate | Qubits | Function | CNOT Cost | Self-Inverse |
-|------|--------|----------|-----------|:---:|
-| SWAP | 2 | Exchange two qubits | 3 | ✓ |
-| Toffoli (CCNOT) | 3 | Flip target if both controls = 1 | 6 | ✓ |
-| Fredkin (CSWAP) | 3 | Swap two qubits if control = 1 | ~8 | ✓ |
+| Gate            | Qubits | Function                         | CNOT Cost | Self-Inverse |
+| --------------- | ------ | -------------------------------- | --------- | :----------: |
+| SWAP            | 2      | Exchange two qubits              | 3         |      ✓       |
+| Toffoli (CCNOT) | 3      | Flip target if both controls = 1 | 6         |      ✓       |
+| Fredkin (CSWAP) | 3      | Swap two qubits if control = 1   | ~8        |      ✓       |
 
 ---
 
@@ -390,4 +392,4 @@ print("Decomposition == Toffoli:", op_decomp.equiv(op_toffoli))
 
 ## Next Lesson
 
-In the next lesson, [Universal Gate Sets](25-qc-universal-gate-sets), we'll explore what it means for a set of gates to be "universal" and why certain gate combinations can approximate any quantum computation to arbitrary precision.
+In the next lesson, [Universal Gate Sets](/tutorials/quantum-computing/qc-universal-gate-sets), we'll explore what it means for a set of gates to be "universal" and why certain gate combinations can approximate any quantum computation to arbitrary precision.

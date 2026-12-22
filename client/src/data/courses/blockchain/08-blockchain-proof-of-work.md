@@ -51,17 +51,17 @@ The core idea is simple: brute-force a hash until it meets difficulty requiremen
 
 ## Mining Process Step-by-Step
 
-| Step | Action | Details |
-|------|--------|---------|
-| 1 | Collect transactions | Miner picks transactions from mempool |
-| 2 | Build block header | Include previous hash, merkle root, timestamp |
-| 3 | Set nonce = 0 | Starting point for search |
-| 4 | Compute hash | SHA-256(SHA-256(block_header)) |
-| 5 | Check difficulty | Is hash < target? |
-| 6 | If NO → increment nonce | Try nonce = 1, 2, 3, ... |
-| 7 | If YES → broadcast block | Announce solution to network |
-| 8 | Network verifies | Other nodes check the hash (one computation) |
-| 9 | Block accepted | Added to chain, miner gets reward |
+| Step | Action                   | Details                                       |
+| ---- | ------------------------ | --------------------------------------------- |
+| 1    | Collect transactions     | Miner picks transactions from mempool         |
+| 2    | Build block header       | Include previous hash, merkle root, timestamp |
+| 3    | Set nonce = 0            | Starting point for search                     |
+| 4    | Compute hash             | SHA-256(SHA-256(block_header))                |
+| 5    | Check difficulty         | Is hash < target?                             |
+| 6    | If NO → increment nonce  | Try nonce = 1, 2, 3, ...                      |
+| 7    | If YES → broadcast block | Announce solution to network                  |
+| 8    | Network verifies         | Other nodes check the hash (one computation)  |
+| 9    | Block accepted           | Added to chain, miner gets reward             |
 
 **Example mining attempt:**
 
@@ -86,12 +86,12 @@ The network automatically adjusts difficulty to maintain a target block time:
 
 **Bitcoin's difficulty adjustment:**
 
-| Parameter | Value |
-|-----------|-------|
-| Target block time | 10 minutes |
-| Adjustment period | Every 2,016 blocks (~2 weeks) |
-| Formula | New difficulty = Old × (2 weeks / actual time taken) |
-| Maximum change | 4× increase or ¼ decrease per period |
+| Parameter         | Value                                                |
+| ----------------- | ---------------------------------------------------- |
+| Target block time | 10 minutes                                           |
+| Adjustment period | Every 2,016 blocks (~2 weeks)                        |
+| Formula           | New difficulty = Old × (2 weeks / actual time taken) |
+| Maximum change    | 4× increase or ¼ decrease per period                 |
 
 ```
 If blocks came too fast (< 2 weeks for 2016 blocks):
@@ -125,12 +125,12 @@ What if all nonces are exhausted without finding a valid hash?
 
 **Modern mining speed:**
 
-| Hardware | Hash Rate | Nonces per Second |
-|----------|-----------|-------------------|
-| CPU | ~20 MH/s | 20 million |
-| GPU | ~800 MH/s | 800 million |
-| ASIC (Antminer S19) | ~110 TH/s | 110 trillion |
-| Bitcoin network total | ~500 EH/s | 500 quintillion |
+| Hardware              | Hash Rate | Nonces per Second |
+| --------------------- | --------- | ----------------- |
+| CPU                   | ~20 MH/s  | 20 million        |
+| GPU                   | ~800 MH/s | 800 million       |
+| ASIC (Antminer S19)   | ~110 TH/s | 110 trillion      |
+| Bitcoin network total | ~500 EH/s | 500 quintillion   |
 
 ---
 
@@ -138,21 +138,21 @@ What if all nonces are exhausted without finding a valid hash?
 
 PoW's security comes at an energy cost:
 
-| Metric | Approximate Value (2024) |
-|--------|-------------------------|
-| Bitcoin annual energy | ~150 TWh |
-| Comparable to | Country of Poland |
-| Energy per transaction | ~700 kWh |
-| Carbon footprint | Debated (depends on energy mix) |
-| Renewable percentage | ~50-60% (estimates vary) |
+| Metric                 | Approximate Value (2024)        |
+| ---------------------- | ------------------------------- |
+| Bitcoin annual energy  | ~150 TWh                        |
+| Comparable to          | Country of Poland               |
+| Energy per transaction | ~700 kWh                        |
+| Carbon footprint       | Debated (depends on energy mix) |
+| Renewable percentage   | ~50-60% (estimates vary)        |
 
 ```
 Why so much energy?
   More miners → More hashing → More electricity
-  
+
   But the security budget (energy spent) is what makes
   attacking the network prohibitively expensive.
-  
+
   To 51% attack Bitcoin, you'd need:
   - ~$15-20 billion in hardware
   - Electricity for 250+ EH/s
@@ -183,28 +183,28 @@ The attacker CANNOT:
 
 **51% attack economics:**
 
-| Factor | Reality |
-|--------|---------|
-| Cost to sustain | Millions per hour in electricity |
-| Hardware needed | More than half the world's ASICs |
-| Detection | Network would notice immediately |
-| Consequence | Coin price crashes, attacker's investment loses value |
+| Factor             | Reality                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| Cost to sustain    | Millions per hour in electricity                            |
+| Hardware needed    | More than half the world's ASICs                            |
+| Detection          | Network would notice immediately                            |
+| Consequence        | Coin price crashes, attacker's investment loses value       |
 | Historical attacks | Ethereum Classic (2020), Bitcoin Gold (2018) — small chains |
 
 ---
 
 ## Bitcoin's PoW Specifics
 
-| Feature | Bitcoin Implementation |
-|---------|----------------------|
-| Hash algorithm | SHA-256 (double: SHA-256(SHA-256(header))) |
-| Block time | ~10 minutes |
-| Block reward | 3.125 BTC (after 2024 halving) |
-| Halving schedule | Every 210,000 blocks (~4 years) |
-| Max supply | 21,000,000 BTC |
-| Difficulty adjustment | Every 2,016 blocks |
-| Block size | ~1-4 MB (with SegWit) |
-| Transaction throughput | ~7 transactions per second |
+| Feature                | Bitcoin Implementation                     |
+| ---------------------- | ------------------------------------------ |
+| Hash algorithm         | SHA-256 (double: SHA-256(SHA-256(header))) |
+| Block time             | ~10 minutes                                |
+| Block reward           | 3.125 BTC (after 2024 halving)             |
+| Halving schedule       | Every 210,000 blocks (~4 years)            |
+| Max supply             | 21,000,000 BTC                             |
+| Difficulty adjustment  | Every 2,016 blocks                         |
+| Block size             | ~1-4 MB (with SegWit)                      |
+| Transaction throughput | ~7 transactions per second                 |
 
 **Block reward halving timeline:**
 
@@ -223,14 +223,14 @@ The attacker CANNOT:
 
 ## Advantages and Disadvantages
 
-| Advantages | Disadvantages |
-|-----------|---------------|
-| Battle-tested (15+ years for Bitcoin) | Enormous energy consumption |
-| Extremely secure against attacks | Slow transaction processing |
-| Simple and elegant design | Centralization of mining pools |
-| No stake required to participate | Specialized hardware (ASICs) dominance |
-| Proven track record | Environmental concerns |
-| Sybil resistant | Wasted computation (losers' work is discarded) |
+| Advantages                            | Disadvantages                                  |
+| ------------------------------------- | ---------------------------------------------- |
+| Battle-tested (15+ years for Bitcoin) | Enormous energy consumption                    |
+| Extremely secure against attacks      | Slow transaction processing                    |
+| Simple and elegant design             | Centralization of mining pools                 |
+| No stake required to participate      | Specialized hardware (ASICs) dominance         |
+| Proven track record                   | Environmental concerns                         |
+| Sybil resistant                       | Wasted computation (losers' work is discarded) |
 
 ---
 
@@ -267,4 +267,4 @@ Pool Mining:
 
 ---
 
-[Next: Proof of Stake](09-blockchain-proof-of-stake)
+[Next: Proof of Stake](/tutorials/blockchain/blockchain-proof-of-stake)

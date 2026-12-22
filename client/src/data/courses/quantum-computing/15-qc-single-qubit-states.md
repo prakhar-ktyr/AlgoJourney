@@ -101,14 +101,14 @@ In optics, these correspond to right and left circular polarization. The complex
 
 The Z, X, and Y bases are **mutually unbiased** — measuring a state from one basis in a different basis gives completely random (50/50) results:
 
-| State | Z-measurement | X-measurement | Y-measurement |
-|-------|:---:|:---:|:---:|
-| $\|0\rangle$ | Always 0 | Random | Random |
-| $\|1\rangle$ | Always 1 | Random | Random |
-| $\|+\rangle$ | Random | Always + | Random |
-| $\|-\rangle$ | Random | Always - | Random |
-| $\|+i\rangle$ | Random | Random | Always +i |
-| $\|-i\rangle$ | Random | Random | Always -i |
+| State         | Z-measurement | X-measurement | Y-measurement |
+| ------------- | :-----------: | :-----------: | :-----------: |
+| $\|0\rangle$  |   Always 0    |    Random     |    Random     |
+| $\|1\rangle$  |   Always 1    |    Random     |    Random     |
+| $\|+\rangle$  |    Random     |   Always +    |    Random     |
+| $\|-\rangle$  |    Random     |   Always -    |    Random     |
+| $\|+i\rangle$ |    Random     |    Random     |   Always +i   |
+| $\|-i\rangle$ |    Random     |    Random     |   Always -i   |
 
 This property is essential for **quantum key distribution** (BB84 protocol).
 
@@ -139,6 +139,7 @@ $$|\psi_2\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle) = |-\rangle$$
 $$|\psi_3\rangle = \frac{1}{\sqrt{2}}(|0\rangle + i|1\rangle) = |+i\rangle$$
 
 These are all **different** physical states! The relative phase ($+1$, $-1$, $+i$) determines:
+
 - Where the state sits on the Bloch sphere equator
 - Outcomes of X and Y measurements
 - How the state interferes with other states in algorithms
@@ -187,6 +188,7 @@ $|+\rangle$ and $|-\rangle$ are orthogonal — perfectly distinguishable in the 
 Two states $|\psi\rangle$ and $|\phi\rangle$ are **orthogonal** if $\langle\phi|\psi\rangle = 0$.
 
 Orthogonal states are:
+
 - Perfectly distinguishable by some measurement
 - Diametrically opposite on the Bloch sphere
 - Like perpendicular axes in ordinary geometry
@@ -213,18 +215,18 @@ import numpy as np
 def print_state_info(name, state):
     """Print detailed information about a qubit state."""
     alpha, beta = state.data[0], state.data[1]
-    
+
     # Bloch coordinates
     rx = 2 * np.real(alpha * np.conj(beta))
     ry = 2 * np.imag(alpha * np.conj(beta))
     rz = np.abs(alpha)**2 - np.abs(beta)**2
-    
+
     # Bloch angles
     theta = np.arccos(np.clip(rz, -1, 1))
     phi = np.arctan2(ry, rx)
     if phi < 0:
         phi += 2 * np.pi
-    
+
     print(f"\n{'='*50}")
     print(f"State: {name}")
     print(f"{'='*50}")
@@ -398,4 +400,4 @@ Each pair is orthogonal. Each basis gives different information about the qubit 
 
 ## Next Lesson
 
-In the next lesson, [Multi-Qubit Systems](16-qc-multi-qubit-systems), we'll extend everything to systems of two or more qubits, where the phenomenon of **entanglement** emerges — the key resource that makes quantum computing truly powerful.
+In the next lesson, [Multi-Qubit Systems](/tutorials/quantum-computing/qc-multi-qubit-systems), we'll extend everything to systems of two or more qubits, where the phenomenon of **entanglement** emerges — the key resource that makes quantum computing truly powerful.

@@ -23,6 +23,7 @@ Answer: Not just anywhere — it must lie on a specific line called the **epipol
 ### Setup: Two Views of a Scene
 
 Imagine two cameras looking at a 3D point $\mathbf{P}$:
+
 - Camera 1 (center $O_1$) sees $\mathbf{P}$ at pixel $\mathbf{x}$
 - Camera 2 (center $O_2$) sees $\mathbf{P}$ at pixel $\mathbf{x'}$
 
@@ -38,6 +39,7 @@ The line connecting both camera centers is called the **baseline**.
 ### Epipolar Plane
 
 The **epipolar plane** is defined by:
+
 - The 3D point $\mathbf{P}$
 - Camera center $O_1$
 - Camera center $O_2$
@@ -47,6 +49,7 @@ Any triangle formed by a 3D point and the two camera centers defines an epipolar
 ### Epipolar Line
 
 The **epipolar line** is where the epipolar plane intersects the image plane:
+
 - $l$ = epipolar line in image 1 (passes through $e$)
 - $l'$ = epipolar line in image 2 (passes through $e'$)
 
@@ -72,12 +75,12 @@ Where $F$ is the **Fundamental matrix**.
 
 ### Properties
 
-| Property | Value |
-|----------|-------|
-| Size | 3×3 |
-| Rank | 2 (singular) |
+| Property           | Value                                       |
+| ------------------ | ------------------------------------------- |
+| Size               | 3×3                                         |
+| Rank               | 2 (singular)                                |
 | Degrees of freedom | 7 (9 entries - 1 scale - 1 rank constraint) |
-| Maps | Point → Epipolar line |
+| Maps               | Point → Epipolar line                       |
 
 ### What F Does
 
@@ -158,13 +161,13 @@ $$
 
 ### Properties
 
-| Property | Value |
-|----------|-------|
-| Size | 3×3 |
-| Rank | 2 |
-| Degrees of freedom | 5 |
-| Constraint | Two equal singular values, third is 0 |
-| Contains | Rotation $R$ and translation $t$ (up to scale) |
+| Property           | Value                                          |
+| ------------------ | ---------------------------------------------- |
+| Size               | 3×3                                            |
+| Rank               | 2                                              |
+| Degrees of freedom | 5                                              |
+| Constraint         | Two equal singular values, third is 0          |
+| Contains           | Rotation $R$ and translation $t$ (up to scale) |
 
 ### Decomposition
 
@@ -463,27 +466,27 @@ F, E, R, t, pts3d = epipolar_geometry_pipeline("view1.jpg", "view2.jpg", K)
 
 ## Applications
 
-| Application | Uses Epipolar Geometry For |
-|-------------|---------------------------|
-| **Visual SLAM** | Estimate camera motion frame-by-frame |
-| **3D Reconstruction** | Build 3D models from photos |
-| **Visual Odometry** | Track vehicle movement from cameras |
-| **Image Stitching** | Align overlapping images |
-| **Augmented Reality** | Place virtual objects consistently |
+| Application           | Uses Epipolar Geometry For            |
+| --------------------- | ------------------------------------- |
+| **Visual SLAM**       | Estimate camera motion frame-by-frame |
+| **3D Reconstruction** | Build 3D models from photos           |
+| **Visual Odometry**   | Track vehicle movement from cameras   |
+| **Image Stitching**   | Align overlapping images              |
+| **Augmented Reality** | Place virtual objects consistently    |
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Epipole | Projection of other camera center |
-| Epipolar line | Constraint — search along a line, not the whole image |
-| Fundamental matrix $F$ | Uncalibrated: $\mathbf{x'}^T F \mathbf{x} = 0$ |
-| Essential matrix $E$ | Calibrated: $E = K'^T F K$, contains R and t |
-| `recoverPose` | Extract rotation and translation from E |
-| Triangulation | Two views + correspondences → 3D points |
-| SfM | Multiple views → full 3D reconstruction |
+| Concept                | Key Point                                             |
+| ---------------------- | ----------------------------------------------------- |
+| Epipole                | Projection of other camera center                     |
+| Epipolar line          | Constraint — search along a line, not the whole image |
+| Fundamental matrix $F$ | Uncalibrated: $\mathbf{x'}^T F \mathbf{x} = 0$        |
+| Essential matrix $E$   | Calibrated: $E = K'^T F K$, contains R and t          |
+| `recoverPose`          | Extract rotation and translation from E               |
+| Triangulation          | Two views + correspondences → 3D points               |
+| SfM                    | Multiple views → full 3D reconstruction               |
 
 ---
 
@@ -496,4 +499,4 @@ F, E, R, t, pts3d = epipolar_geometry_pipeline("view1.jpg", "view2.jpg", K)
 
 ---
 
-**Next Lesson**: [Introduction to Deep Learning for CV →](34-cv-intro-dl.md)
+**Next Lesson**: [Introduction to Deep Learning for CV →](/tutorials/computer-vision/cv-intro-dl)

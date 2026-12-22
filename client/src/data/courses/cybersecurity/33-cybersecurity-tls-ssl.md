@@ -12,17 +12,17 @@ title: TLS/SSL & HTTPS
 
 The handshake establishes a secure connection before any application data is exchanged:
 
-| Step | Client | Server |
-|------|--------|--------|
-| 1 | ClientHello (supported ciphers, random) | |
-| 2 | | ServerHello (chosen cipher, random) |
-| 3 | | Certificate (server's X.509 cert) |
-| 4 | | ServerHelloDone |
-| 5 | ClientKeyExchange (pre-master secret) | |
-| 6 | ChangeCipherSpec | |
-| 7 | Finished (encrypted) | |
-| 8 | | ChangeCipherSpec |
-| 9 | | Finished (encrypted) |
+| Step | Client                                  | Server                              |
+| ---- | --------------------------------------- | ----------------------------------- |
+| 1    | ClientHello (supported ciphers, random) |                                     |
+| 2    |                                         | ServerHello (chosen cipher, random) |
+| 3    |                                         | Certificate (server's X.509 cert)   |
+| 4    |                                         | ServerHelloDone                     |
+| 5    | ClientKeyExchange (pre-master secret)   |                                     |
+| 6    | ChangeCipherSpec                        |                                     |
+| 7    | Finished (encrypted)                    |                                     |
+| 8    |                                         | ChangeCipherSpec                    |
+| 9    |                                         | Finished (encrypted)                |
 
 After the handshake, both sides derive symmetric session keys and communicate using fast symmetric encryption.
 
@@ -32,13 +32,13 @@ After the handshake, both sides derive symmetric session keys and communicate us
 
 TLS 1.3 (2018) is faster and more secure:
 
-| Feature | TLS 1.2 | TLS 1.3 |
-|---------|----------|----------|
-| Handshake round-trips | 2 RTT | 1 RTT (0-RTT resumption) |
-| Cipher suites | Many (including weak ones) | Only strong AEAD ciphers |
-| Forward secrecy | Optional | Mandatory |
-| RSA key exchange | Allowed | Removed |
-| Algorithms removed | — | RC4, 3DES, SHA-1, static RSA |
+| Feature               | TLS 1.2                    | TLS 1.3                      |
+| --------------------- | -------------------------- | ---------------------------- |
+| Handshake round-trips | 2 RTT                      | 1 RTT (0-RTT resumption)     |
+| Cipher suites         | Many (including weak ones) | Only strong AEAD ciphers     |
+| Forward secrecy       | Optional                   | Mandatory                    |
+| RSA key exchange      | Allowed                    | Removed                      |
+| Algorithms removed    | —                          | RC4, 3DES, SHA-1, static RSA |
 
 ---
 
@@ -88,14 +88,14 @@ echo | openssl s_client -connect example.com:443 2>/dev/null | \
 
 ## Common TLS/SSL Attacks
 
-| Attack | Description | Mitigation |
-|--------|-------------|------------|
-| **BEAST** (2011) | Exploits CBC mode in TLS 1.0 | Use TLS 1.2+ with AEAD ciphers |
-| **POODLE** (2014) | Downgrades to SSL 3.0 to exploit CBC padding | Disable SSL 3.0 entirely |
-| **Heartbleed** (2014) | OpenSSL buffer over-read leaks server memory | Patch OpenSSL, rotate keys |
-| **DROWN** (2016) | Uses SSLv2 to decrypt TLS sessions | Disable SSLv2 on all servers |
-| **ROBOT** (2017) | Bleichenbacher attack on RSA key exchange | Disable RSA key exchange |
-| **Downgrade attacks** | Forces weaker protocol version | Enable TLS_FALLBACK_SCSV |
+| Attack                | Description                                  | Mitigation                     |
+| --------------------- | -------------------------------------------- | ------------------------------ |
+| **BEAST** (2011)      | Exploits CBC mode in TLS 1.0                 | Use TLS 1.2+ with AEAD ciphers |
+| **POODLE** (2014)     | Downgrades to SSL 3.0 to exploit CBC padding | Disable SSL 3.0 entirely       |
+| **Heartbleed** (2014) | OpenSSL buffer over-read leaks server memory | Patch OpenSSL, rotate keys     |
+| **DROWN** (2016)      | Uses SSLv2 to decrypt TLS sessions           | Disable SSLv2 on all servers   |
+| **ROBOT** (2017)      | Bleichenbacher attack on RSA key exchange    | Disable RSA key exchange       |
+| **Downgrade attacks** | Forces weaker protocol version               | Enable TLS_FALLBACK_SCSV       |
 
 ---
 
@@ -107,11 +107,11 @@ HSTS tells browsers to **always** use HTTPS for a domain, preventing protocol do
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
 
-| Directive | Meaning |
-|-----------|---------|
-| `max-age` | Duration (seconds) browser remembers to force HTTPS |
-| `includeSubDomains` | Applies to all subdomains |
-| `preload` | Eligible for browser preload list (hardcoded HTTPS) |
+| Directive           | Meaning                                             |
+| ------------------- | --------------------------------------------------- |
+| `max-age`           | Duration (seconds) browser remembers to force HTTPS |
+| `includeSubDomains` | Applies to all subdomains                           |
+| `preload`           | Eligible for browser preload list (hardcoded HTTPS) |
 
 ---
 
@@ -154,4 +154,4 @@ server {
 
 ---
 
-[Next: Public Key Infrastructure](34-cybersecurity-pki)
+[Next: Public Key Infrastructure](/tutorials/cybersecurity/cybersecurity-pki)

@@ -8,25 +8,25 @@ Stablecoins are cryptocurrencies designed to maintain a stable value — typical
 
 ## Why Are Stablecoins Needed?
 
-| Problem | How Stablecoins Help |
-|---------|---------------------|
-| Crypto volatility | Provide a stable store of value on-chain |
-| Fiat on/off ramps are slow | Instant transfers between protocols |
-| Cross-border payments expensive | Cheap, fast international transfers |
-| DeFi needs a unit of account | Price assets, denominate loans |
-| Trading pairs | Trade crypto without converting to fiat |
-| Payroll/invoicing | Pay in stable crypto values |
+| Problem                         | How Stablecoins Help                     |
+| ------------------------------- | ---------------------------------------- |
+| Crypto volatility               | Provide a stable store of value on-chain |
+| Fiat on/off ramps are slow      | Instant transfers between protocols      |
+| Cross-border payments expensive | Cheap, fast international transfers      |
+| DeFi needs a unit of account    | Price assets, denominate loans           |
+| Trading pairs                   | Trade crypto without converting to fiat  |
+| Payroll/invoicing               | Pay in stable crypto values              |
 
 ---
 
 ## Types of Stablecoins
 
-| Type | Mechanism | Examples | Backing |
-|------|-----------|----------|---------|
-| Fiat-backed | Reserves held in banks | USDC, USDT | 1:1 USD reserves |
-| Crypto-backed | Overcollateralized crypto | DAI, LUSD | 150%+ crypto collateral |
-| Algorithmic | Supply/demand algorithms | (FRAX partially) | Code-based mechanisms |
-| Hybrid | Combination of above | FRAX | Partial collateral + algo |
+| Type          | Mechanism                 | Examples         | Backing                   |
+| ------------- | ------------------------- | ---------------- | ------------------------- |
+| Fiat-backed   | Reserves held in banks    | USDC, USDT       | 1:1 USD reserves          |
+| Crypto-backed | Overcollateralized crypto | DAI, LUSD        | 150%+ crypto collateral   |
+| Algorithmic   | Supply/demand algorithms  | (FRAX partially) | Code-based mechanisms     |
+| Hybrid        | Combination of above      | FRAX             | Partial collateral + algo |
 
 ---
 
@@ -43,15 +43,15 @@ How USDC works:
 5. Circle burns redeemed USDC
 ```
 
-| Feature | USDC | USDT |
-|---------|------|------|
-| Issuer | Circle | Tether |
-| Market cap | ~$30B+ | ~$100B+ |
-| Reserves | US Treasuries, cash | Commercial paper, loans, crypto |
-| Attestations | Monthly (Grant Thornton) | Quarterly |
-| Transparency | High | Controversial |
-| Chains | 15+ chains | 15+ chains |
-| Regulatory stance | Pro-regulation | Offshore |
+| Feature           | USDC                     | USDT                            |
+| ----------------- | ------------------------ | ------------------------------- |
+| Issuer            | Circle                   | Tether                          |
+| Market cap        | ~$30B+                   | ~$100B+                         |
+| Reserves          | US Treasuries, cash      | Commercial paper, loans, crypto |
+| Attestations      | Monthly (Grant Thornton) | Quarterly                       |
+| Transparency      | High                     | Controversial                   |
+| Chains            | 15+ chains               | 15+ chains                      |
+| Regulatory stance | Pro-regulation           | Offshore                        |
 
 ### Using Stablecoins in JavaScript
 
@@ -74,10 +74,7 @@ const balance = await usdc.balanceOf(signer.address);
 console.log("USDC Balance:", ethers.formatUnits(balance, 6));
 
 // Transfer 100 USDC
-const tx = await usdc.transfer(
-  recipientAddress,
-  ethers.parseUnits("100", 6)
-);
+const tx = await usdc.transfer(recipientAddress, ethers.parseUnits("100", 6));
 await tx.wait();
 console.log("Sent 100 USDC!");
 ```
@@ -139,12 +136,12 @@ contract SimplifiedVault {
 
 ### How DAI Maintains Its Peg
 
-| Mechanism | When DAI > $1 | When DAI < $1 |
-|-----------|---------------|---------------|
-| DSR (Dai Savings Rate) | Decrease DSR → less demand | Increase DSR → more demand |
-| Stability fee | Decrease → more DAI minted | Increase → DAI repaid/burned |
-| Arbitrage | Mint DAI, sell for >$1 | Buy DAI cheap, repay debt |
-| PSM (Peg Stability Module) | Swap USDC→DAI at $1 | Swap DAI→USDC at $1 |
+| Mechanism                  | When DAI > $1              | When DAI < $1                |
+| -------------------------- | -------------------------- | ---------------------------- |
+| DSR (Dai Savings Rate)     | Decrease DSR → less demand | Increase DSR → more demand   |
+| Stability fee              | Decrease → more DAI minted | Increase → DAI repaid/burned |
+| Arbitrage                  | Mint DAI, sell for >$1     | Buy DAI cheap, repay debt    |
+| PSM (Peg Stability Module) | Swap USDC→DAI at $1        | Swap DAI→USDC at $1          |
 
 ---
 
@@ -192,14 +189,14 @@ UST Peg Mechanism:
 
 ### What Went Wrong
 
-| Stage | Event | Impact |
-|-------|-------|--------|
-| 1 | Large UST withdrawals from Anchor | Selling pressure on UST |
-| 2 | UST drops to $0.98 | Mild depeg, panic begins |
-| 3 | Arbitrageurs burn UST → mint LUNA | LUNA supply explodes |
-| 4 | LUNA dumps from dilution | "Backing" disappears |
-| 5 | Confidence completely breaks | Bank run on UST |
-| 6 | UST → $0.02, LUNA → $0.00 | $40B destroyed |
+| Stage | Event                             | Impact                   |
+| ----- | --------------------------------- | ------------------------ |
+| 1     | Large UST withdrawals from Anchor | Selling pressure on UST  |
+| 2     | UST drops to $0.98                | Mild depeg, panic begins |
+| 3     | Arbitrageurs burn UST → mint LUNA | LUNA supply explodes     |
+| 4     | LUNA dumps from dilution          | "Backing" disappears     |
+| 5     | Confidence completely breaks      | Bank run on UST          |
+| 6     | UST → $0.02, LUNA → $0.00         | $40B destroyed           |
 
 ### Lessons Learned
 
@@ -215,26 +212,27 @@ UST Peg Mechanism:
 
 Even collateralized stablecoins can briefly depeg:
 
-| Event | Stablecoin | Depeg | Duration | Cause |
-|-------|-----------|-------|----------|-------|
-| Mar 2023 | USDC | $0.87 | 3 days | SVB bank collapse ($3.3B stuck) |
-| May 2022 | UST | $0.00 | Permanent | Algorithmic death spiral |
-| Nov 2022 | DAI | $0.97 | Hours | USDC depeg (DAI holds USDC) |
-| Mar 2020 | DAI | $1.10 | Days | Black Thursday, ETH crash |
+| Event    | Stablecoin | Depeg | Duration  | Cause                           |
+| -------- | ---------- | ----- | --------- | ------------------------------- |
+| Mar 2023 | USDC       | $0.87 | 3 days    | SVB bank collapse ($3.3B stuck) |
+| May 2022 | UST        | $0.00 | Permanent | Algorithmic death spiral        |
+| Nov 2022 | DAI        | $0.97 | Hours     | USDC depeg (DAI holds USDC)     |
+| Mar 2020 | DAI        | $1.10 | Days      | Black Thursday, ETH crash       |
 
 ---
 
 ## Regulatory Landscape
 
-| Region | Approach | Status |
-|--------|----------|--------|
-| USA | MiCA-like framework proposed | Evolving (SEC/CFTC oversight) |
-| EU | MiCA regulation | Active (reserve requirements) |
-| Singapore | Payment Services Act | Licensed |
-| Hong Kong | HKMA framework | Developing |
-| Global | FATF guidelines | Compliance pressure |
+| Region    | Approach                     | Status                        |
+| --------- | ---------------------------- | ----------------------------- |
+| USA       | MiCA-like framework proposed | Evolving (SEC/CFTC oversight) |
+| EU        | MiCA regulation              | Active (reserve requirements) |
+| Singapore | Payment Services Act         | Licensed                      |
+| Hong Kong | HKMA framework               | Developing                    |
+| Global    | FATF guidelines              | Compliance pressure           |
 
 Key regulatory requirements emerging:
+
 - Full reserve backing and regular audits
 - Redemption rights for holders
 - Adequate capital buffers
@@ -245,13 +243,13 @@ Key regulatory requirements emerging:
 
 ## Choosing a Stablecoin
 
-| Priority | Best Option | Why |
-|----------|-------------|-----|
-| Maximum safety | USDC | Regulated, transparent reserves |
-| Decentralization | DAI | Crypto-backed, governance |
-| Liquidity | USDT | Largest by market cap |
-| DeFi composability | DAI or USDC | Widely integrated |
-| Censorship resistance | LUSD | Fully ETH-backed, immutable |
+| Priority              | Best Option | Why                             |
+| --------------------- | ----------- | ------------------------------- |
+| Maximum safety        | USDC        | Regulated, transparent reserves |
+| Decentralization      | DAI         | Crypto-backed, governance       |
+| Liquidity             | USDT        | Largest by market cap           |
+| DeFi composability    | DAI or USDC | Widely integrated               |
+| Censorship resistance | LUSD        | Fully ETH-backed, immutable     |
 
 ---
 
@@ -270,4 +268,4 @@ Key regulatory requirements emerging:
 
 ## Next
 
-[Yield Farming & Liquidity Mining](/courses/blockchain/40-blockchain-yield-farming)
+[Yield Farming & Liquidity Mining](/tutorials/blockchain/blockchain-yield-farming)

@@ -26,12 +26,12 @@ Unlike classification (supervised), clustering doesn't need predefined labels �
 
 ## Clustering vs Classification
 
-| Feature | Clustering | Classification |
-|---------|-----------|---------------|
-| **Labels needed?** | No (unsupervised) | Yes (supervised) |
-| **Categories** | Discovered automatically | Predefined |
-| **Use case** | Exploration, organization | Prediction |
-| **Ground truth** | Not required | Required for training |
+| Feature            | Clustering                | Classification        |
+| ------------------ | ------------------------- | --------------------- |
+| **Labels needed?** | No (unsupervised)         | Yes (supervised)      |
+| **Categories**     | Discovered automatically  | Predefined            |
+| **Use case**       | Exploration, organization | Prediction            |
+| **Ground truth**   | Not required              | Required for training |
 
 ---
 
@@ -183,15 +183,16 @@ The **silhouette score** measures how similar an object is to its own cluster co
 $$s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}$$
 
 Where:
+
 - $a(i)$ = average distance to other points in the same cluster
 - $b(i)$ = average distance to points in the nearest other cluster
 
-| Score Range | Interpretation |
-|-------------|---------------|
-| 0.7 – 1.0 | Strong cluster structure |
-| 0.5 – 0.7 | Reasonable structure |
-| 0.25 – 0.5 | Weak structure, possibly overlapping |
-| < 0.25 | No substantial structure |
+| Score Range | Interpretation                       |
+| ----------- | ------------------------------------ |
+| 0.7 – 1.0   | Strong cluster structure             |
+| 0.5 – 0.7   | Reasonable structure                 |
+| 0.25 – 0.5  | Weak structure, possibly overlapping |
+| < 0.25      | No substantial structure             |
 
 ---
 
@@ -330,13 +331,13 @@ for cluster_id in sorted(set(dbscan_labels)):
 
 ### When to Use DBSCAN
 
-| Feature | K-Means | DBSCAN |
-|---------|---------|--------|
-| **Cluster shape** | Spherical | Arbitrary |
-| **Number of clusters** | Must specify K | Automatic |
-| **Outlier detection** | No | Yes (labels as -1) |
-| **Cluster sizes** | Tends toward equal | Variable |
-| **Parameters** | K | eps, min_samples |
+| Feature                | K-Means            | DBSCAN             |
+| ---------------------- | ------------------ | ------------------ |
+| **Cluster shape**      | Spherical          | Arbitrary          |
+| **Number of clusters** | Must specify K     | Automatic          |
+| **Outlier detection**  | No                 | Yes (labels as -1) |
+| **Cluster sizes**      | Tends toward equal | Variable           |
+| **Parameters**         | K                  | eps, min_samples   |
 
 ---
 
@@ -611,14 +612,14 @@ for cluster_id in range(4):
 
 ## Applications
 
-| Application | Description |
-|-------------|-------------|
-| **Customer feedback** | Group similar complaints/praises |
-| **News aggregation** | Cluster articles by story |
-| **Email organization** | Auto-categorize emails |
-| **Search results** | Group search results by subtopic |
-| **Social media** | Identify trending conversation themes |
-| **Scientific papers** | Organize research by topic area |
+| Application            | Description                           |
+| ---------------------- | ------------------------------------- |
+| **Customer feedback**  | Group similar complaints/praises      |
+| **News aggregation**   | Cluster articles by story             |
+| **Email organization** | Auto-categorize emails                |
+| **Search results**     | Group search results by subtopic      |
+| **Social media**       | Identify trending conversation themes |
+| **Scientific papers**  | Organize research by topic area       |
 
 ---
 
@@ -648,4 +649,4 @@ for cluster_id in range(4):
 
 ## Next Steps
 
-Next, we'll explore [Text Similarity & Distance](30-nlp-text-similarity.md) — measuring how similar two pieces of text are, which is fundamental to search, deduplication, and recommendation systems.
+Next, we'll explore [Text Similarity & Distance](/tutorials/nlp/nlp-text-similarity) — measuring how similar two pieces of text are, which is fundamental to search, deduplication, and recommendation systems.

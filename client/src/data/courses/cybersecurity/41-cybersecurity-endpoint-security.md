@@ -12,12 +12,12 @@ An **endpoint** is any device that connects to a network — laptops, desktops, 
 
 Endpoints are the most common entry point for attackers. A single compromised laptop can give an adversary access to an entire corporate network.
 
-| Threat Vector | Example |
-|---|---|
-| Phishing email | User opens malicious attachment on workstation |
-| USB drive | Infected removable media auto-runs malware |
-| Unpatched software | Exploiting a known vulnerability on a server |
-| Shadow IT | Unauthorized app installs bypass security controls |
+| Threat Vector      | Example                                            |
+| ------------------ | -------------------------------------------------- |
+| Phishing email     | User opens malicious attachment on workstation     |
+| USB drive          | Infected removable media auto-runs malware         |
+| Unpatched software | Exploiting a known vulnerability on a server       |
+| Shadow IT          | Unauthorized app installs bypass security controls |
 
 ---
 
@@ -27,36 +27,36 @@ Endpoints are the most common entry point for attackers. A single compromised la
 
 Traditional antivirus relies on **signature-based detection** — it compares files against a database of known malware hashes.
 
-| Feature | Traditional AV |
-|---|---|
-| Detection method | Signature matching |
-| Updates | Requires frequent signature updates |
-| Zero-day protection | Limited |
-| Visibility | File-level scanning |
-| Response | Quarantine or delete file |
+| Feature             | Traditional AV                      |
+| ------------------- | ----------------------------------- |
+| Detection method    | Signature matching                  |
+| Updates             | Requires frequent signature updates |
+| Zero-day protection | Limited                             |
+| Visibility          | File-level scanning                 |
+| Response            | Quarantine or delete file           |
 
 ### Endpoint Detection and Response (EDR)
 
 EDR goes far beyond signature matching. It continuously monitors endpoint activity, collects telemetry, and uses behavioral analysis to detect threats.
 
-| Feature | EDR |
-|---|---|
-| Detection method | Behavioral analysis + signatures + ML |
-| Visibility | Process trees, network connections, file changes, registry modifications |
-| Response | Isolate host, kill process, rollback changes, remote shell |
-| Forensics | Full timeline of endpoint activity |
-| Hunting | Proactive threat hunting across all endpoints |
+| Feature          | EDR                                                                      |
+| ---------------- | ------------------------------------------------------------------------ |
+| Detection method | Behavioral analysis + signatures + ML                                    |
+| Visibility       | Process trees, network connections, file changes, registry modifications |
+| Response         | Isolate host, kill process, rollback changes, remote shell               |
+| Forensics        | Full timeline of endpoint activity                                       |
+| Hunting          | Proactive threat hunting across all endpoints                            |
 
 ### Comparison Table
 
-| Capability | Antivirus | EDR |
-|---|---|---|
-| Known malware | ✅ | ✅ |
-| Unknown/zero-day malware | ❌ | ✅ |
-| Fileless attacks | ❌ | ✅ |
-| Lateral movement detection | ❌ | ✅ |
-| Incident investigation | ❌ | ✅ |
-| Automated response | Limited | ✅ |
+| Capability                 | Antivirus | EDR |
+| -------------------------- | --------- | --- |
+| Known malware              | ✅        | ✅  |
+| Unknown/zero-day malware   | ❌        | ✅  |
+| Fileless attacks           | ❌        | ✅  |
+| Lateral movement detection | ❌        | ✅  |
+| Incident investigation     | ❌        | ✅  |
+| Automated response         | Limited   | ✅  |
 
 Popular EDR solutions: CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne, Carbon Black.
 
@@ -103,11 +103,11 @@ iptables -A INPUT -j LOG --log-prefix "DROPPED: "
 
 Application whitelisting (allowlisting) permits only approved applications to execute. Everything else is blocked by default.
 
-| Approach | Description | Security Level |
-|---|---|---|
-| Blacklisting | Block known-bad applications | Low |
-| Whitelisting | Allow only known-good applications | High |
-| Graylisting | Unknown apps run in sandbox | Medium |
+| Approach     | Description                        | Security Level |
+| ------------ | ---------------------------------- | -------------- |
+| Blacklisting | Block known-bad applications       | Low            |
+| Whitelisting | Allow only known-good applications | High           |
+| Graylisting  | Unknown apps run in sandbox        | Medium         |
 
 ### Implementation Methods
 
@@ -140,23 +140,23 @@ MDM solutions enforce security policies on smartphones, tablets, and laptops use
 
 ### Key MDM Capabilities
 
-| Capability | Description |
-|---|---|
-| Remote wipe | Erase device data if lost or stolen |
-| Encryption enforcement | Require full-disk encryption |
-| App management | Push, restrict, or remove applications |
-| Password policy | Enforce complexity and rotation |
-| Geofencing | Restrict access based on location |
-| Compliance monitoring | Alert on jailbroken/rooted devices |
+| Capability             | Description                            |
+| ---------------------- | -------------------------------------- |
+| Remote wipe            | Erase device data if lost or stolen    |
+| Encryption enforcement | Require full-disk encryption           |
+| App management         | Push, restrict, or remove applications |
+| Password policy        | Enforce complexity and rotation        |
+| Geofencing             | Restrict access based on location      |
+| Compliance monitoring  | Alert on jailbroken/rooted devices     |
 
 ### BYOD vs Corporate-Owned
 
-| Aspect | BYOD | Corporate-Owned |
-|---|---|---|
-| Privacy | Must separate work/personal data | Full device control |
-| Management | Containerized work profile | Full MDM enrollment |
-| Cost | Employee-owned device | Company purchases |
-| Security | Limited visibility | Complete visibility |
+| Aspect     | BYOD                             | Corporate-Owned     |
+| ---------- | -------------------------------- | ------------------- |
+| Privacy    | Must separate work/personal data | Full device control |
+| Management | Containerized work profile       | Full MDM enrollment |
+| Cost       | Employee-owned device            | Company purchases   |
+| Security   | Limited visibility               | Complete visibility |
 
 Popular MDM solutions: Microsoft Intune, Jamf (macOS/iOS), VMware Workspace ONE, MobileIron.
 
@@ -193,4 +193,4 @@ A layered endpoint security strategy combines multiple controls:
 
 ---
 
-[Next: Cloud Security Fundamentals](42-cybersecurity-cloud-security)
+[Next: Cloud Security Fundamentals](/tutorials/cybersecurity/cybersecurity-cloud-security)

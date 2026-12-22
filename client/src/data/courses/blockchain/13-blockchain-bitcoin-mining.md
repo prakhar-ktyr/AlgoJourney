@@ -36,12 +36,12 @@ Invalid hash example:
 
 Bitcoin mining hardware has evolved through four generations:
 
-| Generation | Hardware | Era | Hash Rate | Power Efficiency |
-|-----------|----------|-----|-----------|-----------------|
-| 1st | CPU | 2009–2010 | ~10 MH/s | Very poor |
-| 2nd | GPU | 2010–2013 | ~800 MH/s | Poor |
-| 3rd | FPGA | 2011–2013 | ~1 GH/s | Moderate |
-| 4th | ASIC | 2013–present | 100+ TH/s | Best |
+| Generation | Hardware | Era          | Hash Rate | Power Efficiency |
+| ---------- | -------- | ------------ | --------- | ---------------- |
+| 1st        | CPU      | 2009–2010    | ~10 MH/s  | Very poor        |
+| 2nd        | GPU      | 2010–2013    | ~800 MH/s | Poor             |
+| 3rd        | FPGA     | 2011–2013    | ~1 GH/s   | Moderate         |
+| 4th        | ASIC     | 2013–present | 100+ TH/s | Best             |
 
 ### ASIC (Application-Specific Integrated Circuit)
 
@@ -61,13 +61,13 @@ Example: Antminer S21 Pro (2024)
 
 Miners receive new bitcoins through the **coinbase transaction** — the first transaction in every block.
 
-| Halving | Block Range | Reward | Total New BTC |
-|---------|------------|--------|---------------|
-| Pre-halving | 0 – 209,999 | 50 BTC | 10,500,000 |
-| 1st | 210,000 – 419,999 | 25 BTC | 5,250,000 |
-| 2nd | 420,000 – 629,999 | 12.5 BTC | 2,625,000 |
-| 3rd | 630,000 – 839,999 | 6.25 BTC | 1,312,500 |
-| 4th | 840,000 – 1,049,999 | 3.125 BTC | 656,250 |
+| Halving     | Block Range         | Reward    | Total New BTC |
+| ----------- | ------------------- | --------- | ------------- |
+| Pre-halving | 0 – 209,999         | 50 BTC    | 10,500,000    |
+| 1st         | 210,000 – 419,999   | 25 BTC    | 5,250,000     |
+| 2nd         | 420,000 – 629,999   | 12.5 BTC  | 2,625,000     |
+| 3rd         | 630,000 – 839,999   | 6.25 BTC  | 1,312,500     |
+| 4th         | 840,000 – 1,049,999 | 3.125 BTC | 656,250       |
 
 After all halvings complete (~year 2140), miners will rely solely on transaction fees.
 
@@ -84,11 +84,11 @@ If blocks were mined too fast → difficulty increases
 If blocks were mined too slow → difficulty decreases
 ```
 
-| Scenario | Actual Time | Adjustment |
-|----------|------------|------------|
-| Blocks too fast | < 14 days | Difficulty increases (up to 4×) |
-| Blocks on target | ~14 days | No change |
-| Blocks too slow | > 14 days | Difficulty decreases (max 0.25×) |
+| Scenario         | Actual Time | Adjustment                       |
+| ---------------- | ----------- | -------------------------------- |
+| Blocks too fast  | < 14 days   | Difficulty increases (up to 4×)  |
+| Blocks on target | ~14 days    | No change                        |
+| Blocks too slow  | > 14 days   | Difficulty decreases (max 0.25×) |
 
 This self-regulating mechanism ensures consistent block production regardless of total network hash rate.
 
@@ -112,35 +112,35 @@ Pool Mining:
 
 ### Common Reward Methods
 
-| Method | Description |
-|--------|-------------|
-| PPS (Pay Per Share) | Fixed payment per valid share submitted |
+| Method                        | Description                                        |
+| ----------------------------- | -------------------------------------------------- |
+| PPS (Pay Per Share)           | Fixed payment per valid share submitted            |
 | PPLNS (Pay Per Last N Shares) | Reward based on shares in the last N shares window |
-| FPPS (Full Pay Per Share) | PPS + estimated transaction fee share |
+| FPPS (Full Pay Per Share)     | PPS + estimated transaction fee share              |
 
 ### Major Mining Pools (2024)
 
-| Pool | Approximate Hash Share |
-|------|----------------------|
-| Foundry USA | ~30% |
-| AntPool | ~15% |
-| F2Pool | ~12% |
-| ViaBTC | ~11% |
-| Binance Pool | ~8% |
+| Pool         | Approximate Hash Share |
+| ------------ | ---------------------- |
+| Foundry USA  | ~30%                   |
+| AntPool      | ~15%                   |
+| F2Pool       | ~12%                   |
+| ViaBTC       | ~11%                   |
+| Binance Pool | ~8%                    |
 
 ---
 
 ## Profitability Factors
 
-| Factor | Impact |
-|--------|--------|
-| Hash rate | Higher = more shares/blocks found |
-| Electricity cost | Largest ongoing expense ($/kWh) |
-| Hardware efficiency | J/TH — lower is better |
-| Bitcoin price | Revenue denominated in USD |
-| Difficulty | Higher difficulty = less BTC per hash |
-| Pool fees | Typically 1–3% of rewards |
-| Cooling costs | Significant in warm climates |
+| Factor              | Impact                                |
+| ------------------- | ------------------------------------- |
+| Hash rate           | Higher = more shares/blocks found     |
+| Electricity cost    | Largest ongoing expense ($/kWh)       |
+| Hardware efficiency | J/TH — lower is better                |
+| Bitcoin price       | Revenue denominated in USD            |
+| Difficulty          | Higher difficulty = less BTC per hash |
+| Pool fees           | Typically 1–3% of rewards             |
+| Cooling costs       | Significant in warm climates          |
 
 ### Simple Profitability Calculation
 
@@ -156,11 +156,11 @@ Daily Profit  = Daily Revenue - Daily Cost
 
 Bitcoin mining's energy consumption is a significant topic of discussion:
 
-| Perspective | Argument |
-|-------------|----------|
-| Critics | High energy use (~150 TWh/year); carbon footprint |
-| Proponents | Increasingly renewable (~60% sustainable energy); incentivizes stranded energy use |
-| Nuance | Comparison to banking system energy use; mining as grid stabilizer |
+| Perspective | Argument                                                                           |
+| ----------- | ---------------------------------------------------------------------------------- |
+| Critics     | High energy use (~150 TWh/year); carbon footprint                                  |
+| Proponents  | Increasingly renewable (~60% sustainable energy); incentivizes stranded energy use |
+| Nuance      | Comparison to banking system energy use; mining as grid stabilizer                 |
 
 Many miners now locate near renewable energy sources (hydroelectric, solar, wind) or capture flared natural gas.
 
@@ -180,4 +180,4 @@ Many miners now locate near renewable energy sources (hydroelectric, solar, wind
 
 ## Next
 
-[Bitcoin Wallets & Addresses →](14-blockchain-bitcoin-wallets)
+[Bitcoin Wallets & Addresses →](/tutorials/blockchain/blockchain-bitcoin-wallets)

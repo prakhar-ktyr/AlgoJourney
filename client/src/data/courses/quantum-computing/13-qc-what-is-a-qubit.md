@@ -14,13 +14,13 @@ A **qubit** (quantum bit) is the fundamental unit of quantum information — the
 
 A classical bit is like a light switch — it's either OFF (0) or ON (1). That's it. No in-between.
 
-| Property | Classical Bit | Qubit |
-|---|---|---|
-| States | 0 or 1 | Superposition of 0 and 1 |
-| Information | 1 bit | Infinite possibilities (but 1 bit when measured) |
-| Copying | Freely copied | Cannot be cloned (no-cloning theorem) |
-| Measurement | Non-destructive | Collapses the state |
-| Representation | Voltage level, magnetic domain | Quantum system (atom, photon, etc.) |
+| Property       | Classical Bit                  | Qubit                                            |
+| -------------- | ------------------------------ | ------------------------------------------------ |
+| States         | 0 or 1                         | Superposition of 0 and 1                         |
+| Information    | 1 bit                          | Infinite possibilities (but 1 bit when measured) |
+| Copying        | Freely copied                  | Cannot be cloned (no-cloning theorem)            |
+| Measurement    | Non-destructive                | Collapses the state                              |
+| Representation | Voltage level, magnetic domain | Quantum system (atom, photon, etc.)              |
 
 ### Qubit
 
@@ -29,6 +29,7 @@ A qubit's state is described by a vector in a two-dimensional complex vector spa
 $$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$$
 
 Where:
+
 - $|0\rangle$ and $|1\rangle$ are the **computational basis states** (analogous to 0 and 1)
 - $\alpha$ and $\beta$ are **complex numbers** called probability amplitudes
 - $|\alpha|^2$ = probability of measuring 0
@@ -42,7 +43,7 @@ Since probabilities must sum to 1, the amplitudes must satisfy:
 
 $$|\alpha|^2 + |\beta|^2 = 1$$
 
-This is the **normalization condition**. It ensures that when we measure the qubit, we get *some* result with certainty.
+This is the **normalization condition**. It ensures that when we measure the qubit, we get _some_ result with certainty.
 
 ### Examples of Valid Qubit States
 
@@ -78,7 +79,7 @@ The **inner product** $\langle\phi|\psi\rangle$ gives the overlap between two st
 
 ### 1. Superposition
 
-A single qubit can be in a state like $\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle$, encoding information about *both* 0 and 1 simultaneously. With $n$ qubits, you can represent $2^n$ states simultaneously:
+A single qubit can be in a state like $\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle$, encoding information about _both_ 0 and 1 simultaneously. With $n$ qubits, you can represent $2^n$ states simultaneously:
 
 - 1 qubit: 2 states
 - 10 qubits: 1,024 states
@@ -127,12 +128,12 @@ Quantum algorithms work by arranging for wrong answers to destructively interfer
 
 ### Comparison Table
 
-| Type | Gate Speed | Coherence Time | Fidelity | Temperature |
-|---|---|---|---|---|
-| Superconducting | ~20 ns | ~100 μs | ~99.5% | 15 mK |
-| Trapped Ion | ~1 μs | ~10 s | ~99.9% | Room (with vacuum) |
-| Photonic | ~1 ns | Long (photon loss is issue) | ~99% | Room temp |
-| Topological | TBD | Theoretically long | Theoretically high | ~20 mK |
+| Type            | Gate Speed | Coherence Time              | Fidelity           | Temperature        |
+| --------------- | ---------- | --------------------------- | ------------------ | ------------------ |
+| Superconducting | ~20 ns     | ~100 μs                     | ~99.5%             | 15 mK              |
+| Trapped Ion     | ~1 μs      | ~10 s                       | ~99.9%             | Room (with vacuum) |
+| Photonic        | ~1 ns      | Long (photon loss is issue) | ~99%               | Room temp          |
+| Topological     | TBD        | Theoretically long          | Theoretically high | ~20 mK             |
 
 ---
 
@@ -171,7 +172,7 @@ print(f"  Statevector: {state_plus}")
 print(f"  Probabilities: {state_plus.probabilities()}")
 print()
 
-# State 4: |-⟩ = (|0⟩ - |1⟩)/√2 
+# State 4: |-⟩ = (|0⟩ - |1⟩)/√2
 qc_minus = QuantumCircuit(1)
 qc_minus.x(0)  # First flip to |1⟩
 qc_minus.h(0)  # Then Hadamard
@@ -195,7 +196,7 @@ print()
 
 # Verify normalization for all states
 print("Normalization check (should all be 1.0):")
-for name, state in [("  |0⟩", state0), ("  |1⟩", state1), 
+for name, state in [("  |0⟩", state0), ("  |1⟩", state1),
                      ("  |+⟩", state_plus), ("  |-⟩", state_minus),
                      ("  custom", state_custom)]:
     probs = state.probabilities()
@@ -263,4 +264,4 @@ print(f"  Expected: ~50% each")
 
 ## Next Lesson
 
-Now that you know what a qubit is mathematically, we need a way to **visualize** it. In the next lesson, [Bloch Sphere Representation](14-qc-bloch-sphere), we'll learn how any single-qubit state can be represented as a point on a beautiful 3D sphere — and how quantum gates correspond to rotations on that sphere!
+Now that you know what a qubit is mathematically, we need a way to **visualize** it. In the next lesson, [Bloch Sphere Representation](/tutorials/quantum-computing/qc-bloch-sphere), we'll learn how any single-qubit state can be represented as a point on a beautiful 3D sphere — and how quantum gates correspond to rotations on that sphere!

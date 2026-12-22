@@ -30,26 +30,26 @@ Result:
 - Same token exists as 5 different "wrapped" versions
 ```
 
-| Problem | Impact |
-|---------|--------|
-| Fragmented liquidity | Deeper pools on one chain, thin on others |
-| Poor UX | Users manage multiple wallets, bridges, gas tokens |
-| Duplicated effort | Same dApp rebuilt on every chain |
-| Vendor lock-in | Users stuck on one chain's ecosystem |
-| Limited composability | Cannot atomically combine cross-chain operations |
+| Problem               | Impact                                             |
+| --------------------- | -------------------------------------------------- |
+| Fragmented liquidity  | Deeper pools on one chain, thin on others          |
+| Poor UX               | Users manage multiple wallets, bridges, gas tokens |
+| Duplicated effort     | Same dApp rebuilt on every chain                   |
+| Vendor lock-in        | Users stuck on one chain's ecosystem               |
+| Limited composability | Cannot atomically combine cross-chain operations   |
 
 ---
 
 ## Approaches to Interoperability
 
-| Approach | Mechanism | Trust Model | Speed | Examples |
-|----------|-----------|-------------|-------|----------|
-| Bridges | Lock/mint or burn/mint | Varies (multi-sig to ZK) | Minutes | Wormhole, LayerZero |
-| Relay chains | Central hub verifies all chains | Shared security | Seconds | Polkadot |
-| IBC Protocol | Light client verification | Trustless (cryptographic) | Seconds | Cosmos |
-| Cross-chain messaging | Arbitrary data between chains | Protocol-dependent | Minutes | Chainlink CCIP, Axelar |
-| Atomic swaps | Hash-time locked contracts | Trustless | Minutes-hours | Bitcoin ↔ Litecoin |
-| Shared sequencers | Common ordering layer for rollups | Sequencer set | Seconds | Espresso, Astria |
+| Approach              | Mechanism                         | Trust Model               | Speed         | Examples               |
+| --------------------- | --------------------------------- | ------------------------- | ------------- | ---------------------- |
+| Bridges               | Lock/mint or burn/mint            | Varies (multi-sig to ZK)  | Minutes       | Wormhole, LayerZero    |
+| Relay chains          | Central hub verifies all chains   | Shared security           | Seconds       | Polkadot               |
+| IBC Protocol          | Light client verification         | Trustless (cryptographic) | Seconds       | Cosmos                 |
+| Cross-chain messaging | Arbitrary data between chains     | Protocol-dependent        | Minutes       | Chainlink CCIP, Axelar |
+| Atomic swaps          | Hash-time locked contracts        | Trustless                 | Minutes-hours | Bitcoin ↔ Litecoin     |
+| Shared sequencers     | Common ordering layer for rollups | Sequencer set             | Seconds       | Espresso, Astria       |
 
 ---
 
@@ -105,13 +105,13 @@ IBC packet flow (Chain A → Chain B):
 No trusted third party — only math and consensus verification!
 ```
 
-| IBC Feature | Description |
-|-------------|-------------|
-| Light clients | Each chain maintains lightweight verification of counterparty |
-| Relayers | Off-chain actors that ferry packets (permissionless) |
-| Channels | Ordered or unordered message channels between chains |
-| Sovereign chains | Each chain has own validators, governance, upgrades |
-| Composable | Build cross-chain applications using IBC packets |
+| IBC Feature      | Description                                                   |
+| ---------------- | ------------------------------------------------------------- |
+| Light clients    | Each chain maintains lightweight verification of counterparty |
+| Relayers         | Off-chain actors that ferry packets (permissionless)          |
+| Channels         | Ordered or unordered message channels between chains          |
+| Sovereign chains | Each chain has own validators, governance, upgrades           |
+| Composable       | Build cross-chain applications using IBC packets              |
 
 ---
 
@@ -138,15 +138,15 @@ Polkadot architecture:
 Cross-chain messaging: XCM (Cross-Consensus Messaging)
 ```
 
-| Feature | Cosmos (IBC) | Polkadot (Parachains) |
-|---------|-------------|----------------------|
-| Security model | Each chain has own security | Shared security from relay chain |
-| Sovereignty | Fully sovereign chains | Parachain slots (limited, auctioned) |
-| Consensus | Independent per chain | Relay chain validators |
-| Interop protocol | IBC (light client proofs) | XCM (cross-consensus messages) |
-| Chain count | 50+ IBC chains | 40+ parachains |
-| Customization | Full (Cosmos SDK) | Full (Substrate framework) |
-| Cost to launch | Run own validators | Win parachain slot auction |
+| Feature          | Cosmos (IBC)                | Polkadot (Parachains)                |
+| ---------------- | --------------------------- | ------------------------------------ |
+| Security model   | Each chain has own security | Shared security from relay chain     |
+| Sovereignty      | Fully sovereign chains      | Parachain slots (limited, auctioned) |
+| Consensus        | Independent per chain       | Relay chain validators               |
+| Interop protocol | IBC (light client proofs)   | XCM (cross-consensus messages)       |
+| Chain count      | 50+ IBC chains              | 40+ parachains                       |
+| Customization    | Full (Cosmos SDK)           | Full (Substrate framework)           |
+| Cost to launch   | Run own validators          | Win parachain slot auction           |
 
 ---
 
@@ -190,13 +190,13 @@ contract CrossChainSender {
 }
 ```
 
-| CCIP Feature | Description |
-|--------------|-------------|
-| Token transfers | Transfer tokens across chains |
-| Arbitrary messaging | Send any encoded data cross-chain |
-| Programmable transfers | Token transfer + function call in one message |
-| Risk management | Active Risk Management network monitors for anomalies |
-| Supported chains | Ethereum, Polygon, Avalanche, Arbitrum, Optimism, Base, etc. |
+| CCIP Feature           | Description                                                  |
+| ---------------------- | ------------------------------------------------------------ |
+| Token transfers        | Transfer tokens across chains                                |
+| Arbitrary messaging    | Send any encoded data cross-chain                            |
+| Programmable transfers | Token transfer + function call in one message                |
+| Risk management        | Active Risk Management network monitors for anomalies        |
+| Supported chains       | Ethereum, Polygon, Avalanche, Arbitrum, Optimism, Base, etc. |
 
 ---
 
@@ -224,39 +224,39 @@ Atomic swap flow (Alice has BTC, Bob has ETH):
 Atomic: Either both sides complete, or neither does!
 ```
 
-| Atomic Swap Feature | Pro | Con |
-|---------------------|-----|-----|
-| Trustless | No intermediary needed | Both parties must be online |
-| Decentralized | P2P exchange | Slow (multiple confirmations) |
-| No wrapped tokens | Native assets on each chain | Limited to simple swaps |
-| Censorship resistant | No central point to block | Liquidity/matching is hard |
+| Atomic Swap Feature  | Pro                         | Con                           |
+| -------------------- | --------------------------- | ----------------------------- |
+| Trustless            | No intermediary needed      | Both parties must be online   |
+| Decentralized        | P2P exchange                | Slow (multiple confirmations) |
+| No wrapped tokens    | Native assets on each chain | Limited to simple swaps       |
+| Censorship resistant | No central point to block   | Liquidity/matching is hard    |
 
 ---
 
 ## Comparison of Interoperability Solutions
 
-| Solution | Security | Speed | Generality | Decentralization |
-|----------|----------|-------|------------|------------------|
-| IBC (Cosmos) | High (light clients) | Fast | Full (any data) | High |
-| XCM (Polkadot) | High (shared security) | Fast | Full (any data) | Medium-High |
-| Chainlink CCIP | High (oracle network) | Medium | Full (any data) | Medium |
-| LayerZero | Medium (oracle + relayer) | Fast | Full (any data) | Medium |
-| Bridges (multi-sig) | Low-Medium | Fast | Token transfers | Low |
-| Atomic swaps | Very High | Slow | Token swaps only | Very High |
-| Wormhole | Medium (guardian set) | Fast | Full (any data) | Medium |
+| Solution            | Security                  | Speed  | Generality       | Decentralization |
+| ------------------- | ------------------------- | ------ | ---------------- | ---------------- |
+| IBC (Cosmos)        | High (light clients)      | Fast   | Full (any data)  | High             |
+| XCM (Polkadot)      | High (shared security)    | Fast   | Full (any data)  | Medium-High      |
+| Chainlink CCIP      | High (oracle network)     | Medium | Full (any data)  | Medium           |
+| LayerZero           | Medium (oracle + relayer) | Fast   | Full (any data)  | Medium           |
+| Bridges (multi-sig) | Low-Medium                | Fast   | Token transfers  | Low              |
+| Atomic swaps        | Very High                 | Slow   | Token swaps only | Very High        |
+| Wormhole            | Medium (guardian set)     | Fast   | Full (any data)  | Medium           |
 
 ---
 
 ## The Future of Interoperability
 
-| Development | Description |
-|-------------|-------------|
-| ZK light clients | Verify other chains with ZK proofs (no trusted parties) |
-| Chain abstraction | Users don't need to know which chain they're on |
+| Development          | Description                                                     |
+| -------------------- | --------------------------------------------------------------- |
+| ZK light clients     | Verify other chains with ZK proofs (no trusted parties)         |
+| Chain abstraction    | Users don't need to know which chain they're on                 |
 | Intent-based systems | Express "what" you want, solvers figure out "how" across chains |
-| Shared sequencing | Multiple rollups share ordering for atomic cross-chain txs |
-| Universal standards | IBC expanding beyond Cosmos, CCIP becoming standard |
-| Account abstraction | One account works seamlessly across all chains |
+| Shared sequencing    | Multiple rollups share ordering for atomic cross-chain txs      |
+| Universal standards  | IBC expanding beyond Cosmos, CCIP becoming standard             |
+| Account abstraction  | One account works seamlessly across all chains                  |
 
 ---
 
@@ -273,4 +273,4 @@ Atomic: Either both sides complete, or neither does!
 
 ---
 
-[Next: Real-World Blockchain Use Cases](50-blockchain-use-cases)
+[Next: Real-World Blockchain Use Cases](/tutorials/blockchain/blockchain-use-cases)

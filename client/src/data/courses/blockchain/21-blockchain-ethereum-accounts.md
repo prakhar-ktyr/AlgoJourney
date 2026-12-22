@@ -12,14 +12,14 @@ Ethereum is a **state machine** — every transaction transitions the network fr
 
 Ethereum has two distinct account types:
 
-| Feature | Externally Owned Account (EOA) | Contract Account |
-|---------|-------------------------------|-----------------|
-| Controlled by | Private key (human) | Smart contract code |
-| Has code | No | Yes |
-| Can initiate transactions | Yes | No (only responds) |
-| Creation cost | Free | Costs gas (deployment) |
-| Address derivation | From public key | From creator address + nonce |
-| Example | MetaMask wallet | Uniswap Router |
+| Feature                   | Externally Owned Account (EOA) | Contract Account             |
+| ------------------------- | ------------------------------ | ---------------------------- |
+| Controlled by             | Private key (human)            | Smart contract code          |
+| Has code                  | No                             | Yes                          |
+| Can initiate transactions | Yes                            | No (only responds)           |
+| Creation cost             | Free                           | Costs gas (deployment)       |
+| Address derivation        | From public key                | From creator address + nonce |
+| Example                   | MetaMask wallet                | Uniswap Router               |
 
 ### Externally Owned Accounts (EOAs)
 
@@ -43,12 +43,12 @@ A contract account is created when a smart contract is deployed. It holds execut
 
 Every account (EOA or contract) has four fields stored in the world state:
 
-| Field | Description | Default |
-|-------|-------------|---------|
-| `nonce` | Number of transactions sent (EOA) or contracts created (contract) | 0 |
-| `balance` | Amount of Wei owned by the account | 0 |
-| `storageRoot` | Hash of the root of the account's storage trie | Empty trie hash |
-| `codeHash` | Hash of the EVM bytecode | Hash of empty string |
+| Field         | Description                                                       | Default              |
+| ------------- | ----------------------------------------------------------------- | -------------------- |
+| `nonce`       | Number of transactions sent (EOA) or contracts created (contract) | 0                    |
+| `balance`     | Amount of Wei owned by the account                                | 0                    |
+| `storageRoot` | Hash of the root of the account's storage trie                    | Empty trie hash      |
+| `codeHash`    | Hash of the EVM bytecode                                          | Hash of empty string |
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -99,12 +99,14 @@ World State (state trie)
 ## Account Creation
 
 ### EOA Creation
+
 1. Generate a random 256-bit private key
 2. Derive the public key using elliptic curve multiplication (secp256k1)
 3. Take the Keccak-256 hash of the public key
 4. Use the last 20 bytes as the address
 
 ### Contract Creation
+
 1. An EOA sends a transaction with empty `to` field and bytecode in `data`
 2. The EVM computes the new address: `keccak256(rlp([sender, nonce]))[12:]`
 3. A new account entry is added to the state trie with the contract's code
@@ -115,11 +117,11 @@ World State (state trie)
 
 Every transaction causes a state transition:
 
-| Action | State Change |
-|--------|-------------|
-| Send ETH | Sender nonce +1, sender balance −X, receiver balance +X |
-| Deploy contract | Sender nonce +1, new account created with code |
-| Call contract | Sender nonce +1, contract storage may change |
+| Action          | State Change                                            |
+| --------------- | ------------------------------------------------------- |
+| Send ETH        | Sender nonce +1, sender balance −X, receiver balance +X |
+| Deploy contract | Sender nonce +1, new account created with code          |
+| Call contract   | Sender nonce +1, contract storage may change            |
 
 ---
 
@@ -134,4 +136,4 @@ Every transaction causes a state transition:
 
 ---
 
-[Next: Solidity Basics](./22-blockchain-solidity-basics)
+[Next: Solidity Basics](/tutorials/blockchain/blockchain-solidity-basics)

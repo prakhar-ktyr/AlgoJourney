@@ -97,10 +97,10 @@ contract SecureVault is ReentrancyGuard {
 
 ## Integer Overflow / Underflow
 
-| Solidity Version | Behavior | Mitigation |
-|-----------------|----------|------------|
-| < 0.8.0 | Silently wraps around | Use SafeMath library |
-| >= 0.8.0 | Reverts automatically | Built-in protection |
+| Solidity Version | Behavior              | Mitigation           |
+| ---------------- | --------------------- | -------------------- |
+| < 0.8.0          | Silently wraps around | Use SafeMath library |
+| >= 0.8.0         | Reverts automatically | Built-in protection  |
 
 ```solidity
 // Pre-0.8: uint8 max = 255, adding 1 wraps to 0
@@ -120,11 +120,11 @@ In Solidity 0.8+, these operations revert automatically. Use `unchecked` blocks 
 
 Front-running exploits the public mempool. Attackers see pending transactions and submit their own with higher gas to execute first.
 
-| Attack Type | Description | Example |
-|------------|-------------|---------|
-| Displacement | Attacker's tx replaces victim's | Token purchase before large buy |
-| Insertion | Attacker profits between two txs | Sandwich attack on DEX swap |
-| Suppression | Attacker delays victim's tx | Blocking a liquidation |
+| Attack Type  | Description                      | Example                         |
+| ------------ | -------------------------------- | ------------------------------- |
+| Displacement | Attacker's tx replaces victim's  | Token purchase before large buy |
+| Insertion    | Attacker profits between two txs | Sandwich attack on DEX swap     |
+| Suppression  | Attacker delays victim's tx      | Blocking a liquidation          |
 
 ### Mitigation Strategies
 
@@ -171,11 +171,11 @@ contract Secure {
 
 ## tx.origin vs msg.sender
 
-| Property | `msg.sender` | `tx.origin` |
-|----------|-------------|-------------|
-| Value | Immediate caller | Original EOA |
-| Safe for auth | Yes | No |
-| Through proxy | Contract address | Still EOA |
+| Property      | `msg.sender`     | `tx.origin`  |
+| ------------- | ---------------- | ------------ |
+| Value         | Immediate caller | Original EOA |
+| Safe for auth | Yes              | No           |
+| Through proxy | Contract address | Still EOA    |
 
 ```solidity
 // VULNERABLE: tx.origin phishing
@@ -252,15 +252,15 @@ contract Secure {
 
 ## Vulnerability Summary
 
-| Vulnerability | Severity | Prevention |
-|--------------|----------|------------|
-| Reentrancy | Critical | CEI pattern, ReentrancyGuard |
-| Integer overflow | High | Solidity 0.8+ or SafeMath |
-| Front-running | Medium | Commit-reveal, Flashbots |
-| Access control | Critical | Modifiers, OpenZeppelin Access |
-| tx.origin auth | High | Use msg.sender |
-| Unchecked returns | Medium | Always check return values |
-| DoS | Medium | Pull pattern, bounded loops |
+| Vulnerability     | Severity | Prevention                     |
+| ----------------- | -------- | ------------------------------ |
+| Reentrancy        | Critical | CEI pattern, ReentrancyGuard   |
+| Integer overflow  | High     | Solidity 0.8+ or SafeMath      |
+| Front-running     | Medium   | Commit-reveal, Flashbots       |
+| Access control    | Critical | Modifiers, OpenZeppelin Access |
+| tx.origin auth    | High     | Use msg.sender                 |
+| Unchecked returns | Medium   | Always check return values     |
+| DoS               | Medium   | Pull pattern, bounded loops    |
 
 ---
 
@@ -278,4 +278,4 @@ contract Secure {
 
 ## Next
 
-[ERC-20 Token Standard](/courses/blockchain/32-blockchain-erc20)
+[ERC-20 Token Standard](/tutorials/blockchain/blockchain-erc20)

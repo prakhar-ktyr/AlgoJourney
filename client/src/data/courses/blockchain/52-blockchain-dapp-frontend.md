@@ -10,13 +10,13 @@ A **DApp** (Decentralized Application) combines a traditional web frontend with 
 
 ## Architecture of a DApp Frontend
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| UI Framework | React, Next.js, Vue | Render the interface |
-| Web3 Library | ethers.js, viem | Communicate with blockchain |
+| Layer            | Technology              | Purpose                       |
+| ---------------- | ----------------------- | ----------------------------- |
+| UI Framework     | React, Next.js, Vue     | Render the interface          |
+| Web3 Library     | ethers.js, viem         | Communicate with blockchain   |
 | Wallet Connector | MetaMask, WalletConnect | User authentication & signing |
-| Contract ABIs | JSON files | Define contract interfaces |
-| State Management | React hooks, zustand | Manage wallet/contract state |
+| Contract ABIs    | JSON files              | Define contract interfaces    |
+| State Management | React hooks, zustand    | Manage wallet/contract state  |
 
 ---
 
@@ -150,11 +150,7 @@ export function Balance({ provider, account }) {
     if (!provider || !account) return;
 
     async function fetchBalance() {
-      const contract = new ethers.Contract(
-        CONTRACT_ADDRESS,
-        MyTokenABI.abi,
-        provider
-      );
+      const contract = new ethers.Contract(CONTRACT_ADDRESS, MyTokenABI.abi, provider);
 
       const bal = await contract.balanceOf(account);
       const sym = await contract.symbol();
@@ -169,7 +165,9 @@ export function Balance({ provider, account }) {
 
   return (
     <div>
-      <p>Your balance: {balance} {symbol}</p>
+      <p>
+        Your balance: {balance} {symbol}
+      </p>
     </div>
   );
 }
@@ -203,16 +201,9 @@ export function TransferForm({ signer }) {
     setStatus("Awaiting confirmation...");
 
     try {
-      const contract = new ethers.Contract(
-        CONTRACT_ADDRESS,
-        MyTokenABI.abi,
-        signer
-      );
+      const contract = new ethers.Contract(CONTRACT_ADDRESS, MyTokenABI.abi, signer);
 
-      const tx = await contract.transfer(
-        recipient,
-        ethers.parseUnits(amount, 18)
-      );
+      const tx = await contract.transfer(recipient, ethers.parseUnits(amount, 18));
 
       setStatus(`Transaction sent: ${tx.hash}`);
       await tx.wait();
@@ -261,11 +252,7 @@ function useContractEvents(provider, account) {
   useEffect(() => {
     if (!provider || !account) return;
 
-    const contract = new ethers.Contract(
-      CONTRACT_ADDRESS,
-      MyTokenABI.abi,
-      provider
-    );
+    const contract = new ethers.Contract(CONTRACT_ADDRESS, MyTokenABI.abi, provider);
 
     // Listen for incoming transfers
     const filter = contract.filters.Transfer(null, account);
@@ -290,12 +277,12 @@ function useContractEvents(provider, account) {
 
 For production DApps, **wagmi** and **RainbowKit** simplify wallet connections and contract interactions significantly.
 
-| Library | Purpose |
-|---------|---------|
-| wagmi | React hooks for Ethereum (useAccount, useContractRead, etc.) |
-| viem | Low-level TypeScript interface (replaces ethers in wagmi v2+) |
-| RainbowKit | Pre-built, beautiful wallet connection modal |
-| ConnectKit | Alternative wallet connection UI |
+| Library    | Purpose                                                       |
+| ---------- | ------------------------------------------------------------- |
+| wagmi      | React hooks for Ethereum (useAccount, useContractRead, etc.)  |
+| viem       | Low-level TypeScript interface (replaces ethers in wagmi v2+) |
+| RainbowKit | Pre-built, beautiful wallet connection modal                  |
+| ConnectKit | Alternative wallet connection UI                              |
 
 ```javascript
 // Using wagmi + RainbowKit
@@ -336,15 +323,15 @@ function App() {
 
 ## UX Considerations
 
-| Challenge | Solution |
-|-----------|----------|
-| Transaction confirmation delay | Show pending state with spinner and tx hash link |
-| Gas estimation failures | Catch errors gracefully, show user-friendly messages |
-| Network mismatch | Detect chain ID and prompt user to switch networks |
-| Wallet not installed | Show install link and fallback instructions |
-| Transaction rejection | Handle `ACTION_REJECTED` error code specifically |
-| Slow block confirmations | Show progress (1/3 confirmations) |
-| Mobile support | Use WalletConnect for mobile wallet apps |
+| Challenge                      | Solution                                             |
+| ------------------------------ | ---------------------------------------------------- |
+| Transaction confirmation delay | Show pending state with spinner and tx hash link     |
+| Gas estimation failures        | Catch errors gracefully, show user-friendly messages |
+| Network mismatch               | Detect chain ID and prompt user to switch networks   |
+| Wallet not installed           | Show install link and fallback instructions          |
+| Transaction rejection          | Handle `ACTION_REJECTED` error code specifically     |
+| Slow block confirmations       | Show progress (1/3 confirmations)                    |
+| Mobile support                 | Use WalletConnect for mobile wallet apps             |
 
 ### Network Switching
 
@@ -360,13 +347,15 @@ async function switchToSepolia() {
       // Chain not added — prompt to add it
       await window.ethereum.request({
         method: "wallet_addEthereumChain",
-        params: [{
-          chainId: "0xaa36a7",
-          chainName: "Sepolia Testnet",
-          rpcUrls: ["https://rpc.sepolia.org"],
-          nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 },
-          blockExplorerUrls: ["https://sepolia.etherscan.io"],
-        }],
+        params: [
+          {
+            chainId: "0xaa36a7",
+            chainName: "Sepolia Testnet",
+            rpcUrls: ["https://rpc.sepolia.org"],
+            nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 },
+            blockExplorerUrls: ["https://sepolia.etherscan.io"],
+          },
+        ],
       });
     }
   }
@@ -386,4 +375,4 @@ async function switchToSepolia() {
 
 ---
 
-[Next: Blockchain Regulations & Legal](53-blockchain-regulations)
+[Next: Blockchain Regulations & Legal](/tutorials/blockchain/blockchain-regulations)

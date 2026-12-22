@@ -29,12 +29,12 @@ All rollups share the same high-level architecture:
 └───────────────────────────────────────────────────────┘
 ```
 
-| Component | Role |
-|-----------|------|
-| Sequencer | Orders and executes transactions, produces batches |
-| Batch | Compressed set of transactions posted to L1 |
-| State root | Merkle root representing the current L2 state |
-| Bridge contract | L1 smart contract managing deposits/withdrawals |
+| Component         | Role                                                 |
+| ----------------- | ---------------------------------------------------- |
+| Sequencer         | Orders and executes transactions, produces batches   |
+| Batch             | Compressed set of transactions posted to L1          |
+| State root        | Merkle root representing the current L2 state        |
+| Bridge contract   | L1 smart contract managing deposits/withdrawals      |
 | Prover/Challenger | Validates state transitions (method differs by type) |
 
 ---
@@ -60,28 +60,28 @@ Key insight: Only ONE honest verifier is needed
 to keep the system secure (1-of-N trust model)
 ```
 
-| Property | Detail |
-|----------|--------|
-| Trust model | 1-of-N (one honest challenger sufficient) |
-| Challenge period | 7 days (Arbitrum, Optimism) |
-| Withdrawal time | 7 days (waiting for challenge period) |
-| EVM compatibility | Full (or near-full) |
-| Proof system | Interactive (Arbitrum) or non-interactive (Optimism) |
+| Property          | Detail                                               |
+| ----------------- | ---------------------------------------------------- |
+| Trust model       | 1-of-N (one honest challenger sufficient)            |
+| Challenge period  | 7 days (Arbitrum, Optimism)                          |
+| Withdrawal time   | 7 days (waiting for challenge period)                |
+| EVM compatibility | Full (or near-full)                                  |
+| Proof system      | Interactive (Arbitrum) or non-interactive (Optimism) |
 
 ---
 
 ## Arbitrum vs Optimism
 
-| Feature | Arbitrum One | Optimism (OP Mainnet) |
-|---------|-------------|----------------------|
-| Fraud proof type | Interactive (multi-round) | Non-interactive (single-round, Cannon) |
-| VM | ArbOS (custom WASM) | OP Stack (EVM-equivalent) |
-| EVM compatibility | EVM-compatible | EVM-equivalent |
-| Challenge period | 7 days | 7 days |
-| Sequencer | Centralized (decentralizing) | Centralized (decentralizing) |
-| Token | ARB | OP |
-| Ecosystem | Largest L2 TVL, GMX, Camelot | Superchain vision, Base, Zora |
-| Key innovation | Nitro (WASM-based proving) | OP Stack (modular, forkable) |
+| Feature           | Arbitrum One                 | Optimism (OP Mainnet)                  |
+| ----------------- | ---------------------------- | -------------------------------------- |
+| Fraud proof type  | Interactive (multi-round)    | Non-interactive (single-round, Cannon) |
+| VM                | ArbOS (custom WASM)          | OP Stack (EVM-equivalent)              |
+| EVM compatibility | EVM-compatible               | EVM-equivalent                         |
+| Challenge period  | 7 days                       | 7 days                                 |
+| Sequencer         | Centralized (decentralizing) | Centralized (decentralizing)           |
+| Token             | ARB                          | OP                                     |
+| Ecosystem         | Largest L2 TVL, GMX, Camelot | Superchain vision, Base, Zora          |
+| Key innovation    | Nitro (WASM-based proving)   | OP Stack (modular, forkable)           |
 
 ### The OP Stack & Superchain
 
@@ -124,28 +124,28 @@ Key insight: Math guarantees correctness.
 No need to trust anyone or wait for challenges.
 ```
 
-| Property | Detail |
-|----------|--------|
-| Trust model | Trustless (math-based) |
-| Finality | Immediate once proof verified on L1 |
-| Withdrawal time | Minutes to hours (proof generation time) |
+| Property          | Detail                                              |
+| ----------------- | --------------------------------------------------- |
+| Trust model       | Trustless (math-based)                              |
+| Finality          | Immediate once proof verified on L1                 |
+| Withdrawal time   | Minutes to hours (proof generation time)            |
 | EVM compatibility | Varies (hard to prove EVM execution in ZK circuits) |
-| Proof generation | Computationally expensive (specialized hardware) |
+| Proof generation  | Computationally expensive (specialized hardware)    |
 
 ---
 
 ## zkSync vs StarkNet
 
-| Feature | zkSync Era | StarkNet |
-|---------|-----------|----------|
-| Proof system | zk-SNARKs (PLONK) | zk-STARKs |
-| Language | Solidity (compiled to zkEVM) | Cairo (custom language) |
-| EVM compatibility | EVM-compatible (Type 4 zkEVM) | Not EVM (Cairo VM) |
-| Trusted setup | Required (SNARKs) | Not required (STARKs) |
-| Proof size | Small (~constant) | Larger (scales with computation) |
-| Quantum resistance | No | Yes (hash-based) |
-| Developer experience | Familiar (Solidity) | New language (Cairo) |
-| Account abstraction | Native (all accounts are smart contracts) | Native |
+| Feature              | zkSync Era                                | StarkNet                         |
+| -------------------- | ----------------------------------------- | -------------------------------- |
+| Proof system         | zk-SNARKs (PLONK)                         | zk-STARKs                        |
+| Language             | Solidity (compiled to zkEVM)              | Cairo (custom language)          |
+| EVM compatibility    | EVM-compatible (Type 4 zkEVM)             | Not EVM (Cairo VM)               |
+| Trusted setup        | Required (SNARKs)                         | Not required (STARKs)            |
+| Proof size           | Small (~constant)                         | Larger (scales with computation) |
+| Quantum resistance   | No                                        | Yes (hash-based)                 |
+| Developer experience | Familiar (Solidity)                       | New language (Cairo)             |
+| Account abstraction  | Native (all accounts are smart contracts) | Native                           |
 
 ### Types of zkEVMs
 
@@ -181,16 +181,16 @@ Type 4: High-level language equivalent
 
 ## Optimistic vs ZK Rollups: Comparison
 
-| Criteria | Optimistic Rollups | ZK Rollups |
-|----------|-------------------|------------|
-| Security mechanism | Fraud proofs (reactive) | Validity proofs (proactive) |
-| Withdrawal time | 7 days | Minutes to hours |
-| Computation cost | Low (just execute) | High (generate proofs) |
-| EVM compatibility | Excellent | Improving (zkEVM) |
-| Data on-chain | Full transaction data | State diffs (more compressed) |
-| Maturity | Production (2021+) | Production (2023+) |
-| Best for | General-purpose DeFi/apps | Payments, high-frequency trading |
-| Current leaders | Arbitrum, Optimism, Base | zkSync, StarkNet, Scroll |
+| Criteria           | Optimistic Rollups        | ZK Rollups                       |
+| ------------------ | ------------------------- | -------------------------------- |
+| Security mechanism | Fraud proofs (reactive)   | Validity proofs (proactive)      |
+| Withdrawal time    | 7 days                    | Minutes to hours                 |
+| Computation cost   | Low (just execute)        | High (generate proofs)           |
+| EVM compatibility  | Excellent                 | Improving (zkEVM)                |
+| Data on-chain      | Full transaction data     | State diffs (more compressed)    |
+| Maturity           | Production (2021+)        | Production (2023+)               |
+| Best for           | General-purpose DeFi/apps | Payments, high-frequency trading |
+| Current leaders    | Arbitrum, Optimism, Base  | zkSync, StarkNet, Scroll         |
 
 ---
 
@@ -198,12 +198,12 @@ Type 4: High-level language equivalent
 
 Both rollup types currently rely on centralized sequencers — a single entity that orders transactions.
 
-| Concern | Impact | Solution (in progress) |
-|---------|--------|----------------------|
-| Censorship | Sequencer can ignore your tx | Forced inclusion via L1 |
-| MEV extraction | Sequencer can front-run | Decentralized sequencer, fair ordering |
-| Liveness | Sequencer goes down → L2 halts | Escape hatch to L1, backup sequencers |
-| Single point of failure | One entity controls ordering | Shared sequencers (Espresso, Astria) |
+| Concern                 | Impact                         | Solution (in progress)                 |
+| ----------------------- | ------------------------------ | -------------------------------------- |
+| Censorship              | Sequencer can ignore your tx   | Forced inclusion via L1                |
+| MEV extraction          | Sequencer can front-run        | Decentralized sequencer, fair ordering |
+| Liveness                | Sequencer goes down → L2 halts | Escape hatch to L1, backup sequencers  |
+| Single point of failure | One entity controls ordering   | Shared sequencers (Espresso, Astria)   |
 
 ---
 
@@ -239,4 +239,4 @@ Technologies driving this:
 
 ---
 
-[Next: Cross-Chain Bridges](44-blockchain-bridges)
+[Next: Cross-Chain Bridges](/tutorials/blockchain/blockchain-bridges)

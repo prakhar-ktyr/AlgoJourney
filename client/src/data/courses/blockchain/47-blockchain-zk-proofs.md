@@ -26,13 +26,13 @@ Zero-knowledge proof properties:
    No information about the secret is revealed.
 ```
 
-| Term | Meaning |
-|------|---------|
-| Prover | The party that knows the secret and wants to prove it |
-| Verifier | The party that needs to be convinced |
-| Witness | The secret information the prover knows |
-| Statement | The claim being proven (e.g., "I know the password") |
-| Proof | The cryptographic evidence (reveals nothing about witness) |
+| Term      | Meaning                                                    |
+| --------- | ---------------------------------------------------------- |
+| Prover    | The party that knows the secret and wants to prove it      |
+| Verifier  | The party that needs to be convinced                       |
+| Witness   | The secret information the prover knows                    |
+| Statement | The claim being proven (e.g., "I know the password")       |
+| Proof     | The cryptographic evidence (reveals nothing about witness) |
 
 ---
 
@@ -72,9 +72,9 @@ Victor is convinced, but learned NOTHING about the secret word.
 
 ## Interactive vs Non-Interactive Proofs
 
-| Type | Interaction | Use Case | Example |
-|------|-------------|----------|---------|
-| Interactive | Multiple rounds of communication | Theoretical, identification | Ali Baba cave |
+| Type            | Interaction                        | Use Case                        | Example              |
+| --------------- | ---------------------------------- | ------------------------------- | -------------------- |
+| Interactive     | Multiple rounds of communication   | Theoretical, identification     | Ali Baba cave        |
 | Non-interactive | Single message (proof) from prover | Blockchain, public verification | zk-SNARKs, zk-STARKs |
 
 ```
@@ -96,16 +96,16 @@ Non-interactive ZKP (via Fiat-Shamir heuristic):
 
 The two dominant ZKP systems used in blockchain:
 
-| Feature | zk-SNARKs | zk-STARKs |
-|---------|-----------|-----------|
-| Full name | Succinct Non-interactive Argument of Knowledge | Scalable Transparent Argument of Knowledge |
-| Proof size | Small (~200 bytes) | Larger (~50-200 KB) |
-| Verification time | Fast (constant time) | Fast (polylogarithmic) |
-| Prover time | Moderate | Higher |
-| Trusted setup | Required (toxic waste) | Not required (transparent) |
-| Quantum resistant | No (relies on elliptic curves) | Yes (hash-based) |
-| Maturity | More mature (2012+) | Newer (2018+) |
-| Used by | Zcash, zkSync, Polygon zkEVM | StarkNet, StarkEx |
+| Feature           | zk-SNARKs                                      | zk-STARKs                                  |
+| ----------------- | ---------------------------------------------- | ------------------------------------------ |
+| Full name         | Succinct Non-interactive Argument of Knowledge | Scalable Transparent Argument of Knowledge |
+| Proof size        | Small (~200 bytes)                             | Larger (~50-200 KB)                        |
+| Verification time | Fast (constant time)                           | Fast (polylogarithmic)                     |
+| Prover time       | Moderate                                       | Higher                                     |
+| Trusted setup     | Required (toxic waste)                         | Not required (transparent)                 |
+| Quantum resistant | No (relies on elliptic curves)                 | Yes (hash-based)                           |
+| Maturity          | More mature (2012+)                            | Newer (2018+)                              |
+| Used by           | Zcash, zkSync, Polygon zkEVM                   | StarkNet, StarkEx                          |
 
 ### Trusted Setup Explained
 
@@ -205,26 +205,26 @@ Applications:
 - Nationality proof without revealing passport number
 ```
 
-| Application | What's Proven | What's Hidden |
-|-------------|---------------|---------------|
-| ZK Rollups | State transition is valid | Individual transaction details (on L1) |
-| Zcash | Transaction is valid | Sender, receiver, amount |
-| ZK Identity | Attribute meets criteria | Actual attribute value |
-| ZK Voting | Vote is valid (eligible voter) | Who voted for what |
-| ZK Gaming | Move is valid | Strategy/hidden information |
+| Application | What's Proven                  | What's Hidden                          |
+| ----------- | ------------------------------ | -------------------------------------- |
+| ZK Rollups  | State transition is valid      | Individual transaction details (on L1) |
+| Zcash       | Transaction is valid           | Sender, receiver, amount               |
+| ZK Identity | Attribute meets criteria       | Actual attribute value                 |
+| ZK Voting   | Vote is valid (eligible voter) | Who voted for what                     |
+| ZK Gaming   | Move is valid                  | Strategy/hidden information            |
 
 ---
 
 ## ZKP Development Tools
 
-| Tool | Language | Used By | Description |
-|------|----------|---------|-------------|
-| Circom | DSL + JavaScript | Many projects | Circuit compiler, widely adopted |
-| Cairo | Custom (Rust-like) | StarkNet | Native for STARK proofs |
-| Noir | Rust-like | Aztec | Simple ZK circuit language |
-| Halo2 | Rust | Scroll, zkSync | PLONKish proof system |
-| RISC Zero | Rust (RISC-V) | General | ZK proofs for any Rust program |
-| SP1 | Rust (RISC-V) | Succinct | zkVM for general computation |
+| Tool      | Language           | Used By        | Description                      |
+| --------- | ------------------ | -------------- | -------------------------------- |
+| Circom    | DSL + JavaScript   | Many projects  | Circuit compiler, widely adopted |
+| Cairo     | Custom (Rust-like) | StarkNet       | Native for STARK proofs          |
+| Noir      | Rust-like          | Aztec          | Simple ZK circuit language       |
+| Halo2     | Rust               | Scroll, zkSync | PLONKish proof system            |
+| RISC Zero | Rust (RISC-V)      | General        | ZK proofs for any Rust program   |
+| SP1       | Rust (RISC-V)      | Succinct       | zkVM for general computation     |
 
 ```rust
 // Simple Noir example: prove knowledge of hash preimage
@@ -240,15 +240,15 @@ fn main(secret: Field, public_hash: pub Field) {
 
 ## Current Limitations
 
-| Limitation | Description | Progress |
-|------------|-------------|----------|
-| Prover computation | Generating proofs is CPU/memory intensive | Hardware acceleration (GPUs, ASICs) |
-| Circuit complexity | Not all computations are easy to express as circuits | Higher-level languages (Noir, Cairo) |
-| Proof size (STARKs) | STARK proofs are large (~100KB) | Proof recursion and compression |
-| Trusted setup (SNARKs) | Requires ceremony, single point of failure | Universal setups, STARKs |
-| Developer experience | Steep learning curve, limited tooling | Better languages, libraries |
-| Verification cost | On-chain verification still costs gas | Proof aggregation, batching |
-| Auditability | ZK circuits are hard to audit | Formal verification tools emerging |
+| Limitation             | Description                                          | Progress                             |
+| ---------------------- | ---------------------------------------------------- | ------------------------------------ |
+| Prover computation     | Generating proofs is CPU/memory intensive            | Hardware acceleration (GPUs, ASICs)  |
+| Circuit complexity     | Not all computations are easy to express as circuits | Higher-level languages (Noir, Cairo) |
+| Proof size (STARKs)    | STARK proofs are large (~100KB)                      | Proof recursion and compression      |
+| Trusted setup (SNARKs) | Requires ceremony, single point of failure           | Universal setups, STARKs             |
+| Developer experience   | Steep learning curve, limited tooling                | Better languages, libraries          |
+| Verification cost      | On-chain verification still costs gas                | Proof aggregation, batching          |
+| Auditability           | ZK circuits are hard to audit                        | Formal verification tools emerging   |
 
 ---
 
@@ -286,4 +286,4 @@ Long-term (5+ years):
 
 ---
 
-[Next: Privacy in Blockchain](48-blockchain-privacy)
+[Next: Privacy in Blockchain](/tutorials/blockchain/blockchain-privacy)

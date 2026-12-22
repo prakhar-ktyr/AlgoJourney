@@ -10,12 +10,12 @@ Effective logging and Security Information and Event Management (SIEM) are the b
 
 ## Why Logging Matters
 
-| Without Logging | With Logging |
-|---|---|
-| Attacks go undetected | Anomalies trigger alerts |
-| No forensic evidence | Full audit trail for investigation |
-| Compliance failures | Meets regulatory requirements |
-| Blind spots in infrastructure | Visibility across all systems |
+| Without Logging               | With Logging                       |
+| ----------------------------- | ---------------------------------- |
+| Attacks go undetected         | Anomalies trigger alerts           |
+| No forensic evidence          | Full audit trail for investigation |
+| Compliance failures           | Meets regulatory requirements      |
+| Blind spots in infrastructure | Visibility across all systems      |
 
 ---
 
@@ -25,24 +25,24 @@ Not everything needs to be logged, but critical security events must be captured
 
 ### Must-Log Events
 
-| Category | Events |
-|---|---|
-| Authentication | Login success/failure, MFA events, password changes |
-| Authorization | Access denied, privilege escalation, role changes |
-| Data access | File reads/writes, database queries on sensitive tables |
-| System changes | Config modifications, service starts/stops, patches |
-| Network | Firewall allow/deny, DNS queries, connection attempts |
-| Application | Errors, input validation failures, API calls |
-| Admin actions | User creation, permission grants, policy changes |
+| Category       | Events                                                  |
+| -------------- | ------------------------------------------------------- |
+| Authentication | Login success/failure, MFA events, password changes     |
+| Authorization  | Access denied, privilege escalation, role changes       |
+| Data access    | File reads/writes, database queries on sensitive tables |
+| System changes | Config modifications, service starts/stops, patches     |
+| Network        | Firewall allow/deny, DNS queries, connection attempts   |
+| Application    | Errors, input validation failures, API calls            |
+| Admin actions  | User creation, permission grants, policy changes        |
 
 ### What NOT to Log
 
-| Avoid Logging | Reason |
-|---|---|
-| Passwords/secrets | Security risk if logs are exposed |
-| Full credit card numbers | PCI-DSS violation |
-| Health information | HIPAA violation |
-| Excessive debug data | Storage costs, noise |
+| Avoid Logging            | Reason                            |
+| ------------------------ | --------------------------------- |
+| Passwords/secrets        | Security risk if logs are exposed |
+| Full credit card numbers | PCI-DSS violation                 |
+| Health information       | HIPAA violation                   |
+| Excessive debug data     | Storage costs, noise              |
 
 ---
 
@@ -70,13 +70,13 @@ May 02 10:23:45 webserver sshd[1234]: Failed password for admin from 192.168.1.1
 
 ### Common Log Formats
 
-| Format | Use Case |
-|---|---|
-| Syslog (RFC 5424) | Linux/Unix system logs |
-| CEF (Common Event Format) | Security device logs |
-| JSON/NDJSON | Application logs, cloud services |
-| Windows Event Log (EVTX) | Windows system/security events |
-| CLF/Combined | Web server access logs |
+| Format                    | Use Case                         |
+| ------------------------- | -------------------------------- |
+| Syslog (RFC 5424)         | Linux/Unix system logs           |
+| CEF (Common Event Format) | Security device logs             |
+| JSON/NDJSON               | Application logs, cloud services |
+| Windows Event Log (EVTX)  | Windows system/security events   |
+| CLF/Combined              | Web server access logs           |
 
 ### Application Logging Best Practice
 
@@ -90,7 +90,7 @@ logger.info({
   sourceIp: req.ip,
   userAgent: req.headers["user-agent"],
   mfaUsed: true,
-  timestamp: new Date().toISOString()
+  timestamp: new Date().toISOString(),
 });
 
 // Security event logging
@@ -99,7 +99,7 @@ logger.warn({
   userId: user.id,
   resource: "/api/admin/users",
   action: "DELETE",
-  reason: "insufficient_permissions"
+  reason: "insufficient_permissions",
 });
 ```
 
@@ -128,33 +128,33 @@ Sending logs to a central location enables correlation, long-term retention, and
 
 ### Popular Stacks
 
-| Stack | Components | Best For |
-|---|---|---|
-| ELK/Elastic | Elasticsearch + Logstash + Kibana | Open source, flexible |
-| Splunk | Splunk Enterprise/Cloud | Enterprise, powerful SPL |
-| Graylog | Graylog + MongoDB + Elasticsearch | Mid-size organizations |
-| Loki + Grafana | Loki + Promtail + Grafana | Cloud-native, cost-effective |
-| AWS native | CloudWatch Logs + Athena | AWS environments |
+| Stack          | Components                        | Best For                     |
+| -------------- | --------------------------------- | ---------------------------- |
+| ELK/Elastic    | Elasticsearch + Logstash + Kibana | Open source, flexible        |
+| Splunk         | Splunk Enterprise/Cloud           | Enterprise, powerful SPL     |
+| Graylog        | Graylog + MongoDB + Elasticsearch | Mid-size organizations       |
+| Loki + Grafana | Loki + Promtail + Grafana         | Cloud-native, cost-effective |
+| AWS native     | CloudWatch Logs + Athena          | AWS environments             |
 
 ### Filebeat Configuration Example
 
 ```yaml
 # /etc/filebeat/filebeat.yml
 filebeat.inputs:
-- type: log
-  enabled: true
-  paths:
-    - /var/log/auth.log
-    - /var/log/syslog
-  fields:
-    log_type: system
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/auth.log
+      - /var/log/syslog
+    fields:
+      log_type: system
 
-- type: log
-  enabled: true
-  paths:
-    - /var/log/nginx/access.log
-  fields:
-    log_type: webserver
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+    fields:
+      log_type: webserver
 
 output.elasticsearch:
   hosts: ["https://elk.internal:9200"]
@@ -171,14 +171,14 @@ A SIEM collects, normalizes, correlates, and analyzes security events from acros
 
 ### Core SIEM Functions
 
-| Function | Description |
-|---|---|
-| Collection | Ingest logs from all sources |
+| Function      | Description                              |
+| ------------- | ---------------------------------------- |
+| Collection    | Ingest logs from all sources             |
 | Normalization | Convert diverse formats to common schema |
-| Correlation | Link related events across sources |
-| Alerting | Notify analysts of suspicious patterns |
-| Dashboards | Visualize security posture |
-| Retention | Store logs for compliance/investigation |
+| Correlation   | Link related events across sources       |
+| Alerting      | Notify analysts of suspicious patterns   |
+| Dashboards    | Visualize security posture               |
+| Retention     | Store logs for compliance/investigation  |
 
 ### Correlation Rules
 
@@ -228,13 +228,13 @@ index=auth sourcetype=linux_secure
 
 Raw SIEM alerts generate excessive noise. Tuning reduces false positives so analysts focus on real threats.
 
-| Problem | Solution |
-|---|---|
-| Too many alerts (alert fatigue) | Tune thresholds based on baseline |
-| Known-good activity triggering | Add whitelist/exclusion rules |
-| Low-value alerts | Suppress or reduce severity |
-| Missing context | Enrich alerts with asset/user data |
-| No prioritization | Map alerts to risk scores |
+| Problem                         | Solution                           |
+| ------------------------------- | ---------------------------------- |
+| Too many alerts (alert fatigue) | Tune thresholds based on baseline  |
+| Known-good activity triggering  | Add whitelist/exclusion rules      |
+| Low-value alerts                | Suppress or reduce severity        |
+| Missing context                 | Enrich alerts with asset/user data |
+| No prioritization               | Map alerts to risk scores          |
 
 ### Tuning Process
 
@@ -252,21 +252,21 @@ A Security Operations Center (SOC) is the team that monitors, detects, and respo
 
 ### SOC Tiers
 
-| Tier | Role | Responsibilities |
-|---|---|---|
-| Tier 1 | Alert Analyst | Triage alerts, escalate true positives |
-| Tier 2 | Incident Responder | Investigate, contain, remediate |
-| Tier 3 | Threat Hunter | Proactive hunting, advanced analysis |
-| SOC Manager | Leadership | Metrics, process improvement, staffing |
+| Tier        | Role               | Responsibilities                       |
+| ----------- | ------------------ | -------------------------------------- |
+| Tier 1      | Alert Analyst      | Triage alerts, escalate true positives |
+| Tier 2      | Incident Responder | Investigate, contain, remediate        |
+| Tier 3      | Threat Hunter      | Proactive hunting, advanced analysis   |
+| SOC Manager | Leadership         | Metrics, process improvement, staffing |
 
 ### Key SOC Metrics
 
-| Metric | Description | Target |
-|---|---|---|
-| MTTD | Mean Time to Detect | < 24 hours |
-| MTTR | Mean Time to Respond | < 4 hours |
-| Alert-to-Incident ratio | True positives vs total alerts | > 20% |
-| False positive rate | Alerts that aren't real threats | < 80% |
+| Metric                  | Description                     | Target     |
+| ----------------------- | ------------------------------- | ---------- |
+| MTTD                    | Mean Time to Detect             | < 24 hours |
+| MTTR                    | Mean Time to Respond            | < 4 hours  |
+| Alert-to-Incident ratio | True positives vs total alerts  | > 20%      |
+| False positive rate     | Alerts that aren't real threats | < 80%      |
 
 ---
 
@@ -281,4 +281,4 @@ A Security Operations Center (SOC) is the team that monitors, detects, and respo
 
 ---
 
-[Next: Vulnerability Scanning & Patch Management](46-cybersecurity-vulnerability-management)
+[Next: Vulnerability Scanning & Patch Management](/tutorials/cybersecurity/cybersecurity-vulnerability-management)

@@ -31,9 +31,9 @@ The **BB84 protocol** (Bennett and Brassard, 1984) was the first QKD scheme and 
 **Step 1: Preparation**
 Alice generates random bits and encodes each in one of two randomly chosen bases:
 
-| Basis | Bit 0 | Bit 1 |
-|-------|-------|-------|
-| Rectilinear ($+$) | $\|0\rangle$ | $\|1\rangle$ |
+| Basis               | Bit 0                                                      | Bit 1                                                      |
+| ------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| Rectilinear ($+$)   | $\|0\rangle$                                               | $\|1\rangle$                                               |
 | Diagonal ($\times$) | $\|+\rangle = \frac{1}{\sqrt{2}}(\|0\rangle + \|1\rangle)$ | $\|-\rangle = \frac{1}{\sqrt{2}}(\|0\rangle - \|1\rangle)$ |
 
 **Step 2: Transmission**
@@ -158,18 +158,21 @@ The E91 protocol's security is rooted in the violation of Bell inequalities — 
 ## Practical QKD Implementations
 
 ### Fiber Optic QKD
+
 - Mature technology, commercially available
 - Range limited to $\sim 100$–$300\;\text{km}$ due to photon loss in fiber (cannot use classical amplifiers — no-cloning theorem)
 - Key rates: $\sim 1$–$100\;\text{kbit/s}$ at $100\;\text{km}$
 - **Quantum repeaters** (under development) could extend range using entanglement swapping
 
 ### Satellite QKD
+
 - China's Micius satellite (2017) demonstrated QKD over $1{,}200\;\text{km}$
 - Free-space photon loss scales as $\sim 1/R^2$ (better than exponential fiber loss for long distances)
 - Enables intercontinental quantum key distribution
 - Night-time operation preferred (reduced background photon noise)
 
 ### Current Commercial Systems
+
 - **ID Quantique** (Switzerland): commercial QKD systems since 2004
 - **Toshiba**: high-speed QKD over fiber
 - **QuantumCTek** (China): deployed in banking and government networks
@@ -179,15 +182,15 @@ The E91 protocol's security is rooted in the violation of Bell inequalities — 
 
 Two fundamentally different approaches to quantum-safe security:
 
-| | Post-Quantum Cryptography (PQC) | Quantum Key Distribution (QKD) |
-|---|---|---|
-| **Basis of security** | Mathematical hardness assumptions | Laws of quantum physics |
-| **Hardware required** | Standard computers | Specialized quantum hardware |
-| **Deployment** | Software update | New infrastructure |
-| **Range** | Unlimited (internet) | Limited ($\sim 100\;\text{km}$ fiber) |
-| **Proven security** | Believed hard, not proven | Information-theoretically secure |
-| **Maturity** | NIST standards finalized (2024) | Commercial, but niche |
-| **Vulnerability** | Could be broken by new math | Side-channel attacks on implementation |
+|                       | Post-Quantum Cryptography (PQC)   | Quantum Key Distribution (QKD)         |
+| --------------------- | --------------------------------- | -------------------------------------- |
+| **Basis of security** | Mathematical hardness assumptions | Laws of quantum physics                |
+| **Hardware required** | Standard computers                | Specialized quantum hardware           |
+| **Deployment**        | Software update                   | New infrastructure                     |
+| **Range**             | Unlimited (internet)              | Limited ($\sim 100\;\text{km}$ fiber)  |
+| **Proven security**   | Believed hard, not proven         | Information-theoretically secure       |
+| **Maturity**          | NIST standards finalized (2024)   | Commercial, but niche                  |
+| **Vulnerability**     | Could be broken by new math       | Side-channel attacks on implementation |
 
 In practice, both approaches will likely coexist — PQC for general internet security and QKD for high-security point-to-point links.
 
@@ -196,18 +199,21 @@ In practice, both approaches will likely coexist — PQC for general internet se
 In 2024, NIST finalized the first post-quantum cryptography standards:
 
 ### CRYSTALS-Kyber (ML-KEM)
+
 - **Type**: Key encapsulation mechanism (KEM) for key exchange
 - **Based on**: Module Learning with Errors (MLWE) problem
 - **Key sizes**: 800–1,568 bytes (larger than RSA/ECC but manageable)
 - **Performance**: Fast — comparable to or faster than RSA
 
 ### CRYSTALS-Dilithium (ML-DSA)
+
 - **Type**: Digital signature scheme
 - **Based on**: Module Learning with Errors and Short Integer Solution problems
 - **Signature size**: 2,420–4,595 bytes
 - **Performance**: Fast signing and verification
 
 ### Other Standards
+
 - **SPHINCS+** (SLH-DSA): Hash-based signatures — conservative, well-understood security
 - **FALCON**: Lattice-based signatures — compact but more complex to implement
 
@@ -263,4 +269,4 @@ print(f"256-bit quantum random key: {random_key}")
 
 ---
 
-**Next Lesson:** [Quantum Communication and Teleportation](51-qc-quantum-communication.md) — transferring quantum states across distances using entanglement.
+**Next Lesson:** [Quantum Communication and Teleportation](/tutorials/quantum-computing/qc-quantum-teleportation) — transferring quantum states across distances using entanglement.

@@ -31,21 +31,21 @@ Receiver:
 
 ## Properties of Digital Signatures
 
-| Property | Description |
-|----------|-------------|
-| **Authentication** | Proves the signer's identity |
-| **Integrity** | Detects any modification to the signed data |
+| Property            | Description                                   |
+| ------------------- | --------------------------------------------- |
+| **Authentication**  | Proves the signer's identity                  |
+| **Integrity**       | Detects any modification to the signed data   |
 | **Non-repudiation** | Signer cannot deny having signed the document |
 
 ---
 
 ## Common Signature Algorithms
 
-| Algorithm | Key Type | Notes |
-|-----------|----------|-------|
-| RSA (PKCS#1 v1.5, PSS) | RSA | Widely supported, use 2048+ bit keys |
-| ECDSA | Elliptic Curve | Shorter keys, faster, used in TLS/Bitcoin |
-| EdDSA (Ed25519) | Edwards Curve | Modern, fast, deterministic |
+| Algorithm              | Key Type       | Notes                                     |
+| ---------------------- | -------------- | ----------------------------------------- |
+| RSA (PKCS#1 v1.5, PSS) | RSA            | Widely supported, use 2048+ bit keys      |
+| ECDSA                  | Elliptic Curve | Shorter keys, faster, used in TLS/Bitcoin |
+| EdDSA (Ed25519)        | Edwards Curve  | Modern, fast, deterministic               |
 
 ### Signing with OpenSSL
 
@@ -68,15 +68,15 @@ An **X.509 certificate** is a digital document that binds a public key to an ide
 
 ### Certificate Fields
 
-| Field | Description |
-|-------|-------------|
-| Subject | Entity the certificate identifies (e.g., `CN=example.com`) |
-| Issuer | CA that signed the certificate |
-| Serial Number | Unique identifier assigned by the CA |
-| Validity Period | Not Before / Not After dates |
-| Public Key | The subject's public key |
-| Signature | CA's digital signature over the certificate |
-| Extensions | Key usage, SANs, constraints |
+| Field           | Description                                                |
+| --------------- | ---------------------------------------------------------- |
+| Subject         | Entity the certificate identifies (e.g., `CN=example.com`) |
+| Issuer          | CA that signed the certificate                             |
+| Serial Number   | Unique identifier assigned by the CA                       |
+| Validity Period | Not Before / Not After dates                               |
+| Public Key      | The subject's public key                                   |
+| Signature       | CA's digital signature over the certificate                |
+| Extensions      | Key usage, SANs, constraints                               |
 
 ### Viewing a Certificate
 
@@ -91,11 +91,11 @@ openssl s_client -connect example.com:443 | openssl x509 -text -noout
 
 A **Certificate Authority** is a trusted organization that issues and signs certificates.
 
-| CA Type | Role |
-|---------|------|
-| Root CA | Self-signed, stored in OS/browser trust stores |
+| CA Type         | Role                                              |
+| --------------- | ------------------------------------------------- |
+| Root CA         | Self-signed, stored in OS/browser trust stores    |
 | Intermediate CA | Signed by root CA, issues end-entity certificates |
-| End-entity | The actual website/server certificate |
+| End-entity      | The actual website/server certificate             |
 
 Browsers and operating systems ship with a pre-installed list of trusted root CAs (~100–150 roots).
 
@@ -110,6 +110,7 @@ Root CA (self-signed, in trust store)
 ```
 
 When your browser connects to a site, it verifies the entire chain:
+
 1. Is the server cert signed by a known intermediate?
 2. Is the intermediate signed by a trusted root?
 3. Are all certificates within their validity period?
@@ -120,11 +121,11 @@ When your browser connects to a site, it verifies the entire chain:
 
 Sometimes certificates must be invalidated before expiry (compromised key, misissuance).
 
-| Method | How It Works | Pros | Cons |
-|--------|-------------|------|------|
-| **CRL** (Certificate Revocation List) | CA publishes a list of revoked serial numbers | Simple | Large files, infrequent updates |
-| **OCSP** (Online Certificate Status Protocol) | Client queries CA for real-time status | Current info | Privacy concern (CA sees which sites you visit) |
-| **OCSP Stapling** | Server fetches its own OCSP response and includes it in TLS handshake | Fast, private | Requires server support |
+| Method                                        | How It Works                                                          | Pros          | Cons                                            |
+| --------------------------------------------- | --------------------------------------------------------------------- | ------------- | ----------------------------------------------- |
+| **CRL** (Certificate Revocation List)         | CA publishes a list of revoked serial numbers                         | Simple        | Large files, infrequent updates                 |
+| **OCSP** (Online Certificate Status Protocol) | Client queries CA for real-time status                                | Current info  | Privacy concern (CA sees which sites you visit) |
+| **OCSP Stapling**                             | Server fetches its own OCSP response and includes it in TLS handshake | Fast, private | Requires server support                         |
 
 ---
 
@@ -150,4 +151,4 @@ openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt chain.pem
 
 ---
 
-[Next: TLS/SSL & HTTPS](33-cybersecurity-tls-ssl)
+[Next: TLS/SSL & HTTPS](/tutorials/cybersecurity/cybersecurity-tls-ssl)

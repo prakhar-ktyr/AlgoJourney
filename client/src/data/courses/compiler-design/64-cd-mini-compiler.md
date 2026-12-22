@@ -305,15 +305,15 @@ Generate instructions for a simple stack machine.
 
 ### Instruction Set
 
-| Instruction | Description |
-|---|---|
-| `PUSH n` | Push integer `n` onto stack |
-| `LOAD name` / `STORE name` | Load/store variable |
-| `ADD, SUB, MUL, DIV, MOD` | Binary arithmetic |
-| `EQ, NEQ, LT, GT, LTE, GTE` | Comparison (push 1 or 0) |
-| `JMP addr` / `JZ addr` | Unconditional / conditional jump |
-| `PRINT` | Pop and print top of stack |
-| `HALT` | Stop execution |
+| Instruction                 | Description                      |
+| --------------------------- | -------------------------------- |
+| `PUSH n`                    | Push integer `n` onto stack      |
+| `LOAD name` / `STORE name`  | Load/store variable              |
+| `ADD, SUB, MUL, DIV, MOD`   | Binary arithmetic                |
+| `EQ, NEQ, LT, GT, LTE, GTE` | Comparison (push 1 or 0)         |
+| `JMP addr` / `JZ addr`      | Unconditional / conditional jump |
+| `PRINT`                     | Pop and print top of stack       |
+| `HALT`                      | Stop execution                   |
 
 ### Code Generator
 
@@ -493,4 +493,4 @@ Add line numbers and source context to error messages.
 
 ---
 
-**Next Lesson:** [Course Summary and Next Steps →](65-cd-summary.md)
+**Next Lesson:** [Course Summary and Next Steps →](/tutorials/compiler-design/cd-summary)

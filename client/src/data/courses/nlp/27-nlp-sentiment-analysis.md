@@ -12,11 +12,11 @@ Sentiment analysis determines the **emotional tone** behind text. It's one of th
 
 Sentiment analysis (also called **opinion mining**) classifies text by the attitude it expresses:
 
-| Sentiment | Example |
-|-----------|---------|
+| Sentiment    | Example                                    |
+| ------------ | ------------------------------------------ |
 | **Positive** | "I love this product! Best purchase ever." |
-| **Negative** | "Terrible service. Never coming back." |
-| **Neutral** | "The package arrived on Tuesday." |
+| **Negative** | "Terrible service. Never coming back."     |
+| **Neutral**  | "The package arrived on Tuesday."          |
 
 Some systems also detect **intensity** (e.g., slightly positive vs. very positive) or specific **emotions** (joy, anger, sadness, surprise).
 
@@ -41,6 +41,7 @@ Analyze each sentence independently — useful when a document contains mixed op
 Identify sentiment toward specific **aspects** (features) of an entity.
 
 > "The food was great but the service was slow."
+>
 > - Food → **Positive**
 > - Service → **Negative**
 
@@ -52,12 +53,12 @@ Identify sentiment toward specific **aspects** (features) of an entity.
 
 Uses a dictionary of words with associated sentiment scores:
 
-| Word | Score |
-|------|-------|
-| excellent | +3 |
-| good | +2 |
-| bad | -2 |
-| terrible | -3 |
+| Word      | Score |
+| --------- | ----- |
+| excellent | +3    |
+| good      | +2    |
+| bad       | -2    |
+| terrible  | -3    |
 
 **Advantages:** No training data needed, interpretable, fast  
 **Disadvantages:** Misses context, sarcasm, new slang
@@ -126,6 +127,7 @@ for text in texts:
 ```
 
 **Output:**
+
 ```
 Text                                                    Compound  Sentiment
 ------------------------------------------------------------------------------
@@ -143,14 +145,15 @@ This product is a total waste of money >:(               -0.699   Negative
 
 VADER returns four scores:
 
-| Score | Meaning |
-|-------|---------|
-| `pos` | Proportion of text that is positive |
-| `neg` | Proportion of text that is negative |
-| `neu` | Proportion of text that is neutral |
+| Score      | Meaning                             |
+| ---------- | ----------------------------------- |
+| `pos`      | Proportion of text that is positive |
+| `neg`      | Proportion of text that is negative |
+| `neu`      | Proportion of text that is neutral  |
 | `compound` | Overall normalized score (-1 to +1) |
 
 The **compound score** is the most useful for classification:
+
 - $\geq 0.05$ → Positive
 - $\leq -0.05$ → Negative
 - Between → Neutral
@@ -552,14 +555,14 @@ for aspect, data in results.items():
 
 ## Real-World Applications
 
-| Application | Description |
-|-------------|-------------|
-| **Brand monitoring** | Track public opinion about your brand |
-| **Product reviews** | Summarize customer feedback |
-| **Stock market** | Predict market movements from news sentiment |
-| **Customer support** | Prioritize angry customers |
-| **Political analysis** | Gauge public opinion on policies |
-| **Social media** | Monitor trending sentiments |
+| Application            | Description                                  |
+| ---------------------- | -------------------------------------------- |
+| **Brand monitoring**   | Track public opinion about your brand        |
+| **Product reviews**    | Summarize customer feedback                  |
+| **Stock market**       | Predict market movements from news sentiment |
+| **Customer support**   | Prioritize angry customers                   |
+| **Political analysis** | Gauge public opinion on policies             |
+| **Social media**       | Monitor trending sentiments                  |
 
 ---
 
@@ -577,4 +580,4 @@ for aspect, data in results.items():
 
 ## Next Steps
 
-Next, we'll explore [Topic Modeling](28-nlp-topic-modeling.md) — discovering hidden themes and topics within large collections of documents without labeled data.
+Next, we'll explore [Topic Modeling](/tutorials/nlp/nlp-topic-modeling) — discovering hidden themes and topics within large collections of documents without labeled data.

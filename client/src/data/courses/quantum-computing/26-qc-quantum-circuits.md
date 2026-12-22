@@ -38,11 +38,11 @@ Each horizontal line represents one qubit. The number of wires is the **width** 
 
 Gates are drawn as boxes or symbols on the wires:
 
-| Gate | Symbol | Matrix |
-|------|--------|--------|
-| Hadamard | H | $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ |
-| Pauli-X | X | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ |
-| CNOT | ●—⊕ | Control dot on one wire, target ⊕ on another |
+| Gate     | Symbol | Matrix                                                            |
+| -------- | ------ | ----------------------------------------------------------------- |
+| Hadamard | H      | $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ |
+| Pauli-X  | X      | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$                    |
+| CNOT     | ●—⊕    | Control dot on one wire, target ⊕ on another                      |
 
 ### Measurements
 
@@ -114,6 +114,7 @@ with qc.if_test((0, 1)):
 ```
 
 This is called **classical feedforward** and is essential for:
+
 - Quantum error correction
 - Teleportation protocols
 - Adaptive algorithms
@@ -134,6 +135,7 @@ qc.cx(0, 1)
 ```
 
 Use barriers to:
+
 - Separate logical sections of your circuit
 - Prevent unwanted gate cancellations during optimization
 - Make circuit diagrams more readable
@@ -248,6 +250,7 @@ qc.draw('mpl', plot_barriers=True, style={'name': 'iqp'})
 ## Circuit Optimization Basics
 
 Real quantum hardware has constraints:
+
 - Limited gate sets (only certain gates are native)
 - Limited connectivity (not all qubits are connected)
 - Gate errors increase with circuit depth
@@ -299,4 +302,4 @@ print(f"Optimized depth: {optimized.depth()}")
 
 ## Next Lesson
 
-In the next lesson, [Circuit Identities and Simplification](/courses/quantum-computing/circuit-identities), you'll learn the mathematical rules for simplifying quantum circuits — gate cancellations, commutation relations, and how to use the Qiskit transpiler for automatic optimization.
+In the next lesson, [Circuit Identities and Simplification](/tutorials/quantum-computing/qc-circuit-identities), you'll learn the mathematical rules for simplifying quantum circuits — gate cancellations, commutation relations, and how to use the Qiskit transpiler for automatic optimization.

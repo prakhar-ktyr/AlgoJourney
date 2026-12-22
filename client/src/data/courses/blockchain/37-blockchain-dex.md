@@ -21,18 +21,18 @@ Traditional Exchange:        AMM (Uniswap):
 └─────────────────┘         └─────────────────┘
 ```
 
-| Feature | Order Book DEX | AMM DEX |
-|---------|---------------|---------|
-| Price discovery | Bid/ask spread | Formula-based |
-| Liquidity source | Market makers | Anyone (LPs) |
-| Capital efficiency | High | Variable |
-| Examples | dYdX, Serum | Uniswap, Curve |
-| Best for | Professional trading | Retail, long-tail tokens |
-| Gas cost | Higher (orders) | Lower (single swap) |
+| Feature            | Order Book DEX       | AMM DEX                  |
+| ------------------ | -------------------- | ------------------------ |
+| Price discovery    | Bid/ask spread       | Formula-based            |
+| Liquidity source   | Market makers        | Anyone (LPs)             |
+| Capital efficiency | High                 | Variable                 |
+| Examples           | dYdX, Serum          | Uniswap, Curve           |
+| Best for           | Professional trading | Retail, long-tail tokens |
+| Gas cost           | Higher (orders)      | Lower (single swap)      |
 
 ---
 
-## The Constant Product Formula: x * y = k
+## The Constant Product Formula: x \* y = k
 
 Uniswap V2 uses the simplest AMM formula:
 
@@ -76,11 +76,11 @@ function getAmountOut(
 ### Price Impact vs Trade Size
 
 | Trade Size (USDC) | ETH Received | Effective Price | Slippage |
-|-------------------|-------------|-----------------|----------|
-| 1,800 | 0.990 | $1,818 | 1.0% |
-| 18,000 | 9.73 | $1,850 | 2.8% |
-| 90,000 | 44.44 | $2,025 | 12.5% |
-| 180,000 | 66.67 | $2,700 | 50.0% |
+| ----------------- | ------------ | --------------- | -------- |
+| 1,800             | 0.990        | $1,818          | 1.0%     |
+| 18,000            | 9.73         | $1,850          | 2.8%     |
+| 90,000            | 44.44        | $2,025          | 12.5%    |
+| 180,000           | 66.67        | $2,700          | 50.0%    |
 
 Larger trades create more slippage — this is why DEXs use aggregators for big swaps.
 
@@ -111,12 +111,12 @@ function addLiquidity(uint256 amountA, uint256 amountB) external {
 
 ### LP Token Economics
 
-| Concept | Description |
-|---------|-------------|
-| LP tokens | Receipt proving your pool share |
-| Fee accrual | Trading fees increase pool reserves |
-| Redemption | Burn LP tokens to withdraw proportional reserves |
-| Fee (Uni V2) | 0.3% per swap, distributed to LPs |
+| Concept      | Description                                      |
+| ------------ | ------------------------------------------------ |
+| LP tokens    | Receipt proving your pool share                  |
+| Fee accrual  | Trading fees increase pool reserves              |
+| Redemption   | Burn LP tokens to withdraw proportional reserves |
+| Fee (Uni V2) | 0.3% per swap, distributed to LPs                |
 
 ---
 
@@ -134,13 +134,13 @@ If ETH doubles to $3,600:
   Impermanent Loss = $5,400 - $5,091 = $309 (5.7%)
 ```
 
-| Price Change | Impermanent Loss |
-|-------------|-----------------|
-| 1.25x (25% up) | 0.6% |
-| 1.5x (50% up) | 2.0% |
-| 2x (100% up) | 5.7% |
-| 3x (200% up) | 13.4% |
-| 5x (400% up) | 25.5% |
+| Price Change   | Impermanent Loss |
+| -------------- | ---------------- |
+| 1.25x (25% up) | 0.6%             |
+| 1.5x (50% up)  | 2.0%             |
+| 2x (100% up)   | 5.7%             |
+| 3x (200% up)   | 13.4%            |
+| 5x (400% up)   | 25.5%            |
 
 **Key insight**: IL is "impermanent" only if the price returns to the original ratio. If you withdraw at a different ratio, the loss becomes permanent.
 
@@ -158,14 +158,14 @@ High-volume pools with correlated assets (USDC/DAI) have minimal IL and steady f
 
 ## Uniswap V2 vs V3
 
-| Feature | Uniswap V2 | Uniswap V3 |
-|---------|-----------|-----------|
-| Liquidity | Spread across 0→∞ | Concentrated in ranges |
-| Capital efficiency | Low (~0.5% utilized) | Up to 4000x better |
-| LP positions | Fungible (ERC-20) | Non-fungible (NFT) |
-| Fee tiers | 0.3% only | 0.01%, 0.05%, 0.3%, 1% |
-| Complexity | Simple | Complex |
-| IL risk | Standard | Higher if out of range |
+| Feature            | Uniswap V2           | Uniswap V3             |
+| ------------------ | -------------------- | ---------------------- |
+| Liquidity          | Spread across 0→∞    | Concentrated in ranges |
+| Capital efficiency | Low (~0.5% utilized) | Up to 4000x better     |
+| LP positions       | Fungible (ERC-20)    | Non-fungible (NFT)     |
+| Fee tiers          | 0.3% only            | 0.01%, 0.05%, 0.3%, 1% |
+| Complexity         | Simple               | Complex                |
+| IL risk            | Standard             | Higher if out of range |
 
 ### Concentrated Liquidity (V3)
 
@@ -186,8 +186,8 @@ const { ethers } = require("ethers");
 
 // Define your price range
 const currentPrice = 1800; // ETH/USDC
-const lowerPrice = 1500;   // Lower bound
-const upperPrice = 2100;   // Upper bound
+const lowerPrice = 1500; // Lower bound
+const upperPrice = 2100; // Upper bound
 
 // Convert to ticks (Uniswap V3 internal representation)
 const tickLower = priceToTick(lowerPrice);
@@ -215,20 +215,20 @@ const tx = await positionManager.mint({
 
 Aggregators split trades across multiple DEXs for the best price:
 
-| Aggregator | Description |
-|------------|-------------|
-| 1inch | Multi-DEX routing, limit orders |
-| Paraswap | Gas-optimized routing |
-| CoW Swap | MEV-protected batch auctions |
-| Matcha (0x) | Professional trading interface |
+| Aggregator  | Description                     |
+| ----------- | ------------------------------- |
+| 1inch       | Multi-DEX routing, limit orders |
+| Paraswap    | Gas-optimized routing           |
+| CoW Swap    | MEV-protected batch auctions    |
+| Matcha (0x) | Professional trading interface  |
 
 ```javascript
 // Using 1inch API to find best swap route
 const response = await fetch(
   `https://api.1inch.dev/swap/v6.0/1/swap?` +
-  `src=${USDC_ADDRESS}&dst=${WETH_ADDRESS}` +
-  `&amount=${ethers.parseUnits("10000", 6)}` +
-  `&from=${walletAddress}&slippage=0.5`
+    `src=${USDC_ADDRESS}&dst=${WETH_ADDRESS}` +
+    `&amount=${ethers.parseUnits("10000", 6)}` +
+    `&from=${walletAddress}&slippage=0.5`,
 );
 const swapData = await response.json();
 console.log("Best route:", swapData.protocols);
@@ -240,7 +240,7 @@ console.log("Expected output:", ethers.formatEther(swapData.toAmount), "ETH");
 ## Key Takeaways
 
 - AMMs replaced order books with mathematical formulas and liquidity pools
-- The constant product formula (x * y = k) determines swap prices automatically
+- The constant product formula (x \* y = k) determines swap prices automatically
 - Larger trades cause more slippage — use aggregators for big swaps
 - Liquidity providers earn trading fees but face impermanent loss risk
 - Impermanent loss increases with price divergence between paired tokens
@@ -252,4 +252,4 @@ console.log("Expected output:", ethers.formatEther(swapData.toAmount), "ETH");
 
 ## Next
 
-[Lending & Borrowing Protocols](/courses/blockchain/38-blockchain-lending)
+[Lending & Borrowing Protocols](/tutorials/blockchain/blockchain-lending)

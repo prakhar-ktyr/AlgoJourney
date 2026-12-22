@@ -8,7 +8,7 @@ Storing large files on-chain is prohibitively expensive. IPFS (InterPlanetary Fi
 
 ## Content Addressing vs Location Addressing
 
-Traditional web addresses point to a *location* (server). IPFS uses *content addressing* — the address is derived from the content itself.
+Traditional web addresses point to a _location_ (server). IPFS uses _content addressing_ — the address is derived from the content itself.
 
 ```
 Location addressing (traditional web):
@@ -27,14 +27,14 @@ Content addressing (IPFS):
   └── If content changes → address changes
 ```
 
-| Feature | Location Addressing | Content Addressing |
-|---------|--------------------|--------------------|
-| Address determines | Where to find it | What the content is |
-| Verification | Trust the server | Hash verification |
-| Duplication | Same file, different URLs | Same file = same CID everywhere |
-| Persistence | Depends on server uptime | Anyone can host (survives server death) |
-| Censorship | Block the server | Must block all hosts globally |
-| Mutability | Content can change at same URL | New content = new address |
+| Feature            | Location Addressing            | Content Addressing                      |
+| ------------------ | ------------------------------ | --------------------------------------- |
+| Address determines | Where to find it               | What the content is                     |
+| Verification       | Trust the server               | Hash verification                       |
+| Duplication        | Same file, different URLs      | Same file = same CID everywhere         |
+| Persistence        | Depends on server uptime       | Anyone can host (survives server death) |
+| Censorship         | Block the server               | Must block all hosts globally           |
+| Mutability         | Content can change at same URL | New content = new address               |
 
 ---
 
@@ -68,14 +68,14 @@ IPFS architecture:
 
 ### Key IPFS Concepts
 
-| Concept | Description |
-|---------|-------------|
-| CID | Content Identifier — hash-based address of content |
-| DAG | Directed Acyclic Graph — data structure linking chunks |
-| DHT | Distributed Hash Table — maps CIDs to peer locations |
-| Pinning | Telling a node to keep specific content available |
-| Gateway | HTTP endpoint to access IPFS content via browser |
-| Node | Computer running IPFS software, hosting/serving content |
+| Concept | Description                                             |
+| ------- | ------------------------------------------------------- |
+| CID     | Content Identifier — hash-based address of content      |
+| DAG     | Directed Acyclic Graph — data structure linking chunks  |
+| DHT     | Distributed Hash Table — maps CIDs to peer locations    |
+| Pinning | Telling a node to keep specific content available       |
+| Gateway | HTTP endpoint to access IPFS content via browser        |
+| Node    | Computer running IPFS software, hosting/serving content |
 
 ---
 
@@ -104,13 +104,13 @@ Key property: Same content → same CID → content verification is automatic
 
 Content on IPFS is only available as long as at least one node stores it. Pinning ensures content persists.
 
-| Pinning Option | Description | Cost |
-|----------------|-------------|------|
-| Local pinning | Pin on your own IPFS node | Hardware/bandwidth costs |
-| Pinata | Pinning-as-a-service | Free tier + paid plans |
-| Infura IPFS | Managed IPFS infrastructure | Free tier + paid |
-| Web3.Storage | Free pinning (Filecoin-backed) | Free (Protocol Labs) |
-| NFT.Storage | Free NFT-specific pinning | Free (designed for NFTs) |
+| Pinning Option | Description                    | Cost                     |
+| -------------- | ------------------------------ | ------------------------ |
+| Local pinning  | Pin on your own IPFS node      | Hardware/bandwidth costs |
+| Pinata         | Pinning-as-a-service           | Free tier + paid plans   |
+| Infura IPFS    | Managed IPFS infrastructure    | Free tier + paid         |
+| Web3.Storage   | Free pinning (Filecoin-backed) | Free (Protocol Labs)     |
+| NFT.Storage    | Free NFT-specific pinning      | Free (designed for NFTs) |
 
 ```javascript
 // Uploading to IPFS via Pinata
@@ -162,13 +162,13 @@ Proofs:
   └── Proof of Spacetime: data stored over time
 ```
 
-| Feature | IPFS | Filecoin |
-|---------|------|----------|
-| Data persistence | Best-effort (pinning) | Guaranteed (paid deals) |
-| Incentive | None (altruistic) | FIL token rewards |
-| Redundancy | Manual (multiple pins) | Built-in replication |
-| Retrieval speed | Fast (p2p) | Slower (unsealing may be needed) |
-| Cost | Free (but no guarantee) | Paid per GB/month |
+| Feature          | IPFS                    | Filecoin                         |
+| ---------------- | ----------------------- | -------------------------------- |
+| Data persistence | Best-effort (pinning)   | Guaranteed (paid deals)          |
+| Incentive        | None (altruistic)       | FIL token rewards                |
+| Redundancy       | Manual (multiple pins)  | Built-in replication             |
+| Retrieval speed  | Fast (p2p)              | Slower (unsealing may be needed) |
+| Cost             | Free (but no guarantee) | Paid per GB/month                |
 
 ---
 
@@ -176,14 +176,14 @@ Proofs:
 
 Arweave offers permanent, one-time-payment storage. Pay once, data stored forever (200+ years target).
 
-| Feature | IPFS + Filecoin | Arweave |
-|---------|----------------|---------|
-| Storage model | Recurring payments | One-time payment (permanent) |
-| Persistence | Duration of deal | Forever (endowment model) |
-| Cost model | Per GB per month | Per GB one-time (~$5/GB) |
-| Data structure | Merkle DAG | Blockweave (block = data) |
-| Token | FIL | AR |
-| Best for | Large files, temporary storage | Permanent records, archival |
+| Feature        | IPFS + Filecoin                | Arweave                      |
+| -------------- | ------------------------------ | ---------------------------- |
+| Storage model  | Recurring payments             | One-time payment (permanent) |
+| Persistence    | Duration of deal               | Forever (endowment model)    |
+| Cost model     | Per GB per month               | Per GB one-time (~$5/GB)     |
+| Data structure | Merkle DAG                     | Blockweave (block = data)    |
+| Token          | FIL                            | AR                           |
+| Best for       | Large files, temporary storage | Permanent records, archival  |
 
 ```
 Arweave endowment model:
@@ -207,12 +207,12 @@ Storage costs decrease over time (Moore's law)
 
 NFTs need to store metadata (name, image, attributes) somewhere. On-chain storage is expensive, so most use IPFS or Arweave.
 
-| Storage Method | Cost | Persistence | Mutability | Example |
-|---------------|------|-------------|------------|---------|
-| On-chain | Very high ($$$) | Permanent | Immutable | Art Blocks (generative SVG) |
-| IPFS (pinned) | Low | While pinned | Immutable (same CID) | Most PFP NFTs |
-| Arweave | One-time fee | Permanent | Immutable | Solana NFTs (Metaplex) |
-| Centralized server | Free/cheap | Until server dies | Mutable (rug risk!) | Bad NFT projects |
+| Storage Method     | Cost            | Persistence       | Mutability           | Example                     |
+| ------------------ | --------------- | ----------------- | -------------------- | --------------------------- |
+| On-chain           | Very high ($$$) | Permanent         | Immutable            | Art Blocks (generative SVG) |
+| IPFS (pinned)      | Low             | While pinned      | Immutable (same CID) | Most PFP NFTs               |
+| Arweave            | One-time fee    | Permanent         | Immutable            | Solana NFTs (Metaplex)      |
+| Centralized server | Free/cheap      | Until server dies | Mutable (rug risk!)  | Bad NFT projects            |
 
 ```solidity
 // NFT contract pointing to IPFS metadata
@@ -244,13 +244,13 @@ contract MyNFT is ERC721 {
 
 ## Comparison of Decentralized Storage Solutions
 
-| Solution | Type | Persistence | Cost | Speed | Best For |
-|----------|------|-------------|------|-------|----------|
-| IPFS | P2P network | Best-effort | Free | Fast | Content distribution, dApp hosting |
-| Filecoin | Incentivized IPFS | Deal duration | Paid (FIL) | Medium | Large-scale storage |
-| Arweave | Permanent storage | Forever | One-time (AR) | Medium | Archival, NFT metadata |
-| Ceramic | Mutable data streams | Network lifetime | Free | Fast | User profiles, social data |
-| Storj | Distributed cloud | Subscription | Paid ($/GB) | Fast | Cloud storage replacement |
+| Solution | Type                 | Persistence      | Cost          | Speed  | Best For                           |
+| -------- | -------------------- | ---------------- | ------------- | ------ | ---------------------------------- |
+| IPFS     | P2P network          | Best-effort      | Free          | Fast   | Content distribution, dApp hosting |
+| Filecoin | Incentivized IPFS    | Deal duration    | Paid (FIL)    | Medium | Large-scale storage                |
+| Arweave  | Permanent storage    | Forever          | One-time (AR) | Medium | Archival, NFT metadata             |
+| Ceramic  | Mutable data streams | Network lifetime | Free          | Fast   | User profiles, social data         |
+| Storj    | Distributed cloud    | Subscription     | Paid ($/GB)   | Fast   | Cloud storage replacement          |
 
 ---
 
@@ -267,4 +267,4 @@ contract MyNFT is ERC721 {
 
 ---
 
-[Next: Zero-Knowledge Proofs](47-blockchain-zk-proofs)
+[Next: Zero-Knowledge Proofs](/tutorials/blockchain/blockchain-zk-proofs)

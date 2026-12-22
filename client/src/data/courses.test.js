@@ -11,6 +11,7 @@ import {
   getCourseLanguages,
   filterLessonBody,
 } from "./courses";
+import { deadLinks } from "../test/deadLinks";
 import { markdownProblems } from "../test/markdownProblems";
 
 describe("courses loader", () => {
@@ -53,6 +54,15 @@ describe("courses loader", () => {
       ),
     );
     expect(problems).toEqual([]);
+  });
+
+  it("links only to pages that exist", () => {
+    const dead = Object.values(COURSES).flatMap((course) =>
+      course.lessons.flatMap((lesson) =>
+        deadLinks(lesson.body).map((href) => `${lesson.slug}: ${href}`),
+      ),
+    );
+    expect(dead).toEqual([]);
   });
 
   it("computes prev/next correctly", () => {

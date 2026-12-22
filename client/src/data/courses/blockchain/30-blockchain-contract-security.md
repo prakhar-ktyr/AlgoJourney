@@ -10,14 +10,14 @@ Smart contract security is arguably the most critical topic in blockchain develo
 
 ## Why Security Is Critical
 
-| Factor | Implication |
-|--------|-------------|
-| Immutable code | Cannot patch vulnerabilities after deployment |
-| Open source | Attackers can read and analyze your code |
-| Real money at stake | Exploits immediately drain funds |
-| Composability | Bugs can cascade through connected protocols |
-| Pseudonymous attackers | Low risk of legal consequences for hackers |
-| MEV & front-running | Transactions can be observed and exploited before confirmation |
+| Factor                 | Implication                                                    |
+| ---------------------- | -------------------------------------------------------------- |
+| Immutable code         | Cannot patch vulnerabilities after deployment                  |
+| Open source            | Attackers can read and analyze your code                       |
+| Real money at stake    | Exploits immediately drain funds                               |
+| Composability          | Bugs can cascade through connected protocols                   |
+| Pseudonymous attackers | Low risk of legal consequences for hackers                     |
+| MEV & front-running    | Transactions can be observed and exploited before confirmation |
 
 Historical losses from smart contract exploits exceed **$7 billion** as of 2024.
 
@@ -95,29 +95,29 @@ function mint(address to, uint256 amount) external onlyOwner {
 
 Pending transactions are visible in the mempool. Attackers can submit higher-gas transactions to execute before yours.
 
-| Mitigation | How |
-|------------|-----|
-| Commit-reveal schemes | Hide action until revealed |
-| Private mempools | Flashbots Protect, MEV Blocker |
-| Slippage tolerance | Limit acceptable price impact |
-| Batch auctions | Execute all orders at same price |
+| Mitigation            | How                              |
+| --------------------- | -------------------------------- |
+| Commit-reveal schemes | Hide action until revealed       |
+| Private mempools      | Flashbots Protect, MEV Blocker   |
+| Slippage tolerance    | Limit acceptable price impact    |
+| Batch auctions        | Execute all orders at same price |
 
 ---
 
 ## Attack Vector Summary
 
-| Attack | Risk Level | Mitigation |
-|--------|-----------|------------|
-| Reentrancy | Critical | CEI pattern, ReentrancyGuard |
-| Access control | Critical | OpenZeppelin Ownable/AccessControl |
-| Oracle manipulation | High | Chainlink, TWAP oracles |
-| Front-running | High | Commit-reveal, private mempools |
-| Denial of Service | Medium | Pull over push, gas limits |
-| Precision loss | Medium | Multiply before divide, use higher precision |
-| Signature replay | Medium | Nonces, EIP-712, domain separator |
-| Delegatecall injection | Critical | Never delegatecall to user input |
-| Storage collision (proxies) | Critical | EIP-1967 storage slots |
-| Unchecked return values | Medium | Always check low-level call returns |
+| Attack                      | Risk Level | Mitigation                                   |
+| --------------------------- | ---------- | -------------------------------------------- |
+| Reentrancy                  | Critical   | CEI pattern, ReentrancyGuard                 |
+| Access control              | Critical   | OpenZeppelin Ownable/AccessControl           |
+| Oracle manipulation         | High       | Chainlink, TWAP oracles                      |
+| Front-running               | High       | Commit-reveal, private mempools              |
+| Denial of Service           | Medium     | Pull over push, gas limits                   |
+| Precision loss              | Medium     | Multiply before divide, use higher precision |
+| Signature replay            | Medium     | Nonces, EIP-712, domain separator            |
+| Delegatecall injection      | Critical   | Never delegatecall to user input             |
+| Storage collision (proxies) | Critical   | EIP-1967 storage slots                       |
+| Unchecked return values     | Medium     | Always check low-level call returns          |
 
 ---
 
@@ -143,38 +143,38 @@ function withdraw(uint256 amount) external {
 
 ### Defense in Depth
 
-| Layer | Tools |
-|-------|-------|
-| Language-level | Solidity 0.8+ (overflow protection) |
-| Pattern-level | CEI, ReentrancyGuard, pull payments |
-| Library-level | OpenZeppelin battle-tested contracts |
-| Analysis-level | Slither, Mythril, Aderyn static analyzers |
-| Testing-level | Fuzz testing, invariant testing, fork tests |
-| Audit-level | Professional third-party audits |
-| Monitoring-level | Forta, Tenderly alerts for live contracts |
+| Layer            | Tools                                       |
+| ---------------- | ------------------------------------------- |
+| Language-level   | Solidity 0.8+ (overflow protection)         |
+| Pattern-level    | CEI, ReentrancyGuard, pull payments         |
+| Library-level    | OpenZeppelin battle-tested contracts        |
+| Analysis-level   | Slither, Mythril, Aderyn static analyzers   |
+| Testing-level    | Fuzz testing, invariant testing, fork tests |
+| Audit-level      | Professional third-party audits             |
+| Monitoring-level | Forta, Tenderly alerts for live contracts   |
 
 ---
 
 ## The Audit Process
 
-| Phase | Activity | Duration |
-|-------|----------|----------|
-| 1. Preparation | Freeze code, write docs, add tests | 1–2 weeks |
-| 2. Automated analysis | Slither, Mythril, Certora | 1–3 days |
-| 3. Manual review | Expert auditors read every line | 2–6 weeks |
-| 4. Report | Findings categorized by severity | — |
-| 5. Fixes | Team addresses findings | 1–2 weeks |
-| 6. Re-audit | Auditors verify fixes | 1 week |
+| Phase                 | Activity                           | Duration  |
+| --------------------- | ---------------------------------- | --------- |
+| 1. Preparation        | Freeze code, write docs, add tests | 1–2 weeks |
+| 2. Automated analysis | Slither, Mythril, Certora          | 1–3 days  |
+| 3. Manual review      | Expert auditors read every line    | 2–6 weeks |
+| 4. Report             | Findings categorized by severity   | —         |
+| 5. Fixes              | Team addresses findings            | 1–2 weeks |
+| 6. Re-audit           | Auditors verify fixes              | 1 week    |
 
 ### Severity Levels
 
-| Severity | Description | Example |
-|----------|-------------|---------|
-| Critical | Direct fund loss | Reentrancy in withdrawal |
-| High | Significant impact | Broken access control |
-| Medium | Limited impact | DoS under specific conditions |
-| Low | Best practice violation | Missing event emission |
-| Informational | Suggestions | Code style, gas optimization |
+| Severity      | Description             | Example                       |
+| ------------- | ----------------------- | ----------------------------- |
+| Critical      | Direct fund loss        | Reentrancy in withdrawal      |
+| High          | Significant impact      | Broken access control         |
+| Medium        | Limited impact          | DoS under specific conditions |
+| Low           | Best practice violation | Missing event emission        |
+| Informational | Suggestions             | Code style, gas optimization  |
 
 ---
 
@@ -194,24 +194,24 @@ rule withdrawDoesNotExceedBalance {
 }
 ```
 
-| Tool | Approach | Best For |
-|------|----------|----------|
-| Certora | Custom specs (CVL) | DeFi protocols |
-| Halmos | Symbolic execution | General contracts |
-| KEVM | K Framework | EVM-level proofs |
+| Tool    | Approach           | Best For          |
+| ------- | ------------------ | ----------------- |
+| Certora | Custom specs (CVL) | DeFi protocols    |
+| Halmos  | Symbolic execution | General contracts |
+| KEVM    | K Framework        | EVM-level proofs  |
 
 ---
 
 ## Security Tools
 
-| Tool | Type | Usage |
-|------|------|-------|
-| Slither | Static analyzer | `slither .` |
-| Mythril | Symbolic execution | `myth analyze contract.sol` |
-| Aderyn | Static analyzer (Rust) | `aderyn .` |
-| Foundry invariants | Invariant testing | `forge test --match-test invariant` |
-| OpenZeppelin Defender | Monitoring & automation | Web dashboard |
-| Forta | Real-time threat detection | Bot network |
+| Tool                  | Type                       | Usage                               |
+| --------------------- | -------------------------- | ----------------------------------- |
+| Slither               | Static analyzer            | `slither .`                         |
+| Mythril               | Symbolic execution         | `myth analyze contract.sol`         |
+| Aderyn                | Static analyzer (Rust)     | `aderyn .`                          |
+| Foundry invariants    | Invariant testing          | `forge test --match-test invariant` |
+| OpenZeppelin Defender | Monitoring & automation    | Web dashboard                       |
+| Forta                 | Real-time threat detection | Bot network                         |
 
 ---
 
@@ -227,4 +227,4 @@ rule withdrawDoesNotExceedBalance {
 
 ---
 
-[Next: Continue your blockchain journey by building a complete dApp!](./31-blockchain-building-dapps)
+[Next: Common Smart Contract Vulnerabilities](/tutorials/blockchain/blockchain-common-vulnerabilities)

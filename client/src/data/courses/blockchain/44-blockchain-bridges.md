@@ -23,13 +23,13 @@ Problem: Your USDC on Ethereum can't be used on Solana
 Solution: Bridge locks USDC on Ethereum, mints wrapped USDC on Solana
 ```
 
-| Use Case | Description |
-|----------|-------------|
-| Access DeFi on other chains | Use your ETH in Solana DeFi protocols |
-| Cheaper transactions | Move to L2/sidechain for lower fees |
-| Cross-chain dApps | Build applications spanning multiple chains |
-| Arbitrage | Exploit price differences across chains |
-| Portfolio management | Consolidate assets across chains |
+| Use Case                    | Description                                 |
+| --------------------------- | ------------------------------------------- |
+| Access DeFi on other chains | Use your ETH in Solana DeFi protocols       |
+| Cheaper transactions        | Move to L2/sidechain for lower fees         |
+| Cross-chain dApps           | Build applications spanning multiple chains |
+| Arbitrage                   | Exploit price differences across chains     |
+| Portfolio management        | Consolidate assets across chains            |
 
 ---
 
@@ -44,12 +44,12 @@ Lock-and-Mint flow:
 
 Source Chain (Ethereum)          Destination Chain (Polygon)
 ─────────────────────────────────────────────────────────────
-1. User sends 10 ETH to         
-   bridge contract               
-         ↓                       
-2. Bridge contract locks         
-   10 ETH                        
-         ↓                       
+1. User sends 10 ETH to
+   bridge contract
+         ↓
+2. Bridge contract locks
+   10 ETH
+         ↓
 3. Bridge validators/relayers observe the lock
          ↓                                    ↓
                                  4. Mint 10 WETH (wrapped ETH)
@@ -69,10 +69,10 @@ Burn-and-Mint flow (native multi-chain tokens):
 
 Source Chain                    Destination Chain
 ─────────────────────────────────────────────────
-1. Burn 1000 USDC on           
-   source chain                 
-         ↓                      
-2. Attestation/proof generated  
+1. Burn 1000 USDC on
+   source chain
+         ↓
+2. Attestation/proof generated
          ↓                                    ↓
                                 3. Mint 1000 USDC (native)
                                    on destination chain
@@ -84,14 +84,14 @@ No wrapped tokens — native USDC on both chains
 
 ## Bridge Security Models
 
-| Model | Trust Assumption | Security | Speed | Examples |
-|-------|-----------------|----------|-------|----------|
-| Trusted (centralized) | Trust bridge operator | Operator honesty | Fast | Centralized exchanges |
-| Multi-sig | Trust M-of-N signers | Signer honesty | Fast | Ronin (5/9), Multichain |
-| Optimistic | Trust 1 honest watcher | Fraud proof challenge | Slow (hours) | Nomad, Across |
-| ZK/Light client | Trust math (cryptography) | Cryptographic proof | Medium | Succinct, Polymer |
-| Native (rollup) | Trust L1 consensus | L1 security | Slow (7 days for optimistic) | Arbitrum canonical bridge |
-| Intent-based | Trust solver competition | Economic incentives | Fast | Across, UniswapX |
+| Model                 | Trust Assumption          | Security              | Speed                        | Examples                  |
+| --------------------- | ------------------------- | --------------------- | ---------------------------- | ------------------------- |
+| Trusted (centralized) | Trust bridge operator     | Operator honesty      | Fast                         | Centralized exchanges     |
+| Multi-sig             | Trust M-of-N signers      | Signer honesty        | Fast                         | Ronin (5/9), Multichain   |
+| Optimistic            | Trust 1 honest watcher    | Fraud proof challenge | Slow (hours)                 | Nomad, Across             |
+| ZK/Light client       | Trust math (cryptography) | Cryptographic proof   | Medium                       | Succinct, Polymer         |
+| Native (rollup)       | Trust L1 consensus        | L1 security           | Slow (7 days for optimistic) | Arbitrum canonical bridge |
+| Intent-based          | Trust solver competition  | Economic incentives   | Fast                         | Across, UniswapX          |
 
 ---
 
@@ -115,14 +115,14 @@ Trustless bridge:
 └─────────────────────────────────────────┘
 ```
 
-| Aspect | Trusted Bridge | Trustless Bridge |
-|--------|---------------|-----------------|
-| Security basis | Honest majority of signers | Cryptography/L1 consensus |
-| Speed | Seconds to minutes | Minutes to days |
-| Cost | Low (just signatures) | Higher (proof verification gas) |
-| Risk | Key compromise, collusion | Smart contract bugs |
-| Decentralization | Low (few signers) | High |
-| Capital efficiency | High | Varies |
+| Aspect             | Trusted Bridge             | Trustless Bridge                |
+| ------------------ | -------------------------- | ------------------------------- |
+| Security basis     | Honest majority of signers | Cryptography/L1 consensus       |
+| Speed              | Seconds to minutes         | Minutes to days                 |
+| Cost               | Low (just signatures)      | Higher (proof verification gas) |
+| Risk               | Key compromise, collusion  | Smart contract bugs             |
+| Decentralization   | Low (few signers)          | High                            |
+| Capital efficiency | High                       | Varies                          |
 
 ---
 
@@ -130,14 +130,14 @@ Trustless bridge:
 
 Bridges are high-value targets because they hold large pools of locked assets.
 
-| Hack | Date | Amount Lost | Cause |
-|------|------|-------------|-------|
-| Ronin Bridge | Mar 2022 | $625M | 5 of 9 validator keys compromised (social engineering) |
-| Wormhole | Feb 2022 | $320M | Signature verification bug — forged guardian signatures |
-| Nomad | Aug 2022 | $190M | Initialization bug — anyone could forge valid proofs |
-| Harmony Horizon | Jun 2022 | $100M | 2 of 5 multi-sig keys compromised |
-| BNB Bridge | Oct 2022 | $570M | IAVL proof verification vulnerability |
-| Multichain | Jul 2023 | $126M | CEO arrested, private keys controlled by single person |
+| Hack            | Date     | Amount Lost | Cause                                                   |
+| --------------- | -------- | ----------- | ------------------------------------------------------- |
+| Ronin Bridge    | Mar 2022 | $625M       | 5 of 9 validator keys compromised (social engineering)  |
+| Wormhole        | Feb 2022 | $320M       | Signature verification bug — forged guardian signatures |
+| Nomad           | Aug 2022 | $190M       | Initialization bug — anyone could forge valid proofs    |
+| Harmony Horizon | Jun 2022 | $100M       | 2 of 5 multi-sig keys compromised                       |
+| BNB Bridge      | Oct 2022 | $570M       | IAVL proof verification vulnerability                   |
+| Multichain      | Jul 2023 | $126M       | CEO arrested, private keys controlled by single person  |
 
 ### Lessons from Bridge Hacks
 
@@ -165,26 +165,26 @@ Common bridge vulnerabilities:
 
 ## Security Challenges
 
-| Challenge | Description | Mitigation |
-|-----------|-------------|------------|
-| Key management | Securing multi-sig keys | Hardware security modules (HSMs), MPC |
-| Proof verification | Validating cross-chain messages | Formal verification, ZK proofs |
-| Finality differences | Different chains have different finality times | Wait for sufficient confirmations |
-| Upgrade risks | Bridge contract upgrades introduce bugs | Timelocks, governance, immutability |
-| Economic attacks | Flash loans to manipulate bridge pricing | Rate limiting, oracle diversity |
-| Liveness | Bridge goes offline, funds stuck | Escape hatches, forced withdrawal mechanisms |
+| Challenge            | Description                                    | Mitigation                                   |
+| -------------------- | ---------------------------------------------- | -------------------------------------------- |
+| Key management       | Securing multi-sig keys                        | Hardware security modules (HSMs), MPC        |
+| Proof verification   | Validating cross-chain messages                | Formal verification, ZK proofs               |
+| Finality differences | Different chains have different finality times | Wait for sufficient confirmations            |
+| Upgrade risks        | Bridge contract upgrades introduce bugs        | Timelocks, governance, immutability          |
+| Economic attacks     | Flash loans to manipulate bridge pricing       | Rate limiting, oracle diversity              |
+| Liveness             | Bridge goes offline, funds stuck               | Escape hatches, forced withdrawal mechanisms |
 
 ---
 
 ## Bridge Alternatives
 
-| Alternative | How It Works | Trade-off |
-|-------------|-------------|-----------|
-| Atomic swaps | Hash-time locked contracts across chains | Limited to simple swaps |
-| Native multi-chain tokens | Token issued natively on multiple chains (USDC CCTP) | Requires issuer cooperation |
-| Intent-based systems | Solvers fulfill cross-chain requests | Depends on solver liquidity |
-| Shared sequencing | Multiple rollups share ordering layer | Experimental, limited chains |
-| IBC (Cosmos) | Light client verification between chains | Only works for IBC-enabled chains |
+| Alternative               | How It Works                                         | Trade-off                         |
+| ------------------------- | ---------------------------------------------------- | --------------------------------- |
+| Atomic swaps              | Hash-time locked contracts across chains             | Limited to simple swaps           |
+| Native multi-chain tokens | Token issued natively on multiple chains (USDC CCTP) | Requires issuer cooperation       |
+| Intent-based systems      | Solvers fulfill cross-chain requests                 | Depends on solver liquidity       |
+| Shared sequencing         | Multiple rollups share ordering layer                | Experimental, limited chains      |
+| IBC (Cosmos)              | Light client verification between chains             | Only works for IBC-enabled chains |
 
 ### Intent-Based Bridging
 
@@ -209,14 +209,14 @@ Benefits:
 
 ## Best Practices for Bridge Users
 
-| Practice | Reason |
-|----------|--------|
-| Use official/canonical bridges for large amounts | Highest security, backed by L2 team |
-| Verify contract addresses independently | Phishing sites impersonate bridges |
-| Start with small test transactions | Verify the bridge works before large transfers |
-| Check bridge TVL and audit history | Higher TVL + audits = more confidence |
-| Understand withdrawal times | Optimistic bridges have 7-day delays |
-| Diversify across bridges | Don't put all assets through one bridge |
+| Practice                                         | Reason                                         |
+| ------------------------------------------------ | ---------------------------------------------- |
+| Use official/canonical bridges for large amounts | Highest security, backed by L2 team            |
+| Verify contract addresses independently          | Phishing sites impersonate bridges             |
+| Start with small test transactions               | Verify the bridge works before large transfers |
+| Check bridge TVL and audit history               | Higher TVL + audits = more confidence          |
+| Understand withdrawal times                      | Optimistic bridges have 7-day delays           |
+| Diversify across bridges                         | Don't put all assets through one bridge        |
 
 ---
 
@@ -233,4 +233,4 @@ Benefits:
 
 ---
 
-[Next: DAOs](45-blockchain-daos)
+[Next: DAOs](/tutorials/blockchain/blockchain-daos)

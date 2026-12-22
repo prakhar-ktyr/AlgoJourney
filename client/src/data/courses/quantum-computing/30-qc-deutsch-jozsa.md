@@ -61,6 +61,7 @@ anc: |1⟩ ─H─┘       └────────
 ```
 
 Steps:
+
 1. Initialize $n$ qubits to $|0\rangle$ and 1 ancilla to $|1\rangle$
 2. Apply $H$ to all $n+1$ qubits
 3. Apply oracle $U_f$
@@ -68,6 +69,7 @@ Steps:
 5. Measure the first $n$ qubits
 
 **Decision rule:**
+
 - If all measurements are $0$ → function is **constant**
 - If any measurement is $1$ → function is **balanced**
 
@@ -193,10 +195,10 @@ def general_balanced_oracle(qc, input_qubits, ancilla, marked_bitstring):
     for i, bit in enumerate(marked_bitstring):
         if bit == '0':
             qc.x(input_qubits[i])
-    
+
     # Multi-controlled NOT
     qc.mcx(input_qubits, ancilla)
-    
+
     # Unflip
     for i, bit in enumerate(marked_bitstring):
         if bit == '0':
@@ -214,48 +216,48 @@ from qiskit_aer import AerSimulator
 def deutsch_jozsa(n, oracle_function):
     """
     Implement the Deutsch-Jozsa algorithm for n-bit functions.
-    
+
     Args:
         n: Number of input bits
         oracle_function: Function that adds oracle gates to the circuit
-    
+
     Returns:
         'constant' or 'balanced'
     """
     # n input qubits + 1 ancilla qubit, n classical bits
     qc = QuantumCircuit(n + 1, n)
-    
+
     # Step 1: Initialize ancilla to |1⟩
     qc.x(n)
-    
+
     # Step 2: Apply Hadamard to all qubits
     qc.h(range(n + 1))
-    
+
     qc.barrier()
-    
+
     # Step 3: Apply oracle
     oracle_function(qc, list(range(n)), n)
-    
+
     qc.barrier()
-    
+
     # Step 4: Apply Hadamard to input qubits (not ancilla)
     qc.h(range(n))
-    
+
     # Step 5: Measure input qubits
     qc.measure(range(n), range(n))
-    
+
     # Execute
     simulator = AerSimulator()
     result = simulator.run(qc, shots=1024).result()
     counts = result.get_counts()
-    
+
     # Decision: if all-zeros has probability ~1, it's constant
     all_zeros = '0' * n
-    
+
     print(f"Circuit (n={n}):")
     print(qc.draw('text'))
     print(f"Counts: {counts}")
-    
+
     if all_zeros in counts and counts[all_zeros] == 1024:
         return 'constant'
     else:
@@ -330,15 +332,15 @@ The parity function: $f(x) = x_0 \oplus x_1 \oplus x_2$
 After the oracle, each state $|x\rangle$ picks up phase $(-1)^{f(x)}$:
 
 | $x$ | Binary | $f(x) = x_0 \oplus x_1 \oplus x_2$ | Phase $(-1)^{f(x)}$ |
-|-----|--------|------|-------|
-| 0 | 000 | 0 | +1 |
-| 1 | 001 | 1 | -1 |
-| 2 | 010 | 1 | -1 |
-| 3 | 011 | 0 | +1 |
-| 4 | 100 | 1 | -1 |
-| 5 | 101 | 0 | +1 |
-| 6 | 110 | 0 | +1 |
-| 7 | 111 | 1 | -1 |
+| --- | ------ | ---------------------------------- | ------------------- |
+| 0   | 000    | 0                                  | +1                  |
+| 1   | 001    | 1                                  | -1                  |
+| 2   | 010    | 1                                  | -1                  |
+| 3   | 011    | 0                                  | +1                  |
+| 4   | 100    | 1                                  | -1                  |
+| 5   | 101    | 0                                  | +1                  |
+| 6   | 110    | 0                                  | +1                  |
+| 7   | 111    | 1                                  | -1                  |
 
 The amplitude of $|000\rangle$ after the final Hadamard:
 
@@ -365,6 +367,7 @@ The positive and negative terms perfectly cancel — **destructive interference*
 ### Historical Significance
 
 Despite the limitations, Deutsch-Jozsa was crucial because:
+
 - First **exponential** quantum speedup (Deutsch's original was just 2→1)
 - Inspired Simon's algorithm, which led directly to **Shor's algorithm**
 - Established the oracle model as the framework for proving quantum speedups
@@ -374,11 +377,11 @@ Despite the limitations, Deutsch-Jozsa was crucial because:
 
 ## Comparison: Classical vs. Quantum
 
-| Aspect | Classical (Deterministic) | Classical (Randomized) | Quantum |
-|--------|--------------------------|----------------------|---------|
-| Queries | $2^{n-1} + 1$ | $O(1)$ for high confidence | 1 |
-| Certainty | 100% | $1 - 2^{-k}$ after $k$ queries | 100% |
-| Speedup vs classical | — | — | Exponential (deterministic) |
+| Aspect               | Classical (Deterministic) | Classical (Randomized)         | Quantum                     |
+| -------------------- | ------------------------- | ------------------------------ | --------------------------- |
+| Queries              | $2^{n-1} + 1$             | $O(1)$ for high confidence     | 1                           |
+| Certainty            | 100%                      | $1 - 2^{-k}$ after $k$ queries | 100%                        |
+| Speedup vs classical | —                         | —                              | Exponential (deterministic) |
 
 ---
 
@@ -437,4 +440,4 @@ print(f"Result (promise broken): {result}")
 
 ## Next Lesson
 
-In the next lesson, [Bernstein-Vazirani Algorithm](/courses/quantum-computing/bernstein-vazirani), you'll learn another elegant quantum algorithm that finds a hidden binary string with a single query — a problem that classically requires $n$ queries. It builds directly on the techniques you've learned here.
+In the next lesson, [Bernstein-Vazirani Algorithm](/tutorials/quantum-computing/qc-bernstein-vazirani), you'll learn another elegant quantum algorithm that finds a hidden binary string with a single query — a problem that classically requires $n$ queries. It builds directly on the techniques you've learned here.

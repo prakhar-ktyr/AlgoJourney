@@ -23,12 +23,12 @@ IP 203.0.113.50 → Seen in malware C2 → APT29 campaign targeting finance sect
 
 ## Types of Threat Intelligence
 
-| Type | Audience | Timeframe | Example |
-|---|---|---|---|
-| Strategic | Executives, board | Long-term (months/years) | "Nation-state actors are targeting our industry" |
-| Tactical | Security architects | Medium-term (weeks/months) | "Attackers are using spear-phishing with .iso attachments" |
-| Operational | IR teams, SOC | Short-term (hours/days) | "APT group X is actively exploiting CVE-2024-1234" |
-| Technical | SOC analysts, tools | Immediate (minutes/hours) | "Block hash abc123..., domain evil.com, IP 1.2.3.4" |
+| Type        | Audience            | Timeframe                  | Example                                                    |
+| ----------- | ------------------- | -------------------------- | ---------------------------------------------------------- |
+| Strategic   | Executives, board   | Long-term (months/years)   | "Nation-state actors are targeting our industry"           |
+| Tactical    | Security architects | Medium-term (weeks/months) | "Attackers are using spear-phishing with .iso attachments" |
+| Operational | IR teams, SOC       | Short-term (hours/days)    | "APT group X is actively exploiting CVE-2024-1234"         |
+| Technical   | SOC analysts, tools | Immediate (minutes/hours)  | "Block hash abc123..., domain evil.com, IP 1.2.3.4"        |
 
 ### Intelligence Lifecycle
 
@@ -51,32 +51,32 @@ IP 203.0.113.50 → Seen in malware C2 → APT29 campaign targeting finance sect
 
 ### Open Source Intelligence (OSINT)
 
-| Source | Examples | Intelligence Type |
-|---|---|---|
-| Threat feeds | AlienVault OTX, Abuse.ch, VirusTotal | IOCs (IPs, hashes, domains) |
-| Vulnerability databases | NVD, CVE, Exploit-DB | Vulnerability intelligence |
-| Vendor reports | CrowdStrike, Mandiant, Microsoft | Campaign details, TTPs |
-| Government advisories | CISA, NCSC, CERT | Critical vulnerability alerts |
-| Security blogs | Krebs on Security, The DFIR Report | Incident analysis |
-| Social media | Twitter/X (security researchers) | Early warnings, zero-days |
+| Source                  | Examples                             | Intelligence Type             |
+| ----------------------- | ------------------------------------ | ----------------------------- |
+| Threat feeds            | AlienVault OTX, Abuse.ch, VirusTotal | IOCs (IPs, hashes, domains)   |
+| Vulnerability databases | NVD, CVE, Exploit-DB                 | Vulnerability intelligence    |
+| Vendor reports          | CrowdStrike, Mandiant, Microsoft     | Campaign details, TTPs        |
+| Government advisories   | CISA, NCSC, CERT                     | Critical vulnerability alerts |
+| Security blogs          | Krebs on Security, The DFIR Report   | Incident analysis             |
+| Social media            | Twitter/X (security researchers)     | Early warnings, zero-days     |
 
 ### Commercial Intelligence
 
-| Provider | Strength |
-|---|---|
-| CrowdStrike | APT tracking, adversary intelligence |
+| Provider        | Strength                             |
+| --------------- | ------------------------------------ |
+| CrowdStrike     | APT tracking, adversary intelligence |
 | Recorded Future | Large-scale collection, risk scoring |
-| Mandiant | Incident-derived intelligence |
-| Intel 471 | Underground/criminal intelligence |
+| Mandiant        | Incident-derived intelligence        |
+| Intel 471       | Underground/criminal intelligence    |
 
 ### Dark Web Monitoring
 
-| Source | Intelligence Value |
-|---|---|
-| Forums | Exploit sales, leaked data, attack planning |
-| Marketplaces | Stolen credentials, access brokers |
-| Paste sites | Dumped databases, leaked documents |
-| Telegram channels | Tool sharing, attack coordination |
+| Source            | Intelligence Value                          |
+| ----------------- | ------------------------------------------- |
+| Forums            | Exploit sales, leaked data, attack planning |
+| Marketplaces      | Stolen credentials, access brokers          |
+| Paste sites       | Dumped databases, leaked documents          |
+| Telegram channels | Tool sharing, attack coordination           |
 
 ---
 
@@ -105,15 +105,15 @@ IOCs are forensic artifacts that identify malicious activity.
       └─────────────────────┘
 ```
 
-| IOC Type | Example | Difficulty for Attacker to Change |
-|---|---|---|
-| File hash | `sha256:a1b2c3d4...` | Trivial (recompile) |
-| IP address | `203.0.113.50` | Easy (new server) |
-| Domain | `evil-update.com` | Easy (new domain) |
-| Network artifact | User-Agent string, JA3 hash | Moderate |
-| Host artifact | Registry keys, file paths | Moderate |
-| Tools | Custom malware family | Hard |
-| TTPs | Spear-phishing → PowerShell → lateral movement | Very hard |
+| IOC Type         | Example                                        | Difficulty for Attacker to Change |
+| ---------------- | ---------------------------------------------- | --------------------------------- |
+| File hash        | `sha256:a1b2c3d4...`                           | Trivial (recompile)               |
+| IP address       | `203.0.113.50`                                 | Easy (new server)                 |
+| Domain           | `evil-update.com`                              | Easy (new domain)                 |
+| Network artifact | User-Agent string, JA3 hash                    | Moderate                          |
+| Host artifact    | Registry keys, file paths                      | Moderate                          |
+| Tools            | Custom malware family                          | Hard                              |
+| TTPs             | Spear-phishing → PowerShell → lateral movement | Very hard                         |
 
 ### Using IOCs Operationally
 
@@ -147,12 +147,12 @@ Threat hunting is the proactive search for threats that have evaded automated de
 
 ### Hunting Approaches
 
-| Approach | Description | Example |
-|---|---|---|
-| Hypothesis-driven | Start with a theory based on intelligence | "APT28 targets our sector via OAuth phishing" |
-| IOC-based | Search for known indicators | "Has hash X appeared on any endpoint?" |
-| Anomaly-based | Look for deviations from baseline | "Which accounts logged in from unusual locations?" |
-| TTP-based | Search for attacker techniques | "Which processes spawned PowerShell with encoded commands?" |
+| Approach          | Description                               | Example                                                     |
+| ----------------- | ----------------------------------------- | ----------------------------------------------------------- |
+| Hypothesis-driven | Start with a theory based on intelligence | "APT28 targets our sector via OAuth phishing"               |
+| IOC-based         | Search for known indicators               | "Has hash X appeared on any endpoint?"                      |
+| Anomaly-based     | Look for deviations from baseline         | "Which accounts logged in from unusual locations?"          |
+| TTP-based         | Search for attacker techniques            | "Which processes spawned PowerShell with encoded commands?" |
 
 ### Hunt Example: Living Off the Land
 
@@ -206,26 +206,26 @@ STIX is a standardized language for describing cyber threat intelligence in a ma
 
 ### STIX Domain Objects
 
-| Object | Purpose |
-|---|---|
-| Attack Pattern | Describes a TTP |
-| Campaign | Named set of malicious activities |
-| Indicator | Pattern to detect threat activity |
-| Malware | Describes malicious software |
-| Threat Actor | Individuals or groups |
-| Vulnerability | CVE reference with context |
-| Relationship | Links between objects |
+| Object         | Purpose                           |
+| -------------- | --------------------------------- |
+| Attack Pattern | Describes a TTP                   |
+| Campaign       | Named set of malicious activities |
+| Indicator      | Pattern to detect threat activity |
+| Malware        | Describes malicious software      |
+| Threat Actor   | Individuals or groups             |
+| Vulnerability  | CVE reference with context        |
+| Relationship   | Links between objects             |
 
 ### TAXII (Trusted Automated Exchange of Intelligence Information)
 
 TAXII is the transport protocol for sharing STIX intelligence between systems.
 
-| TAXII Concept | Description |
-|---|---|
-| Server | Hosts threat intelligence collections |
-| Collection | A set of STIX objects (e.g., "APT Indicators") |
-| Channel | Publish/subscribe model for real-time sharing |
-| API Root | Base URL for TAXII services |
+| TAXII Concept | Description                                    |
+| ------------- | ---------------------------------------------- |
+| Server        | Hosts threat intelligence collections          |
+| Collection    | A set of STIX objects (e.g., "APT Indicators") |
+| Channel       | Publish/subscribe model for real-time sharing  |
+| API Root      | Base URL for TAXII services                    |
 
 ```bash
 # Discover TAXII server collections
@@ -245,20 +245,20 @@ ATT&CK catalogs adversary tactics, techniques, and procedures based on real-worl
 
 ### ATT&CK Matrix Structure
 
-| Tactic (WHY) | Techniques (HOW) | Examples |
-|---|---|---|
-| Initial Access | Phishing, exploit public-facing app | Spear-phishing link |
-| Execution | PowerShell, command-line | Encoded PowerShell |
-| Persistence | Registry run keys, scheduled tasks | New service creation |
-| Privilege Escalation | Exploit vulnerability, token manipulation | UAC bypass |
-| Defense Evasion | Obfuscation, disable security tools | Process injection |
-| Credential Access | Credential dumping, keylogging | Mimikatz |
-| Discovery | Network scanning, account discovery | `net user /domain` |
-| Lateral Movement | Remote services, pass-the-hash | PsExec, RDP |
-| Collection | Data staged, screen capture | Archive collected data |
-| Exfiltration | Over C2 channel, cloud storage | Encrypted exfil |
-| Command & Control | Web protocols, DNS tunneling | HTTPS beaconing |
-| Impact | Data encryption, wiper | Ransomware |
+| Tactic (WHY)         | Techniques (HOW)                          | Examples               |
+| -------------------- | ----------------------------------------- | ---------------------- |
+| Initial Access       | Phishing, exploit public-facing app       | Spear-phishing link    |
+| Execution            | PowerShell, command-line                  | Encoded PowerShell     |
+| Persistence          | Registry run keys, scheduled tasks        | New service creation   |
+| Privilege Escalation | Exploit vulnerability, token manipulation | UAC bypass             |
+| Defense Evasion      | Obfuscation, disable security tools       | Process injection      |
+| Credential Access    | Credential dumping, keylogging            | Mimikatz               |
+| Discovery            | Network scanning, account discovery       | `net user /domain`     |
+| Lateral Movement     | Remote services, pass-the-hash            | PsExec, RDP            |
+| Collection           | Data staged, screen capture               | Archive collected data |
+| Exfiltration         | Over C2 channel, cloud storage            | Encrypted exfil        |
+| Command & Control    | Web protocols, DNS tunneling              | HTTPS beaconing        |
+| Impact               | Data encryption, wiper                    | Ransomware             |
 
 ### Mapping Intelligence to ATT&CK
 
@@ -278,24 +278,24 @@ ATT&CK Mapping:
 
 ### Using ATT&CK for Defense
 
-| Use Case | How |
-|---|---|
-| Gap analysis | Map current detections to ATT&CK — find uncovered techniques |
-| Detection engineering | Write rules for techniques used by relevant threat actors |
-| Red team planning | Emulate specific adversary TTPs |
-| Vendor evaluation | Compare product coverage against ATT&CK |
-| Reporting | Communicate threats using common language |
+| Use Case              | How                                                          |
+| --------------------- | ------------------------------------------------------------ |
+| Gap analysis          | Map current detections to ATT&CK — find uncovered techniques |
+| Detection engineering | Write rules for techniques used by relevant threat actors    |
+| Red team planning     | Emulate specific adversary TTPs                              |
+| Vendor evaluation     | Compare product coverage against ATT&CK                      |
+| Reporting             | Communicate threats using common language                    |
 
 ---
 
 ## Building a Threat Intelligence Program
 
-| Maturity Level | Characteristics |
-|---|---|
-| Level 1 | Consume free feeds, block IOCs reactively |
-| Level 2 | Integrate feeds into SIEM, basic correlation |
-| Level 3 | Proactive hunting, CTI team, custom intelligence |
-| Level 4 | Intelligence-driven defense, share intelligence, influence strategy |
+| Maturity Level | Characteristics                                                     |
+| -------------- | ------------------------------------------------------------------- |
+| Level 1        | Consume free feeds, block IOCs reactively                           |
+| Level 2        | Integrate feeds into SIEM, basic correlation                        |
+| Level 3        | Proactive hunting, CTI team, custom intelligence                    |
+| Level 4        | Intelligence-driven defense, share intelligence, influence strategy |
 
 ---
 
@@ -310,4 +310,4 @@ ATT&CK Mapping:
 
 ---
 
-[Next: Course Complete — Continue practicing with hands-on labs and CTF challenges!]
+[Next: Security Operations Center](/tutorials/cybersecurity/cybersecurity-soc)

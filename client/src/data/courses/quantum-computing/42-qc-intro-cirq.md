@@ -70,15 +70,15 @@ op3 = cirq.measure(q0, q1, key="result")  # Measurement
 
 Common gates include:
 
-| Gate | Cirq | Matrix |
-|------|------|--------|
-| Pauli-X | `cirq.X` | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ |
-| Pauli-Z | `cirq.Z` | $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ |
-| Hadamard | `cirq.H` | $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ |
+| Gate          | Cirq         | Matrix                                                                  |
+| ------------- | ------------ | ----------------------------------------------------------------------- |
+| Pauli-X       | `cirq.X`     | $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$                          |
+| Pauli-Z       | `cirq.Z`     | $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$                         |
+| Hadamard      | `cirq.H`     | $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$       |
 | $R_z(\theta)$ | `cirq.rz(θ)` | $\begin{pmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2} \end{pmatrix}$ |
-| CNOT | `cirq.CNOT` | Controlled-X |
-| SWAP | `cirq.SWAP` | Swaps two qubits |
-| iSWAP | `cirq.ISWAP` | Google-native gate |
+| CNOT          | `cirq.CNOT`  | Controlled-X                                                            |
+| SWAP          | `cirq.SWAP`  | Swaps two qubits                                                        |
+| iSWAP         | `cirq.ISWAP` | Google-native gate                                                      |
 
 ### Moments and Circuits
 
@@ -97,6 +97,7 @@ print(circuit)
 ```
 
 Output:
+
 ```
 0: ───H───@───M('result')───
           │   │
@@ -261,15 +262,15 @@ print(result.histogram(key="bell"))
 
 ### Key Differences
 
-| Aspect | Qiskit | Cirq |
-|--------|--------|------|
-| Qubit reference | By index (integer) | By object (GridQubit, LineQubit) |
-| Circuit structure | Gate list | Moment-based |
-| Measurement | Separate classical register | Key-based results |
-| Hardware focus | IBM backends | Google Sycamore |
-| Scheduling | Implicit (transpiler) | Explicit (Moments) |
-| Noise modeling | Qiskit Aer | Built-in |
-| Optimization | Transpiler passes | Cirq optimizers |
+| Aspect            | Qiskit                      | Cirq                             |
+| ----------------- | --------------------------- | -------------------------------- |
+| Qubit reference   | By index (integer)          | By object (GridQubit, LineQubit) |
+| Circuit structure | Gate list                   | Moment-based                     |
+| Measurement       | Separate classical register | Key-based results                |
+| Hardware focus    | IBM backends                | Google Sycamore                  |
+| Scheduling        | Implicit (transpiler)       | Explicit (Moments)               |
+| Noise modeling    | Qiskit Aer                  | Built-in                         |
+| Optimization      | Transpiler passes           | Cirq optimizers                  |
 
 ## When to Use Cirq vs Qiskit
 
@@ -294,4 +295,4 @@ print(result.histogram(key="bell"))
 
 ---
 
-*Next lesson: [Other Frameworks (PennyLane, Q#)](43-qc-other-frameworks.md)*
+_Next lesson: [Other Frameworks (PennyLane, Q#)](/tutorials/quantum-computing/qc-other-frameworks)_

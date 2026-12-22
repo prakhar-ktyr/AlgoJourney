@@ -33,9 +33,8 @@ JavaScript has **automatic semicolon insertion (ASI)** — the engine will guess
 A line that starts with `[`, `(`, `/`, `+`, or `-` is the most common ASI trap:
 
 ```javascript
-const a = 1
-const b = 2
-[a, b].forEach(console.log)   // Looks fine. It is not.
+const a = 1;
+const b = (2)[(a, b)].forEach(console.log); // Looks fine. It is not.
 // Parsed as:  const b = 2[a, b].forEach(...)
 ```
 
@@ -51,12 +50,12 @@ JavaScript is **case-sensitive**: `total`, `Total`, and `TOTAL` are three differ
 
 The community conventions:
 
-| Kind                | Convention      | Example          |
-| ------------------- | --------------- | ---------------- |
-| Variables, functions | `camelCase`     | `userName`       |
+| Kind                   | Convention    | Example          |
+| ---------------------- | ------------- | ---------------- |
+| Variables, functions   | `camelCase`   | `userName`       |
 | Classes & constructors | `PascalCase`  | `UserAccount`    |
 | Module-level constants | `UPPER_SNAKE` | `MAX_RETRIES`    |
-| Private hint         | leading `_`     | `_internalCache` |
+| Private hint           | leading `_`   | `_internalCache` |
 
 ## Comments
 
@@ -83,7 +82,7 @@ if (n > 0) {
 }
 ```
 
-A block also creates a **scope** for `let` and `const` (more on that in the [Scope](javascript-scope) lesson).
+A block also creates a **scope** for `let` and `const` (more on that in the [Scope](/tutorials/javascript/javascript-scope) lesson).
 
 ## Whitespace
 
@@ -91,13 +90,12 @@ Spaces, tabs, and newlines are mostly free — JavaScript ignores them. The two 
 
 ```javascript
 const greeting = "hi"; // OK
-const greeting=
-  "hi";                // OK, JS doesn't care about indentation
+const greeting = "hi"; // OK, JS doesn't care about indentation
 
 // But never split a return value onto a new line:
 function bad() {
-  return
-    42;          // returns undefined! ASI ends the statement after `return`.
+  return;
+  42; // returns undefined! ASI ends the statement after `return`.
 }
 function good() {
   return 42;
@@ -109,11 +107,12 @@ function good() {
 An **expression** produces a value. A **statement** does something.
 
 ```javascript
-1 + 2          // expression  → 3
-"a".repeat(3)  // expression  → "aaa"
+1 + 2; // expression  → 3
+"a".repeat(3); // expression  → "aaa"
 
 let x = 1 + 2; // statement (with an expression on the right)
-if (x > 0) {}  // statement
+if (x > 0) {
+} // statement
 ```
 
 Some statements have expression forms too — `function`, `class`, and assignment can all appear as expressions.
@@ -132,18 +131,18 @@ In this course every example is written for strict mode — assume it is on.
 
 ## A vocabulary cheat sheet
 
-| Symbol     | Name                  | Used for                                |
-| ---------- | --------------------- | --------------------------------------- |
-| `;`        | semicolon             | end of a statement                      |
-| `,`        | comma                 | separator in lists, parameters, objects |
-| `.`        | dot                   | property access (`user.name`)           |
-| `( )`      | parentheses           | function calls, grouping                |
-| `[ ]`      | brackets              | arrays, indexing                        |
-| `{ }`      | braces                | blocks, objects, destructuring          |
-| `=>`       | arrow                 | arrow function                          |
-| `...`      | spread / rest         | expand or collect values                |
-| `` ` ` ``  | backticks             | template literals                       |
-| `?.` `??`  | optional chain / nullish | safe access and defaults             |
+| Symbol    | Name                     | Used for                                |
+| --------- | ------------------------ | --------------------------------------- |
+| `;`       | semicolon                | end of a statement                      |
+| `,`       | comma                    | separator in lists, parameters, objects |
+| `.`       | dot                      | property access (`user.name`)           |
+| `( )`     | parentheses              | function calls, grouping                |
+| `[ ]`     | brackets                 | arrays, indexing                        |
+| `{ }`     | braces                   | blocks, objects, destructuring          |
+| `=>`      | arrow                    | arrow function                          |
+| `...`     | spread / rest            | expand or collect values                |
+| `` ` ` `` | backticks                | template literals                       |
+| `?.` `??` | optional chain / nullish | safe access and defaults                |
 
 If any of those look unfamiliar, that's fine — every one of them gets its own lesson later.
 

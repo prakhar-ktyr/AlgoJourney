@@ -25,12 +25,12 @@ All outputs are exactly 256 bits (64 hex characters)
 
 **Examples:**
 
-| Input | SHA-256 Output |
-|-------|---------------|
-| `"blockchain"` | `625da44e4eaf58d61cf048d168aa6f5e492dea166d8bb54ec06c30de07db57e1` |
-| `"Blockchain"` | `b7188fdc4e5670e2f63c89a39dfc8dbb2c21c1a3c3c305fa8ae5b1a68a1e3e5a` |
-| `"blockchain "` (space) | `completely different 64-character hash...` |
-| `""` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| Input                   | SHA-256 Output                                                     |
+| ----------------------- | ------------------------------------------------------------------ |
+| `"blockchain"`          | `625da44e4eaf58d61cf048d168aa6f5e492dea166d8bb54ec06c30de07db57e1` |
+| `"Blockchain"`          | `b7188fdc4e5670e2f63c89a39dfc8dbb2c21c1a3c3c305fa8ae5b1a68a1e3e5a` |
+| `"blockchain "` (space) | `completely different 64-character hash...`                        |
+| `""` (empty)            | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 Notice how changing just one character (capitalizing "B" or adding a space) produces a completely different hash.
 
@@ -41,6 +41,7 @@ Notice how changing just one character (capitalizing "B" or adding a space) prod
 A hash function must satisfy these properties to be useful in blockchain:
 
 ### 1. Deterministic
+
 The same input **always** produces the same output. No randomness involved.
 
 ```
@@ -48,9 +49,11 @@ SHA-256("hello") → 2cf24dba... (always, every time, on every computer)
 ```
 
 ### 2. Fast to Compute
+
 Computing the hash of any input should be quick — this allows nodes to verify blocks rapidly.
 
 ### 3. Avalanche Effect
+
 A tiny change in input causes a completely different output. There's no way to predict how the output changes.
 
 ```
@@ -61,6 +64,7 @@ SHA-256("hellp")  → 8f14e45fceea167a5a36dedd4bea2543eb2c5b1da45a16b3f0c7e4c1d5
 ```
 
 ### 4. Pre-image Resistance (One-way)
+
 Given a hash output, it's computationally infeasible to find the original input.
 
 ```
@@ -69,6 +73,7 @@ Find:  ??? (practically impossible without brute force)
 ```
 
 ### 5. Collision Resistance
+
 It should be nearly impossible to find two different inputs that produce the same hash.
 
 ```
@@ -80,14 +85,14 @@ Find X ≠ Y where SHA-256(X) = SHA-256(Y)
 
 ## Summary of Properties
 
-| Property | Meaning | Why It Matters |
-|----------|---------|---------------|
-| Deterministic | Same input → same output | Nodes can independently verify |
-| Fast | Quick computation | Efficient block validation |
-| Avalanche effect | Small change → big difference | Can't predict or manipulate |
-| Pre-image resistant | Can't reverse the hash | Protects original data |
-| Second pre-image resistant | Can't find alternate input for same hash | Prevents forgery |
-| Collision resistant | Can't find any two matching hashes | Ensures uniqueness |
+| Property                   | Meaning                                  | Why It Matters                 |
+| -------------------------- | ---------------------------------------- | ------------------------------ |
+| Deterministic              | Same input → same output                 | Nodes can independently verify |
+| Fast                       | Quick computation                        | Efficient block validation     |
+| Avalanche effect           | Small change → big difference            | Can't predict or manipulate    |
+| Pre-image resistant        | Can't reverse the hash                   | Protects original data         |
+| Second pre-image resistant | Can't find alternate input for same hash | Prevents forgery               |
+| Collision resistant        | Can't find any two matching hashes       | Ensures uniqueness             |
 
 ---
 
@@ -126,31 +131,32 @@ A **Merkle tree** organizes transaction hashes into a binary tree structure, all
 ```
 
 **How it works:**
+
 1. Each transaction is hashed individually
 2. Pairs of hashes are combined and hashed again
 3. This continues until one root hash remains
 
 **Benefits:**
 
-| Benefit | Explanation |
-|---------|-------------|
+| Benefit                | Explanation                                     |
+| ---------------------- | ----------------------------------------------- |
 | Efficient verification | Verify one transaction with only log₂(n) hashes |
-| Tamper detection | Changing any transaction changes the root |
-| Light client support | SPV nodes only need the root + proof path |
-| Data integrity | One hash summarizes thousands of transactions |
+| Tamper detection       | Changing any transaction changes the root       |
+| Light client support   | SPV nodes only need the root + proof path       |
+| Data integrity         | One hash summarizes thousands of transactions   |
 
 ---
 
 ## Real-World Hash Function Comparison
 
-| Algorithm | Output Size | Used In | Status |
-|-----------|-------------|---------|--------|
-| MD5 | 128 bits | Legacy systems | Broken (collisions found) |
-| SHA-1 | 160 bits | Git (legacy) | Deprecated (collisions found) |
-| SHA-256 | 256 bits | Bitcoin, most blockchains | Secure |
-| SHA-3 | Variable | Some newer systems | Secure |
-| Keccak-256 | 256 bits | Ethereum | Secure |
-| BLAKE2 | Variable | Zcash, some alt-coins | Secure |
+| Algorithm  | Output Size | Used In                   | Status                        |
+| ---------- | ----------- | ------------------------- | ----------------------------- |
+| MD5        | 128 bits    | Legacy systems            | Broken (collisions found)     |
+| SHA-1      | 160 bits    | Git (legacy)              | Deprecated (collisions found) |
+| SHA-256    | 256 bits    | Bitcoin, most blockchains | Secure                        |
+| SHA-3      | Variable    | Some newer systems        | Secure                        |
+| Keccak-256 | 256 bits    | Ethereum                  | Secure                        |
+| BLAKE2     | Variable    | Zcash, some alt-coins     | Secure                        |
 
 ---
 
@@ -183,4 +189,4 @@ echo -n "Hello" | sha256sum
 
 ---
 
-[Next: Public Key Cryptography in Blockchain](06-blockchain-public-key-crypto)
+[Next: Public Key Cryptography in Blockchain](/tutorials/blockchain/blockchain-public-key-crypto)

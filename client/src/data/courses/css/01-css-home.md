@@ -37,7 +37,7 @@ Here is the journey:
 - CSS is one of the three core technologies of the open web, alongside **HTML** and **JavaScript**
 
 > [!NOTE]
-> CSS is not a programming language. It is a *declarative style language* — you describe what you want, and the browser figures out how to render it.
+> CSS is not a programming language. It is a _declarative style language_ — you describe what you want, and the browser figures out how to render it.
 
 ---
 
@@ -47,10 +47,10 @@ Before CSS, designers styled pages with HTML attributes like `<font color="red">
 
 CSS solves this with **separation of concerns**:
 
-| HTML | CSS | JavaScript |
-|------|-----|------------|
+| HTML                | CSS                   | JavaScript               |
+| ------------------- | --------------------- | ------------------------ |
 | Structure & content | Presentation & layout | Behavior & interactivity |
-| `<h1>Hello</h1>` | `h1 { color: blue; }` | `h1.onclick = ...` |
+| `<h1>Hello</h1>`    | `h1 { color: blue; }` | `h1.onclick = ...`       |
 
 Change the look of your entire site by editing **one** stylesheet.
 
@@ -61,32 +61,33 @@ Change the look of your entire site by editing **one** stylesheet.
 ```html
 <!DOCTYPE html>
 <html>
-<head>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #f5f7fb;
-      color: #1f2937;
-    }
-    h1 {
-      color: #2563eb;
-      text-align: center;
-    }
-    p {
-      max-width: 60ch;
-      margin: 1rem auto;
-      line-height: 1.6;
-    }
-  </style>
-</head>
-<body>
-  <h1>Hello, CSS!</h1>
-  <p>This page is styled entirely with CSS — no inline attributes, no images, just rules.</p>
-</body>
+  <head>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f5f7fb;
+        color: #1f2937;
+      }
+      h1 {
+        color: #2563eb;
+        text-align: center;
+      }
+      p {
+        max-width: 60ch;
+        margin: 1rem auto;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hello, CSS!</h1>
+    <p>This page is styled entirely with CSS — no inline attributes, no images, just rules.</p>
+  </body>
 </html>
 ```
 
 In a few short lines, we have:
+
 - Set a clean system font for the whole page
 - Centered the heading and changed its color
 - Constrained paragraphs to a comfortable reading width
@@ -103,4 +104,4 @@ That is the power of CSS in miniature.
 - **Open DevTools** in your browser (F12) and experiment. CSS is best learned by tweaking.
 - **Build mini-projects** as you go: a button, a card, a navbar, a landing page.
 
-Ready? Let's begin with the [introduction](./css-intro).
+Ready? Let's begin with the [introduction](/tutorials/css/css-intro).

@@ -15,6 +15,7 @@ At the heart of Naive Bayes is **Bayes' theorem**, which describes how to update
 $$P(c|d) = \frac{P(d|c) \cdot P(c)}{P(d)}$$
 
 Where:
+
 - $P(c|d)$ = probability of class $c$ given document $d$ (posterior)
 - $P(d|c)$ = probability of document $d$ given class $c$ (likelihood)
 - $P(c)$ = prior probability of class $c$
@@ -51,11 +52,11 @@ Even though the independence assumption is violated:
 
 ## Types of Naive Bayes
 
-| Type | Best For | Features |
-|------|----------|----------|
+| Type               | Best For            | Features             |
+| ------------------ | ------------------- | -------------------- |
 | **Multinomial NB** | Text classification | Word counts / TF-IDF |
-| **Bernoulli NB** | Short texts | Binary word presence |
-| **Gaussian NB** | Continuous data | Real-valued features |
+| **Bernoulli NB**   | Short texts         | Binary word presence |
+| **Gaussian NB**    | Continuous data     | Real-valued features |
 
 For text classification, **Multinomial Naive Bayes** is the go-to choice.
 
@@ -68,6 +69,7 @@ Multinomial NB models text as a **bag of words** with word frequencies. It calcu
 $$\hat{c} = \arg\max_c \left[ \log P(c) + \sum_{i=1}^{n} f_i \cdot \log P(w_i|c) \right]$$
 
 Where:
+
 - $\hat{c}$ = predicted class
 - $f_i$ = frequency of word $w_i$ in the document
 - We use log probabilities to avoid floating-point underflow
@@ -80,12 +82,12 @@ Let's classify emails as **spam** or **ham** (not spam).
 
 ### Training Data
 
-| Email | Label |
-|-------|-------|
-| "buy cheap pills now" | spam |
-| "win free money today" | spam |
-| "meeting tomorrow at office" | ham |
-| "project deadline reminder" | ham |
+| Email                        | Label |
+| ---------------------------- | ----- |
+| "buy cheap pills now"        | spam  |
+| "win free money today"       | spam  |
+| "meeting tomorrow at office" | ham   |
+| "project deadline reminder"  | ham   |
 
 ### Step 1: Calculate Prior Probabilities
 
@@ -124,6 +126,7 @@ When a word never appears in a class during training, its probability is zero �
 $$P(w_i|c) = \frac{\text{count}(w_i, c) + \alpha}{\text{count}(c) + \alpha \cdot |V|}$$
 
 Where:
+
 - $\alpha$ = smoothing parameter (usually 1)
 - $|V|$ = vocabulary size (total unique words)
 
@@ -229,6 +232,7 @@ for email in test_emails:
 ```
 
 **Output:**
+
 ```
 'free pills offer' -> spam
 'meeting deadline friday' -> ham
@@ -448,6 +452,7 @@ print(f"Best F1 score: {grid_search.best_score_:.3f}")
 ## Advantages and Limitations
 
 ### Advantages
+
 - **Fast training and prediction** — just counting
 - **Works well with small datasets** — few parameters to estimate
 - **Handles high dimensions** — scales to large vocabularies
@@ -455,6 +460,7 @@ print(f"Best F1 score: {grid_search.best_score_:.3f}")
 - **Good baseline** — often surprisingly competitive
 
 ### Limitations
+
 - **Independence assumption** — words are not truly independent
 - **Cannot capture word order** — "not good" treated same as "good not"
 - **Sensitive to feature extraction** — results depend on vectorization choices
@@ -464,14 +470,14 @@ print(f"Best F1 score: {grid_search.best_score_:.3f}")
 
 ## When to Use Naive Bayes
 
-| Use Case | Recommendation |
-|----------|---------------|
-| Text classification (spam, sentiment) | Excellent choice |
-| Many features, limited data | Good choice |
-| Need fast training | Good choice |
-| Need interpretability | Good choice |
-| Complex feature interactions matter | Consider other methods |
-| Need accurate probability estimates | Use calibration or other models |
+| Use Case                              | Recommendation                  |
+| ------------------------------------- | ------------------------------- |
+| Text classification (spam, sentiment) | Excellent choice                |
+| Many features, limited data           | Good choice                     |
+| Need fast training                    | Good choice                     |
+| Need interpretability                 | Good choice                     |
+| Complex feature interactions matter   | Consider other methods          |
+| Need accurate probability estimates   | Use calibration or other models |
 
 ---
 
@@ -489,4 +495,4 @@ print(f"Best F1 score: {grid_search.best_score_:.3f}")
 
 ## Next Steps
 
-Next, we'll apply classification to a specific task: [Sentiment Analysis](27-nlp-sentiment-analysis.md), where we determine whether text expresses positive, negative, or neutral opinions.
+Next, we'll apply classification to a specific task: [Sentiment Analysis](/tutorials/nlp/nlp-sentiment-analysis), where we determine whether text expresses positive, negative, or neutral opinions.

@@ -26,6 +26,7 @@ Any single-qubit state can be written as:
 $$|\psi\rangle = \cos\frac{\theta}{2}|0\rangle + e^{i\varphi}\sin\frac{\theta}{2}|1\rangle$$
 
 Where:
+
 - $\theta \in [0, \pi]$ is the **polar angle** (from the north pole)
 - $\varphi \in [0, 2\pi)$ is the **azimuthal angle** (around the equator)
 
@@ -82,7 +83,7 @@ A more detailed view:
              |
              ●
             |1⟩ = |↓⟩
-    
+
     θ = polar angle from z-axis (0 to π)
     φ = azimuthal angle in xy-plane (0 to 2π)
 ```
@@ -93,21 +94,21 @@ A more detailed view:
 
 ### The Poles
 
-| State | θ | φ | Bloch Vector | Description |
-|---|---|---|---|---|
-| $\|0\rangle$ | 0 | — | (0, 0, 1) | North pole |
-| $\|1\rangle$ | π | — | (0, 0, -1) | South pole |
+| State        | θ   | φ   | Bloch Vector | Description |
+| ------------ | --- | --- | ------------ | ----------- |
+| $\|0\rangle$ | 0   | —   | (0, 0, 1)    | North pole  |
+| $\|1\rangle$ | π   | —   | (0, 0, -1)   | South pole  |
 
 ### The Equator (Equal Superpositions)
 
 States on the equator have $\theta = \pi/2$, meaning equal probability of measuring 0 or 1:
 
-| State | θ | φ | Bloch Vector | Expression |
-|---|---|---|---|---|
-| $\|+\rangle$ | π/2 | 0 | (1, 0, 0) | $\frac{1}{\sqrt{2}}(\|0\rangle + \|1\rangle)$ |
-| $\|-\rangle$ | π/2 | π | (-1, 0, 0) | $\frac{1}{\sqrt{2}}(\|0\rangle - \|1\rangle)$ |
-| $\|+i\rangle$ | π/2 | π/2 | (0, 1, 0) | $\frac{1}{\sqrt{2}}(\|0\rangle + i\|1\rangle)$ |
-| $\|-i\rangle$ | π/2 | 3π/2 | (0, -1, 0) | $\frac{1}{\sqrt{2}}(\|0\rangle - i\|1\rangle)$ |
+| State         | θ   | φ    | Bloch Vector | Expression                                     |
+| ------------- | --- | ---- | ------------ | ---------------------------------------------- |
+| $\|+\rangle$  | π/2 | 0    | (1, 0, 0)    | $\frac{1}{\sqrt{2}}(\|0\rangle + \|1\rangle)$  |
+| $\|-\rangle$  | π/2 | π    | (-1, 0, 0)   | $\frac{1}{\sqrt{2}}(\|0\rangle - \|1\rangle)$  |
+| $\|+i\rangle$ | π/2 | π/2  | (0, 1, 0)    | $\frac{1}{\sqrt{2}}(\|0\rangle + i\|1\rangle)$ |
+| $\|-i\rangle$ | π/2 | 3π/2 | (0, -1, 0)   | $\frac{1}{\sqrt{2}}(\|0\rangle - i\|1\rangle)$ |
 
 ### Verification
 
@@ -227,7 +228,7 @@ for name, qc in states_info:
     x = 2 * rho[0, 1].real
     y = 2 * rho[0, 1].imag
     z = rho[0, 0].real - rho[1, 1].real
-    
+
     probs = sv.probabilities()
     print(f"\n{name}:")
     print(f"  Statevector: {sv}")
@@ -376,4 +377,4 @@ Where $\sigma_x, \sigma_y, \sigma_z$ are the Pauli matrices and $(x, y, z)$ is t
 
 ## Next Lesson
 
-Now that we can visualize where qubit states live on the Bloch sphere, let's take a comprehensive look at all the important [Single Qubit States](15-qc-single-qubit-states) — the basis states, superposition states, and how they relate to each other through inner products and orthogonality.
+Now that we can visualize where qubit states live on the Bloch sphere, let's take a comprehensive look at all the important [Single Qubit States](/tutorials/quantum-computing/qc-single-qubit-states) — the basis states, superposition states, and how they relate to each other through inner products and orthogonality.

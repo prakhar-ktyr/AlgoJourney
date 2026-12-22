@@ -46,11 +46,11 @@ pip install qiskit-ibm-runtime qiskit-aer
 
 The modern Qiskit stack consists of:
 
-| Package | Purpose |
-|---------|---------|
-| `qiskit` | Core: circuits, transpiler, primitives, quantum info |
-| `qiskit-ibm-runtime` | Access IBM Quantum hardware and cloud simulators |
-| `qiskit-aer` | High-performance local simulators with noise |
+| Package                | Purpose                                               |
+| ---------------------- | ----------------------------------------------------- |
+| `qiskit`               | Core: circuits, transpiler, primitives, quantum info  |
+| `qiskit-ibm-runtime`   | Access IBM Quantum hardware and cloud simulators      |
+| `qiskit-aer`           | High-performance local simulators with noise          |
 | `qiskit.visualization` | Circuit drawing, histogram plots, state visualization |
 
 ### Core Modules
@@ -196,7 +196,7 @@ service = QiskitRuntimeService()
 
 # Choose a backend
 backend = service.least_busy(
-    simulator=False, 
+    simulator=False,
     operational=True,
     min_num_qubits=2
 )
@@ -234,6 +234,7 @@ print(f"Transpiled gates: {transpiled_qc.count_ops()}")
 ```
 
 Optimization levels:
+
 - **0**: No optimization, just mapping
 - **1**: Light optimization (default)
 - **2**: Medium optimization (recommended)
@@ -286,4 +287,4 @@ from qiskit.transpiler import preset_passmanagers, CouplingMap
 
 ---
 
-**Next Lesson:** [Building Circuits in Qiskit](39-qc-building-circuits-qiskit.md)
+**Next Lesson:** [Building Circuits in Qiskit](/tutorials/quantum-computing/qc-building-circuits-qiskit)

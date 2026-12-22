@@ -7,6 +7,7 @@ import {
   __resolveResource,
 } from "./problemResources";
 import { COURSES } from "./courses";
+import { deadLinks } from "../test/deadLinks";
 import { markdownProblems } from "../test/markdownProblems";
 
 const md = (...lines) => [...lines, ""].join("\n");
@@ -318,6 +319,13 @@ describe("authored notes", () => {
       markdownProblems(raw).map((problem) => `${path}: ${problem}`),
     );
     expect(problems).toEqual([]);
+  });
+
+  it("links only to pages that exist", () => {
+    const dead = authored.flatMap(({ path, raw }) =>
+      deadLinks(raw).map((href) => `${path}: ${href}`),
+    );
+    expect(dead).toEqual([]);
   });
 
   it("uses only the frontmatter fields the page reads", () => {

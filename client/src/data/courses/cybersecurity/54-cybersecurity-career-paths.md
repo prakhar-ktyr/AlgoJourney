@@ -8,18 +8,18 @@ Cybersecurity offers a wide range of career paths suited to different interests 
 
 ## Career Roles Overview
 
-| Role | Focus Area | Avg Salary (USD) |
-|------|-----------|-----------------|
-| SOC Analyst | Monitoring & incident response | $55K–$85K |
-| Penetration Tester | Offensive security & ethical hacking | $80K–$130K |
-| Security Engineer | Building secure systems & infrastructure | $90K–$150K |
-| Security Architect | Designing security frameworks | $120K–$180K |
-| Incident Responder | Investigating breaches & forensics | $70K–$120K |
-| Threat Intelligence Analyst | Research & threat analysis | $75K–$115K |
-| GRC Analyst | Governance, risk & compliance | $65K–$110K |
-| Cloud Security Engineer | Securing cloud infrastructure | $100K–$160K |
-| Application Security Engineer | Securing software & code review | $95K–$150K |
-| CISO | Executive leadership in security | $150K–$300K+ |
+| Role                          | Focus Area                               | Avg Salary (USD) |
+| ----------------------------- | ---------------------------------------- | ---------------- |
+| SOC Analyst                   | Monitoring & incident response           | $55K–$85K        |
+| Penetration Tester            | Offensive security & ethical hacking     | $80K–$130K       |
+| Security Engineer             | Building secure systems & infrastructure | $90K–$150K       |
+| Security Architect            | Designing security frameworks            | $120K–$180K      |
+| Incident Responder            | Investigating breaches & forensics       | $70K–$120K       |
+| Threat Intelligence Analyst   | Research & threat analysis               | $75K–$115K       |
+| GRC Analyst                   | Governance, risk & compliance            | $65K–$110K       |
+| Cloud Security Engineer       | Securing cloud infrastructure            | $100K–$160K      |
+| Application Security Engineer | Securing software & code review          | $95K–$150K       |
+| CISO                          | Executive leadership in security         | $150K–$300K+     |
 
 ---
 
@@ -59,30 +59,30 @@ Certifications validate your knowledge and open doors in the industry:
 
 ### Entry-Level Certifications
 
-| Certification | Provider | Focus | Prerequisites |
-|--------------|----------|-------|---------------|
-| CompTIA Security+ | CompTIA | Broad security fundamentals | None (Network+ recommended) |
-| CompTIA CySA+ | CompTIA | Security analytics & monitoring | Security+ recommended |
-| CC (Certified in Cybersecurity) | (ISC)² | Foundational security concepts | None |
-| Google Cybersecurity Certificate | Google/Coursera | Entry-level SOC skills | None |
+| Certification                    | Provider        | Focus                           | Prerequisites               |
+| -------------------------------- | --------------- | ------------------------------- | --------------------------- |
+| CompTIA Security+                | CompTIA         | Broad security fundamentals     | None (Network+ recommended) |
+| CompTIA CySA+                    | CompTIA         | Security analytics & monitoring | Security+ recommended       |
+| CC (Certified in Cybersecurity)  | (ISC)²          | Foundational security concepts  | None                        |
+| Google Cybersecurity Certificate | Google/Coursera | Entry-level SOC skills          | None                        |
 
 ### Mid-Level Certifications
 
-| Certification | Provider | Focus | Prerequisites |
-|--------------|----------|-------|---------------|
+| Certification                  | Provider   | Focus                      | Prerequisites                  |
+| ------------------------------ | ---------- | -------------------------- | ------------------------------ |
 | CEH (Certified Ethical Hacker) | EC-Council | Ethical hacking techniques | 2 years IT security experience |
-| SSCP | (ISC)² | Security administration | 1 year experience |
-| GIAC GSEC | SANS | Security essentials | None |
-| AWS Security Specialty | AWS | Cloud security on AWS | AWS experience |
+| SSCP                           | (ISC)²     | Security administration    | 1 year experience              |
+| GIAC GSEC                      | SANS       | Security essentials        | None                           |
+| AWS Security Specialty         | AWS        | Cloud security on AWS      | AWS experience                 |
 
 ### Advanced Certifications
 
-| Certification | Provider | Focus | Prerequisites |
-|--------------|----------|-------|---------------|
-| CISSP | (ISC)² | Security management & architecture | 5 years experience |
-| OSCP | OffSec | Hands-on penetration testing | Strong technical skills |
-| CISM | ISACA | Security management | 5 years in IS management |
-| GIAC GPEN | SANS | Penetration testing | None |
+| Certification | Provider | Focus                              | Prerequisites            |
+| ------------- | -------- | ---------------------------------- | ------------------------ |
+| CISSP         | (ISC)²   | Security management & architecture | 5 years experience       |
+| OSCP          | OffSec   | Hands-on penetration testing       | Strong technical skills  |
+| CISM          | ISACA    | Security management                | 5 years in IS management |
+| GIAC GPEN     | SANS     | Penetration testing                | None                     |
 
 ### Certification Roadmap
 
@@ -102,12 +102,12 @@ A home lab lets you practice real-world skills safely. Here is a basic setup:
 
 ### Hardware Options
 
-| Option | Cost | Good For |
-|--------|------|----------|
-| Old PC/Laptop | Free–$200 | Basic VMs and practice |
-| Mini PC (Intel NUC) | $200–$500 | Multiple VMs, portable |
+| Option                | Cost         | Good For                     |
+| --------------------- | ------------ | ---------------------------- |
+| Old PC/Laptop         | Free–$200    | Basic VMs and practice       |
+| Mini PC (Intel NUC)   | $200–$500    | Multiple VMs, portable       |
 | Cloud VMs (AWS/Azure) | $0–$50/month | Scalable, no hardware needed |
-| Raspberry Pi Cluster | $100–$300 | Networking, IoT security |
+| Raspberry Pi Cluster  | $100–$300    | Networking, IoT security     |
 
 ### Recommended Lab Components
 
@@ -134,23 +134,23 @@ A home lab lets you practice real-world skills safely. Here is a basic setup:
 
 ### CTF Types
 
-| Type | Description | Example |
-|------|-------------|---------|
-| Jeopardy | Solve challenges in categories (web, crypto, forensics) | picoCTF, CTFtime |
-| Attack-Defense | Teams attack/defend live infrastructure | DEF CON CTF |
-| King of the Hill | Maintain control of a target machine | TryHackMe KoTH |
-| Boot2Root | Hack a single machine from scratch | HackTheBox, VulnHub |
+| Type             | Description                                             | Example             |
+| ---------------- | ------------------------------------------------------- | ------------------- |
+| Jeopardy         | Solve challenges in categories (web, crypto, forensics) | picoCTF, CTFtime    |
+| Attack-Defense   | Teams attack/defend live infrastructure                 | DEF CON CTF         |
+| King of the Hill | Maintain control of a target machine                    | TryHackMe KoTH      |
+| Boot2Root        | Hack a single machine from scratch                      | HackTheBox, VulnHub |
 
 ### CTF Platforms
 
-| Platform | Difficulty | Cost |
-|----------|-----------|------|
-| picoCTF | Beginner | Free |
-| TryHackMe | Beginner–Intermediate | Free / $10/month |
-| HackTheBox | Intermediate–Advanced | Free / $14/month |
-| OverTheWire | Beginner (Linux/networking) | Free |
-| PortSwigger Web Security Academy | Web-focused | Free |
-| CyberDefenders | Blue team/forensics | Free |
+| Platform                         | Difficulty                  | Cost             |
+| -------------------------------- | --------------------------- | ---------------- |
+| picoCTF                          | Beginner                    | Free             |
+| TryHackMe                        | Beginner–Intermediate       | Free / $10/month |
+| HackTheBox                       | Intermediate–Advanced       | Free / $14/month |
+| OverTheWire                      | Beginner (Linux/networking) | Free             |
+| PortSwigger Web Security Academy | Web-focused                 | Free             |
+| CyberDefenders                   | Blue team/forensics         | Free             |
 
 ---
 
@@ -158,14 +158,14 @@ A home lab lets you practice real-world skills safely. Here is a basic setup:
 
 ### Free Resources
 
-| Resource | Type | Focus |
-|----------|------|-------|
-| OWASP | Documentation | Web application security |
-| MITRE ATT&CK | Framework | Adversary tactics and techniques |
-| NIST Cybersecurity Framework | Framework | Organizational security program |
-| Cybrary | Video courses | Broad cybersecurity topics |
-| Professor Messer | YouTube | CompTIA certification prep |
-| SANS Reading Room | White papers | Advanced research |
+| Resource                     | Type          | Focus                            |
+| ---------------------------- | ------------- | -------------------------------- |
+| OWASP                        | Documentation | Web application security         |
+| MITRE ATT&CK                 | Framework     | Adversary tactics and techniques |
+| NIST Cybersecurity Framework | Framework     | Organizational security program  |
+| Cybrary                      | Video courses | Broad cybersecurity topics       |
+| Professor Messer             | YouTube       | CompTIA certification prep       |
+| SANS Reading Room            | White papers  | Advanced research                |
 
 ### Communities
 
@@ -198,4 +198,4 @@ Cybersecurity evolves daily. Build habits for staying updated:
 
 ---
 
-[Next: Capstone - Security Audit Project](55-cybersecurity-capstone)
+[Next: Capstone - Security Audit Project](/tutorials/cybersecurity/cybersecurity-capstone)

@@ -12,23 +12,23 @@ A **penetration test** (pentest) is an authorized simulated attack against a sys
 
 ### By Knowledge Level
 
-| Type | Tester Knowledge | Simulates |
-|---|---|---|
-| Black Box | No internal knowledge | External attacker |
-| White Box | Full access (source code, architecture, credentials) | Insider threat or advanced attacker |
-| Gray Box | Partial knowledge (user credentials, some documentation) | Compromised user or partner |
+| Type      | Tester Knowledge                                         | Simulates                           |
+| --------- | -------------------------------------------------------- | ----------------------------------- |
+| Black Box | No internal knowledge                                    | External attacker                   |
+| White Box | Full access (source code, architecture, credentials)     | Insider threat or advanced attacker |
+| Gray Box  | Partial knowledge (user credentials, some documentation) | Compromised user or partner         |
 
 ### By Target
 
-| Target | Scope |
-|---|---|
-| Network | External/internal infrastructure, services, devices |
-| Web Application | OWASP Top 10, business logic flaws |
-| Mobile | iOS/Android apps, API calls, local storage |
-| Wireless | Wi-Fi, Bluetooth, NFC attacks |
-| Social Engineering | Phishing, vishing, physical access |
-| Cloud | Misconfigurations, IAM, serverless |
-| Red Team | Full-scope attack simulation (people + process + technology) |
+| Target             | Scope                                                        |
+| ------------------ | ------------------------------------------------------------ |
+| Network            | External/internal infrastructure, services, devices          |
+| Web Application    | OWASP Top 10, business logic flaws                           |
+| Mobile             | iOS/Android apps, API calls, local storage                   |
+| Wireless           | Wi-Fi, Bluetooth, NFC attacks                                |
+| Social Engineering | Phishing, vishing, physical access                           |
+| Cloud              | Misconfigurations, IAM, serverless                           |
+| Red Team           | Full-scope attack simulation (people + process + technology) |
 
 ---
 
@@ -38,14 +38,14 @@ A **penetration test** (pentest) is an authorized simulated attack against a sys
 
 Collect as much information as possible about the target.
 
-| Technique | Type | Tools |
-|---|---|---|
-| WHOIS lookup | Passive | whois, ARIN |
-| DNS enumeration | Passive/Active | dig, dnsenum, subfinder |
-| Google dorking | Passive | Google search operators |
-| Social media OSINT | Passive | LinkedIn, theHarvester |
-| Port scanning | Active | Nmap |
-| Service fingerprinting | Active | Nmap, Wappalyzer |
+| Technique              | Type           | Tools                   |
+| ---------------------- | -------------- | ----------------------- |
+| WHOIS lookup           | Passive        | whois, ARIN             |
+| DNS enumeration        | Passive/Active | dig, dnsenum, subfinder |
+| Google dorking         | Passive        | Google search operators |
+| Social media OSINT     | Passive        | LinkedIn, theHarvester  |
+| Port scanning          | Active         | Nmap                    |
+| Service fingerprinting | Active         | Nmap, Wappalyzer        |
 
 ```bash
 # Subdomain enumeration
@@ -87,13 +87,13 @@ enum4linux -a 192.168.1.50
 
 Attempt to exploit discovered vulnerabilities to gain unauthorized access.
 
-| Vulnerability | Exploitation Method |
-|---|---|
-| SQL Injection | Extract data, bypass authentication |
+| Vulnerability     | Exploitation Method                   |
+| ----------------- | ------------------------------------- |
+| SQL Injection     | Extract data, bypass authentication   |
 | Unpatched service | Use known exploit (Metasploit/manual) |
-| Weak credentials | Brute force, credential stuffing |
-| Misconfiguration | Exploit default settings |
-| File upload flaw | Upload web shell |
+| Weak credentials  | Brute force, credential stuffing      |
+| Misconfiguration  | Exploit default settings              |
+| File upload flaw  | Upload web shell                      |
 
 ```bash
 # Metasploit framework example
@@ -113,13 +113,13 @@ msf6> run
 
 After gaining access, determine the impact and attempt to expand access.
 
-| Activity | Purpose |
-|---|---|
-| Privilege escalation | Gain admin/root access |
-| Lateral movement | Access other systems |
-| Data exfiltration | Demonstrate data breach impact |
-| Persistence | Show how an attacker would maintain access |
-| Credential harvesting | Extract stored passwords/tokens |
+| Activity              | Purpose                                    |
+| --------------------- | ------------------------------------------ |
+| Privilege escalation  | Gain admin/root access                     |
+| Lateral movement      | Access other systems                       |
+| Data exfiltration     | Demonstrate data breach impact             |
+| Persistence           | Show how an attacker would maintain access |
+| Credential harvesting | Extract stored passwords/tokens            |
 
 ```bash
 # Linux privilege escalation enumeration
@@ -144,31 +144,31 @@ wmic service get name,pathname,startmode | findstr /i "auto" | findstr /v "C:\Wi
 
 The report is the most important deliverable. It translates technical findings into actionable information.
 
-| Report Section | Content |
-|---|---|
-| Executive Summary | Business impact in non-technical language |
-| Scope and Methodology | What was tested and how |
-| Findings | Each vulnerability with evidence |
-| Risk Rating | Severity and business impact |
-| Recommendations | Specific remediation steps |
-| Appendices | Raw scan data, screenshots, proof-of-concept |
+| Report Section        | Content                                      |
+| --------------------- | -------------------------------------------- |
+| Executive Summary     | Business impact in non-technical language    |
+| Scope and Methodology | What was tested and how                      |
+| Findings              | Each vulnerability with evidence             |
+| Risk Rating           | Severity and business impact                 |
+| Recommendations       | Specific remediation steps                   |
+| Appendices            | Raw scan data, screenshots, proof-of-concept |
 
 ---
 
 ## Essential Penetration Testing Tools
 
-| Category | Tool | Purpose |
-|---|---|---|
-| Scanning | Nmap | Port scanning, service detection |
-| Web Testing | Burp Suite | Web app proxy, scanner, repeater |
-| Exploitation | Metasploit | Exploit framework, payloads |
-| Password | Hashcat / John | Password cracking |
-| Wireless | Aircrack-ng | Wi-Fi auditing |
-| OSINT | theHarvester | Email, subdomain discovery |
-| Web Dirs | Gobuster / ffuf | Directory/file brute forcing |
-| Enumeration | enum4linux | SMB/NetBIOS enumeration |
-| Privilege Esc | LinPEAS / WinPEAS | Priv esc enumeration |
-| Proxy | Burp Suite / ZAP | HTTP(S) interception |
+| Category      | Tool              | Purpose                          |
+| ------------- | ----------------- | -------------------------------- |
+| Scanning      | Nmap              | Port scanning, service detection |
+| Web Testing   | Burp Suite        | Web app proxy, scanner, repeater |
+| Exploitation  | Metasploit        | Exploit framework, payloads      |
+| Password      | Hashcat / John    | Password cracking                |
+| Wireless      | Aircrack-ng       | Wi-Fi auditing                   |
+| OSINT         | theHarvester      | Email, subdomain discovery       |
+| Web Dirs      | Gobuster / ffuf   | Directory/file brute forcing     |
+| Enumeration   | enum4linux        | SMB/NetBIOS enumeration          |
+| Privilege Esc | LinPEAS / WinPEAS | Priv esc enumeration             |
+| Proxy         | Burp Suite / ZAP  | HTTP(S) interception             |
 
 ### Burp Suite Workflow
 
@@ -194,16 +194,16 @@ Before any pentest, a formal agreement defines boundaries and expectations.
 
 ### RoE Must Include
 
-| Element | Description |
-|---|---|
-| Scope | IP ranges, domains, applications in/out of scope |
-| Timing | Testing window (business hours, weekends) |
-| Boundaries | Systems/actions explicitly excluded |
-| Communication | Emergency contacts, escalation procedures |
-| Authorization | Signed written authorization from asset owner |
-| Data handling | How sensitive data found during test is managed |
-| Deliverables | Report format, presentation, retesting |
-| Legal protection | Hold harmless clause, NDA |
+| Element          | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| Scope            | IP ranges, domains, applications in/out of scope |
+| Timing           | Testing window (business hours, weekends)        |
+| Boundaries       | Systems/actions explicitly excluded              |
+| Communication    | Emergency contacts, escalation procedures        |
+| Authorization    | Signed written authorization from asset owner    |
+| Data handling    | How sensitive data found during test is managed  |
+| Deliverables     | Report format, presentation, retesting           |
+| Legal protection | Hold harmless clause, NDA                        |
 
 ### Critical Rules
 
@@ -217,14 +217,14 @@ Before any pentest, a formal agreement defines boundaries and expectations.
 
 ## Pentest vs Vulnerability Scan vs Red Team
 
-| Aspect | Vulnerability Scan | Penetration Test | Red Team |
-|---|---|---|---|
-| Approach | Automated | Manual + Automated | Full adversary simulation |
-| Goal | Find known vulnerabilities | Prove exploitability | Test detection & response |
-| Duration | Hours | Days to weeks | Weeks to months |
-| Scope | Broad | Focused | Entire organization |
-| Stealth | None | Limited | Maximum |
-| Output | List of CVEs | Exploited findings + impact | Attack narrative + gaps |
+| Aspect   | Vulnerability Scan         | Penetration Test            | Red Team                  |
+| -------- | -------------------------- | --------------------------- | ------------------------- |
+| Approach | Automated                  | Manual + Automated          | Full adversary simulation |
+| Goal     | Find known vulnerabilities | Prove exploitability        | Test detection & response |
+| Duration | Hours                      | Days to weeks               | Weeks to months           |
+| Scope    | Broad                      | Focused                     | Entire organization       |
+| Stealth  | None                       | Limited                     | Maximum                   |
+| Output   | List of CVEs               | Exploited findings + impact | Attack narrative + gaps   |
 
 ---
 
@@ -239,4 +239,4 @@ Before any pentest, a formal agreement defines boundaries and expectations.
 
 ---
 
-[Next: Ethical Hacking Methodology](48-cybersecurity-ethical-hacking)
+[Next: Ethical Hacking Methodology](/tutorials/cybersecurity/cybersecurity-ethical-hacking)

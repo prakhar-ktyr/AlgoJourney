@@ -25,12 +25,12 @@ A stereo camera system uses two cameras separated by a known distance.
 
 ### Key Terms
 
-| Term | Definition |
-|------|-----------|
-| **Baseline** ($B$) | Distance between the two camera centers |
-| **Left image** | Image from the left camera |
-| **Right image** | Image from the right camera |
-| **Rectification** | Aligning both images so corresponding points lie on the same row |
+| Term               | Definition                                                       |
+| ------------------ | ---------------------------------------------------------------- |
+| **Baseline** ($B$) | Distance between the two camera centers                          |
+| **Left image**     | Image from the left camera                                       |
+| **Right image**    | Image from the right camera                                      |
+| **Rectification**  | Aligning both images so corresponding points lie on the same row |
 
 ### Why Rectification?
 
@@ -49,6 +49,7 @@ d = x_L - x_R
 $$
 
 Where:
+
 - $x_L$ = x-coordinate of the point in the left image
 - $x_R$ = x-coordinate of the same point in the right image
 
@@ -61,6 +62,7 @@ Z = \frac{f \cdot B}{d}
 $$
 
 Where:
+
 - $f$ = focal length (in pixels)
 - $B$ = baseline (distance between cameras)
 - $d$ = disparity (in pixels)
@@ -143,13 +145,13 @@ cv2.waitKey(0)
 
 ### BM vs SGBM Comparison
 
-| Feature | StereoBM | StereoSGBM |
-|---------|----------|------------|
-| Speed | Fast | Slower |
-| Quality | Good for textured scenes | Better overall |
-| Handles low texture | Poor | Better |
-| Smoothness | Noisy | Smooth |
-| Use case | Real-time | Accuracy-critical |
+| Feature             | StereoBM                 | StereoSGBM        |
+| ------------------- | ------------------------ | ----------------- |
+| Speed               | Fast                     | Slower            |
+| Quality             | Good for textured scenes | Better overall    |
+| Handles low texture | Poor                     | Better            |
+| Smoothness          | Noisy                    | Smooth            |
+| Use case            | Real-time                | Accuracy-critical |
 
 ---
 
@@ -372,25 +374,25 @@ print(f"Saved {len(points)} 3D points to scene.ply")
 
 ## Applications of Stereo Vision
 
-| Application | How Stereo is Used |
-|-------------|-------------------|
+| Application            | How Stereo is Used                          |
+| ---------------------- | ------------------------------------------- |
 | **Autonomous driving** | Estimate distance to obstacles, pedestrians |
-| **3D scanning** | Reconstruct object geometry |
-| **Augmented reality** | Place virtual objects at correct depth |
-| **Robotics** | Navigate and avoid obstacles |
-| **Medical imaging** | Endoscopic 3D reconstruction |
+| **3D scanning**        | Reconstruct object geometry                 |
+| **Augmented reality**  | Place virtual objects at correct depth      |
+| **Robotics**           | Navigate and avoid obstacles                |
+| **Medical imaging**    | Endoscopic 3D reconstruction                |
 
 ---
 
 ## Limitations of Stereo Vision
 
-| Challenge | Description |
-|-----------|-------------|
-| **Texture-less regions** | Flat walls, sky — no features to match |
-| **Occlusions** | Objects visible in one camera but not the other |
-| **Repetitive patterns** | Tiles, fences — ambiguous matches |
-| **Calibration drift** | Cameras must stay rigidly mounted |
-| **Baseline trade-off** | Wide baseline = better depth resolution but more occlusion |
+| Challenge                | Description                                                |
+| ------------------------ | ---------------------------------------------------------- |
+| **Texture-less regions** | Flat walls, sky — no features to match                     |
+| **Occlusions**           | Objects visible in one camera but not the other            |
+| **Repetitive patterns**  | Tiles, fences — ambiguous matches                          |
+| **Calibration drift**    | Cameras must stay rigidly mounted                          |
+| **Baseline trade-off**   | Wide baseline = better depth resolution but more occlusion |
 
 ---
 
@@ -421,14 +423,14 @@ depth = (focal_length * baseline) / (disparity + 1e-6)  # avoid divide by zero
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Disparity | $d = x_L - x_R$ (pixel shift between views) |
-| Depth | $Z = f \cdot B / d$ (inversely proportional to disparity) |
-| StereoBM | Fast, works for textured scenes |
-| StereoSGBM | More accurate, handles more cases |
-| Rectification | Aligns images so search is 1D |
-| Point cloud | 3D reconstruction from disparity |
+| Concept       | Key Point                                                 |
+| ------------- | --------------------------------------------------------- |
+| Disparity     | $d = x_L - x_R$ (pixel shift between views)               |
+| Depth         | $Z = f \cdot B / d$ (inversely proportional to disparity) |
+| StereoBM      | Fast, works for textured scenes                           |
+| StereoSGBM    | More accurate, handles more cases                         |
+| Rectification | Aligns images so search is 1D                             |
+| Point cloud   | 3D reconstruction from disparity                          |
 
 ---
 
@@ -441,4 +443,4 @@ depth = (focal_length * baseline) / (disparity + 1e-6)  # avoid divide by zero
 
 ---
 
-**Next Lesson**: [Epipolar Geometry →](33-cv-epipolar.md)
+**Next Lesson**: [Epipolar Geometry →](/tutorials/computer-vision/cv-epipolar)

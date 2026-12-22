@@ -17,6 +17,7 @@ The uncertainty principle states:
 $$\Delta x \cdot \Delta p \geq \frac{\hbar}{2}$$
 
 Where:
+
 - $\Delta x$ = uncertainty in position
 - $\Delta p$ = uncertainty in momentum
 - $\hbar = \frac{h}{2\pi} \approx 1.055 \times 10^{-34} \text{ J·s}$ (reduced Planck constant)
@@ -42,10 +43,12 @@ There is a similar uncertainty relation for energy and time:
 $$\Delta E \cdot \Delta t \geq \frac{\hbar}{2}$$
 
 Where:
+
 - $\Delta E$ = uncertainty in energy
 - $\Delta t$ = uncertainty in time (the time over which the system's state changes appreciably)
 
 This means that a system that exists for a very short time $\Delta t$ cannot have a precisely defined energy. This has real consequences:
+
 - Virtual particles can "borrow" energy for short times
 - Short-lived excited states have broad energy spectra
 - Quantum tunneling (next lesson!) relies on this
@@ -146,10 +149,10 @@ hbar = 1.0  # Natural units
 for i, sigma_x in enumerate(sigmas):
     psi = gaussian_wave_packet(x, 0, sigma_x)
     prob = np.abs(psi)**2
-    
+
     # Momentum uncertainty
     sigma_p = hbar / (2 * sigma_x)
-    
+
     axes[i].plot(x, prob, 'b-', linewidth=2)
     axes[i].set_title(f'Δx = {sigma_x:.1f}, Δp = {sigma_p:.2f}\n'
                       f'ΔxΔp = {sigma_x * sigma_p:.2f} (min = {hbar/2:.2f})')
@@ -157,7 +160,7 @@ for i, sigma_x in enumerate(sigmas):
     axes[i].set_ylabel('|ψ(x)|²')
     axes[i].set_xlim(-10, 10)
 
-plt.suptitle('Heisenberg Uncertainty: Narrower position → Broader momentum', 
+plt.suptitle('Heisenberg Uncertainty: Narrower position → Broader momentum',
              fontsize=12, fontweight='bold')
 plt.tight_layout()
 plt.savefig('uncertainty_demo.png', dpi=100)
@@ -174,12 +177,12 @@ print("This is the MINIMUM possible — most states have ΔxΔp > ℏ/2")
 
 The uncertainty principle applies to **conjugate variable pairs** — properties that are related by a Fourier transform:
 
-| Variable 1 | Variable 2 | Uncertainty Relation |
-|---|---|---|
-| Position $x$ | Momentum $p$ | $\Delta x \Delta p \geq \hbar/2$ |
-| Energy $E$ | Time $t$ | $\Delta E \Delta t \geq \hbar/2$ |
-| Angle $\theta$ | Angular momentum $L$ | $\Delta\theta \Delta L \geq \hbar/2$ |
-| Number of particles $N$ | Phase $\phi$ | $\Delta N \Delta\phi \geq 1/2$ |
+| Variable 1              | Variable 2           | Uncertainty Relation                 |
+| ----------------------- | -------------------- | ------------------------------------ |
+| Position $x$            | Momentum $p$         | $\Delta x \Delta p \geq \hbar/2$     |
+| Energy $E$              | Time $t$             | $\Delta E \Delta t \geq \hbar/2$     |
+| Angle $\theta$          | Angular momentum $L$ | $\Delta\theta \Delta L \geq \hbar/2$ |
+| Number of particles $N$ | Phase $\phi$         | $\Delta N \Delta\phi \geq 1/2$       |
 
 The last one (number-phase uncertainty) is directly relevant to quantum optics and certain qubit implementations.
 
@@ -211,4 +214,4 @@ The last one (number-phase uncertainty) is directly relevant to quantum optics a
 
 ## Next Lesson
 
-In the next lesson, [Quantum Tunneling](12-qc-quantum-tunneling), we'll explore one of the most surprising consequences of quantum mechanics — how particles can pass through barriers that they classically shouldn't be able to penetrate. The energy-time uncertainty relation plays a key role in understanding this phenomenon!
+In the next lesson, [Quantum Tunneling](/tutorials/quantum-computing/qc-quantum-tunneling), we'll explore one of the most surprising consequences of quantum mechanics — how particles can pass through barriers that they classically shouldn't be able to penetrate. The energy-time uncertainty relation plays a key role in understanding this phenomenon!

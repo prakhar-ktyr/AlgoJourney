@@ -10,11 +10,11 @@ title: Multi-Factor Authentication
 
 ## The Three Factor Categories
 
-| Category | Description | Examples |
-|----------|-------------|----------|
-| **Something you know** | Knowledge factor | Password, PIN, security answers |
+| Category               | Description       | Examples                        |
+| ---------------------- | ----------------- | ------------------------------- |
+| **Something you know** | Knowledge factor  | Password, PIN, security answers |
 | **Something you have** | Possession factor | Phone, hardware key, smart card |
-| **Something you are** | Inherence factor | Fingerprint, face, voice |
+| **Something you are**  | Inherence factor  | Fingerprint, face, voice        |
 
 True MFA requires factors from **different categories**. Using a password + security question is NOT MFA (both are knowledge factors).
 
@@ -22,14 +22,14 @@ True MFA requires factors from **different categories**. Using a password + secu
 
 ## MFA Methods Compared
 
-| Method | Factor Type | Phishing-Resistant | User Experience |
-|--------|-------------|-------------------|-----------------|
-| SMS OTP | Possession | No | Easy but slow |
-| TOTP (Authenticator app) | Possession | No | Good |
-| Push notification | Possession | Partial | Excellent |
-| FIDO2/WebAuthn (hardware key) | Possession + Inherence | Yes | Excellent |
-| Email OTP | Possession | No | Easy |
-| Biometric | Inherence | Yes (local) | Excellent |
+| Method                        | Factor Type            | Phishing-Resistant | User Experience |
+| ----------------------------- | ---------------------- | ------------------ | --------------- |
+| SMS OTP                       | Possession             | No                 | Easy but slow   |
+| TOTP (Authenticator app)      | Possession             | No                 | Good            |
+| Push notification             | Possession             | Partial            | Excellent       |
+| FIDO2/WebAuthn (hardware key) | Possession + Inherence | Yes                | Excellent       |
+| Email OTP                     | Possession             | No                 | Easy            |
+| Biometric                     | Inherence              | Yes (local)        | Excellent       |
 
 ---
 
@@ -44,11 +44,11 @@ TOTP = HMAC-SHA1(secret, floor(time / 30))
      → truncate to 6 digits
 ```
 
-| Component | Value |
-|-----------|-------|
-| Algorithm | HMAC-SHA1 (or SHA-256/SHA-512) |
-| Time step | 30 seconds |
-| Code length | 6 digits (configurable) |
+| Component     | Value                                  |
+| ------------- | -------------------------------------- |
+| Algorithm     | HMAC-SHA1 (or SHA-256/SHA-512)         |
+| Time step     | 30 seconds                             |
+| Code length   | 6 digits (configurable)                |
 | Shared secret | Base32-encoded, exchanged during setup |
 
 ### TOTP Setup Flow
@@ -85,10 +85,10 @@ const isValid = authenticator.verify({ token: "123456", secret });
 
 FIDO2 is the strongest MFA standard — **phishing-resistant** because credentials are bound to the origin.
 
-| Component | Role |
-|-----------|------|
-| **WebAuthn** | Browser API for credential creation/assertion |
-| **CTAP2** | Protocol between device and authenticator (USB/NFC/BLE) |
+| Component    | Role                                                    |
+| ------------ | ------------------------------------------------------- |
+| **WebAuthn** | Browser API for credential creation/assertion           |
+| **CTAP2**    | Protocol between device and authenticator (USB/NFC/BLE) |
 
 ### Registration Flow
 
@@ -126,23 +126,23 @@ const assertion = await navigator.credentials.get({
 
 The server sends a push notification to the user's registered device. The user approves or denies the login attempt.
 
-| Pros | Cons |
-|------|------|
-| Very user-friendly | Requires internet on phone |
+| Pros                                   | Cons                               |
+| -------------------------------------- | ---------------------------------- |
+| Very user-friendly                     | Requires internet on phone         |
 | Shows login context (location, device) | Susceptible to MFA fatigue attacks |
-| No code to type | Requires vendor app |
+| No code to type                        | Requires vendor app                |
 
 ---
 
 ## SMS OTP Weaknesses
 
-| Vulnerability | Description |
-|---------------|-------------|
-| **SIM swapping** | Attacker convinces carrier to port number to their SIM |
-| **SS7 attacks** | Interception of SMS through telecom protocol flaws |
-| **Phishing** | User can be tricked into forwarding the code |
-| **Malware** | SMS-reading malware on compromised phones |
-| **No encryption** | SMS is transmitted in plaintext over the network |
+| Vulnerability     | Description                                            |
+| ----------------- | ------------------------------------------------------ |
+| **SIM swapping**  | Attacker convinces carrier to port number to their SIM |
+| **SS7 attacks**   | Interception of SMS through telecom protocol flaws     |
+| **Phishing**      | User can be tricked into forwarding the code           |
+| **Malware**       | SMS-reading malware on compromised phones              |
+| **No encryption** | SMS is transmitted in plaintext over the network       |
 
 > **NIST SP 800-63B** discourages SMS as an authenticator. Use TOTP or FIDO2 instead.
 
@@ -163,25 +163,25 @@ Attackers spam push notifications hoping the user will accidentally approve one.
 
 ### Mitigations
 
-| Mitigation | How |
-|------------|-----|
-| Number matching | User must enter a number shown on login screen |
-| Rate limiting | Block after N unanswered pushes |
-| Context display | Show IP, location, device in notification |
-| Phishing-resistant MFA | Use FIDO2 (immune to fatigue) |
-| Anomaly detection | Flag unusual login patterns |
+| Mitigation             | How                                            |
+| ---------------------- | ---------------------------------------------- |
+| Number matching        | User must enter a number shown on login screen |
+| Rate limiting          | Block after N unanswered pushes                |
+| Context display        | Show IP, location, device in notification      |
+| Phishing-resistant MFA | Use FIDO2 (immune to fatigue)                  |
+| Anomaly detection      | Flag unusual login patterns                    |
 
 ---
 
 ## Implementing MFA — Decision Matrix
 
-| Scenario | Recommended Method |
-|----------|-------------------|
-| Consumer app (broad audience) | TOTP + push notifications |
-| Enterprise / high security | FIDO2 hardware keys |
-| Legacy system integration | TOTP |
-| Maximum security (admin accounts) | FIDO2 + biometric |
-| Cost-sensitive deployment | TOTP (free authenticator apps) |
+| Scenario                          | Recommended Method             |
+| --------------------------------- | ------------------------------ |
+| Consumer app (broad audience)     | TOTP + push notifications      |
+| Enterprise / high security        | FIDO2 hardware keys            |
+| Legacy system integration         | TOTP                           |
+| Maximum security (admin accounts) | FIDO2 + biometric              |
+| Cost-sensitive deployment         | TOTP (free authenticator apps) |
 
 ---
 
@@ -195,4 +195,4 @@ Attackers spam push notifications hoping the user will accidentally approve one.
 
 ---
 
-[Next: OAuth 2.0 & OpenID Connect](37-cybersecurity-oauth-oidc)
+[Next: OAuth 2.0 & OpenID Connect](/tutorials/cybersecurity/cybersecurity-oauth-oidc)

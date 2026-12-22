@@ -44,8 +44,8 @@ The states $|+\rangle$ and $|-\rangle$ are called the **Hadamard basis** (or X-b
 
 The primary purpose of the Hadamard gate is to create superposition from a definite state:
 
-| Input | Output | Measurement Probabilities |
-|-------|--------|--------------------------|
+| Input        | Output                                                  | Measurement Probabilities          |
+| ------------ | ------------------------------------------------------- | ---------------------------------- |
 | $\|0\rangle$ | $\|+\rangle = \frac{\|0\rangle + \|1\rangle}{\sqrt{2}}$ | 50% $\|0\rangle$, 50% $\|1\rangle$ |
 | $\|1\rangle$ | $\|-\rangle = \frac{\|0\rangle - \|1\rangle}{\sqrt{2}}$ | 50% $\|0\rangle$, 50% $\|1\rangle$ |
 
@@ -236,4 +236,4 @@ print("Measurement results:", counts)
 
 ## Next Lesson
 
-In the next lesson, [Phase and T Gates](22-qc-phase-t-gates), we'll explore gates that modify the **phase** of quantum states without changing measurement probabilities — a subtle but crucial resource for quantum computation.
+In the next lesson, [Phase and T Gates](/tutorials/quantum-computing/qc-phase-t-gates), we'll explore gates that modify the **phase** of quantum states without changing measurement probabilities — a subtle but crucial resource for quantum computation.

@@ -10,23 +10,23 @@ title: Zero Trust Architecture
 
 ## Traditional vs Zero Trust Security
 
-| Aspect | Traditional (Perimeter) | Zero Trust |
-|--------|------------------------|------------|
-| Trust model | Trust inside the firewall | Trust no one by default |
-| Verification | At network boundary only | Every request, every time |
-| Lateral movement | Easy once inside | Blocked by micro-segmentation |
-| VPN dependency | Heavy reliance on VPN | VPN optional or eliminated |
-| Assumption | Internal network is safe | Breach is assumed |
+| Aspect           | Traditional (Perimeter)   | Zero Trust                    |
+| ---------------- | ------------------------- | ----------------------------- |
+| Trust model      | Trust inside the firewall | Trust no one by default       |
+| Verification     | At network boundary only  | Every request, every time     |
+| Lateral movement | Easy once inside          | Blocked by micro-segmentation |
+| VPN dependency   | Heavy reliance on VPN     | VPN optional or eliminated    |
+| Assumption       | Internal network is safe  | Breach is assumed             |
 
 ---
 
 ## Core Principles of Zero Trust
 
-| Principle | Description |
-|-----------|-------------|
-| **Verify explicitly** | Authenticate and authorize based on all available data points |
-| **Least privilege access** | Grant minimum permissions, just-in-time and just-enough |
-| **Assume breach** | Minimize blast radius, segment access, verify end-to-end encryption |
+| Principle                  | Description                                                         |
+| -------------------------- | ------------------------------------------------------------------- |
+| **Verify explicitly**      | Authenticate and authorize based on all available data points       |
+| **Least privilege access** | Grant minimum permissions, just-in-time and just-enough             |
+| **Assume breach**          | Minimize blast radius, segment access, verify end-to-end encryption |
 
 ---
 
@@ -60,14 +60,14 @@ title: Zero Trust Architecture
 
 In Zero Trust, **identity** replaces the network perimeter as the primary security boundary.
 
-| Signal | Used For |
-|--------|----------|
-| User identity (verified via MFA) | Authentication |
-| Device health and compliance | Device trust |
-| Location and IP reputation | Risk scoring |
-| Requested resource sensitivity | Access tier |
-| Time of access | Anomaly detection |
-| Behavioral analytics | Continuous validation |
+| Signal                           | Used For              |
+| -------------------------------- | --------------------- |
+| User identity (verified via MFA) | Authentication        |
+| Device health and compliance     | Device trust          |
+| Location and IP reputation       | Risk scoring          |
+| Requested resource sensitivity   | Access tier           |
+| Time of access                   | Anomaly detection     |
+| Behavioral analytics             | Continuous validation |
 
 ### Continuous Verification
 
@@ -82,11 +82,11 @@ Zero Trust:  Authenticate → verify continuously → re-authenticate on risk ch
 
 Instead of a flat network where compromising one system gives access to everything, micro-segmentation divides the network into small, isolated zones.
 
-| Approach | Granularity | Example |
-|----------|-------------|---------|
-| Network segmentation | Subnet-level | VLANs separating departments |
-| Micro-segmentation | Workload-level | Each service can only talk to its direct dependencies |
-| Nano-segmentation | Process-level | Individual processes have network policies |
+| Approach             | Granularity    | Example                                               |
+| -------------------- | -------------- | ----------------------------------------------------- |
+| Network segmentation | Subnet-level   | VLANs separating departments                          |
+| Micro-segmentation   | Workload-level | Each service can only talk to its direct dependencies |
+| Nano-segmentation    | Process-level  | Individual processes have network policies            |
 
 ### Example Policy
 
@@ -115,43 +115,43 @@ spec:
 
 Google's **BeyondCorp** is a real-world Zero Trust implementation that eliminates the corporate VPN.
 
-| Traditional Corporate Access | BeyondCorp |
-|-----------------------------|------------|
+| Traditional Corporate Access          | BeyondCorp                            |
+| ------------------------------------- | ------------------------------------- |
 | Connect to VPN → access internal apps | Access apps directly from any network |
-| Network location = trust | Device trust + user identity = access |
-| Single perimeter firewall | Per-application access proxy |
+| Network location = trust              | Device trust + user identity = access |
+| Single perimeter firewall             | Per-application access proxy          |
 
 ### BeyondCorp Components
 
-| Component | Function |
-|-----------|----------|
-| **Device Inventory** | Tracks all corporate devices and their state |
-| **Device Trust** | Assesses device health (patched, encrypted, managed) |
-| **Access Proxy** | Sits in front of every application |
-| **Access Control Engine** | Grants access based on user + device + context |
-| **SSO with MFA** | Strong authentication for every access request |
+| Component                 | Function                                             |
+| ------------------------- | ---------------------------------------------------- |
+| **Device Inventory**      | Tracks all corporate devices and their state         |
+| **Device Trust**          | Assesses device health (patched, encrypted, managed) |
+| **Access Proxy**          | Sits in front of every application                   |
+| **Access Control Engine** | Grants access based on user + device + context       |
+| **SSO with MFA**          | Strong authentication for every access request       |
 
 ---
 
 ## Implementing Zero Trust — Step by Step
 
-| Step | Action |
-|------|--------|
-| 1 | **Identify your protect surface** — critical data, assets, applications, services |
-| 2 | **Map transaction flows** — understand how traffic moves between resources |
-| 3 | **Build a Zero Trust architecture** — place enforcement points between resources |
-| 4 | **Create Zero Trust policies** — who/what/when/where/why/how for every access request |
-| 5 | **Monitor and maintain** — continuous logging, analytics, and policy refinement |
+| Step | Action                                                                                |
+| ---- | ------------------------------------------------------------------------------------- |
+| 1    | **Identify your protect surface** — critical data, assets, applications, services     |
+| 2    | **Map transaction flows** — understand how traffic moves between resources            |
+| 3    | **Build a Zero Trust architecture** — place enforcement points between resources      |
+| 4    | **Create Zero Trust policies** — who/what/when/where/why/how for every access request |
+| 5    | **Monitor and maintain** — continuous logging, analytics, and policy refinement       |
 
 ### Quick Wins
 
-| Action | Impact |
-|--------|--------|
-| Enforce MFA everywhere | Blocks credential-only attacks |
-| Implement least privilege | Limits blast radius |
-| Encrypt all traffic (even internal) | Prevents eavesdropping |
-| Deploy endpoint detection (EDR) | Continuous device assessment |
-| Use identity-aware proxies | Per-app access control |
+| Action                              | Impact                         |
+| ----------------------------------- | ------------------------------ |
+| Enforce MFA everywhere              | Blocks credential-only attacks |
+| Implement least privilege           | Limits blast radius            |
+| Encrypt all traffic (even internal) | Prevents eavesdropping         |
+| Deploy endpoint detection (EDR)     | Continuous device assessment   |
+| Use identity-aware proxies          | Per-app access control         |
 
 ---
 
@@ -183,13 +183,13 @@ async function handleRequest(req) {
 
 ## Common Challenges
 
-| Challenge | Mitigation |
-|-----------|------------|
-| Legacy applications lack modern auth | Use access proxies in front of legacy apps |
+| Challenge                                | Mitigation                                              |
+| ---------------------------------------- | ------------------------------------------------------- |
+| Legacy applications lack modern auth     | Use access proxies in front of legacy apps              |
 | User friction from repeated verification | Risk-based authentication (only challenge on high risk) |
-| Complexity of implementation | Start with critical assets, expand gradually |
-| Performance overhead | Cache trust decisions for short periods |
-| Organizational resistance | Start with a pilot team/application |
+| Complexity of implementation             | Start with critical assets, expand gradually            |
+| Performance overhead                     | Cache trust decisions for short periods                 |
+| Organizational resistance                | Start with a pilot team/application                     |
 
 ---
 
@@ -203,4 +203,4 @@ async function handleRequest(req) {
 
 ---
 
-[Next: Operating System Security](40-cybersecurity-os-security)
+[Next: Operating System Security](/tutorials/cybersecurity/cybersecurity-os-security)

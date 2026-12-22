@@ -10,18 +10,18 @@ The blockchain industry offers diverse career opportunities beyond just "crypto 
 
 ## Key Roles in Blockchain
 
-| Role | Focus | Avg. Salary (USD) |
-|------|-------|-------------------|
-| Solidity Developer | Write and deploy smart contracts | $120K–$200K |
-| Smart Contract Auditor | Find vulnerabilities in contracts | $150K–$300K+ |
-| Protocol Engineer | Build core blockchain infrastructure | $150K–$250K |
-| DeFi Researcher | Design financial mechanisms and tokenomics | $130K–$220K |
-| DevRel / Developer Advocate | Educate developers, build community | $100K–$180K |
-| Blockchain QA Engineer | Test contracts and DApps thoroughly | $90K–$150K |
-| Cryptography Engineer | Implement ZK proofs, signatures, etc. | $160K–$280K |
-| Full-Stack DApp Developer | Build end-to-end decentralized apps | $110K–$180K |
-| Tokenomics Designer | Design sustainable token economics | $120K–$200K |
-| Blockchain Data Analyst | Analyze on-chain data and metrics | $90K–$150K |
+| Role                        | Focus                                      | Avg. Salary (USD) |
+| --------------------------- | ------------------------------------------ | ----------------- |
+| Solidity Developer          | Write and deploy smart contracts           | $120K–$200K       |
+| Smart Contract Auditor      | Find vulnerabilities in contracts          | $150K–$300K+      |
+| Protocol Engineer           | Build core blockchain infrastructure       | $150K–$250K       |
+| DeFi Researcher             | Design financial mechanisms and tokenomics | $130K–$220K       |
+| DevRel / Developer Advocate | Educate developers, build community        | $100K–$180K       |
+| Blockchain QA Engineer      | Test contracts and DApps thoroughly        | $90K–$150K        |
+| Cryptography Engineer       | Implement ZK proofs, signatures, etc.      | $160K–$280K       |
+| Full-Stack DApp Developer   | Build end-to-end decentralized apps        | $110K–$180K       |
+| Tokenomics Designer         | Design sustainable token economics         | $120K–$200K       |
+| Blockchain Data Analyst     | Analyze on-chain data and metrics          | $90K–$150K        |
 
 ---
 
@@ -32,6 +32,7 @@ The blockchain industry offers diverse career opportunities beyond just "crypto 
 The most in-demand blockchain role. You write, test, and deploy smart contracts on EVM-compatible chains.
 
 **Daily tasks:**
+
 - Writing Solidity contracts (tokens, DeFi protocols, NFTs)
 - Writing comprehensive test suites (Hardhat, Foundry)
 - Gas optimization
@@ -71,20 +72,21 @@ contract RewardToken is ERC20, Ownable {
 One of the highest-paid roles. You review code for vulnerabilities before millions of dollars are deployed.
 
 **Skills required:**
+
 - Deep Solidity knowledge (assembly-level understanding)
 - Knowledge of common attack vectors (reentrancy, flash loans, oracle manipulation)
 - Formal verification tools (Certora, Halmos)
 - Manual code review expertise
 - Report writing and communication
 
-| Audit Firm | Reputation | Focus |
-|-----------|------------|-------|
-| Trail of Bits | Elite | Security research + audits |
-| OpenZeppelin | Top tier | DeFi, governance protocols |
-| Consensys Diligence | Well-known | Ethereum ecosystem |
-| Spearbit | Distributed | Peer-reviewed audits |
-| Code4rena | Competitive | Open audit contests |
-| Sherlock | Competitive | Coverage + contest audits |
+| Audit Firm          | Reputation  | Focus                      |
+| ------------------- | ----------- | -------------------------- |
+| Trail of Bits       | Elite       | Security research + audits |
+| OpenZeppelin        | Top tier    | DeFi, governance protocols |
+| Consensys Diligence | Well-known  | Ethereum ecosystem         |
+| Spearbit            | Distributed | Peer-reviewed audits       |
+| Code4rena           | Competitive | Open audit contests        |
+| Sherlock            | Competitive | Coverage + contest audits  |
 
 ---
 
@@ -93,6 +95,7 @@ One of the highest-paid roles. You review code for vulnerabilities before millio
 You build the blockchain itself — consensus mechanisms, networking, state management.
 
 **Languages used:**
+
 - Rust (Solana, Polkadot, Near)
 - Go (Ethereum Geth, Cosmos SDK)
 - C++ (Bitcoin Core)
@@ -105,6 +108,7 @@ You build the blockchain itself — consensus mechanisms, networking, state mana
 You bridge the gap between a protocol/project and its developer community.
 
 **Daily tasks:**
+
 - Writing tutorials and documentation
 - Building example projects and starter kits
 - Speaking at conferences and hackathons
@@ -115,30 +119,30 @@ You bridge the gap between a protocol/project and its developer community.
 
 ## Skills Needed by Role
 
-| Skill | Solidity Dev | Auditor | Protocol Eng | DeFi Researcher | DevRel |
-|-------|:-----------:|:-------:|:------------:|:---------------:|:------:|
-| Solidity | ★★★ | ★★★ | ★☆☆ | ★★☆ | ★★☆ |
-| Rust/Go | ★☆☆ | ★☆☆ | ★★★ | ★☆☆ | ★☆☆ |
-| JavaScript/TypeScript | ★★★ | ★★☆ | ★★☆ | ★☆☆ | ★★★ |
-| Cryptography | ★☆☆ | ★★☆ | ★★★ | ★★☆ | ★☆☆ |
-| DeFi/Finance | ★★☆ | ★★★ | ★☆☆ | ★★★ | ★★☆ |
-| Technical writing | ★☆☆ | ★★★ | ★☆☆ | ★★☆ | ★★★ |
-| Public speaking | ★☆☆ | ★☆☆ | ★☆☆ | ★☆☆ | ★★★ |
+| Skill                 | Solidity Dev | Auditor | Protocol Eng | DeFi Researcher | DevRel |
+| --------------------- | :----------: | :-----: | :----------: | :-------------: | :----: |
+| Solidity              |     ★★★      |   ★★★   |     ★☆☆      |       ★★☆       |  ★★☆   |
+| Rust/Go               |     ★☆☆      |   ★☆☆   |     ★★★      |       ★☆☆       |  ★☆☆   |
+| JavaScript/TypeScript |     ★★★      |   ★★☆   |     ★★☆      |       ★☆☆       |  ★★★   |
+| Cryptography          |     ★☆☆      |   ★★☆   |     ★★★      |       ★★☆       |  ★☆☆   |
+| DeFi/Finance          |     ★★☆      |   ★★★   |     ★☆☆      |       ★★★       |  ★★☆   |
+| Technical writing     |     ★☆☆      |   ★★★   |     ★☆☆      |       ★★☆       |  ★★★   |
+| Public speaking       |     ★☆☆      |   ★☆☆   |     ★☆☆      |       ★☆☆       |  ★★★   |
 
 ---
 
 ## Certifications & Courses
 
-| Certification/Course | Provider | Focus |
-|---------------------|----------|-------|
-| Certified Blockchain Developer | Blockchain Council | General blockchain dev |
-| Ethereum Developer Certification | ConsenSys Academy | Ethereum + Solidity |
-| Alchemy University | Alchemy | Free, hands-on Ethereum development |
-| Cyfrin Updraft | Cyfrin | Solidity, auditing, DeFi (Patrick Collins) |
-| Encode Club Bootcamps | Encode | Free cohort-based programs |
-| ChainShot | ChainShot | Interactive Solidity courses |
-| Secureum Bootcamp | Secureum | Smart contract security |
-| Stanford CS 251 | Stanford | Cryptocurrencies and blockchain technologies |
+| Certification/Course             | Provider           | Focus                                        |
+| -------------------------------- | ------------------ | -------------------------------------------- |
+| Certified Blockchain Developer   | Blockchain Council | General blockchain dev                       |
+| Ethereum Developer Certification | ConsenSys Academy  | Ethereum + Solidity                          |
+| Alchemy University               | Alchemy            | Free, hands-on Ethereum development          |
+| Cyfrin Updraft                   | Cyfrin             | Solidity, auditing, DeFi (Patrick Collins)   |
+| Encode Club Bootcamps            | Encode             | Free cohort-based programs                   |
+| ChainShot                        | ChainShot          | Interactive Solidity courses                 |
+| Secureum Bootcamp                | Secureum           | Smart contract security                      |
+| Stanford CS 251                  | Stanford           | Cryptocurrencies and blockchain technologies |
 
 ---
 
@@ -181,16 +185,16 @@ const freeResources = {
 
 Your portfolio is more important than your resume in blockchain. Here's what stands out:
 
-| Portfolio Item | Impact Level | Difficulty |
-|---------------|:------------:|:----------:|
-| Deployed smart contracts on testnet | Medium | Low |
-| Open-source contributions to protocols | Very High | High |
-| Audit contest findings (Code4rena, Sherlock) | Very High | High |
-| Full DApp projects with source code | High | Medium |
-| Technical blog posts/tutorials | High | Medium |
-| Hackathon wins or notable submissions | High | Medium |
-| Bug bounties on Immunefi | Very High | High |
-| Contributions to EIPs/standards | Very High | High |
+| Portfolio Item                               | Impact Level | Difficulty |
+| -------------------------------------------- | :----------: | :--------: |
+| Deployed smart contracts on testnet          |    Medium    |    Low     |
+| Open-source contributions to protocols       |  Very High   |    High    |
+| Audit contest findings (Code4rena, Sherlock) |  Very High   |    High    |
+| Full DApp projects with source code          |     High     |   Medium   |
+| Technical blog posts/tutorials               |     High     |   Medium   |
+| Hackathon wins or notable submissions        |     High     |   Medium   |
+| Bug bounties on Immunefi                     |  Very High   |    High    |
+| Contributions to EIPs/standards              |  Very High   |    High    |
 
 ### Portfolio Tips
 
@@ -224,30 +228,30 @@ const portfolioStrategy = {
 
 ## Communities to Join
 
-| Community | Platform | Focus |
-|-----------|----------|-------|
-| ETHGlobal | Events + Discord | Hackathons worldwide |
-| Developer DAO | Discord | Web3 developer community |
-| Bankless DAO | Discord | DeFi education and media |
-| Secureum | Discord | Smart contract security |
-| Encode Club | Discord + Events | Education and bootcamps |
-| Women in Blockchain | Various | Diversity and inclusion |
-| Ethereum Magicians | Forum | Protocol governance |
-| Flashbots | Discord + Forum | MEV research |
+| Community           | Platform         | Focus                    |
+| ------------------- | ---------------- | ------------------------ |
+| ETHGlobal           | Events + Discord | Hackathons worldwide     |
+| Developer DAO       | Discord          | Web3 developer community |
+| Bankless DAO        | Discord          | DeFi education and media |
+| Secureum            | Discord          | Smart contract security  |
+| Encode Club         | Discord + Events | Education and bootcamps  |
+| Women in Blockchain | Various          | Diversity and inclusion  |
+| Ethereum Magicians  | Forum            | Protocol governance      |
+| Flashbots           | Discord + Forum  | MEV research             |
 
 ---
 
 ## Getting Your First Job
 
-| Strategy | Description |
-|----------|-------------|
-| Build in public | Share progress on Twitter/Farcaster |
-| Hackathons | Win prizes, get noticed by sponsors |
-| Contribute to OSS | Protocol teams hire contributors |
-| Freelance first | Build reputation on DApp projects |
-| Audit contests | Top findings lead to firm interviews |
-| Network at events | ETHDenver, Devcon, local meetups |
-| Apply directly | Web3 job boards (crypto.jobs, web3.career) |
+| Strategy          | Description                                |
+| ----------------- | ------------------------------------------ |
+| Build in public   | Share progress on Twitter/Farcaster        |
+| Hackathons        | Win prizes, get noticed by sponsors        |
+| Contribute to OSS | Protocol teams hire contributors           |
+| Freelance first   | Build reputation on DApp projects          |
+| Audit contests    | Top findings lead to firm interviews       |
+| Network at events | ETHDenver, Devcon, local meetups           |
+| Apply directly    | Web3 job boards (crypto.jobs, web3.career) |
 
 ---
 
@@ -262,4 +266,4 @@ const portfolioStrategy = {
 
 ---
 
-[Next: Capstone - Build a Full DApp](55-blockchain-capstone)
+[Next: Capstone - Build a Full DApp](/tutorials/blockchain/blockchain-capstone)

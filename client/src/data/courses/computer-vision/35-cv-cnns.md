@@ -25,6 +25,7 @@ $$
 $$
 
 Where:
+
 - $n$ = input size
 - $k$ = kernel size
 - $p$ = padding
@@ -32,23 +33,23 @@ Where:
 
 ### Examples
 
-| Input | Kernel | Padding | Stride | Output |
-|-------|--------|---------|--------|--------|
-| 32 | 3 | 1 | 1 | 32 (same) |
-| 32 | 3 | 0 | 1 | 30 |
-| 32 | 5 | 2 | 1 | 32 (same) |
-| 32 | 3 | 1 | 2 | 16 (halved) |
+| Input | Kernel | Padding | Stride | Output      |
+| ----- | ------ | ------- | ------ | ----------- |
+| 32    | 3      | 1       | 1      | 32 (same)   |
+| 32    | 3      | 0       | 1      | 30          |
+| 32    | 5      | 2       | 1      | 32 (same)   |
+| 32    | 3      | 1       | 2      | 16 (halved) |
 
 ### Parameters
 
-| Parameter | Effect |
-|-----------|--------|
-| `kernel_size` | Receptive field size (3×3, 5×5, 7×7) |
-| `stride` | Step size — stride 2 halves spatial dimensions |
-| `padding` | Add zeros around border — keeps size unchanged |
-| `dilation` | Spacing between kernel elements — larger receptive field |
-| `in_channels` | Number of input feature maps |
-| `out_channels` | Number of filters = number of output feature maps |
+| Parameter      | Effect                                                   |
+| -------------- | -------------------------------------------------------- |
+| `kernel_size`  | Receptive field size (3×3, 5×5, 7×7)                     |
+| `stride`       | Step size — stride 2 halves spatial dimensions           |
+| `padding`      | Add zeros around border — keeps size unchanged           |
+| `dilation`     | Spacing between kernel elements — larger receptive field |
+| `in_channels`  | Number of input feature maps                             |
+| `out_channels` | Number of filters = number of output feature maps        |
 
 ### In PyTorch
 
@@ -81,6 +82,7 @@ print(f"Parameters: {params}")  # 64 * (3*3*3 + 1) = 1,792
 ## Pooling Layers
 
 Pooling reduces the spatial dimensions, making the network:
+
 - More efficient (fewer parameters downstream)
 - More robust to small translations
 
@@ -128,6 +130,7 @@ Input → [Conv → BN → ReLU → Pool] × N → Global Pool → FC → Output
 ```
 
 As you go deeper:
+
 - **Spatial size decreases**: 224 → 112 → 56 → 28 → 14 → 7 → 1
 - **Channels increase**: 3 → 64 → 128 → 256 → 512
 
@@ -237,16 +240,16 @@ Takes design ideas from Vision Transformers and applies them to a pure CNN. Comp
 
 ## Architecture Comparison
 
-| Architecture | Year | Layers | Params | Top-5 Error | Key Innovation |
-|-------------|------|--------|--------|-------------|----------------|
-| LeNet-5 | 1998 | 5 | 60K | — | First CNN |
-| AlexNet | 2012 | 8 | 61M | 16.4% | ReLU, dropout, GPU |
-| VGG-16 | 2014 | 16 | 138M | 7.3% | 3×3 only, depth |
-| GoogLeNet | 2014 | 22 | 6.8M | 6.7% | Inception modules |
-| ResNet-50 | 2015 | 50 | 25.6M | 3.9% | Skip connections |
-| DenseNet-121 | 2017 | 121 | 8.0M | 5.3% | Dense connections |
-| EfficientNet-B0 | 2019 | — | 5.3M | 2.3% | Compound scaling |
-| ConvNeXt-T | 2022 | — | 28.6M | 1.8% | Modernized CNN |
+| Architecture    | Year | Layers | Params | Top-5 Error | Key Innovation     |
+| --------------- | ---- | ------ | ------ | ----------- | ------------------ |
+| LeNet-5         | 1998 | 5      | 60K    | —           | First CNN          |
+| AlexNet         | 2012 | 8      | 61M    | 16.4%       | ReLU, dropout, GPU |
+| VGG-16          | 2014 | 16     | 138M   | 7.3%        | 3×3 only, depth    |
+| GoogLeNet       | 2014 | 22     | 6.8M   | 6.7%        | Inception modules  |
+| ResNet-50       | 2015 | 50     | 25.6M  | 3.9%        | Skip connections   |
+| DenseNet-121    | 2017 | 121    | 8.0M   | 5.3%        | Dense connections  |
+| EfficientNet-B0 | 2019 | —      | 5.3M   | 2.3%        | Compound scaling   |
+| ConvNeXt-T      | 2022 | —      | 28.6M  | 1.8%        | Modernized CNN     |
 
 ---
 
@@ -462,11 +465,11 @@ print(f"\nBest Test Accuracy: {best_acc:.2f}%")
 ### Expected Results
 
 | Epoch | Train Acc | Test Acc |
-|-------|-----------|----------|
-| 1 | ~45% | ~50% |
-| 5 | ~72% | ~73% |
-| 10 | ~82% | ~82% |
-| 20 | ~90% | ~87% |
+| ----- | --------- | -------- |
+| 1     | ~45%      | ~50%     |
+| 5     | ~72%      | ~73%     |
+| 10    | ~82%      | ~82%     |
+| 20    | ~90%      | ~87%     |
 
 ---
 
@@ -489,15 +492,15 @@ resnet50.fc.requires_grad_(True)
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Convolution | Filter slides over input → feature map |
-| Output size | $(n + 2p - k) / s + 1$ |
-| Pooling | Reduce spatial dimensions (MaxPool, AvgPool) |
-| CNN pattern | Conv→BN→ReLU→Pool, channels ↑, spatial ↓ |
-| ResNet | Skip connections: $y = F(x) + x$ |
-| Training | CrossEntropy loss + Adam optimizer |
-| Best practice | Data augmentation + BatchNorm + Dropout |
+| Concept       | Key Point                                    |
+| ------------- | -------------------------------------------- |
+| Convolution   | Filter slides over input → feature map       |
+| Output size   | $(n + 2p - k) / s + 1$                       |
+| Pooling       | Reduce spatial dimensions (MaxPool, AvgPool) |
+| CNN pattern   | Conv→BN→ReLU→Pool, channels ↑, spatial ↓     |
+| ResNet        | Skip connections: $y = F(x) + x$             |
+| Training      | CrossEntropy loss + Adam optimizer           |
+| Best practice | Data augmentation + BatchNorm + Dropout      |
 
 ---
 
@@ -510,4 +513,4 @@ resnet50.fc.requires_grad_(True)
 
 ---
 
-**Next Lesson**: [Object Detection →](36-cv-object-detection.md)
+**Next Lesson**: [Transfer Learning for CV →](/tutorials/computer-vision/cv-transfer-learning)

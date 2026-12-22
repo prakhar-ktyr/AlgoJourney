@@ -10,14 +10,14 @@ ERC-1155 is a multi-token standard that allows a single smart contract to manage
 
 Before ERC-1155, a gaming project needing gold coins (fungible), health potions (fungible), and unique swords (non-fungible) required separate contracts. ERC-1155 unifies all token types in one contract.
 
-| Feature | ERC-20 | ERC-721 | ERC-1155 |
-|---------|--------|---------|----------|
-| Token types | Fungible only | Non-fungible only | Both |
-| Tokens per contract | 1 | 1 collection | Unlimited |
-| Batch transfers | No | No | Yes |
-| Batch balance query | No | No | Yes |
-| Gas efficiency | Baseline | Higher | Lowest |
-| Contracts needed | 1 per token | 1 per collection | 1 for everything |
+| Feature             | ERC-20        | ERC-721           | ERC-1155         |
+| ------------------- | ------------- | ----------------- | ---------------- |
+| Token types         | Fungible only | Non-fungible only | Both             |
+| Tokens per contract | 1             | 1 collection      | Unlimited        |
+| Batch transfers     | No            | No                | Yes              |
+| Batch balance query | No            | No                | Yes              |
+| Gas efficiency      | Baseline      | Higher            | Lowest           |
+| Contracts needed    | 1 per token   | 1 per collection  | 1 for everything |
 
 ---
 
@@ -81,12 +81,12 @@ safeBatchTransferFrom(player1, player2, ids, amounts, "");
 
 ### Gas Savings Comparison
 
-| Operation | ERC-20/721 | ERC-1155 | Savings |
-|-----------|-----------|----------|---------|
-| Transfer 1 token type | ~65,000 gas | ~52,000 gas | ~20% |
-| Transfer 5 token types | ~325,000 gas | ~90,000 gas | ~72% |
-| Transfer 10 token types | ~650,000 gas | ~130,000 gas | ~80% |
-| Query 10 balances | 10 calls | 1 call | 90% fewer calls |
+| Operation               | ERC-20/721   | ERC-1155     | Savings         |
+| ----------------------- | ------------ | ------------ | --------------- |
+| Transfer 1 token type   | ~65,000 gas  | ~52,000 gas  | ~20%            |
+| Transfer 5 token types  | ~325,000 gas | ~90,000 gas  | ~72%            |
+| Transfer 10 token types | ~650,000 gas | ~130,000 gas | ~80%            |
+| Query 10 balances       | 10 calls     | 1 call       | 90% fewer calls |
 
 ---
 
@@ -189,17 +189,20 @@ console.log("Gold coins:", goldBalance.toString());
 // Batch balance check
 const balances = await gameItems.balanceOfBatch(
   [playerAddress, playerAddress, playerAddress],
-  [1, 2, 3] // Gold, Health Potion, Mana Crystal
+  [1, 2, 3], // Gold, Health Potion, Mana Crystal
 );
-console.log("All balances:", balances.map((b) => b.toString()));
+console.log(
+  "All balances:",
+  balances.map((b) => b.toString()),
+);
 
 // Transfer items between players
 await gameItems.safeTransferFrom(
   signer.address,
   otherPlayer,
-  1,     // Gold token ID
-  500,   // Amount
-  "0x"   // No additional data
+  1, // Gold token ID
+  500, // Amount
+  "0x", // No additional data
 );
 ```
 
@@ -228,14 +231,14 @@ interface IERC1155Receiver {
 
 ## ERC-1155 vs ERC-20 + ERC-721 Combined
 
-| Aspect | Separate Standards | ERC-1155 |
-|--------|-------------------|----------|
-| Deployment cost | Multiple contracts | Single contract |
-| Atomic trades | Complex, multi-tx | Native batch support |
-| Metadata | Per-contract | Per-token ID |
-| Marketplace support | Universal | Growing |
-| Complexity | Simple per contract | More complex single contract |
-| Standards compliance | Mature | Mature |
+| Aspect               | Separate Standards  | ERC-1155                     |
+| -------------------- | ------------------- | ---------------------------- |
+| Deployment cost      | Multiple contracts  | Single contract              |
+| Atomic trades        | Complex, multi-tx   | Native batch support         |
+| Metadata             | Per-contract        | Per-token ID                 |
+| Marketplace support  | Universal           | Growing                      |
+| Complexity           | Simple per contract | More complex single contract |
+| Standards compliance | Mature              | Mature                       |
 
 ---
 
@@ -253,4 +256,4 @@ interface IERC1155Receiver {
 
 ## Next
 
-[Upgradeable Contracts](/courses/blockchain/35-blockchain-upgradeable-contracts)
+[Upgradeable Contracts](/tutorials/blockchain/blockchain-upgradeable-contracts)

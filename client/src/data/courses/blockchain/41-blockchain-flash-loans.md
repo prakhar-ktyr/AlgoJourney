@@ -21,14 +21,14 @@ Flash loan lifecycle (single transaction):
 If step 3 fails → entire transaction reverts (atomicity)
 ```
 
-| Property | Traditional Loan | Flash Loan |
-|----------|-----------------|------------|
-| Collateral | Required (often 150%+) | None |
-| Duration | Days to years | One transaction (~12 seconds) |
-| Credit check | Yes | No |
-| Amount limit | Based on collateral | Limited only by pool liquidity |
-| Risk to lender | Borrower default | Zero (atomic repayment) |
-| Fee | Interest over time | Flat fee (0.05-0.09%) |
+| Property       | Traditional Loan       | Flash Loan                     |
+| -------------- | ---------------------- | ------------------------------ |
+| Collateral     | Required (often 150%+) | None                           |
+| Duration       | Days to years          | One transaction (~12 seconds)  |
+| Credit check   | Yes                    | No                             |
+| Amount limit   | Based on collateral    | Limited only by pool liquidity |
+| Risk to lender | Borrower default       | Zero (atomic repayment)        |
+| Fee            | Interest over time     | Flat fee (0.05-0.09%)          |
 
 ---
 
@@ -80,13 +80,13 @@ contract MyFlashLoan is FlashLoanSimpleReceiverBase {
 
 ## Flash Loan Use Cases
 
-| Use Case | Description | Example |
-|----------|-------------|---------|
-| Arbitrage | Exploit price differences between DEXs | Buy cheap on Uniswap, sell high on SushiSwap |
-| Liquidation | Liquidate undercollateralized positions | Repay someone's debt, claim their collateral |
-| Collateral swap | Change your collateral without closing position | Swap ETH collateral for WBTC in one tx |
-| Self-liquidation | Close your own position efficiently | Repay debt and withdraw collateral atomically |
-| Governance attacks | Borrow tokens to influence a vote | Flash borrow governance tokens, vote, return |
+| Use Case           | Description                                     | Example                                       |
+| ------------------ | ----------------------------------------------- | --------------------------------------------- |
+| Arbitrage          | Exploit price differences between DEXs          | Buy cheap on Uniswap, sell high on SushiSwap  |
+| Liquidation        | Liquidate undercollateralized positions         | Repay someone's debt, claim their collateral  |
+| Collateral swap    | Change your collateral without closing position | Swap ETH collateral for WBTC in one tx        |
+| Self-liquidation   | Close your own position efficiently             | Repay debt and withdraw collateral atomically |
+| Governance attacks | Borrow tokens to influence a vote               | Flash borrow governance tokens, vote, return  |
 
 ### Arbitrage Example Flow
 
@@ -102,12 +102,12 @@ contract MyFlashLoan is FlashLoanSimpleReceiverBase {
 
 ## Flash Loan Providers
 
-| Provider | Fee | Chains | Max Amount |
-|----------|-----|--------|------------|
-| Aave V3 | 0.05% | Ethereum, Arbitrum, Polygon, etc. | Pool liquidity |
-| dYdX | 0% (via internal mechanism) | Ethereum | Pool liquidity |
-| Uniswap V3 | 0.3% (flash swap) | Ethereum, L2s | Pool liquidity |
-| Balancer | 0% | Ethereum, L2s | Pool liquidity |
+| Provider   | Fee                         | Chains                            | Max Amount     |
+| ---------- | --------------------------- | --------------------------------- | -------------- |
+| Aave V3    | 0.05%                       | Ethereum, Arbitrum, Polygon, etc. | Pool liquidity |
+| dYdX       | 0% (via internal mechanism) | Ethereum                          | Pool liquidity |
+| Uniswap V3 | 0.3% (flash swap)           | Ethereum, L2s                     | Pool liquidity |
+| Balancer   | 0%                          | Ethereum, L2s                     | Pool liquidity |
 
 ---
 
@@ -136,12 +136,12 @@ Without oracles, DeFi protocols cannot:
 
 Chainlink uses a decentralized network of node operators to aggregate data from multiple sources, reducing single points of failure.
 
-| Component | Role |
-|-----------|------|
-| Data providers | Supply raw data (CoinGecko, CoinMarketCap, exchanges) |
-| Node operators | Fetch, validate, and submit data on-chain |
-| Aggregator contract | Collects answers, computes median, updates price |
-| Consumer contract | Your DeFi protocol reading the price feed |
+| Component           | Role                                                  |
+| ------------------- | ----------------------------------------------------- |
+| Data providers      | Supply raw data (CoinGecko, CoinMarketCap, exchanges) |
+| Node operators      | Fetch, validate, and submit data on-chain             |
+| Aggregator contract | Collects answers, computes median, updates price      |
+| Consumer contract   | Your DeFi protocol reading the price feed             |
 
 ```solidity
 // Reading a Chainlink price feed
@@ -200,11 +200,11 @@ the TWAP barely moves because it averages over 30 minutes.
 
 Attackers can combine flash loans with oracle manipulation to drain protocols:
 
-| Attack | Method | Example |
-|--------|--------|---------|
-| Price manipulation | Flash loan to move DEX price, exploit protocol using that price | Harvest Finance ($34M, 2020) |
-| Flash loan + governance | Borrow governance tokens, pass malicious proposal | Beanstalk ($182M, 2022) |
-| Stale price exploit | Use outdated oracle price during high volatility | Venus Protocol ($200M, 2021) |
+| Attack                  | Method                                                          | Example                      |
+| ----------------------- | --------------------------------------------------------------- | ---------------------------- |
+| Price manipulation      | Flash loan to move DEX price, exploit protocol using that price | Harvest Finance ($34M, 2020) |
+| Flash loan + governance | Borrow governance tokens, pass malicious proposal               | Beanstalk ($182M, 2022)      |
+| Stale price exploit     | Use outdated oracle price during high volatility                | Venus Protocol ($200M, 2021) |
 
 ### Attack Pattern
 
@@ -239,4 +239,4 @@ Attackers can combine flash loans with oracle manipulation to drain protocols:
 
 ---
 
-[Next: Layer 2 Scaling Solutions](42-blockchain-layer2)
+[Next: Layer 2 Scaling Solutions](/tutorials/blockchain/blockchain-layer2)

@@ -26,13 +26,13 @@ Blockchain is NOT needed when:
   ✗ Volume exceeds blockchain capacity
 ```
 
-| Factor | Blockchain Fits | Traditional DB Fits |
-|--------|----------------|-------------------|
-| Trust model | Trustless (no authority) | Trusted central party |
-| Participants | Multiple competing entities | Single organization |
-| Immutability | Critical (audit, compliance) | Not required |
-| Transparency | Required (public or consortium) | Internal only |
-| Performance | < 10,000 TPS acceptable | High-speed requirements |
+| Factor       | Blockchain Fits                 | Traditional DB Fits     |
+| ------------ | ------------------------------- | ----------------------- |
+| Trust model  | Trustless (no authority)        | Trusted central party   |
+| Participants | Multiple competing entities     | Single organization     |
+| Immutability | Critical (audit, compliance)    | Not required            |
+| Transparency | Required (public or consortium) | Internal only           |
+| Performance  | < 10,000 TPS acceptable         | High-speed requirements |
 
 ---
 
@@ -61,13 +61,13 @@ Retailer (Coffee shop)
 Consumer scans QR code → sees entire journey!
 ```
 
-| Platform | Industry | Key Feature |
-|----------|----------|-------------|
-| VeChain | Luxury goods, food, auto | NFC/RFID + blockchain tracking |
-| IBM Food Trust | Food safety (Walmart, Nestlé) | Farm-to-store traceability |
-| TradeLens (Maersk) | Shipping/logistics | Container tracking (discontinued 2022) |
-| Everledger | Diamonds, wine, art | Provenance verification |
-| OriginTrail | Multi-industry | Decentralized knowledge graph |
+| Platform           | Industry                      | Key Feature                            |
+| ------------------ | ----------------------------- | -------------------------------------- |
+| VeChain            | Luxury goods, food, auto      | NFC/RFID + blockchain tracking         |
+| IBM Food Trust     | Food safety (Walmart, Nestlé) | Farm-to-store traceability             |
+| TradeLens (Maersk) | Shipping/logistics            | Container tracking (discontinued 2022) |
+| Everledger         | Diamonds, wine, art           | Provenance verification                |
+| OriginTrail        | Multi-industry                | Decentralized knowledge graph          |
 
 ### Real Example: Walmart + IBM Food Trust
 
@@ -90,13 +90,13 @@ Walmart mandated leafy green suppliers use IBM Food Trust (2018)
 
 Healthcare suffers from fragmented records, data silos, and lack of patient control. Blockchain can enable secure, patient-controlled health data sharing.
 
-| Use Case | Problem Solved | Example |
-|----------|---------------|---------|
-| Medical records | Records siloed across hospitals | MedRec (MIT), Patientory |
-| Drug supply chain | Counterfeit drugs kill 1M+ yearly | MediLedger |
-| Clinical trials | Data manipulation, unreported results | Triall |
-| Insurance claims | Fraud, slow processing | Brighter, MetLife |
-| Consent management | Patients can't control who sees data | Citizen Health |
+| Use Case           | Problem Solved                        | Example                  |
+| ------------------ | ------------------------------------- | ------------------------ |
+| Medical records    | Records siloed across hospitals       | MedRec (MIT), Patientory |
+| Drug supply chain  | Counterfeit drugs kill 1M+ yearly     | MediLedger               |
+| Clinical trials    | Data manipulation, unreported results | Triall                   |
+| Insurance claims   | Fraud, slow processing                | Brighter, MetLife        |
+| Consent management | Patients can't control who sees data  | Citizen Health           |
 
 ```
 Patient-controlled medical records:
@@ -126,14 +126,14 @@ Blockchain-based:
 
 Decentralized identity gives users control over their digital identity without relying on centralized providers (Google, Facebook, government).
 
-| Project | Type | Description |
-|---------|------|-------------|
-| ENS | Naming | Ethereum Name Service (.eth domains) |
-| Worldcoin | Proof of personhood | Iris scan → unique human verification |
-| Polygon ID | Verifiable credentials | ZK-based identity claims |
-| Spruce/Sign-In with Ethereum | Authentication | Replace social logins with wallet sign |
-| Civic | Identity verification | KYC without repeated document sharing |
-| Soulbound Tokens (SBTs) | Non-transferable credentials | Diplomas, certifications, reputation |
+| Project                      | Type                         | Description                            |
+| ---------------------------- | ---------------------------- | -------------------------------------- |
+| ENS                          | Naming                       | Ethereum Name Service (.eth domains)   |
+| Worldcoin                    | Proof of personhood          | Iris scan → unique human verification  |
+| Polygon ID                   | Verifiable credentials       | ZK-based identity claims               |
+| Spruce/Sign-In with Ethereum | Authentication               | Replace social logins with wallet sign |
+| Civic                        | Identity verification        | KYC without repeated document sharing  |
+| Soulbound Tokens (SBTs)      | Non-transferable credentials | Diplomas, certifications, reputation   |
 
 ```
 Decentralized identity flow:
@@ -161,14 +161,14 @@ Decentralized (self-sovereign):
 
 Blockchain gaming introduces true digital ownership — players own their in-game assets as NFTs and can trade them freely.
 
-| Game/Platform | Type | Innovation |
-|--------------|------|------------|
-| Axie Infinity | Play-to-earn | NFT creatures, SLP token economy |
-| Immutable X | L2 for gaming | Gas-free NFT trades for games |
-| The Sandbox | Virtual world | User-created content, land NFTs |
-| Gods Unchained | Card game | Tradeable cards (NFTs) |
-| Loot (for Adventurers) | Community-built | Text-based NFTs, composable lore |
-| Treasure DAO | Gaming ecosystem | Arbitrum-based gaming hub |
+| Game/Platform          | Type             | Innovation                       |
+| ---------------------- | ---------------- | -------------------------------- |
+| Axie Infinity          | Play-to-earn     | NFT creatures, SLP token economy |
+| Immutable X            | L2 for gaming    | Gas-free NFT trades for games    |
+| The Sandbox            | Virtual world    | User-created content, land NFTs  |
+| Gods Unchained         | Card game        | Tradeable cards (NFTs)           |
+| Loot (for Adventurers) | Community-built  | Text-based NFTs, composable lore |
+| Treasure DAO           | Gaming ecosystem | Arbitrum-based gaming hub        |
 
 ```
 Traditional gaming vs blockchain gaming:
@@ -193,13 +193,13 @@ Blockchain:
 
 Real estate tokenization converts property ownership into blockchain tokens, enabling fractional ownership, faster settlement, and global access.
 
-| Application | Description | Example |
-|-------------|-------------|---------|
-| Fractional ownership | Buy 0.1% of a building | RealT, Lofty |
-| Settlement | T+0 instead of T+30 days | Propy |
-| Title records | Immutable ownership history | Republic of Georgia (pilot) |
-| REITs on-chain | Tokenized real estate funds | Ondo Finance |
-| Rental income | Automated distribution via smart contracts | RealT (daily rent in USDC) |
+| Application          | Description                                | Example                     |
+| -------------------- | ------------------------------------------ | --------------------------- |
+| Fractional ownership | Buy 0.1% of a building                     | RealT, Lofty                |
+| Settlement           | T+0 instead of T+30 days                   | Propy                       |
+| Title records        | Immutable ownership history                | Republic of Georgia (pilot) |
+| REITs on-chain       | Tokenized real estate funds                | Ondo Finance                |
+| Rental income        | Automated distribution via smart contracts | RealT (daily rent in USDC)  |
 
 ```
 Tokenized real estate:
@@ -229,14 +229,14 @@ Property ($500,000) → 500,000 tokens ($1 each)
 
 CBDCs are government-issued digital currencies on blockchain or DLT infrastructure.
 
-| Country | CBDC | Status | Technology |
-|---------|------|--------|------------|
-| China | Digital Yuan (e-CNY) | Pilot (300M+ users) | Permissioned DLT |
-| Bahamas | Sand Dollar | Live | Permissioned |
-| Nigeria | eNaira | Live | Hyperledger Fabric |
-| EU | Digital Euro | Research/pilot | TBD |
-| India | Digital Rupee | Pilot | Permissioned |
-| USA | Digital Dollar | Research only | Undecided |
+| Country | CBDC                 | Status              | Technology         |
+| ------- | -------------------- | ------------------- | ------------------ |
+| China   | Digital Yuan (e-CNY) | Pilot (300M+ users) | Permissioned DLT   |
+| Bahamas | Sand Dollar          | Live                | Permissioned       |
+| Nigeria | eNaira               | Live                | Hyperledger Fabric |
+| EU      | Digital Euro         | Research/pilot      | TBD                |
+| India   | Digital Rupee        | Pilot               | Permissioned       |
+| USA     | Digital Dollar       | Research only       | Undecided          |
 
 ```
 CBDC vs cryptocurrency vs stablecoin:
@@ -257,13 +257,13 @@ Censorship:      Possible      Possible       Resistant
 
 Blockchain-based voting aims to increase transparency and auditability while maintaining ballot secrecy.
 
-| Aspect | Blockchain Advantage | Challenge |
-|--------|---------------------|-----------|
-| Transparency | Anyone can verify vote count | Ballot secrecy (ZK needed) |
-| Immutability | Cannot alter recorded votes | Coercion/vote buying risk |
-| Accessibility | Vote from anywhere | Digital divide |
-| Audit trail | Cryptographic proof of integrity | Identity verification |
-| Cost | Potentially lower | Infrastructure investment |
+| Aspect        | Blockchain Advantage             | Challenge                  |
+| ------------- | -------------------------------- | -------------------------- |
+| Transparency  | Anyone can verify vote count     | Ballot secrecy (ZK needed) |
+| Immutability  | Cannot alter recorded votes      | Coercion/vote buying risk  |
+| Accessibility | Vote from anywhere               | Digital divide             |
+| Audit trail   | Cryptographic proof of integrity | Identity verification      |
+| Cost          | Potentially lower                | Infrastructure investment  |
 
 ```
 ZK-based blockchain voting:
@@ -284,14 +284,14 @@ ZK-based blockchain voting:
 
 ## Adoption Challenges
 
-| Challenge | Description | Progress |
-|-----------|-------------|----------|
-| Scalability | Current throughput insufficient for mass adoption | L2s, sharding, new consensus |
-| UX complexity | Wallets, gas fees, seed phrases | Account abstraction, smart wallets |
-| Regulation uncertainty | Unclear legal frameworks | Evolving (EU MiCA, US legislation) |
-| Energy concerns | PoW criticism (Bitcoin) | PoS transition (Ethereum -99.95%) |
-| Integration | Legacy systems don't speak blockchain | APIs, oracles, middleware |
-| Privacy vs transparency | Public chains expose too much | ZK proofs, privacy layers |
+| Challenge               | Description                                       | Progress                           |
+| ----------------------- | ------------------------------------------------- | ---------------------------------- |
+| Scalability             | Current throughput insufficient for mass adoption | L2s, sharding, new consensus       |
+| UX complexity           | Wallets, gas fees, seed phrases                   | Account abstraction, smart wallets |
+| Regulation uncertainty  | Unclear legal frameworks                          | Evolving (EU MiCA, US legislation) |
+| Energy concerns         | PoW criticism (Bitcoin)                           | PoS transition (Ethereum -99.95%)  |
+| Integration             | Legacy systems don't speak blockchain             | APIs, oracles, middleware          |
+| Privacy vs transparency | Public chains expose too much                     | ZK proofs, privacy layers          |
 
 ---
 
@@ -309,4 +309,4 @@ ZK-based blockchain voting:
 
 ---
 
-[Next: Continue exploring blockchain topics or build your first dApp!](01-blockchain-home)
+[Next: Web3 Development](/tutorials/blockchain/blockchain-web3-development)

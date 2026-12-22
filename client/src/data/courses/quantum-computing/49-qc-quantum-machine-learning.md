@@ -202,30 +202,33 @@ As the number of qubits $n$ increases, the variance of gradients shrinks **expon
 
 Causes and mitigations:
 
-| Cause | Mitigation |
-|-------|-----------|
-| Random initialization | Use structured or identity-like initialization |
+| Cause                 | Mitigation                                      |
+| --------------------- | ----------------------------------------------- |
+| Random initialization | Use structured or identity-like initialization  |
 | Global cost functions | Use local cost functions (measure fewer qubits) |
-| Deep circuits | Limit circuit depth, use layerwise training |
-| High expressivity | Restrict ansatz to problem-relevant symmetries |
-| Hardware noise | Error mitigation, shorter circuits |
+| Deep circuits         | Limit circuit depth, use layerwise training     |
+| High expressivity     | Restrict ansatz to problem-relevant symmetries  |
+| Hardware noise        | Error mitigation, shorter circuits              |
 
 ## Quantum Advantage for ML
 
 The question of when quantum ML provides an advantage over classical ML remains open:
 
 **Potential advantages:**
+
 - Access to exponentially large feature spaces via quantum kernels
 - Efficient exploration of certain hypothesis classes
 - Natural handling of quantum data (quantum sensor outputs, many-body states)
 
 **Known limitations:**
+
 - No proven exponential speedup for generic classical datasets
 - Data loading bottleneck: encoding $N$ classical data points requires $O(N)$ quantum operations
 - Barren plateaus limit scalability of variational approaches
 - Classical ML (especially deep learning) is a very strong baseline
 
 **Most promising near-term applications:**
+
 - Learning properties of quantum systems (quantum chemistry, materials)
 - Generative modeling (quantum Boltzmann machines)
 - Problems with natural quantum structure
@@ -248,4 +251,4 @@ The question of when quantum ML provides an advantage over classical ML remains 
 
 ---
 
-**Next Lesson:** [Quantum Cryptography and QKD](50-qc-quantum-cryptography.md) — using quantum mechanics for provably secure communication.
+**Next Lesson:** [Quantum Cryptography and QKD](/tutorials/quantum-computing/qc-quantum-cryptography) — using quantum mechanics for provably secure communication.

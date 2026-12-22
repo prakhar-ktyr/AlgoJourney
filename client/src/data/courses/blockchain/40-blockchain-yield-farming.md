@@ -21,13 +21,13 @@ Simple yield farming flow:
 Total yield: Stacked across multiple protocols
 ```
 
-| Term | Meaning |
-|------|---------|
-| Yield farming | Maximizing returns by moving capital between protocols |
-| Liquidity mining | Earning governance tokens for providing liquidity |
-| Staking | Locking tokens to secure a network or earn rewards |
-| Compounding | Reinvesting earned rewards to earn more |
-| TVL | Total Value Locked — assets deposited in a protocol |
+| Term             | Meaning                                                |
+| ---------------- | ------------------------------------------------------ |
+| Yield farming    | Maximizing returns by moving capital between protocols |
+| Liquidity mining | Earning governance tokens for providing liquidity      |
+| Staking          | Locking tokens to secure a network or earn rewards     |
+| Compounding      | Reinvesting earned rewards to earn more                |
+| TVL              | Total Value Locked — assets deposited in a protocol    |
 
 ---
 
@@ -62,7 +62,7 @@ await router.addLiquidity(
   0, // min amounts (set properly in production!)
   0,
   signer.address,
-  Math.floor(Date.now() / 1000) + 600
+  Math.floor(Date.now() / 1000) + 600,
 );
 
 // 2. Stake LP tokens in reward contract (liquidity mining)
@@ -85,10 +85,10 @@ await farm.getReward();
 
 ## APY vs APR
 
-| Metric | Formula | Compounding | Example |
-|--------|---------|-------------|---------|
-| APR | Simple interest per year | No | 10% APR on $1000 = $100/year |
-| APY | Includes compounding effect | Yes | 10% APR compounded daily ≈ 10.52% APY |
+| Metric | Formula                     | Compounding | Example                               |
+| ------ | --------------------------- | ----------- | ------------------------------------- |
+| APR    | Simple interest per year    | No          | 10% APR on $1000 = $100/year          |
+| APY    | Includes compounding effect | Yes         | 10% APR compounded daily ≈ 10.52% APY |
 
 ```javascript
 // Converting APR to APY
@@ -97,10 +97,10 @@ function aprToApy(apr, compoundsPerYear) {
 }
 
 // Examples:
-console.log(aprToApy(0.10, 1));     // Annual: 10.00% APY
-console.log(aprToApy(0.10, 12));    // Monthly: 10.47% APY
-console.log(aprToApy(0.10, 365));   // Daily:   10.52% APY
-console.log(aprToApy(0.10, 8760));  // Hourly:  10.52% APY
+console.log(aprToApy(0.1, 1)); // Annual: 10.00% APY
+console.log(aprToApy(0.1, 12)); // Monthly: 10.47% APY
+console.log(aprToApy(0.1, 365)); // Daily:   10.52% APY
+console.log(aprToApy(0.1, 8760)); // Hourly:  10.52% APY
 
 // Why "1000% APY" claims are misleading:
 // They assume constant token price and reward rate
@@ -109,13 +109,13 @@ console.log(aprToApy(0.10, 8760));  // Hourly:  10.52% APY
 
 ### APY Decay Over Time
 
-| Time | Advertised APY | Reality |
-|------|---------------|---------|
-| Launch day | 5,000% | Early adopters get high rewards |
-| Week 1 | 1,000% | More farmers arrive, dilution begins |
-| Month 1 | 200% | TVL stabilizes |
-| Month 3 | 50% | Rewards decrease, some leave |
-| Month 6 | 15% | Sustainable equilibrium |
+| Time       | Advertised APY | Reality                              |
+| ---------- | -------------- | ------------------------------------ |
+| Launch day | 5,000%         | Early adopters get high rewards      |
+| Week 1     | 1,000%         | More farmers arrive, dilution begins |
+| Month 1    | 200%           | TVL stabilizes                       |
+| Month 3    | 50%            | Rewards decrease, some leave         |
+| Month 6    | 15%            | Sustainable equilibrium              |
 
 ---
 
@@ -160,12 +160,12 @@ contract AutoCompounder {
 
 Yield aggregators automate strategy selection and compounding:
 
-| Aggregator | Description | Key Feature |
-|------------|-------------|-------------|
-| Yearn Finance | Vault strategies, auto-compound | Best yield strategies |
-| Beefy Finance | Multi-chain auto-compounder | 1000+ vaults |
-| Convex Finance | Boosted Curve rewards | veCRV without locking |
-| Harvest Finance | Auto-compound + FARM rewards | Community governance |
+| Aggregator      | Description                     | Key Feature           |
+| --------------- | ------------------------------- | --------------------- |
+| Yearn Finance   | Vault strategies, auto-compound | Best yield strategies |
+| Beefy Finance   | Multi-chain auto-compounder     | 1000+ vaults          |
+| Convex Finance  | Boosted Curve rewards           | veCRV without locking |
+| Harvest Finance | Auto-compound + FARM rewards    | Community governance  |
 
 ### Yearn Vault Architecture
 
@@ -205,14 +205,14 @@ await vault.withdraw(shares);
 
 ## Common Yield Farming Strategies
 
-| Strategy | Risk | Complexity | Expected APY |
-|----------|------|-----------|--------------|
-| Stablecoin lending (Aave) | Low | Low | 3-8% |
-| Stablecoin LP (Curve 3pool) | Low-Medium | Medium | 5-15% |
-| ETH/stETH LP | Low | Medium | 3-7% |
-| Volatile pair LP + mining | High | Medium | 20-100%+ |
-| Leveraged farming | Very High | High | 50-200%+ |
-| Recursive lending | High | High | Variable |
+| Strategy                    | Risk       | Complexity | Expected APY |
+| --------------------------- | ---------- | ---------- | ------------ |
+| Stablecoin lending (Aave)   | Low        | Low        | 3-8%         |
+| Stablecoin LP (Curve 3pool) | Low-Medium | Medium     | 5-15%        |
+| ETH/stETH LP                | Low        | Medium     | 3-7%         |
+| Volatile pair LP + mining   | High       | Medium     | 20-100%+     |
+| Leveraged farming           | Very High  | High       | 50-200%+     |
+| Recursive lending           | High       | High       | Variable     |
 
 ### Recursive Lending Strategy
 
@@ -233,20 +233,21 @@ Net: Profitable when supply rewards > borrow cost
 
 ## Risks of Yield Farming
 
-| Risk | Description | Mitigation |
-|------|-------------|------------|
-| Impermanent loss | LP value < holding tokens | Use correlated pairs, single-sided |
-| Smart contract risk | Protocol gets hacked | Use audited protocols, diversify |
-| Rug pull | Team drains funds | Check team, timelock, multisig |
-| Token price decline | Reward tokens dump | Sell rewards regularly |
-| Liquidation | Leveraged positions liquidated | Keep health factor > 2.0 |
-| Gas costs | Compounding eats profits | Use auto-compounders or L2s |
-| Regulatory | Protocol shut down | Diversify across jurisdictions |
+| Risk                | Description                    | Mitigation                         |
+| ------------------- | ------------------------------ | ---------------------------------- |
+| Impermanent loss    | LP value < holding tokens      | Use correlated pairs, single-sided |
+| Smart contract risk | Protocol gets hacked           | Use audited protocols, diversify   |
+| Rug pull            | Team drains funds              | Check team, timelock, multisig     |
+| Token price decline | Reward tokens dump             | Sell rewards regularly             |
+| Liquidation         | Leveraged positions liquidated | Keep health factor > 2.0           |
+| Gas costs           | Compounding eats profits       | Use auto-compounders or L2s        |
+| Regulatory          | Protocol shut down             | Diversify across jurisdictions     |
 
 ### Red Flags to Watch For
 
 ```markdown
 ⚠️ Warning signs of unsustainable/scam farms:
+
 - Anonymous team with no track record
 - APY > 1000% with no explanation
 - Unaudited contracts
@@ -265,8 +266,8 @@ Net: Profitable when supply rewards > borrow cost
 // Realistic yield farming calculator
 function calculateRealYield({
   depositUsd,
-  baseApy,        // Protocol APY (fees/interest)
-  rewardApy,      // Token reward APY
+  baseApy, // Protocol APY (fees/interest)
+  rewardApy, // Token reward APY
   rewardTokenPriceChange, // Expected price change of reward token
   impermanentLoss,
   gasCostsPerYear,
@@ -289,12 +290,12 @@ function calculateRealYield({
 // Example: ETH/USDC LP with UNI rewards
 const result = calculateRealYield({
   depositUsd: 10000,
-  baseApy: 0.15,              // 15% from trading fees
-  rewardApy: 0.30,            // 30% in UNI tokens
-  rewardTokenPriceChange: -0.50, // UNI drops 50%
-  impermanentLoss: 0.057,     // 5.7% IL (ETH doubles)
-  gasCostsPerYear: 200,       // $200 in gas
-  compoundFrequency: 7,       // Weekly compounds
+  baseApy: 0.15, // 15% from trading fees
+  rewardApy: 0.3, // 30% in UNI tokens
+  rewardTokenPriceChange: -0.5, // UNI drops 50%
+  impermanentLoss: 0.057, // 5.7% IL (ETH doubles)
+  gasCostsPerYear: 200, // $200 in gas
+  compoundFrequency: 7, // Weekly compounds
 });
 
 console.log("Real return:", result.totalReturn.toFixed(2));
@@ -320,4 +321,4 @@ console.log("Real APY:", (result.realApy * 100).toFixed(1) + "%");
 
 ## Next
 
-[Back to Blockchain Course Overview](/courses/blockchain)
+[Flash Loans & Oracles](/tutorials/blockchain/blockchain-flash-loans)

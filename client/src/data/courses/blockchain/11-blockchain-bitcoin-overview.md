@@ -10,17 +10,17 @@ Bitcoin is the first decentralized digital currency, introduced in 2008 by the p
 
 ## History & Key Milestones
 
-| Year | Event |
-|------|-------|
+| Year | Event                                                                                              |
+| ---- | -------------------------------------------------------------------------------------------------- |
 | 2008 | Satoshi Nakamoto publishes the Bitcoin whitepaper "Bitcoin: A Peer-to-Peer Electronic Cash System" |
-| 2009 | Genesis block (Block 0) mined on January 3rd; first Bitcoin transaction |
-| 2010 | First real-world purchase — 10,000 BTC for two pizzas (Bitcoin Pizza Day) |
-| 2011 | Bitcoin reaches parity with USD ($1 = 1 BTC) |
-| 2013 | BTC crosses $1,000 for the first time |
-| 2017 | Bitcoin forks into BTC and BCH; reaches ~$20,000 |
-| 2020 | Institutional adoption begins (MicroStrategy, Tesla) |
-| 2021 | El Salvador adopts Bitcoin as legal tender; BTC hits ~$69,000 |
-| 2024 | Spot Bitcoin ETFs approved in the United States |
+| 2009 | Genesis block (Block 0) mined on January 3rd; first Bitcoin transaction                            |
+| 2010 | First real-world purchase — 10,000 BTC for two pizzas (Bitcoin Pizza Day)                          |
+| 2011 | Bitcoin reaches parity with USD ($1 = 1 BTC)                                                       |
+| 2013 | BTC crosses $1,000 for the first time                                                              |
+| 2017 | Bitcoin forks into BTC and BCH; reaches ~$20,000                                                   |
+| 2020 | Institutional adoption begins (MicroStrategy, Tesla)                                               |
+| 2021 | El Salvador adopts Bitcoin as legal tender; BTC hits ~$69,000                                      |
+| 2024 | Spot Bitcoin ETFs approved in the United States                                                    |
 
 ---
 
@@ -49,13 +49,13 @@ Halving Interval:    Every 210,000 blocks (~4 years)
 
 ### Halving Schedule
 
-| Halving # | Year | Block Reward | Circulating Supply (approx.) |
-|-----------|------|-------------|------------------------------|
-| 0 (launch) | 2009 | 50 BTC | 0 |
-| 1 | 2012 | 25 BTC | 10.5M |
-| 2 | 2016 | 12.5 BTC | 15.75M |
-| 3 | 2020 | 6.25 BTC | 18.375M |
-| 4 | 2024 | 3.125 BTC | 19.6M |
+| Halving #  | Year | Block Reward | Circulating Supply (approx.) |
+| ---------- | ---- | ------------ | ---------------------------- |
+| 0 (launch) | 2009 | 50 BTC       | 0                            |
+| 1          | 2012 | 25 BTC       | 10.5M                        |
+| 2          | 2016 | 12.5 BTC     | 15.75M                       |
+| 3          | 2020 | 6.25 BTC     | 18.375M                      |
+| 4          | 2024 | 3.125 BTC    | 19.6M                        |
 
 The last Bitcoin is projected to be mined around the year **2140**.
 
@@ -79,16 +79,16 @@ The last Bitcoin is projected to be mined around the year **2140**.
 
 ## Bitcoin vs Traditional Finance
 
-| Feature | Bitcoin | Traditional Finance |
-|---------|---------|-------------------|
-| Authority | Decentralized (no single entity) | Central banks, governments |
-| Supply control | Algorithm-based, fixed cap | Discretionary monetary policy |
-| Settlement | ~10 minutes (1 confirmation) | 1–3 business days (wire/ACH) |
-| Access | Anyone with internet | Requires bank account, KYC |
-| Censorship | Resistant | Accounts can be frozen |
-| Transparency | Public ledger | Opaque ledgers |
-| Operating hours | 24/7/365 | Business hours, holidays |
-| Inflation | Deflationary by design | Target ~2% annual inflation |
+| Feature         | Bitcoin                          | Traditional Finance           |
+| --------------- | -------------------------------- | ----------------------------- |
+| Authority       | Decentralized (no single entity) | Central banks, governments    |
+| Supply control  | Algorithm-based, fixed cap       | Discretionary monetary policy |
+| Settlement      | ~10 minutes (1 confirmation)     | 1–3 business days (wire/ACH)  |
+| Access          | Anyone with internet             | Requires bank account, KYC    |
+| Censorship      | Resistant                        | Accounts can be frozen        |
+| Transparency    | Public ledger                    | Opaque ledgers                |
+| Operating hours | 24/7/365                         | Business hours, holidays      |
+| Inflation       | Deflationary by design           | Target ~2% annual inflation   |
 
 ---
 
@@ -115,4 +115,4 @@ Bitcoin's solution removes the need for trust by replacing it with **cryptograph
 
 ## Next
 
-[Bitcoin Transactions →](12-blockchain-bitcoin-transactions)
+[Bitcoin Transactions →](/tutorials/blockchain/blockchain-bitcoin-transactions)

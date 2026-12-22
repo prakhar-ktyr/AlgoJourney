@@ -12,15 +12,15 @@ Cloud computing introduces unique security challenges. Understanding who is resp
 
 In cloud computing, security is a **shared responsibility** between the cloud provider and the customer. The split depends on the service model.
 
-| Layer | IaaS (EC2, VMs) | PaaS (App Engine, RDS) | SaaS (Office 365, Gmail) |
-|---|---|---|---|
-| Data | Customer | Customer | Customer |
-| Applications | Customer | Customer | Provider |
-| Runtime | Customer | Provider | Provider |
-| OS | Customer | Provider | Provider |
-| Virtualization | Provider | Provider | Provider |
-| Network | Provider | Provider | Provider |
-| Physical | Provider | Provider | Provider |
+| Layer          | IaaS (EC2, VMs) | PaaS (App Engine, RDS) | SaaS (Office 365, Gmail) |
+| -------------- | --------------- | ---------------------- | ------------------------ |
+| Data           | Customer        | Customer               | Customer                 |
+| Applications   | Customer        | Customer               | Provider                 |
+| Runtime        | Customer        | Provider               | Provider                 |
+| OS             | Customer        | Provider               | Provider                 |
+| Virtualization | Provider        | Provider               | Provider                 |
+| Network        | Provider        | Provider               | Provider                 |
+| Physical       | Provider        | Provider               | Provider                 |
 
 ### Key Principle
 
@@ -28,11 +28,11 @@ In cloud computing, security is a **shared responsibility** between the cloud pr
 
 ### Provider-Specific Models
 
-| Provider | Documentation |
-|---|---|
-| AWS | Shared Responsibility Model |
-| Azure | Shared Responsibility in the Cloud |
-| GCP | Shared Responsibilities and Shared Fate |
+| Provider | Documentation                           |
+| -------- | --------------------------------------- |
+| AWS      | Shared Responsibility Model             |
+| Azure    | Shared Responsibility in the Cloud      |
+| GCP      | Shared Responsibilities and Shared Fate |
 
 ---
 
@@ -40,14 +40,14 @@ In cloud computing, security is a **shared responsibility** between the cloud pr
 
 Misconfigurations are the #1 cause of cloud breaches. They often result from defaults being too permissive.
 
-| Misconfiguration | Risk | Real-World Impact |
-|---|---|---|
-| Public S3 buckets | Data exposure | Capital One breach (2019) |
-| Open security groups (0.0.0.0/0) | Unauthorized access | Thousands of exposed databases |
-| Disabled logging | No audit trail | Undetected lateral movement |
-| Overly permissive IAM roles | Privilege escalation | Full account takeover |
-| Unencrypted storage | Data theft | Compliance violations |
-| Default credentials | Easy compromise | Cryptomining on exposed instances |
+| Misconfiguration                 | Risk                 | Real-World Impact                 |
+| -------------------------------- | -------------------- | --------------------------------- |
+| Public S3 buckets                | Data exposure        | Capital One breach (2019)         |
+| Open security groups (0.0.0.0/0) | Unauthorized access  | Thousands of exposed databases    |
+| Disabled logging                 | No audit trail       | Undetected lateral movement       |
+| Overly permissive IAM roles      | Privilege escalation | Full account takeover             |
+| Unencrypted storage              | Data theft           | Compliance violations             |
+| Default credentials              | Easy compromise      | Cryptomining on exposed instances |
 
 ### Example: Dangerously Open Security Group
 
@@ -95,13 +95,13 @@ IAM is the foundation of cloud security. It controls who can do what to which re
 
 ### Core Concepts
 
-| Concept | Description |
-|---|---|
-| Principal | Entity that can take actions (user, role, service) |
-| Policy | JSON document defining permissions |
-| Role | Set of permissions assumable by principals |
-| Least privilege | Grant minimum permissions needed |
-| MFA | Multi-factor authentication for sensitive actions |
+| Concept         | Description                                        |
+| --------------- | -------------------------------------------------- |
+| Principal       | Entity that can take actions (user, role, service) |
+| Policy          | JSON document defining permissions                 |
+| Role            | Set of permissions assumable by principals         |
+| Least privilege | Grant minimum permissions needed                   |
+| MFA             | Multi-factor authentication for sensitive actions  |
 
 ### AWS IAM Policy Example
 
@@ -111,14 +111,8 @@ IAM is the foundation of cloud security. It controls who can do what to which re
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:ListBucket"
-      ],
-      "Resource": [
-        "arn:aws:s3:::my-app-bucket",
-        "arn:aws:s3:::my-app-bucket/*"
-      ],
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::my-app-bucket", "arn:aws:s3:::my-app-bucket/*"],
       "Condition": {
         "IpAddress": {
           "aws:SourceIp": "192.168.1.0/24"
@@ -144,12 +138,12 @@ IAM is the foundation of cloud security. It controls who can do what to which re
 
 Security groups act as virtual firewalls at the instance level in cloud environments.
 
-| Control | Scope | Stateful? | Direction |
-|---|---|---|---|
-| Security Group (AWS) | Instance | Yes | Inbound + Outbound |
-| NACL (AWS) | Subnet | No | Inbound + Outbound |
-| NSG (Azure) | NIC/Subnet | Yes | Inbound + Outbound |
-| Firewall Rules (GCP) | VPC/Instance | Yes | Ingress + Egress |
+| Control              | Scope        | Stateful? | Direction          |
+| -------------------- | ------------ | --------- | ------------------ |
+| Security Group (AWS) | Instance     | Yes       | Inbound + Outbound |
+| NACL (AWS)           | Subnet       | No        | Inbound + Outbound |
+| NSG (Azure)          | NIC/Subnet   | Yes       | Inbound + Outbound |
+| Firewall Rules (GCP) | VPC/Instance | Yes       | Ingress + Egress   |
 
 ### Designing Network Segmentation
 
@@ -171,15 +165,15 @@ Security groups act as virtual firewalls at the instance level in cloud environm
 
 Each major provider offers built-in security services:
 
-| Category | AWS | Azure | GCP |
-|---|---|---|---|
-| Threat detection | GuardDuty | Defender for Cloud | Security Command Center |
-| Config auditing | Config / Security Hub | Policy | Security Health Analytics |
-| Secret management | Secrets Manager | Key Vault | Secret Manager |
-| WAF | AWS WAF | Azure WAF | Cloud Armor |
-| DDoS protection | Shield | DDoS Protection | Cloud Armor |
-| Encryption | KMS | Key Vault | Cloud KMS |
-| Logging | CloudTrail | Activity Log | Cloud Audit Logs |
+| Category          | AWS                   | Azure              | GCP                       |
+| ----------------- | --------------------- | ------------------ | ------------------------- |
+| Threat detection  | GuardDuty             | Defender for Cloud | Security Command Center   |
+| Config auditing   | Config / Security Hub | Policy             | Security Health Analytics |
+| Secret management | Secrets Manager       | Key Vault          | Secret Manager            |
+| WAF               | AWS WAF               | Azure WAF          | Cloud Armor               |
+| DDoS protection   | Shield                | DDoS Protection    | Cloud Armor               |
+| Encryption        | KMS                   | Key Vault          | Cloud KMS                 |
+| Logging           | CloudTrail            | Activity Log       | Cloud Audit Logs          |
 
 ### Enabling AWS CloudTrail (Audit Logging)
 
@@ -199,13 +193,13 @@ aws cloudtrail start-logging --name security-audit-trail
 
 CSPM tools continuously monitor cloud environments for misconfigurations and compliance violations.
 
-| Tool | Type | Key Feature |
-|---|---|---|
-| AWS Security Hub | Native | Aggregates findings from multiple services |
-| Azure Defender | Native | Real-time threat protection |
-| Prowler | Open source | AWS/Azure/GCP security auditing |
-| ScoutSuite | Open source | Multi-cloud security auditing |
-| Prisma Cloud | Commercial | Full CSPM + workload protection |
+| Tool             | Type        | Key Feature                                |
+| ---------------- | ----------- | ------------------------------------------ |
+| AWS Security Hub | Native      | Aggregates findings from multiple services |
+| Azure Defender   | Native      | Real-time threat protection                |
+| Prowler          | Open source | AWS/Azure/GCP security auditing            |
+| ScoutSuite       | Open source | Multi-cloud security auditing              |
+| Prisma Cloud     | Commercial  | Full CSPM + workload protection            |
 
 ---
 
@@ -220,4 +214,4 @@ CSPM tools continuously monitor cloud environments for misconfigurations and com
 
 ---
 
-[Next: Container Security](43-cybersecurity-container-security)
+[Next: Container Security](/tutorials/cybersecurity/cybersecurity-container-security)

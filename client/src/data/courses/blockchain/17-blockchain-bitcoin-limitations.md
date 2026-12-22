@@ -6,13 +6,13 @@ title: Bitcoin Limitations & Scaling
 
 Bitcoin's base layer processes approximately **7 transactions per second (TPS)**. For comparison:
 
-| Network | Transactions Per Second |
-|---------|------------------------|
-| Bitcoin (base layer) | ~7 TPS |
-| Ethereum (base layer) | ~15-30 TPS |
-| Visa | ~65,000 TPS (peak capacity) |
-| Mastercard | ~5,000 TPS |
-| PayPal | ~1,500 TPS |
+| Network               | Transactions Per Second     |
+| --------------------- | --------------------------- |
+| Bitcoin (base layer)  | ~7 TPS                      |
+| Ethereum (base layer) | ~15-30 TPS                  |
+| Visa                  | ~65,000 TPS (peak capacity) |
+| Mastercard            | ~5,000 TPS                  |
+| PayPal                | ~1,500 TPS                  |
 
 This fundamental limitation arises from Bitcoin's design choices:
 
@@ -30,11 +30,11 @@ TPS:            ~4,000 / 600 seconds ≈ 7 TPS
 
 One of Bitcoin's most contentious historical debates centered on increasing the block size:
 
-| Position | Argument | Proponents |
-|----------|----------|------------|
-| Small blocks | Keeps nodes cheap to run; decentralization priority | Bitcoin Core developers |
-| Big blocks | More transactions; lower fees; on-chain scaling | Bitcoin Cash supporters |
-| Compromise | SegWit increases effective capacity without hard fork | Adopted by Bitcoin |
+| Position     | Argument                                              | Proponents              |
+| ------------ | ----------------------------------------------------- | ----------------------- |
+| Small blocks | Keeps nodes cheap to run; decentralization priority   | Bitcoin Core developers |
+| Big blocks   | More transactions; lower fees; on-chain scaling       | Bitcoin Cash supporters |
+| Compromise   | SegWit increases effective capacity without hard fork | Adopted by Bitcoin      |
 
 ### Timeline
 
@@ -52,13 +52,13 @@ One of Bitcoin's most contentious historical debates centered on increasing the 
 
 SegWit (BIP141, activated August 2017) was a soft fork that:
 
-| Feature | Description |
-|---------|-------------|
-| Separates witness data | Signature data moved outside the base block |
-| New weight metric | Block weight limit of 4,000,000 weight units |
-| Effective increase | ~1.7-2× more transactions per block |
-| Fixes malleability | Transaction IDs no longer affected by signature changes |
-| Enables Lightning | Malleability fix was prerequisite for payment channels |
+| Feature                | Description                                             |
+| ---------------------- | ------------------------------------------------------- |
+| Separates witness data | Signature data moved outside the base block             |
+| New weight metric      | Block weight limit of 4,000,000 weight units            |
+| Effective increase     | ~1.7-2× more transactions per block                     |
+| Fixes malleability     | Transaction IDs no longer affected by signature changes |
+| Enables Lightning      | Malleability fix was prerequisite for payment channels  |
 
 ### Block Weight Calculation
 
@@ -103,24 +103,24 @@ Closing:
 
 ### Lightning Network Features
 
-| Feature | Value |
-|---------|-------|
-| Transaction speed | Milliseconds |
-| Fees | < 1 satoshi for small payments |
-| Capacity | Thousands of TPS |
-| Privacy | Onion-routed (intermediate nodes don't see endpoints) |
-| Min payment | 1 satoshi |
-| Requires | On-chain transaction to open/close channels |
+| Feature           | Value                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Transaction speed | Milliseconds                                          |
+| Fees              | < 1 satoshi for small payments                        |
+| Capacity          | Thousands of TPS                                      |
+| Privacy           | Onion-routed (intermediate nodes don't see endpoints) |
+| Min payment       | 1 satoshi                                             |
+| Requires          | On-chain transaction to open/close channels           |
 
 ### Lightning Limitations
 
-| Limitation | Description |
-|-----------|-------------|
-| Liquidity | Channel capacity limits payment size |
-| Online requirement | Both parties must be online (or use watchtowers) |
-| Routing | Finding paths through the network can be complex |
-| Channel management | Requires active balance management |
-| On-chain dependency | Opening/closing channels still needs base layer |
+| Limitation          | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| Liquidity           | Channel capacity limits payment size             |
+| Online requirement  | Both parties must be online (or use watchtowers) |
+| Routing             | Finding paths through the network can be complex |
+| Channel management  | Requires active balance management               |
+| On-chain dependency | Opening/closing channels still needs base layer  |
 
 ---
 
@@ -135,11 +135,11 @@ Main Chain (Bitcoin) ←→ Sidechain
    Peg-out (unlock BTC)  Return to main chain
 ```
 
-| Sidechain | Purpose | Consensus |
-|-----------|---------|-----------|
-| Liquid Network | Confidential transactions, faster settlement | Federated |
-| RSK (Rootstock) | Smart contracts on Bitcoin | Merge-mined |
-| Stacks | Smart contracts, DeFi for Bitcoin | Proof of Transfer |
+| Sidechain       | Purpose                                      | Consensus         |
+| --------------- | -------------------------------------------- | ----------------- |
+| Liquid Network  | Confidential transactions, faster settlement | Federated         |
+| RSK (Rootstock) | Smart contracts on Bitcoin                   | Merge-mined       |
+| Stacks          | Smart contracts, DeFi for Bitcoin            | Proof of Transfer |
 
 ---
 
@@ -156,11 +156,11 @@ Every blockchain must balance three competing properties:
   Security ────── Scalability
 ```
 
-| Property | Bitcoin's Choice |
-|----------|-----------------|
+| Property         | Bitcoin's Choice                                    |
+| ---------------- | --------------------------------------------------- |
 | Decentralization | High priority (small blocks, anyone can run a node) |
-| Security | High priority (massive hash power, 10-min blocks) |
-| Scalability | Sacrificed at base layer (7 TPS) |
+| Security         | High priority (massive hash power, 10-min blocks)   |
+| Scalability      | Sacrificed at base layer (7 TPS)                    |
 
 Bitcoin's philosophy: optimize Layer 1 for security and decentralization, scale on Layer 2.
 
@@ -168,36 +168,36 @@ Bitcoin's philosophy: optimize Layer 1 for security and decentralization, scale 
 
 ## Other Scaling Approaches
 
-| Approach | Description | Status |
-|----------|-------------|--------|
-| Schnorr signatures | Aggregate multiple signatures into one | Active (Taproot) |
-| Batching | Combine multiple payments into one transaction | Widely used |
-| SegWit adoption | More efficient use of block space | ~80% adoption |
-| Channel factories | Open many Lightning channels in one tx | Research |
-| Ark | Off-chain protocol for payments | Development |
-| Statechains | Transfer UTXO ownership off-chain | Experimental |
+| Approach           | Description                                    | Status           |
+| ------------------ | ---------------------------------------------- | ---------------- |
+| Schnorr signatures | Aggregate multiple signatures into one         | Active (Taproot) |
+| Batching           | Combine multiple payments into one transaction | Widely used      |
+| SegWit adoption    | More efficient use of block space              | ~80% adoption    |
+| Channel factories  | Open many Lightning channels in one tx         | Research         |
+| Ark                | Off-chain protocol for payments                | Development      |
+| Statechains        | Transfer UTXO ownership off-chain              | Experimental     |
 
 ---
 
 ## Future Developments
 
-| Development | Purpose |
-|-------------|---------|
-| Covenants (OP_CTV) | Restrict how UTXOs can be spent; enable vaults |
-| Cross-input aggregation | Further reduce transaction sizes |
-| Channel factories | Reduce on-chain footprint of Lightning |
-| FROST | Threshold Schnorr signatures |
-| BitVM | Turing-complete computation verified on Bitcoin |
+| Development             | Purpose                                         |
+| ----------------------- | ----------------------------------------------- |
+| Covenants (OP_CTV)      | Restrict how UTXOs can be spent; enable vaults  |
+| Cross-input aggregation | Further reduce transaction sizes                |
+| Channel factories       | Reduce on-chain footprint of Lightning          |
+| FROST                   | Threshold Schnorr signatures                    |
+| BitVM                   | Turing-complete computation verified on Bitcoin |
 
 ---
 
 ## Summary Comparison
 
-| Layer | Speed | Fees | Security | Decentralization |
-|-------|-------|------|----------|-----------------|
-| Bitcoin L1 | ~10 min | Variable (high in demand) | Maximum | Maximum |
-| Lightning (L2) | Milliseconds | < 1 sat | High (anchored to L1) | High |
-| Sidechains | Seconds | Low | Medium (separate consensus) | Varies |
+| Layer          | Speed        | Fees                      | Security                    | Decentralization |
+| -------------- | ------------ | ------------------------- | --------------------------- | ---------------- |
+| Bitcoin L1     | ~10 min      | Variable (high in demand) | Maximum                     | Maximum          |
+| Lightning (L2) | Milliseconds | < 1 sat                   | High (anchored to L1)       | High             |
+| Sidechains     | Seconds      | Low                       | Medium (separate consensus) | Varies           |
 
 ---
 
@@ -215,4 +215,4 @@ Bitcoin's philosophy: optimize Layer 1 for security and decentralization, scale 
 
 ## Next
 
-[Ethereum Overview →](18-blockchain-ethereum-overview)
+[Ethereum Overview →](/tutorials/blockchain/blockchain-ethereum-overview)

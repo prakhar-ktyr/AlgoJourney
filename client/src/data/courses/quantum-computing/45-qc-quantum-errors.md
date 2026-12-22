@@ -188,6 +188,7 @@ The action on basis states:
 $$
 |0\rangle\langle 0| \to |0\rangle\langle 0|
 $$
+
 $$
 |1\rangle\langle 1| \to (1-\gamma)|1\rangle\langle 1| + \gamma|0\rangle\langle 0|
 $$
@@ -224,26 +225,26 @@ print(result.get_counts())
 
 ## Error Channels and Kraus Representations Summary
 
-| Channel | # Kraus ops | Parameters | Physical process |
-|---------|-------------|------------|-----------------|
-| Bit flip | 2 | $p$ | Spurious $X$ rotations |
-| Phase flip | 2 | $p$ | Spurious $Z$ rotations |
-| Bit-phase flip | 2 | $p$ | Spurious $Y$ rotations |
-| Depolarizing | 4 | $p$ | Random Pauli errors |
-| Amplitude damping | 2 | $\gamma$ | Energy relaxation ($T_1$) |
-| Phase damping | 2 | $\lambda$ | Dephasing ($T_2$) |
-| Generalized amplitude damping | 4 | $\gamma, p$ | Thermal equilibrium |
+| Channel                       | # Kraus ops | Parameters  | Physical process          |
+| ----------------------------- | ----------- | ----------- | ------------------------- |
+| Bit flip                      | 2           | $p$         | Spurious $X$ rotations    |
+| Phase flip                    | 2           | $p$         | Spurious $Z$ rotations    |
+| Bit-phase flip                | 2           | $p$         | Spurious $Y$ rotations    |
+| Depolarizing                  | 4           | $p$         | Random Pauli errors       |
+| Amplitude damping             | 2           | $\gamma$    | Energy relaxation ($T_1$) |
+| Phase damping                 | 2           | $\lambda$   | Dephasing ($T_2$)         |
+| Generalized amplitude damping | 4           | $\gamma, p$ | Thermal equilibrium       |
 
 ## Error Rates in Current Hardware
 
 As of 2024–2025, representative error rates:
 
-| Platform | 1Q Gate Error | 2Q Gate Error | $T_1$ | $T_2$ | Readout Error |
-|----------|--------------|---------------|-------|-------|--------------|
-| IBM Eagle (127Q) | $\sim 10^{-4}$ | $\sim 10^{-2}$ | 300 μs | 150 μs | $\sim 10^{-2}$ |
-| Google Sycamore | $\sim 10^{-3}$ | $\sim 5 \times 10^{-3}$ | 20 μs | 10 μs | $\sim 10^{-2}$ |
-| IonQ Aria (trapped ion) | $\sim 10^{-4}$ | $\sim 5 \times 10^{-3}$ | >10 s | >1 s | $\sim 5 \times 10^{-3}$ |
-| Quantinuum H2 | $\sim 10^{-5}$ | $\sim 10^{-3}$ | >10 s | >1 s | $\sim 3 \times 10^{-3}$ |
+| Platform                | 1Q Gate Error  | 2Q Gate Error           | $T_1$  | $T_2$  | Readout Error           |
+| ----------------------- | -------------- | ----------------------- | ------ | ------ | ----------------------- |
+| IBM Eagle (127Q)        | $\sim 10^{-4}$ | $\sim 10^{-2}$          | 300 μs | 150 μs | $\sim 10^{-2}$          |
+| Google Sycamore         | $\sim 10^{-3}$ | $\sim 5 \times 10^{-3}$ | 20 μs  | 10 μs  | $\sim 10^{-2}$          |
+| IonQ Aria (trapped ion) | $\sim 10^{-4}$ | $\sim 5 \times 10^{-3}$ | >10 s  | >1 s   | $\sim 5 \times 10^{-3}$ |
+| Quantinuum H2           | $\sim 10^{-5}$ | $\sim 10^{-3}$          | >10 s  | >1 s   | $\sim 3 \times 10^{-3}$ |
 
 Trapped ions have much longer coherence times but slower gates; superconducting qubits have faster gates but shorter lifetimes.
 
@@ -325,4 +326,4 @@ for d in [3, 5, 7, 9, 11, 13]:
 
 ---
 
-*Next lesson: [Quantum Error Correction Codes](46-qc-quantum-error-correction-codes.md)*
+_Next lesson: [Quantum Error Correction Codes](/tutorials/quantum-computing/qc-error-correction-codes)_

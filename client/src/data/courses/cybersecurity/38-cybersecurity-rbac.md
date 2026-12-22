@@ -10,13 +10,13 @@ title: Role-Based Access Control
 
 ## Access Control Models Compared
 
-| Model | Full Name | Decision Based On | Best For |
-|-------|-----------|-------------------|----------|
-| **RBAC** | Role-Based Access Control | User's assigned role(s) | Most applications |
-| **ABAC** | Attribute-Based Access Control | User/resource/environment attributes | Complex, dynamic policies |
-| **PBAC** | Policy-Based Access Control | Centralized policy rules | Enterprise, compliance-heavy |
-| **DAC** | Discretionary Access Control | Resource owner's decision | File systems |
-| **MAC** | Mandatory Access Control | Security labels/clearances | Military, classified systems |
+| Model    | Full Name                      | Decision Based On                    | Best For                     |
+| -------- | ------------------------------ | ------------------------------------ | ---------------------------- |
+| **RBAC** | Role-Based Access Control      | User's assigned role(s)              | Most applications            |
+| **ABAC** | Attribute-Based Access Control | User/resource/environment attributes | Complex, dynamic policies    |
+| **PBAC** | Policy-Based Access Control    | Centralized policy rules             | Enterprise, compliance-heavy |
+| **DAC**  | Discretionary Access Control   | Resource owner's decision            | File systems                 |
+| **MAC**  | Mandatory Access Control       | Security labels/clearances           | Military, classified systems |
 
 ---
 
@@ -35,12 +35,12 @@ Example:
 
 ### RBAC Components
 
-| Component | Description |
-|-----------|-------------|
-| **User** | A person or system identity |
-| **Role** | A named collection of permissions |
-| **Permission** | An allowed action on a resource |
-| **Session** | A user's active roles at a given time |
+| Component      | Description                           |
+| -------------- | ------------------------------------- |
+| **User**       | A person or system identity           |
+| **Role**       | A named collection of permissions     |
+| **Permission** | An allowed action on a resource       |
+| **Session**    | A user's active roles at a given time |
 
 ---
 
@@ -105,13 +105,13 @@ app.get("/api/posts", authorize("admin", "editor", "viewer"), getPosts);
 
 > Grant users the **minimum permissions** necessary to perform their job — nothing more.
 
-| Practice | Example |
-|----------|---------|
-| Default deny | New users have no permissions until explicitly granted |
-| Time-limited access | Elevated privileges expire after a set period |
-| Separate admin accounts | Admins use separate accounts for privileged tasks |
-| Regular access reviews | Quarterly audit of who has what access |
-| Just-in-time access | Grant elevated permissions only when needed |
+| Practice                | Example                                                |
+| ----------------------- | ------------------------------------------------------ |
+| Default deny            | New users have no permissions until explicitly granted |
+| Time-limited access     | Elevated privileges expire after a set period          |
+| Separate admin accounts | Admins use separate accounts for privileged tasks      |
+| Regular access reviews  | Quarterly audit of who has what access                 |
+| Just-in-time access     | Grant elevated permissions only when needed            |
 
 ---
 
@@ -152,11 +152,11 @@ function canEdit(user, post) {
 
 An access control matrix maps subjects (users/roles) to objects (resources) and their allowed actions.
 
-| | Posts | Users | Settings |
-|---|---|---|---|
-| **Admin** | CRUD | CRUD | CRUD |
-| **Editor** | CRU | R | R |
-| **Viewer** | R | — | — |
+|            | Posts | Users | Settings |
+| ---------- | ----- | ----- | -------- |
+| **Admin**  | CRUD  | CRUD  | CRUD     |
+| **Editor** | CRU   | R     | R        |
+| **Viewer** | R     | —     | —        |
 
 ---
 
@@ -171,21 +171,21 @@ Policy: Allow if
   environment.time is within business_hours
 ```
 
-| Attribute Source | Examples |
-|-----------------|----------|
-| User | Role, department, clearance, location |
-| Resource | Owner, classification, type, creation date |
-| Action | Read, write, delete, approve |
-| Environment | Time of day, IP address, device type |
+| Attribute Source | Examples                                   |
+| ---------------- | ------------------------------------------ |
+| User             | Role, department, clearance, location      |
+| Resource         | Owner, classification, type, creation date |
+| Action           | Read, write, delete, approve               |
+| Environment      | Time of day, IP address, device type       |
 
 ### When to Choose ABAC over RBAC
 
-| Scenario | Use ABAC |
-|----------|----------|
-| Policies depend on resource properties | Yes |
-| Thousands of fine-grained permissions | Yes |
-| Context matters (time, location) | Yes |
-| Simple role hierarchy suffices | Use RBAC |
+| Scenario                               | Use ABAC |
+| -------------------------------------- | -------- |
+| Policies depend on resource properties | Yes      |
+| Thousands of fine-grained permissions  | Yes      |
+| Context matters (time, location)       | Yes      |
+| Simple role hierarchy suffices         | Use RBAC |
 
 ---
 
@@ -196,9 +196,9 @@ PBAC centralizes access decisions in a **policy engine** separate from applicati
 ```yaml
 # Example policy (OPA/Rego style)
 allow {
-  input.user.role == "editor"
-  input.action == "update"
-  input.resource.author == input.user.id
+input.user.role == "editor"
+input.action == "update"
+input.resource.author == input.user.id
 }
 ```
 
@@ -208,13 +208,13 @@ Popular policy engines: **OPA (Open Policy Agent)**, **Cedar (AWS)**, **Casbin**
 
 ## Common Mistakes
 
-| Mistake | Consequence |
-|---------|-------------|
+| Mistake                                     | Consequence                                |
+| ------------------------------------------- | ------------------------------------------ |
 | Checking roles in business logic everywhere | Hard to maintain, inconsistent enforcement |
-| Not revoking access when roles change | Privilege creep |
-| Using a single "admin" flag | No granularity |
-| Client-side-only enforcement | Easily bypassed |
-| No audit trail | Cannot detect unauthorized access |
+| Not revoking access when roles change       | Privilege creep                            |
+| Using a single "admin" flag                 | No granularity                             |
+| Client-side-only enforcement                | Easily bypassed                            |
+| No audit trail                              | Cannot detect unauthorized access          |
 
 ---
 
@@ -228,4 +228,4 @@ Popular policy engines: **OPA (Open Policy Agent)**, **Cedar (AWS)**, **Casbin**
 
 ---
 
-[Next: Zero Trust Architecture](39-cybersecurity-zero-trust)
+[Next: Zero Trust Architecture](/tutorials/cybersecurity/cybersecurity-zero-trust)

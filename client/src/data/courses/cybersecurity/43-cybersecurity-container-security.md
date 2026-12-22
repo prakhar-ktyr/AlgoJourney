@@ -14,12 +14,12 @@ Containers revolutionized software deployment, but they also introduce new attac
 
 Container images are the foundation. A vulnerable or malicious base image compromises everything built on top of it.
 
-| Risk | Description | Mitigation |
-|---|---|---|
-| Vulnerable base image | Outdated packages with known CVEs | Use minimal, updated base images |
-| Embedded secrets | API keys/passwords baked into layers | Use runtime secrets injection |
-| Excessive packages | Larger attack surface | Use distroless or Alpine images |
-| Untrusted sources | Images from unknown registries | Only pull from trusted registries |
+| Risk                  | Description                          | Mitigation                        |
+| --------------------- | ------------------------------------ | --------------------------------- |
+| Vulnerable base image | Outdated packages with known CVEs    | Use minimal, updated base images  |
+| Embedded secrets      | API keys/passwords baked into layers | Use runtime secrets injection     |
+| Excessive packages    | Larger attack surface                | Use distroless or Alpine images   |
+| Untrusted sources     | Images from unknown registries       | Only pull from trusted registries |
 
 ### Image Scanning
 
@@ -91,15 +91,15 @@ docker run -v /config:/config:ro myapp:latest
 
 ### Docker Security Checklist
 
-| Practice | Command/Config |
-|---|---|
-| Non-root user | `USER appuser` in Dockerfile |
-| Read-only filesystem | `--read-only` flag |
-| Drop capabilities | `--cap-drop=ALL` |
-| No privilege escalation | `--security-opt=no-new-privileges` |
-| Resource limits | `--memory`, `--cpus` |
-| No host network | Avoid `--network=host` |
-| Signed images | Docker Content Trust (`DOCKER_CONTENT_TRUST=1`) |
+| Practice                | Command/Config                                  |
+| ----------------------- | ----------------------------------------------- |
+| Non-root user           | `USER appuser` in Dockerfile                    |
+| Read-only filesystem    | `--read-only` flag                              |
+| Drop capabilities       | `--cap-drop=ALL`                                |
+| No privilege escalation | `--security-opt=no-new-privileges`              |
+| Resource limits         | `--memory`, `--cpus`                            |
+| No host network         | Avoid `--network=host`                          |
+| Signed images           | Docker Content Trust (`DOCKER_CONTENT_TRUST=1`) |
 
 ---
 
@@ -117,9 +117,9 @@ metadata:
   namespace: production
   name: pod-reader
 rules:
-- apiGroups: [""]
-  resources: ["pods"]
-  verbs: ["get", "watch", "list"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "watch", "list"]
 
 ---
 # RoleBinding: grants the role to user "dev-user"
@@ -129,9 +129,9 @@ metadata:
   name: read-pods-binding
   namespace: production
 subjects:
-- kind: User
-  name: dev-user
-  apiGroup: rbac.authorization.k8s.io
+  - kind: User
+    name: dev-user
+    apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
   name: pod-reader
@@ -154,26 +154,26 @@ spec:
     matchLabels:
       app: backend
   policyTypes:
-  - Ingress
+    - Ingress
   ingress:
-  - from:
-    - podSelector:
-        matchLabels:
-          app: frontend
-    ports:
-    - protocol: TCP
-      port: 8080
+    - from:
+        - podSelector:
+            matchLabels:
+              app: frontend
+      ports:
+        - protocol: TCP
+          port: 8080
 ```
 
 ### Pod Security Standards
 
 Kubernetes defines three security profiles for pods:
 
-| Profile | Description | Use Case |
-|---|---|---|
-| Privileged | No restrictions | System-level workloads |
-| Baseline | Prevents known privilege escalations | General workloads |
-| Restricted | Heavily restricted, best practices | Security-sensitive workloads |
+| Profile    | Description                          | Use Case                     |
+| ---------- | ------------------------------------ | ---------------------------- |
+| Privileged | No restrictions                      | System-level workloads       |
+| Baseline   | Prevents known privilege escalations | General workloads            |
+| Restricted | Heavily restricted, best practices   | Security-sensitive workloads |
 
 ```yaml
 # Restricted pod security context
@@ -189,17 +189,17 @@ spec:
     seccompProfile:
       type: RuntimeDefault
   containers:
-  - name: app
-    image: myapp:latest
-    securityContext:
-      allowPrivilegeEscalation: false
-      readOnlyRootFilesystem: true
-      capabilities:
-        drop: ["ALL"]
-    resources:
-      limits:
-        memory: "256Mi"
-        cpu: "500m"
+    - name: app
+      image: myapp:latest
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        limits:
+          memory: "256Mi"
+          cpu: "500m"
 ```
 
 ---
@@ -208,12 +208,12 @@ spec:
 
 The software supply chain includes every component that goes into building your container images.
 
-| Attack Vector | Example | Mitigation |
-|---|---|---|
-| Compromised base image | Malicious code in public image | Use verified, signed images |
-| Dependency confusion | Typosquatted packages | Pin versions, verify checksums |
-| Build pipeline compromise | Injected steps in CI/CD | Sign builds, use SLSA framework |
-| Registry poisoning | Pushing malicious tags | Image signing with Cosign/Notary |
+| Attack Vector             | Example                        | Mitigation                       |
+| ------------------------- | ------------------------------ | -------------------------------- |
+| Compromised base image    | Malicious code in public image | Use verified, signed images      |
+| Dependency confusion      | Typosquatted packages          | Pin versions, verify checksums   |
+| Build pipeline compromise | Injected steps in CI/CD        | Sign builds, use SLSA framework  |
+| Registry poisoning        | Pushing malicious tags         | Image signing with Cosign/Notary |
 
 ### Image Signing with Cosign
 
@@ -246,12 +246,12 @@ grype sbom:sbom.json
 
 Monitor containers at runtime to detect suspicious behavior:
 
-| Tool | Type | Capability |
-|---|---|---|
-| Falco | Open source | Runtime threat detection via syscall monitoring |
-| Sysdig | Commercial | Container forensics + monitoring |
-| Aqua Security | Commercial | Full lifecycle container security |
-| Tetragon | Open source | eBPF-based runtime enforcement |
+| Tool          | Type        | Capability                                      |
+| ------------- | ----------- | ----------------------------------------------- |
+| Falco         | Open source | Runtime threat detection via syscall monitoring |
+| Sysdig        | Commercial  | Container forensics + monitoring                |
+| Aqua Security | Commercial  | Full lifecycle container security               |
+| Tetragon      | Open source | eBPF-based runtime enforcement                  |
 
 ### Falco Rule Example
 
@@ -281,4 +281,4 @@ Monitor containers at runtime to detect suspicious behavior:
 
 ---
 
-[Next: Infrastructure as Code Security](44-cybersecurity-iac-security)
+[Next: Infrastructure as Code Security](/tutorials/cybersecurity/cybersecurity-iac-security)

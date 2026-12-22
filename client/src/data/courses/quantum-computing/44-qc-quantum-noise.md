@@ -50,6 +50,7 @@ $$
 The channel acts as $\rho \mapsto K_0 \rho K_0^\dagger + K_1 \rho K_1^\dagger$.
 
 Typical $T_1$ values:
+
 - **Superconducting qubits**: 50–300 μs
 - **Trapped ions**: seconds to minutes
 - **Nitrogen-vacancy centers**: milliseconds
@@ -79,6 +80,7 @@ $$
 where $d$ is the dimension. For a single qubit ($d = 2$), $F = 1$ means perfect.
 
 Current gate fidelities:
+
 - **Single-qubit gates**: 99.9% ($10^{-3}$ error rate)
 - **Two-qubit gates**: 99.0–99.5% ($10^{-2}$ error rate)
 - **Measurement**: 99.0–99.5%
@@ -273,4 +275,4 @@ print(f"Corrected: {corrected}")  # Closer to true distribution
 
 ---
 
-*Next lesson: [Types of Quantum Errors](45-qc-quantum-errors.md)*
+_Next lesson: [Types of Quantum Errors](/tutorials/quantum-computing/qc-quantum-errors)_

@@ -8,12 +8,12 @@ Layer 2 (L2) solutions are protocols built on top of a Layer 1 blockchain (like 
 
 ## Why Layer 2 is Needed
 
-| Metric | Ethereum L1 | Desired for Mass Adoption |
-|--------|-------------|--------------------------|
-| Transactions per second | ~15 TPS | 10,000+ TPS |
-| Transaction cost | $1-$100+ | < $0.01 |
-| Finality | ~12 minutes | < 1 second |
-| Scalability trilemma | Security + Decentralization | Security + Decentralization + Scalability |
+| Metric                  | Ethereum L1                 | Desired for Mass Adoption                 |
+| ----------------------- | --------------------------- | ----------------------------------------- |
+| Transactions per second | ~15 TPS                     | 10,000+ TPS                               |
+| Transaction cost        | $1-$100+                    | < $0.01                                   |
+| Finality                | ~12 minutes                 | < 1 second                                |
+| Scalability trilemma    | Security + Decentralization | Security + Decentralization + Scalability |
 
 The blockchain trilemma states you can only optimize two of three: decentralization, security, and scalability. Layer 2 solutions attempt to break this trilemma by handling execution off-chain while posting proofs or data to L1 for security.
 
@@ -36,13 +36,13 @@ L2: Adds scalability on top of L1 security
 
 ## Types of Layer 2 Solutions
 
-| Type | How It Works | Security | Speed | Examples |
-|------|-------------|----------|-------|----------|
-| State Channels | Off-chain txs between parties, settle on-chain | High (dispute mechanism) | Instant | Lightning Network, Raiden |
-| Sidechains | Independent chain with own consensus | Medium (own validators) | Fast | Polygon PoS, Gnosis Chain |
-| Plasma | Child chains posting commitments to L1 | High (exit game) | Fast | OMG Network |
-| Optimistic Rollups | Batch txs, assume valid unless challenged | High (fraud proofs) | ~minutes | Arbitrum, Optimism |
-| ZK Rollups | Batch txs, prove validity cryptographically | Highest (validity proofs) | ~minutes | zkSync, StarkNet |
+| Type               | How It Works                                   | Security                  | Speed    | Examples                  |
+| ------------------ | ---------------------------------------------- | ------------------------- | -------- | ------------------------- |
+| State Channels     | Off-chain txs between parties, settle on-chain | High (dispute mechanism)  | Instant  | Lightning Network, Raiden |
+| Sidechains         | Independent chain with own consensus           | Medium (own validators)   | Fast     | Polygon PoS, Gnosis Chain |
+| Plasma             | Child chains posting commitments to L1         | High (exit game)          | Fast     | OMG Network               |
+| Optimistic Rollups | Batch txs, assume valid unless challenged      | High (fraud proofs)       | ~minutes | Arbitrum, Optimism        |
+| ZK Rollups         | Batch txs, prove validity cryptographically    | Highest (validity proofs) | ~minutes | zkSync, StarkNet          |
 
 ---
 
@@ -73,12 +73,12 @@ Only 2 on-chain txs for unlimited off-chain txs!
 
 Sidechains are independent blockchains with their own consensus mechanism, connected to L1 via a bridge.
 
-| Feature | Sidechain | True L2 |
-|---------|-----------|---------|
-| Consensus | Own validators | Inherits from L1 |
-| Security | Only as secure as its own validators | Secured by L1 |
-| Data availability | Stored on sidechain | Posted to L1 |
-| Bridge | Trust assumptions | Trustless (proofs) |
+| Feature           | Sidechain                            | True L2            |
+| ----------------- | ------------------------------------ | ------------------ |
+| Consensus         | Own validators                       | Inherits from L1   |
+| Security          | Only as secure as its own validators | Secured by L1      |
+| Data availability | Stored on sidechain                  | Posted to L1       |
+| Bridge            | Trust assumptions                    | Trustless (proofs) |
 
 > **Note**: Polygon PoS is technically a sidechain, not a true L2, because it has its own validator set. However, it is migrating toward a ZK-based L2 architecture.
 
@@ -113,29 +113,29 @@ How rollups work:
 
 ## L1 vs L2 Comparison
 
-| Feature | Layer 1 (Ethereum) | Layer 2 (Rollup) |
-|---------|-------------------|------------------|
-| Execution | On-chain (all nodes) | Off-chain (sequencer) |
-| Data storage | On-chain | On L1 (compressed) |
-| Security source | Own consensus | Inherits from L1 |
-| Gas cost | High ($1-$100+) | Low ($0.01-$0.50) |
-| TPS | ~15 | 1,000-4,000+ |
-| Finality | ~12 min | Seconds (soft), hours (hard) |
-| Decentralization | High | Lower (centralized sequencer, improving) |
-| Composability | Full (same chain) | Limited (cross-L2 bridges needed) |
+| Feature          | Layer 1 (Ethereum)   | Layer 2 (Rollup)                         |
+| ---------------- | -------------------- | ---------------------------------------- |
+| Execution        | On-chain (all nodes) | Off-chain (sequencer)                    |
+| Data storage     | On-chain             | On L1 (compressed)                       |
+| Security source  | Own consensus        | Inherits from L1                         |
+| Gas cost         | High ($1-$100+)      | Low ($0.01-$0.50)                        |
+| TPS              | ~15                  | 1,000-4,000+                             |
+| Finality         | ~12 min              | Seconds (soft), hours (hard)             |
+| Decentralization | High                 | Lower (centralized sequencer, improving) |
+| Composability    | Full (same chain)    | Limited (cross-L2 bridges needed)        |
 
 ---
 
 ## Popular Layer 2 Solutions
 
-| L2 | Type | TPS | Avg Fee | TVL | Key Feature |
-|----|------|-----|---------|-----|-------------|
-| Arbitrum One | Optimistic Rollup | ~4,000 | $0.10 | ~$10B+ | Largest ecosystem, Nitro stack |
-| Optimism | Optimistic Rollup | ~2,000 | $0.10 | ~$7B+ | OP Stack (Superchain vision) |
-| zkSync Era | ZK Rollup | ~2,000 | $0.05 | ~$1B+ | EVM-compatible ZK rollup |
-| StarkNet | ZK Rollup (STARK) | ~1,000 | $0.02 | ~$500M+ | Cairo language, high throughput |
-| Base | Optimistic Rollup | ~2,000 | $0.05 | ~$5B+ | Built by Coinbase, OP Stack |
-| Polygon zkEVM | ZK Rollup | ~2,000 | $0.03 | ~$500M+ | EVM-equivalent ZK rollup |
+| L2            | Type              | TPS    | Avg Fee | TVL     | Key Feature                     |
+| ------------- | ----------------- | ------ | ------- | ------- | ------------------------------- |
+| Arbitrum One  | Optimistic Rollup | ~4,000 | $0.10   | ~$10B+  | Largest ecosystem, Nitro stack  |
+| Optimism      | Optimistic Rollup | ~2,000 | $0.10   | ~$7B+   | OP Stack (Superchain vision)    |
+| zkSync Era    | ZK Rollup         | ~2,000 | $0.05   | ~$1B+   | EVM-compatible ZK rollup        |
+| StarkNet      | ZK Rollup (STARK) | ~1,000 | $0.02   | ~$500M+ | Cairo language, high throughput |
+| Base          | Optimistic Rollup | ~2,000 | $0.05   | ~$5B+   | Built by Coinbase, OP Stack     |
+| Polygon zkEVM | ZK Rollup         | ~2,000 | $0.03   | ~$500M+ | EVM-equivalent ZK rollup        |
 
 ---
 
@@ -197,4 +197,4 @@ EIP-4844 (Proto-danksharding) introduced "blob" transactions that reduce L2 data
 
 ---
 
-[Next: Rollups](43-blockchain-rollups)
+[Next: Rollups](/tutorials/blockchain/blockchain-rollups)

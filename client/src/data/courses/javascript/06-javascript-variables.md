@@ -18,12 +18,12 @@ const MAX_RETRIES = 3;
 name = "Grace"; // ❌ TypeError: Assignment to constant variable.
 ```
 
-`const` does **not** mean "deeply immutable" — it only prevents *reassignment of the binding*. The contents of an object or array are still editable:
+`const` does **not** mean "deeply immutable" — it only prevents _reassignment of the binding_. The contents of an object or array are still editable:
 
 ```javascript
 const user = { name: "Ada" };
-user.name = "Grace";  // ✅ allowed — we're mutating, not reassigning
-user = {};            // ❌ not allowed — reassignment
+user.name = "Grace"; // ✅ allowed — we're mutating, not reassigning
+user = {}; // ❌ not allowed — reassignment
 ```
 
 If you need a truly immutable object, use `Object.freeze(user)`.
@@ -78,7 +78,7 @@ A block is anything inside `{ ... }`. `let` and `const` are visible only inside 
   const message = "hi";
   console.log(message); // "hi"
 }
-console.log(message);   // ❌ ReferenceError
+console.log(message); // ❌ ReferenceError
 ```
 
 ## The temporal dead zone
@@ -95,15 +95,17 @@ The variable `x` exists from the start of its block, but it's in the **temporal 
 Allowed, but most teams prefer one variable per line for readability:
 
 ```javascript
-let x = 1, y = 2, z = 3;     // works
-let a = 1;                    // preferred
+let x = 1,
+  y = 2,
+  z = 3; // works
+let a = 1; // preferred
 let b = 2;
 let c = 3;
 ```
 
 ## Naming rules and conventions
 
-Already covered in the [Syntax](javascript-syntax) lesson. The short version:
+Already covered in the [Syntax](/tutorials/javascript/javascript-syntax) lesson. The short version:
 
 - Start with a letter, `_`, or `$`. Then any of those plus digits.
 - Cannot be a reserved word.
@@ -143,7 +145,7 @@ function totalFor(items) {
 console.log(
   totalFor([
     { price: 9.99, qty: 2 },
-    { price: 4.5,  qty: 1 },
+    { price: 4.5, qty: 1 },
   ]),
 ); // 26.4492
 ```

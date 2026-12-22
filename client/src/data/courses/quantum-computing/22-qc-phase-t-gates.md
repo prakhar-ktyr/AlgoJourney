@@ -128,12 +128,12 @@ $$
 
 ## Summary of Phase Gate Relationships
 
-| Gate | Phase $\phi$ | Matrix diagonal | Relationship |
-|------|-------------|-----------------|-------------|
-| $I$ | $0$ | $(1, 1)$ | $T^8$ |
-| $T$ | $\pi/4$ | $(1, e^{i\pi/4})$ | $\sqrt{S}$ |
-| $S$ | $\pi/2$ | $(1, i)$ | $T^2 = \sqrt{Z}$ |
-| $Z$ | $\pi$ | $(1, -1)$ | $S^2 = T^4$ |
+| Gate | Phase $\phi$ | Matrix diagonal   | Relationship     |
+| ---- | ------------ | ----------------- | ---------------- |
+| $I$  | $0$          | $(1, 1)$          | $T^8$            |
+| $T$  | $\pi/4$      | $(1, e^{i\pi/4})$ | $\sqrt{S}$       |
+| $S$  | $\pi/2$      | $(1, i)$          | $T^2 = \sqrt{Z}$ |
+| $Z$  | $\pi$        | $(1, -1)$         | $S^2 = T^4$      |
 
 ---
 
@@ -164,6 +164,7 @@ $$
 The phase $-1$ appears on the **entire** state, which is equivalent to the phase being on the control qubit. This is called kickback because the eigenvalue of the target "kicks back" to the control.
 
 Phase kickback is fundamental to:
+
 - **Quantum Phase Estimation** (QPE)
 - **Deutsch-Jozsa Algorithm**
 - **Grover's Oracle**
@@ -174,11 +175,11 @@ Phase kickback is fundamental to:
 
 All phase gates are **rotations about the Z-axis**:
 
-| Gate | Z-rotation angle |
-|------|-----------------|
-| $T$ | $45°$ ($\pi/4$) |
-| $S$ | $90°$ ($\pi/2$) |
-| $Z$ | $180°$ ($\pi$) |
+| Gate        | Z-rotation angle  |
+| ----------- | ----------------- |
+| $T$         | $45°$ ($\pi/4$)   |
+| $S$         | $90°$ ($\pi/2$)   |
+| $Z$         | $180°$ ($\pi$)    |
 | $T^\dagger$ | $-45°$ ($-\pi/4$) |
 | $S^\dagger$ | $-90°$ ($-\pi/2$) |
 
@@ -329,4 +330,4 @@ print("State after CZ:", state)
 
 ## Next Lesson
 
-In the next lesson, [CNOT Gate](23-qc-cnot-gate), we'll explore our first **two-qubit gate** — the Controlled-NOT gate that creates entanglement and is essential for quantum computation.
+In the next lesson, [CNOT Gate](/tutorials/quantum-computing/qc-cnot-gate), we'll explore our first **two-qubit gate** — the Controlled-NOT gate that creates entanglement and is essential for quantum computation.

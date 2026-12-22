@@ -12,9 +12,9 @@ Topic modeling automatically discovers the **abstract topics** that occur in a c
 
 Imagine you have thousands of news articles. Topic modeling can automatically discover topics like:
 
-- **Topic 1:** election, vote, candidate, campaign, poll → *Politics*
-- **Topic 2:** stock, market, trade, investor, economy → *Finance*
-- **Topic 3:** player, game, team, score, championship → *Sports*
+- **Topic 1:** election, vote, candidate, campaign, poll → _Politics_
+- **Topic 2:** stock, market, trade, investor, economy → _Finance_
+- **Topic 3:** player, game, team, score, championship → _Sports_
 
 Each document is represented as a **mixture of topics**, and each topic is a **mixture of words**.
 
@@ -22,13 +22,13 @@ Each document is represented as a **mixture of topics**, and each topic is a **m
 
 ## Why Use Topic Modeling?
 
-| Use Case | Example |
-|----------|---------|
-| **Document organization** | Auto-categorize thousands of articles |
-| **Content recommendation** | Suggest similar articles by topic |
-| **Trend analysis** | Track how topics evolve over time |
-| **Search improvement** | Find documents by theme, not just keywords |
-| **Summarization** | Understand large document collections quickly |
+| Use Case                   | Example                                       |
+| -------------------------- | --------------------------------------------- |
+| **Document organization**  | Auto-categorize thousands of articles         |
+| **Content recommendation** | Suggest similar articles by topic             |
+| **Trend analysis**         | Track how topics evolve over time             |
+| **Search improvement**     | Find documents by theme, not just keywords    |
+| **Summarization**          | Understand large document collections quickly |
 
 ---
 
@@ -46,6 +46,7 @@ The probability of a word $w$ in document $d$:
 $$P(w|d) = \sum_{t=1}^{T} P(w|t) \cdot P(t|d)$$
 
 Where:
+
 - $T$ = number of topics
 - $P(w|t)$ = probability of word $w$ in topic $t$
 - $P(t|d)$ = probability of topic $t$ in document $d$
@@ -62,6 +63,7 @@ LDA imagines documents were created by this process:
      - Choose a word: $w \sim \text{Multinomial}(\phi_z)$
 
 The **Dirichlet distribution** ($\text{Dir}$) is a distribution over probability distributions:
+
 - $\alpha$ controls document-topic sparsity (lower → documents about fewer topics)
 - $\beta$ controls topic-word sparsity (lower → topics with fewer key words)
 
@@ -322,14 +324,14 @@ for i, doc in enumerate(documents):
 
 ## LDA vs NMF Comparison
 
-| Feature | LDA | NMF |
-|---------|-----|-----|
-| **Foundation** | Probabilistic | Matrix factorization |
-| **Input** | Bag-of-words | TF-IDF (preferred) |
-| **Interpretation** | Topics as probability distributions | Topics as weighted components |
-| **Speed** | Slower (sampling/variational) | Faster (matrix operations) |
-| **Coherence** | Good | Often better for short texts |
-| **Soft clustering** | Yes (probabilistic) | Yes (non-negative weights) |
+| Feature             | LDA                                 | NMF                           |
+| ------------------- | ----------------------------------- | ----------------------------- |
+| **Foundation**      | Probabilistic                       | Matrix factorization          |
+| **Input**           | Bag-of-words                        | TF-IDF (preferred)            |
+| **Interpretation**  | Topics as probability distributions | Topics as weighted components |
+| **Speed**           | Slower (sampling/variational)       | Faster (matrix operations)    |
+| **Coherence**       | Good                                | Often better for short texts  |
+| **Soft clustering** | Yes (probabilistic)                 | Yes (non-negative weights)    |
 
 ---
 
@@ -352,6 +354,7 @@ print("Visualization saved to lda_visualization.html")
 ```
 
 The visualization shows:
+
 - **Left panel:** Topics as circles (size = prevalence, distance = similarity)
 - **Right panel:** Top words for selected topic (blue = overall frequency, red = topic-specific)
 
@@ -558,4 +561,4 @@ def topics_over_time(documents, timestamps, modeler, time_periods):
 
 ## Next Steps
 
-Next, we'll explore [Text Clustering](29-nlp-text-clustering.md) — another unsupervised technique that groups similar documents together without predefined topics.
+Next, we'll explore [Text Clustering](/tutorials/nlp/nlp-text-clustering) — another unsupervised technique that groups similar documents together without predefined topics.

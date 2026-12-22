@@ -41,6 +41,7 @@ The **transmission coefficient** $T$ (probability of tunneling through) is:
 $$T = \frac{1}{1 + \frac{V_0^2 \sinh^2(\kappa L)}{4E(V_0 - E)}}$$
 
 Where:
+
 - $\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$
 - $\sinh(x) = \frac{e^x - e^{-x}}{2}$
 
@@ -101,6 +102,7 @@ In semiconductor tunnel diodes, electrons tunnel through a thin potential barrie
 ### 3. Scanning Tunneling Microscope (STM)
 
 The STM uses quantum tunneling to image surfaces at the atomic level:
+
 - A sharp conducting tip is brought within ~1 nm of a surface
 - A voltage is applied between tip and surface
 - Electrons tunnel across the vacuum gap
@@ -145,7 +147,7 @@ import matplotlib.pyplot as plt
 def transmission_coefficient(E, V0, L, m):
     """
     Calculate the transmission coefficient for a rectangular barrier.
-    
+
     Parameters:
     - E: particle energy (eV)
     - V0: barrier height (eV)
@@ -155,15 +157,15 @@ def transmission_coefficient(E, V0, L, m):
     hbar = 1.055e-34  # J·s
     eV_to_J = 1.602e-19
     nm_to_m = 1e-9
-    
+
     E_J = E * eV_to_J
     V0_J = V0 * eV_to_J
     L_m = L * nm_to_m
-    
+
     if E >= V0:
         # Above barrier — oscillating solution
         k2 = np.sqrt(2 * m * (E_J - V0_J)) / hbar
-        T = 1 / (1 + (V0_J**2 * np.sin(k2 * L_m)**2) / 
+        T = 1 / (1 + (V0_J**2 * np.sin(k2 * L_m)**2) /
                  (4 * E_J * (E_J - V0_J)))
     else:
         # Below barrier — tunneling
@@ -172,7 +174,7 @@ def transmission_coefficient(E, V0, L, m):
         if kappa_L > 500:  # Prevent overflow
             T = 0.0
         else:
-            T = 1 / (1 + (V0_J**2 * np.sinh(kappa_L)**2) / 
+            T = 1 / (1 + (V0_J**2 * np.sinh(kappa_L)**2) /
                      (4 * E_J * (V0_J - E_J)))
     return T
 
@@ -261,4 +263,4 @@ This number is so incomprehensibly small that you'd have to wait far longer than
 
 ## Next Lesson
 
-Now that we understand the quantum mechanical phenomena that make quantum computing possible, it's time to meet the fundamental unit of quantum information. In the next lesson, [What is a Qubit?](13-qc-what-is-a-qubit), we'll learn how quantum mechanics is harnessed to create computational building blocks far more powerful than classical bits!
+Now that we understand the quantum mechanical phenomena that make quantum computing possible, it's time to meet the fundamental unit of quantum information. In the next lesson, [What is a Qubit?](/tutorials/quantum-computing/qc-what-is-a-qubit), we'll learn how quantum mechanics is harnessed to create computational building blocks far more powerful than classical bits!

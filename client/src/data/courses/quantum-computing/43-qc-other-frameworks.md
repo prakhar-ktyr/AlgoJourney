@@ -55,6 +55,7 @@ print(result)  # [0.5, 0.0, 0.0, 0.5]
 ```
 
 The return value determines what is computed:
+
 - `qml.probs(wires)` — probability distribution
 - `qml.expval(obs)` — expectation value of an observable
 - `qml.var(obs)` — variance
@@ -124,21 +125,22 @@ Q# is a **dedicated quantum programming language** — not a Python library but 
 ```qsharp
 operation BellState() : (Result, Result) {
     use (q0, q1) = (Qubit(), Qubit());  // Allocate qubits
-    
+
     H(q0);                               // Hadamard
     CNOT(q0, q1);                        // CNOT
-    
+
     let r0 = M(q0);                      // Measure
     let r1 = M(q1);
-    
+
     Reset(q0);                           // Must reset before deallocation
     Reset(q1);
-    
+
     return (r0, r1);
 }
 ```
 
 Key Q# concepts:
+
 - **`operation`**: a quantum subroutine (analogous to a function with side effects)
 - **`use`**: allocates qubits (automatically initialized to $|0\rangle$)
 - **`M(qubit)`**: measures in the computational basis, returns `Result` type (`Zero` or `One`)
@@ -157,12 +159,12 @@ operation PrepareState(q : Qubit, target : Result) : Unit {
 
 operation GHZState(n : Int) : Result[] {
     use qubits = Qubit[n];
-    
+
     H(qubits[0]);
     for i in 1..n-1 {
         CNOT(qubits[0], qubits[i]);
     }
-    
+
     let results = MeasureEachZ(qubits);
     ResetAll(qubits);
     return results;
@@ -225,6 +227,7 @@ print(result.measurement_counts)
 ```
 
 Braket supports:
+
 - **IonQ** (trapped ion)
 - **Rigetti** (superconducting)
 - **IQM** (superconducting)
@@ -232,17 +235,17 @@ Braket supports:
 
 ## Framework Comparison
 
-| Feature | Qiskit | Cirq | PennyLane | Q# | Braket |
-|---------|--------|------|-----------|-----|--------|
-| **Developer** | IBM | Google | Xanadu | Microsoft | AWS |
-| **Language** | Python | Python | Python | Q# (+Python) | Python |
-| **Focus** | General quantum | Hardware control | Quantum ML | Quantum algorithms | Multi-hardware |
-| **Auto-diff** | No | No | Yes | No | No |
-| **Hardware** | IBM | Google | Plugin-based | Azure partners | AWS partners |
-| **Noise sim** | Qiskit Aer | Built-in | Mixed-state sim | Limited | Built-in |
-| **Circuit model** | Gate list | Moments | QNode/tape | Operations | Gate list |
-| **Community** | Largest | Growing | Active | Moderate | Growing |
-| **Best for** | Learning, broad use | NISQ research | Variational/ML | .NET ecosystem | Cloud deployment |
+| Feature           | Qiskit              | Cirq             | PennyLane       | Q#                 | Braket           |
+| ----------------- | ------------------- | ---------------- | --------------- | ------------------ | ---------------- |
+| **Developer**     | IBM                 | Google           | Xanadu          | Microsoft          | AWS              |
+| **Language**      | Python              | Python           | Python          | Q# (+Python)       | Python           |
+| **Focus**         | General quantum     | Hardware control | Quantum ML      | Quantum algorithms | Multi-hardware   |
+| **Auto-diff**     | No                  | No               | Yes             | No                 | No               |
+| **Hardware**      | IBM                 | Google           | Plugin-based    | Azure partners     | AWS partners     |
+| **Noise sim**     | Qiskit Aer          | Built-in         | Mixed-state sim | Limited            | Built-in         |
+| **Circuit model** | Gate list           | Moments          | QNode/tape      | Operations         | Gate list        |
+| **Community**     | Largest             | Growing          | Active          | Moderate           | Growing          |
+| **Best for**      | Learning, broad use | NISQ research    | Variational/ML  | .NET ecosystem     | Cloud deployment |
 
 ### Choosing a Framework
 
@@ -287,4 +290,4 @@ This lets you prototype with PennyLane's differentiability and deploy on any sup
 
 ---
 
-*Next lesson: [Noise in Quantum Systems](44-qc-quantum-noise.md)*
+_Next lesson: [Noise in Quantum Systems](/tutorials/quantum-computing/qc-quantum-noise)_

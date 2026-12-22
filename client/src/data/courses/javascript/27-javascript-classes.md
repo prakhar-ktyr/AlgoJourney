@@ -4,7 +4,7 @@ title: JavaScript Classes
 
 # JavaScript Classes
 
-A **class** is a template for creating objects. JavaScript's `class` syntax (ES2015+) is *syntactic sugar* over the prototype system you'll meet in the [Prototypes](javascript-prototypes) lesson — but it's the form you'll use 99% of the time.
+A **class** is a template for creating objects. JavaScript's `class` syntax (ES2015+) is _syntactic sugar_ over the prototype system you'll meet in the [Prototypes](/tutorials/javascript/javascript-prototypes) lesson — but it's the form you'll use 99% of the time.
 
 ## A first class
 
@@ -21,7 +21,7 @@ class User {
 }
 
 const u = new User("Ada", "a@b.com");
-u.greet();    // "Hi, Ada"
+u.greet(); // "Hi, Ada"
 u instanceof User; // true
 ```
 
@@ -37,14 +37,16 @@ Modern JavaScript lets you declare fields directly in the body — clearer than 
 
 ```javascript
 class Counter {
-  count = 0;            // public instance field
+  count = 0; // public instance field
   static instances = 0; // class-level (one per class)
 
   constructor() {
     Counter.instances++;
   }
 
-  inc() { this.count++; }
+  inc() {
+    this.count++;
+  }
 }
 
 new Counter().inc();
@@ -59,14 +61,18 @@ A `#` prefix marks a field as truly private — accessible only inside the class
 class Account {
   #balance = 0;
 
-  deposit(amount) { this.#balance += amount; }
-  get balance()   { return this.#balance; }
+  deposit(amount) {
+    this.#balance += amount;
+  }
+  get balance() {
+    return this.#balance;
+  }
 }
 
 const a = new Account();
 a.deposit(50);
-a.balance;     // 50
-a.#balance;    // ❌ SyntaxError — even reading is forbidden outside
+a.balance; // 50
+a.#balance; // ❌ SyntaxError — even reading is forbidden outside
 ```
 
 Private methods work the same way: `#withdraw() { ... }`.
@@ -77,16 +83,24 @@ Private methods work the same way: `#withdraw() { ... }`.
 class Temperature {
   #celsius = 0;
 
-  get celsius()   { return this.#celsius; }
-  set celsius(c)  { this.#celsius = c; }
+  get celsius() {
+    return this.#celsius;
+  }
+  set celsius(c) {
+    this.#celsius = c;
+  }
 
-  get fahrenheit()    { return this.#celsius * 9 / 5 + 32; }
-  set fahrenheit(f)   { this.#celsius = (f - 32) * 5 / 9; }
+  get fahrenheit() {
+    return (this.#celsius * 9) / 5 + 32;
+  }
+  set fahrenheit(f) {
+    this.#celsius = ((f - 32) * 5) / 9;
+  }
 }
 
 const t = new Temperature();
 t.fahrenheit = 100;
-t.celsius;     // 37.77...
+t.celsius; // 37.77...
 ```
 
 Use them sparingly — most properties don't need them. Getters that do real work surprise readers (looks like a property, runs like a function).
@@ -109,7 +123,7 @@ class User {
   }
 }
 
-User.MAX_NAME_LENGTH;            // 50
+User.MAX_NAME_LENGTH; // 50
 const u = User.fromJSON({ name: "Ada", email: "a@b.com" });
 ```
 
@@ -143,7 +157,9 @@ If you write a method as an arrow class field, it becomes per-instance (and `thi
 
 ```javascript
 class Btn {
-  click = () => { /* this is permanently bound */ };
+  click = () => {
+    /* this is permanently bound */
+  };
 }
 ```
 
@@ -152,12 +168,12 @@ That's a useful trick for React-style callbacks but costs one function per insta
 ## `instanceof`
 
 ```javascript
-new Date() instanceof Date;    // true
-[] instanceof Array;           // true
-"a" instanceof String;         // false — strings aren't String objects
+new Date() instanceof Date; // true
+[] instanceof Array; // true
+"a" instanceof String; // false — strings aren't String objects
 ```
 
-`instanceof` walks the prototype chain. We'll see why in the [Prototypes](javascript-prototypes) lesson.
+`instanceof` walks the prototype chain. We'll see why in the [Prototypes](/tutorials/javascript/javascript-prototypes) lesson.
 
 ## A real example: a tiny linked list
 
@@ -173,7 +189,9 @@ class LinkedList {
   #head = null;
   #size = 0;
 
-  get size() { return this.#size; }
+  get size() {
+    return this.#size;
+  }
 
   push(value) {
     const node = new Node(value);
@@ -197,12 +215,14 @@ class LinkedList {
 }
 
 const list = new LinkedList();
-list.push("a"); list.push("b"); list.push("c");
-[...list];      // ["a", "b", "c"]
-list.size;      // 3
+list.push("a");
+list.push("b");
+list.push("c");
+[...list]; // ["a", "b", "c"]
+list.size; // 3
 ```
 
-That `*[Symbol.iterator]()` is what makes `for…of` and spread work — covered in [Iterators & Generators](javascript-iterators-generators).
+That `*[Symbol.iterator]()` is what makes `for…of` and spread work — covered in [Iterators & Generators](/tutorials/javascript/javascript-iterators-generators).
 
 ## When to use a class
 

@@ -10,13 +10,13 @@ ERC-20 is the most widely used token standard on Ethereum. It defines a common i
 
 ERC-20 (Ethereum Request for Comments 20) was proposed in 2015 by Fabian Vogelsteller. It standardizes how tokens behave so wallets, exchanges, and dApps can interact with any ERC-20 token using the same interface.
 
-| Property | Description |
-|----------|-------------|
-| Standard | EIP-20 |
-| Token Type | Fungible |
-| Network | Ethereum (and EVM chains) |
-| Examples | USDC, LINK, UNI, DAI |
-| Total tokens | 500,000+ deployed |
+| Property     | Description               |
+| ------------ | ------------------------- |
+| Standard     | EIP-20                    |
+| Token Type   | Fungible                  |
+| Network      | Ethereum (and EVM chains) |
+| Examples     | USDC, LINK, UNI, DAI      |
+| Total tokens | 500,000+ deployed         |
 
 ---
 
@@ -57,14 +57,14 @@ interface IERC20 {
 
 ## Function Breakdown
 
-| Function | Purpose | Who Calls |
-|----------|---------|-----------|
-| `totalSupply()` | Get total token supply | Anyone |
-| `balanceOf(address)` | Check account balance | Anyone |
-| `transfer(to, amount)` | Send your tokens | Token holder |
-| `approve(spender, amount)` | Allow someone to spend | Token holder |
-| `transferFrom(from, to, amount)` | Spend allowed tokens | Approved spender |
-| `allowance(owner, spender)` | Check spending allowance | Anyone |
+| Function                         | Purpose                  | Who Calls        |
+| -------------------------------- | ------------------------ | ---------------- |
+| `totalSupply()`                  | Get total token supply   | Anyone           |
+| `balanceOf(address)`             | Check account balance    | Anyone           |
+| `transfer(to, amount)`           | Send your tokens         | Token holder     |
+| `approve(spender, amount)`       | Allow someone to spend   | Token holder     |
+| `transferFrom(from, to, amount)` | Spend allowed tokens     | Approved spender |
+| `allowance(owner, spender)`      | Check spending allowance | Anyone           |
 
 ### The Approve + TransferFrom Pattern
 
@@ -200,13 +200,13 @@ contract GameToken is ERC20, Ownable {
 
 ### Optional Extensions
 
-| Extension | Purpose |
-|-----------|---------|
+| Extension     | Purpose                         |
+| ------------- | ------------------------------- |
 | ERC20Burnable | Allow holders to destroy tokens |
-| ERC20Capped | Set a maximum supply |
-| ERC20Pausable | Emergency pause transfers |
-| ERC20Permit | Gasless approvals (EIP-2612) |
-| ERC20Votes | Governance voting power |
+| ERC20Capped   | Set a maximum supply            |
+| ERC20Pausable | Emergency pause transfers       |
+| ERC20Permit   | Gasless approvals (EIP-2612)    |
+| ERC20Votes    | Governance voting power         |
 
 ---
 
@@ -214,11 +214,11 @@ contract GameToken is ERC20, Ownable {
 
 ERC-20 tokens use integers internally. The `decimals` field (usually 18) tells UIs how to display values:
 
-| Token | Decimals | 1 Token (internal) |
-|-------|----------|-------------------|
-| Most tokens | 18 | 1000000000000000000 |
-| USDC | 6 | 1000000 |
-| WBTC | 8 | 100000000 |
+| Token       | Decimals | 1 Token (internal)  |
+| ----------- | -------- | ------------------- |
+| Most tokens | 18       | 1000000000000000000 |
+| USDC        | 6        | 1000000             |
+| WBTC        | 8        | 100000000           |
 
 ```javascript
 // Converting between human-readable and internal values
@@ -230,12 +230,12 @@ const display = ethers.formatUnits(amount, 18); // BigInt → "100.5"
 
 ## Common Pitfalls
 
-| Issue | Problem | Solution |
-|-------|---------|----------|
-| Approve race condition | Changing allowance from N to M lets spender use N+M | Set to 0 first, or use increaseAllowance |
-| Missing zero-address check | Tokens sent to 0x0 are burned permanently | Validate recipient address |
-| No event emission | Off-chain tools can't track transfers | Always emit Transfer and Approval |
-| Wrong decimals handling | Users lose or gain tokens | Always multiply/divide by 10^decimals |
+| Issue                      | Problem                                             | Solution                                 |
+| -------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| Approve race condition     | Changing allowance from N to M lets spender use N+M | Set to 0 first, or use increaseAllowance |
+| Missing zero-address check | Tokens sent to 0x0 are burned permanently           | Validate recipient address               |
+| No event emission          | Off-chain tools can't track transfers               | Always emit Transfer and Approval        |
+| Wrong decimals handling    | Users lose or gain tokens                           | Always multiply/divide by 10^decimals    |
 
 ---
 
@@ -253,4 +253,4 @@ const display = ethers.formatUnits(amount, 18); // BigInt → "100.5"
 
 ## Next
 
-[ERC-721 NFT Standard](/courses/blockchain/33-blockchain-erc721)
+[ERC-721 NFT Standard](/tutorials/blockchain/blockchain-erc721)

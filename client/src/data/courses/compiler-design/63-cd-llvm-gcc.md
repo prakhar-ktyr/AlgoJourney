@@ -21,14 +21,14 @@ Modern compilers are rarely built from scratch. Instead, they leverage **compile
 
 GCC includes front-ends for:
 
-| Front-End | Language |
-|---|---|
-| `gcc` | C |
-| `g++` | C++ |
-| `gfortran` | Fortran |
-| `gccgo` | Go |
-| `gnat` | Ada |
-| `gdc` | D |
+| Front-End  | Language |
+| ---------- | -------- |
+| `gcc`      | C        |
+| `g++`      | C++      |
+| `gfortran` | Fortran  |
+| `gccgo`    | Go       |
+| `gnat`     | Ada      |
+| `gdc`      | D        |
 
 ### GCC Architecture
 
@@ -78,6 +78,7 @@ result = t1 * t2;
 ```
 
 GIMPLE is where GCC performs:
+
 - Dead code elimination
 - Constant propagation
 - Loop optimizations
@@ -85,6 +86,7 @@ GIMPLE is where GCC performs:
 - Alias analysis
 
 **3. RTL (Register Transfer Language):** Low-level representation close to machine instructions, used for:
+
 - Register allocation
 - Instruction scheduling
 - Peephole optimizations
@@ -107,13 +109,13 @@ gcc -S -O2 program.c
 
 ### GCC Optimization Levels
 
-| Flag | Description |
-|---|---|
-| `-O0` | No optimization (fastest compile, for debugging) |
-| `-O1` | Basic optimizations |
-| `-O2` | Standard optimizations (recommended for production) |
-| `-O3` | Aggressive optimizations (may increase code size) |
-| `-Os` | Optimize for size |
+| Flag     | Description                                         |
+| -------- | --------------------------------------------------- |
+| `-O0`    | No optimization (fastest compile, for debugging)    |
+| `-O1`    | Basic optimizations                                 |
+| `-O2`    | Standard optimizations (recommended for production) |
+| `-O3`    | Aggressive optimizations (may increase code size)   |
+| `-Os`    | Optimize for size                                   |
 | `-Ofast` | `-O3` + fast-math (may break IEEE float compliance) |
 
 ---
@@ -168,11 +170,11 @@ gcc -S -O2 program.c
 
 LLVM IR is a **typed, SSA-based** intermediate representation. It comes in three equivalent forms:
 
-| Form | Extension | Usage |
-|---|---|---|
-| Human-readable assembly | `.ll` | Reading, debugging |
-| Bitcode (binary) | `.bc` | Storage, linking |
-| In-memory C++ objects | — | Compiler internals |
+| Form                    | Extension | Usage              |
+| ----------------------- | --------- | ------------------ |
+| Human-readable assembly | `.ll`     | Reading, debugging |
+| Bitcode (binary)        | `.bc`     | Storage, linking   |
+| In-memory C++ objects   | —         | Compiler internals |
 
 ### LLVM IR Example
 
@@ -212,14 +214,14 @@ Key features of LLVM IR:
 
 ### Common LLVM IR Types
 
-| Type | Description |
-|---|---|
-| `i1` | Boolean (1-bit integer) |
-| `i8`, `i32`, `i64` | 8, 32, 64-bit integers |
-| `float`, `double` | 32, 64-bit floating point |
-| `i8*` | Pointer to byte |
-| `[10 x i32]` | Array of 10 integers |
-| `{ i32, float }` | Struct (aggregate type) |
+| Type               | Description               |
+| ------------------ | ------------------------- |
+| `i1`               | Boolean (1-bit integer)   |
+| `i8`, `i32`, `i64` | 8, 32, 64-bit integers    |
+| `float`, `double`  | 32, 64-bit floating point |
+| `i8*`              | Pointer to byte           |
+| `[10 x i32]`       | Array of 10 integers      |
+| `{ i32, float }`   | Struct (aggregate type)   |
 
 ### LLVM IR Control Flow
 
@@ -247,15 +249,15 @@ The `phi` instruction selects a value based on which predecessor block was execu
 
 ### Key LLVM Tools
 
-| Tool | Purpose |
-|---|---|
-| `clang` | C/C++/Objective-C front-end |
-| `opt` | LLVM IR optimizer |
-| `llc` | LLVM IR → machine code |
-| `lli` | LLVM IR interpreter/JIT |
-| `llvm-as` | `.ll` (text) → `.bc` (bitcode) |
-| `llvm-dis` | `.bc` (bitcode) → `.ll` (text) |
-| `llvm-link` | Link multiple `.bc` files |
+| Tool        | Purpose                        |
+| ----------- | ------------------------------ |
+| `clang`     | C/C++/Objective-C front-end    |
+| `opt`       | LLVM IR optimizer              |
+| `llc`       | LLVM IR → machine code         |
+| `lli`       | LLVM IR interpreter/JIT        |
+| `llvm-as`   | `.ll` (text) → `.bc` (bitcode) |
+| `llvm-dis`  | `.bc` (bitcode) → `.ll` (text) |
+| `llvm-link` | Link multiple `.bc` files      |
 
 ### Using LLVM Tools
 
@@ -293,11 +295,11 @@ LLVM organizes optimizations as **passes** that transform or analyze the IR.
 
 ### Types of Passes
 
-| Pass Type | Purpose | Examples |
-|---|---|---|
-| **Analysis** | Gather information, don't modify IR | Dominator tree, alias analysis |
-| **Transform** | Modify IR to improve it | Dead code elimination, inlining |
-| **Utility** | Helper passes | Print IR, verify correctness |
+| Pass Type     | Purpose                             | Examples                        |
+| ------------- | ----------------------------------- | ------------------------------- |
+| **Analysis**  | Gather information, don't modify IR | Dominator tree, alias analysis  |
+| **Transform** | Modify IR to improve it             | Dead code elimination, inlining |
+| **Utility**   | Helper passes                       | Print IR, verify correctness    |
 
 ### Standard Optimization Pipeline
 
@@ -365,19 +367,19 @@ static RegisterPass<FunctionCounter> X(
 
 ## GCC vs LLVM Comparison
 
-| Feature | GCC | LLVM |
-|---|---|---|
-| **License** | GPL v3 | Apache 2.0 (permissive) |
-| **Age** | 1987 | 2003 |
-| **Primary IR** | GIMPLE + RTL | LLVM IR |
-| **IR readable?** | Not easily | Yes (.ll format) |
-| **Modularity** | Monolithic | Highly modular (libraries) |
-| **C/C++ front-end** | Built-in | Clang (separate project) |
-| **Platforms** | Broader (embedded, legacy) | Growing rapidly |
-| **Optimization quality** | Excellent | Excellent |
-| **Build system integration** | Traditional | CMake-based |
-| **Reusability** | Difficult | Easy (library-based) |
-| **Commercial adoption** | Linux, embedded | Apple, Google, ARM |
+| Feature                      | GCC                        | LLVM                       |
+| ---------------------------- | -------------------------- | -------------------------- |
+| **License**                  | GPL v3                     | Apache 2.0 (permissive)    |
+| **Age**                      | 1987                       | 2003                       |
+| **Primary IR**               | GIMPLE + RTL               | LLVM IR                    |
+| **IR readable?**             | Not easily                 | Yes (.ll format)           |
+| **Modularity**               | Monolithic                 | Highly modular (libraries) |
+| **C/C++ front-end**          | Built-in                   | Clang (separate project)   |
+| **Platforms**                | Broader (embedded, legacy) | Growing rapidly            |
+| **Optimization quality**     | Excellent                  | Excellent                  |
+| **Build system integration** | Traditional                | CMake-based                |
+| **Reusability**              | Difficult                  | Easy (library-based)       |
+| **Commercial adoption**      | Linux, embedded            | Apple, Google, ARM         |
 
 ### When to Choose GCC
 
@@ -395,11 +397,11 @@ static RegisterPass<FunctionCounter> X(
 
 ## Other Frameworks
 
-| Framework | Description |
-|---|---|
-| **MLIR** | Part of LLVM; multi-level IR for domain-specific compilers (ML, HPC) |
-| **Cranelift** | Rust-based back-end for fast JIT compilation (used by Wasmtime) |
-| **GraalVM** | Polyglot VM from Oracle; Truffle framework for auto-JIT interpreters |
+| Framework     | Description                                                          |
+| ------------- | -------------------------------------------------------------------- |
+| **MLIR**      | Part of LLVM; multi-level IR for domain-specific compilers (ML, HPC) |
+| **Cranelift** | Rust-based back-end for fast JIT compilation (used by Wasmtime)      |
+| **GraalVM**   | Polyglot VM from Oracle; Truffle framework for auto-JIT interpreters |
 
 ---
 
@@ -488,4 +490,4 @@ Compare the three `.ll` files. How does each pass change the IR?
 
 ---
 
-**Next Lesson:** [Building a Mini Compiler →](64-cd-mini-compiler.md)
+**Next Lesson:** [Building a Mini Compiler →](/tutorials/compiler-design/cd-mini-compiler)
