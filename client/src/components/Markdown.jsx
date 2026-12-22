@@ -66,12 +66,13 @@ function parseBlocks(text) {
     }
 
     // Collapsible details block: :::details Title\n...\n:::
+    // Prettier indents the closing line when it comes right after a list item.
     const detailsMatch = line.match(/^:::details\s+(.+)$/);
     if (detailsMatch) {
       const summary = detailsMatch[1].trim();
       const buf = [];
       i++;
-      while (i < lines.length && !/^:::\s*$/.test(lines[i])) {
+      while (i < lines.length && !/^\s*:::\s*$/.test(lines[i])) {
         buf.push(lines[i]);
         i++;
       }
@@ -427,7 +428,7 @@ function renderBlock(block, key) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-          {block.summary}
+          <span>{renderInline(block.summary)}</span>
         </summary>
         <div className="px-4 pb-4 pt-2 space-y-4 text-gray-300 leading-relaxed border-t border-gray-700">
           {innerBlocks.map((b, i) => renderBlock(b, i))}
@@ -516,42 +517,31 @@ function renderInline(text) {
   while (i < text.length) {
     const ch = text[i];
 
-    // Inline code: `...`
+    // Backslash escape: \$, \*, \_ and so on show the character itself.
+    if (ch === "\\" && PUNCTUATION.test(text[i + 1] ?? "")) {
+      nodes.push({ type: "text", value: text[i + 1] });
+      i += 2;
+      continue;
+    }
+
+    // Inline code: `...`, or ``...`` around code that contains a backtick.
     if (ch === "`") {
-      const end = text.indexOf("`", i + 1);
-      if (end !== -1) {
-        nodes.push({ type: "code", value: text.slice(i + 1, end) });
-        i = end + 1;
-        continue;
-      }
+      const { code, end } = readCodeSpan(text, i);
+      nodes.push(
+        code === null ? { type: "text", value: text.slice(i, end) } : { type: "code", value: code },
+      );
+      i = end;
+      continue;
     }
 
-    // Block math: $$...$$ (rendered inline with display style).
-    if (ch === "$" && text[i + 1] === "$") {
-      const end = text.indexOf("$$", i + 2);
-      if (end !== -1) {
-        nodes.push({
-          type: "math",
-          display: true,
-          value: text.slice(i + 2, end).trim(),
-        });
-        i = end + 2;
-        continue;
-      }
-    }
-
-    // Inline math: $...$  (LaTeX). To avoid eating stray currency-style
-    // dollar signs, require the closing `$` on the same line and no whitespace
-    // immediately after the opening `$`.
-    if (ch === "$" && text[i + 1] && text[i + 1] !== " " && text[i + 1] !== "$") {
-      const end = findClosingDollar(text, i + 1);
-      if (end !== -1) {
-        nodes.push({
-          type: "math",
-          display: false,
-          value: text.slice(i + 1, end).trim(),
-        });
-        i = end + 1;
+    // Math: $...$ inside a line, or $$...$$ in display style (LaTeX).
+    if (ch === "$") {
+      const formula = readFormula(text, i);
+      if (formula) {
+        nodes.push({ type: "math", display: formula.display, value: formula.source });
+        i = formula.end;
+        // A display formula has its own line, so a line break after it would add an empty one.
+        if (formula.display) while (/\s/.test(text[i] ?? "")) i++;
         continue;
       }
     }
@@ -576,14 +566,20 @@ function renderInline(text) {
       }
     }
 
-    // Emphasis: _..._
-    if (ch === "_" && text[i + 1] && text[i + 1] !== " ") {
-      const end = findClosing(text, i + 1, "_");
-      if (end !== -1) {
+    // Emphasis: _..._ — but underscores inside a word (snake_case) or next to each other (__init__,
+    // or a blank to fill in) are just text.
+    if (ch === "_") {
+      const [run] = text.slice(i).match(/^_+/);
+      const opens = run === "_" && !isWordCharacter(text[i - 1]) && /\S/.test(text[i + 1] ?? "");
+      const end = opens ? findClosing(text, i + 1, "_") : -1;
+      if (end === -1) {
+        nodes.push({ type: "text", value: run });
+        i += run.length;
+      } else {
         nodes.push({ type: "em", children: renderInline(text.slice(i + 1, end)) });
         i = end + 1;
-        continue;
       }
+      continue;
     }
 
     // Tooltip term: {{term||definition}}
@@ -641,7 +637,7 @@ function renderInline(text) {
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-gray-800/80 text-indigo-200 text-[0.875em] font-mono whitespace-pre-wrap"
+          className="px-1.5 py-0.5 rounded bg-gray-800/80 text-indigo-200 text-[0.875em] font-mono whitespace-pre-wrap break-words"
         >
           {indented && <span className="whitespace-pre">{indented}</span>}
           {rest}
@@ -663,14 +659,18 @@ function renderInline(text) {
       );
     }
     if (n.type === "math") {
-      const html = renderMath(n.value, n.display);
-      const Tag = n.display ? "span" : "span";
+      // A display formula can't wrap, so a long one scrolls instead of making the page wider. The
+      // padding keeps tall symbols from being cut off, and the negative margin makes up for it.
       return (
-        <Tag
+        <span
           key={idx}
-          className={n.display ? "katex-display-inline" : ""}
+          className={
+            n.display
+              ? "block my-[1em] [&>.katex-display]:-my-2! [&>.katex-display]:py-2 [&>.katex-display]:overflow-x-auto [&>.katex-display]:overflow-y-hidden"
+              : undefined
+          }
           // KaTeX produces sanitised HTML; safe to inject.
-          dangerouslySetInnerHTML={{ __html: html }}
+          dangerouslySetInnerHTML={{ __html: renderMath(n.value, n.display) }}
         />
       );
     }
@@ -706,7 +706,32 @@ function renderInline(text) {
 }
 
 function isInlineSpecial(ch) {
-  return ch === "`" || ch === "*" || ch === "_" || ch === "$" || ch === "[" || ch === "{";
+  return "`*_$[{\\".includes(ch);
+}
+
+/** True for a letter, digit or underscore; false for anything else, including the end of the text. */
+function isWordCharacter(ch) {
+  return /[\p{L}\p{N}_]/u.test(ch ?? "");
+}
+
+/** The ASCII punctuation characters, which a backslash can escape. */
+const PUNCTUATION = /[!-/:-@[-`{-~]/;
+
+/** Code between two runs of backticks of the same length, matched from `lastIndex`. */
+const CODE_SPAN = /(`+)(?!`)([\s\S]*?[^`])\1(?!`)/y;
+
+/**
+ * Read the inline code that starts at `start`. Returns the code and `end`, the index after the
+ * closing backticks. `code` is null if nothing closes it, and the opening backticks are just text.
+ */
+function readCodeSpan(text, start) {
+  CODE_SPAN.lastIndex = start;
+  const match = CODE_SPAN.exec(text);
+  if (!match) return { code: null, end: start + text.slice(start).match(/^`+/)[0].length };
+  const [span, ticks, code] = match;
+  // In `` `a` ``, the spaces only separate the code's backticks from the ones around it.
+  const isPadded = ticks.length > 1 && /^ .*[^ ].* $/s.test(code);
+  return { code: isPadded ? code.slice(1, -1) : code, end: start + span.length };
 }
 
 /** External link if it has a scheme (`http:`, `https:`, `mailto:`, …) or starts with `//`. */
@@ -714,21 +739,50 @@ function isExternalHref(href) {
   return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
 }
 
-/** Find the next standalone closing marker (skipping inline code spans). */
+/**
+ * Read the formula that starts at `start`. Returns its LaTeX source and `end`, the index after the
+ * closing `$` or `$$`, or null if this is just a dollar sign.
+ */
+function readFormula(text, start) {
+  if (text[start + 1] === "$") {
+    const close = text.indexOf("$$", start + 2);
+    if (close === -1) return null;
+    return { source: text.slice(start + 2, close).trim(), display: true, end: close + 2 };
+  }
+  // To avoid eating currency-style dollar signs, don't allow a space right after the opening `$`.
+  // findClosingDollar has the rules for the closing one.
+  if (text[start + 1] === " ") return null;
+  const close = findClosingDollar(text, start + 1);
+  if (close === -1) return null;
+  return { source: text.slice(start + 1, close).trim(), display: false, end: close + 1 };
+}
+
+/** Find the next standalone closing marker (skipping escaped characters, inline code and formulas). */
 function findClosing(text, start, marker) {
   let i = start;
   while (i < text.length) {
     const ch = text[i];
+    if (ch === "\\") {
+      i += 2;
+      continue;
+    }
     if (ch === "`") {
-      const end = text.indexOf("`", i + 1);
-      if (end === -1) return -1;
-      i = end + 1;
+      i = readCodeSpan(text, i).end;
+      continue;
+    }
+    if (ch === "$") {
+      i = readFormula(text, i)?.end ?? i + 1;
       continue;
     }
     if (ch === marker) {
       // For `*`, ensure it's not part of a `**` bold marker.
       if (marker === "*" && text[i + 1] === "*") {
         i += 2;
+        continue;
+      }
+      // For `_`, ensure it's not inside a word.
+      if (marker === "_" && isWordCharacter(text[i + 1])) {
+        i++;
         continue;
       }
       return i;
@@ -740,23 +794,28 @@ function findClosing(text, start, marker) {
 
 /**
  * Find the matching closing `$` for inline math. Skips over inline code spans
- * (`` ` ``) so dollar signs inside code don't terminate the math span. Returns
- * -1 if no closing `$` is found on the rest of the text or if the candidate
- * looks like the start of a `$$` block delimiter.
+ * (`` ` ``) so dollar signs inside code don't terminate the math span, and over
+ * `\$`, which is a dollar sign in the formula. Returns -1 if no closing `$` is
+ * found on the rest of the text or if the candidate looks like the start of a
+ * `$$` block delimiter or of a price.
  */
 function findClosingDollar(text, start) {
   let i = start;
   while (i < text.length) {
     const ch = text[i];
+    if (ch === "\\") {
+      i += 2;
+      continue;
+    }
     if (ch === "`") {
-      const end = text.indexOf("`", i + 1);
-      if (end === -1) return -1;
-      i = end + 1;
+      i = readCodeSpan(text, i).end;
       continue;
     }
     if (ch === "$") {
       // `$$` is a display-math delimiter, not a closer for inline `$`.
       if (text[i + 1] === "$") return -1;
+      // Two prices: in `$5 or $10`, the second `$` opens a number.
+      if (/\d/.test(text[i + 1] ?? "")) return -1;
       // Don't allow whitespace just before the closing `$` (typical LaTeX rule).
       if (i > start && text[i - 1] === " ") return -1;
       return i;

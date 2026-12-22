@@ -183,6 +183,8 @@ Renders as a `<details>/<summary>` element with a chevron icon, collapsed by def
 
 The main lesson should be understandable without expanding these blocks.
 
+The title can hold inline code and formulas. A block can't contain another one.
+
 ---
 
 ## Inline Features
@@ -203,6 +205,8 @@ Use `variable_name` in your code.
 
 Renders as a rounded pill with monospace font and indigo-tinted background.
 
+When the code contains a backtick, put two around it: ``` ``a`b`` ```.
+
 ### Math (LaTeX via KaTeX)
 
 ```markdown
@@ -211,7 +215,13 @@ Inline: $O(\log n)$
 Block display: $$E = mc^2$$
 ```
 
-Rules: opening `$` must not be followed by a space; closing `$` must not be preceded by a space. Block `$$…$$` renders with display style.
+Rules: opening `$` must not be followed by a space; closing `$` must not be preceded by a space or followed by a digit, so prices such as `$5–$10` stay text. Block `$$…$$` renders with display style. For a dollar sign inside a formula, write `\$`.
+
+Put a long formula on its own line, with `$$…$$`. There it scrolls if the screen is too narrow, while a long one inside a sentence makes the whole page wider than a phone.
+
+### Escaped Characters
+
+A backslash before a punctuation character shows the character itself: `\*`, `\_`, `\$`. Underscores inside a word, as in snake_case, don't need one.
 
 ### Links
 

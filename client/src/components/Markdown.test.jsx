@@ -56,6 +56,52 @@ describe("Markdown", () => {
     expect(spans[0].querySelector(".whitespace-pre").textContent).toBe("    if");
   });
 
+  it("shows code that contains backticks when it's written between longer runs of them", () => {
+    const { container } = renderMd("Write ``a`b`` or `` `name` ``, and close every ``` too.");
+    const spans = [...container.querySelectorAll("code")];
+    expect(spans.map((code) => code.textContent)).toEqual(["a`b", "`name`"]);
+    expect(container.textContent).toContain("close every ``` too");
+  });
+
+  it("shows an escaped character as itself, without its backslash", () => {
+    const { container } = renderMd(
+      "\\*Not italic\\*, \\_nor this\\_, \\$5 and \\$6, but `\\n` is code.",
+    );
+    expect(container.textContent).toBe("*Not italic*, _nor this_, $5 and $6, but \\n is code.");
+    expect(container.querySelector("em, .katex")).toBeNull();
+  });
+
+  it("leaves underscores inside words and blanks to fill in alone", () => {
+    const text = "Set max_heap_size in __init__, then fill in _____ and _____.";
+    const { container } = renderMd(`${text} This is _really_ italic.`);
+    expect(container.textContent).toBe(`${text} This is really italic.`);
+    expect([...container.querySelectorAll("em")].map((em) => em.textContent)).toEqual(["really"]);
+  });
+
+  it("doesn't end italics at an underscore or asterisk in a formula", () => {
+    const { container } = renderMd("_Reduce from $A_{TM}$._ and *compare $L^*$ with $L$.*");
+    const italics = [...container.querySelectorAll("em")];
+    expect(italics.map((em) => em.querySelectorAll(".katex").length)).toEqual([1, 2]);
+    expect(container.textContent).not.toMatch(/[$_*]/);
+  });
+
+  it("doesn't read prices as a formula", () => {
+    const { container } = renderMd("It costs $5–$10 a month, or $1/$2 a day, for $n$ users.");
+    expect(container.textContent).toBe("It costs $5–$10 a month, or $1/$2 a day, for n users.");
+    expect(container.querySelectorAll(".katex")).toHaveLength(1);
+  });
+
+  it("accepts an escaped dollar sign in a formula", () => {
+    const { container } = renderMd("The set $\\{+, \\$\\}$ has two symbols.");
+    expect(container.querySelector(".katex").textContent).toBe("{+,$}");
+    expect(container.textContent).toBe("The set {+,$} has two symbols.");
+  });
+
+  it("adds no empty line after a formula on its own line", () => {
+    const { container } = renderMd("We get\n$$a = b$$\n$$b = c$$\nso $a = c$.");
+    expect(container.querySelector("p").textContent).toBe("We get\na=bb=cso a=c.");
+  });
+
   it("renders --- as a horizontal rule, not literal text", () => {
     const { container } = render(
       <Markdown source={["Before the break.", "", "---", "", "After the break."].join("\n")} />,
@@ -366,5 +412,22 @@ describe("Markdown", () => {
     const summary = details.querySelector("summary");
     expect(summary.textContent).toContain("Why is the sky blue?");
     expect(details.textContent).toContain("Because of Rayleigh scattering.");
+  });
+
+  it("ends a details block at an indented ::: and formats its title", () => {
+    const { container } = renderMd(
+      [
+        ":::details Why is `sort` $O(n)$ here?",
+        "- The array is nearly sorted.",
+        "  :::",
+        "",
+        "After.",
+      ].join("\n"),
+    );
+    const summary = container.querySelector("summary");
+    expect(summary.querySelector("code").textContent).toBe("sort");
+    expect(summary.querySelector(".katex")).not.toBeNull();
+    expect(screen.getByText("After.").closest("details")).toBeNull();
+    expect(container.textContent).not.toContain(":::");
   });
 });
