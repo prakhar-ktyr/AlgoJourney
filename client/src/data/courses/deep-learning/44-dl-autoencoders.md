@@ -254,11 +254,11 @@ An **undercomplete** autoencoder has a latent dimension smaller than the input. 
 
 $$\text{dim}(z) < \text{dim}(x)$$
 
-| Latent Dim | Effect |
-|-----------|--------|
-| Too small (2-5) | Lossy, misses detail, but great for visualization |
-| Right size (32-128) | Good compression, retains important features |
-| Too large (≥ input) | No compression, can memorize — useless |
+| Latent Dim          | Effect                                            |
+| ------------------- | ------------------------------------------------- |
+| Too small (2-5)     | Lossy, misses detail, but great for visualization |
+| Right size (32-128) | Good compression, retains important features      |
+| Too large (≥ input) | No compression, can memorize — useless            |
 
 ### Visualizing with 2D Latent Space
 
@@ -486,12 +486,12 @@ print(f"Compression: {compression_ratio:.1f}x")
 
 ## Autoencoder Limitations
 
-| Limitation | Explanation |
-|-----------|-------------|
-| **Not truly generative** | Random latent vectors may decode to nonsense |
+| Limitation                     | Explanation                                               |
+| ------------------------------ | --------------------------------------------------------- |
+| **Not truly generative**       | Random latent vectors may decode to nonsense              |
 | **Discontinuous latent space** | Nearby points in latent space may decode very differently |
-| **No probabilistic framework** | Can't compute $P(x)$ or sample meaningfully |
-| **Blurry reconstructions** | MSE loss averages over modes |
+| **No probabilistic framework** | Can't compute $P(x)$ or sample meaningfully               |
+| **Blurry reconstructions**     | MSE loss averages over modes                              |
 
 > **Solution**: Variational Autoencoders (VAEs) address these by making the latent space continuous and probabilistic — coming in the next lesson!
 
@@ -512,9 +512,9 @@ print(f"Compression: {compression_ratio:.1f}x")
 
 ## Key Formulas
 
-| Concept | Formula |
-|---------|---------|
-| MSE Loss | $\mathcal{L} = \frac{1}{n}\sum_i(x_i - \hat{x}_i)^2$ |
-| Denoising objective | $\mathcal{L} = \|x - f(x + \epsilon)\|^2$ |
-| Sparse penalty | $\mathcal{L} = \text{MSE} + \lambda \sum_j |z_j|$ |
-| Compression ratio | $\frac{\text{dim}(x)}{\text{dim}(z)}$ |
+| Concept             | Formula                                              |
+| ------------------- | ---------------------------------------------------- |
+| MSE Loss            | $\mathcal{L} = \frac{1}{n}\sum_i(x_i - \hat{x}_i)^2$ |
+| Denoising objective | $\mathcal{L} = \Vert x - f(x + \epsilon) \Vert^2$    |
+| Sparse penalty      | $\mathcal{L} = \text{MSE} + \lambda \sum_j \|z_j\|$  |
+| Compression ratio   | $\frac{\text{dim}(x)}{\text{dim}(z)}$                |

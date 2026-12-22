@@ -119,10 +119,10 @@ void signal(semaphore_t *S) {
 ### How the Value Encodes State
 
 | Value of S | Meaning                                      |
-| :--------: | -------------------------------------------- | --- | ------------------------------------- |
+| :--------: | -------------------------------------------- |
 |   S > 0    | S resources are available; no one is waiting |
 |   S = 0    | No resources available; no one waiting yet   |
-|   S < 0    |                                              | S   | threads are blocked in the wait queue |
+|   S < 0    | \|S\| threads are blocked in the wait queue  |
 
 ```text
 S = 3:  Three resources free, zero waiting

@@ -23,12 +23,12 @@ After forward propagation produces a prediction $\hat{y}$, we need a way to comp
 
 ### Key Properties of a Good Loss Function
 
-| Property | Why It Matters |
-|----------|---------------|
-| **Differentiable** | We need gradients for backpropagation |
-| **Minimum at correct prediction** | $L = 0$ when $\hat{y} = y$ |
-| **Larger when more wrong** | Bigger errors → bigger loss |
-| **Matches the task** | Regression needs different loss than classification |
+| Property                          | Why It Matters                                      |
+| --------------------------------- | --------------------------------------------------- |
+| **Differentiable**                | We need gradients for backpropagation               |
+| **Minimum at correct prediction** | $L = 0$ when $\hat{y} = y$                          |
+| **Larger when more wrong**        | Bigger errors → bigger loss                         |
+| **Matches the task**              | Regression needs different loss than classification |
 
 ### Loss vs. Cost
 
@@ -49,24 +49,24 @@ The most common regression loss:
 
 $$L_{\text{MSE}} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2$$
 
-| Property | Detail |
-|----------|--------|
-| **Range** | $[0, \infty)$ |
-| **Penalty** | Quadratic — large errors are penalized heavily |
-| **Gradient** | $\frac{\partial L}{\partial \hat{y}_i} = -\frac{2}{n}(y_i - \hat{y}_i)$ |
-| **Sensitive to outliers?** | Yes — squaring amplifies large errors |
-| **Use when** | Errors are roughly Gaussian distributed |
+| Property                   | Detail                                                                  |
+| -------------------------- | ----------------------------------------------------------------------- |
+| **Range**                  | $[0, \infty)$                                                           |
+| **Penalty**                | Quadratic — large errors are penalized heavily                          |
+| **Gradient**               | $\frac{\partial L}{\partial \hat{y}_i} = -\frac{2}{n}(y_i - \hat{y}_i)$ |
+| **Sensitive to outliers?** | Yes — squaring amplifies large errors                                   |
+| **Use when**               | Errors are roughly Gaussian distributed                                 |
 
 ### Example: MSE by Hand
 
 Suppose we have 4 predictions:
 
 | $y$ (true) | $\hat{y}$ (predicted) | Error $(y - \hat{y})$ | Squared Error |
-|------------|----------------------|----------------------|---------------|
-| 3.0 | 2.5 | 0.5 | 0.25 |
-| 5.0 | 4.8 | 0.2 | 0.04 |
-| 2.0 | 3.0 | -1.0 | 1.00 |
-| 7.0 | 6.5 | 0.5 | 0.25 |
+| ---------- | --------------------- | --------------------- | ------------- |
+| 3.0        | 2.5                   | 0.5                   | 0.25          |
+| 5.0        | 4.8                   | 0.2                   | 0.04          |
+| 2.0        | 3.0                   | -1.0                  | 1.00          |
+| 7.0        | 6.5                   | 0.5                   | 0.25          |
 
 $$L_{\text{MSE}} = \frac{0.25 + 0.04 + 1.00 + 0.25}{4} = \frac{1.54}{4} = 0.385$$
 
@@ -103,22 +103,22 @@ Also called **L1 Loss**:
 
 $$L_{\text{MAE}} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|$$
 
-| Property | Detail |
-|----------|--------|
-| **Range** | $[0, \infty)$ |
-| **Penalty** | Linear — all errors penalized equally |
-| **Gradient** | $\frac{\partial L}{\partial \hat{y}_i} = -\frac{1}{n}\text{sign}(y_i - \hat{y}_i)$ |
-| **Sensitive to outliers?** | No — robust to large errors |
-| **Use when** | Data has outliers you want to ignore |
+| Property                   | Detail                                                                             |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| **Range**                  | $[0, \infty)$                                                                      |
+| **Penalty**                | Linear — all errors penalized equally                                              |
+| **Gradient**               | $\frac{\partial L}{\partial \hat{y}_i} = -\frac{1}{n}\text{sign}(y_i - \hat{y}_i)$ |
+| **Sensitive to outliers?** | No — robust to large errors                                                        |
+| **Use when**               | Data has outliers you want to ignore                                               |
 
 ### MSE vs. MAE
 
-| Property | MSE | MAE |
-|----------|-----|-----|
-| **Outlier sensitivity** | High (squares large errors) | Low (linear penalty) |
-| **Gradient near zero** | Smooth (approaches 0) | Not smooth (gradient is ±1) |
-| **Optimization** | Easier (smooth) | Harder (non-smooth at 0) |
-| **Common name** | L2 Loss | L1 Loss |
+| Property                | MSE                         | MAE                         |
+| ----------------------- | --------------------------- | --------------------------- |
+| **Outlier sensitivity** | High (squares large errors) | Low (linear penalty)        |
+| **Gradient near zero**  | Smooth (approaches 0)       | Not smooth (gradient is ±1) |
+| **Optimization**        | Easier (smooth)             | Harder (non-smooth at 0)    |
+| **Common name**         | L2 Loss                     | L1 Loss                     |
 
 ```python
 import torch
@@ -150,12 +150,12 @@ $$L_{\delta}(y, \hat{y}) = \begin{cases} \frac{1}{2}(y - \hat{y})^2 & \text{if }
 
 Where $\delta$ is the threshold (default 1.0).
 
-| Property | Detail |
-|----------|--------|
-| **Small errors** ($|e| \leq \delta$) | Behaves like MSE (smooth) |
-| **Large errors** ($|e| > \delta$) | Behaves like MAE (robust) |
-| **Differentiable** | Yes, everywhere |
-| **Use when** | You want MSE's smoothness but MAE's robustness |
+| Property                               | Detail                                         |
+| -------------------------------------- | ---------------------------------------------- |
+| **Small errors** ($\|e\| \leq \delta$) | Behaves like MSE (smooth)                      |
+| **Large errors** ($\|e\| > \delta$)    | Behaves like MAE (robust)                      |
+| **Differentiable**                     | Yes, everywhere                                |
+| **Use when**                           | You want MSE's smoothness but MAE's robustness |
 
 ```python
 import torch
@@ -300,10 +300,10 @@ Where $c$ is the index of the true class.
 Suppose we have 3 classes and the true class is 2 (zero-indexed):
 
 | Prediction $\hat{y}$ | $\hat{y}_2$ (true class prob) | Loss $-\log(\hat{y}_2)$ |
-|----------------------|------------------------------|------------------------|
-| $[0.1, 0.1, 0.8]$ | $0.8$ | $0.22$ |
-| $[0.3, 0.3, 0.4]$ | $0.4$ | $0.92$ |
-| $[0.5, 0.4, 0.1]$ | $0.1$ | $2.30$ |
+| -------------------- | ----------------------------- | ----------------------- |
+| $[0.1, 0.1, 0.8]$    | $0.8$                         | $0.22$                  |
+| $[0.3, 0.3, 0.4]$    | $0.4$                         | $0.92$                  |
+| $[0.5, 0.4, 0.1]$    | $0.1$                         | $2.30$                  |
 
 The loss only looks at the probability assigned to the **correct class**.
 
@@ -353,10 +353,10 @@ print(f"\nAverage loss: {avg_loss:.4f}")
 
 ### CrossEntropyLoss vs. NLLLoss
 
-| Function | Input | Internal Steps |
-|----------|-------|---------------|
-| `nn.CrossEntropyLoss` | Raw logits | log_softmax + nll_loss |
-| `nn.NLLLoss` | Log-probabilities | nll_loss only |
+| Function              | Input             | Internal Steps         |
+| --------------------- | ----------------- | ---------------------- |
+| `nn.CrossEntropyLoss` | Raw logits        | log_softmax + nll_loss |
+| `nn.NLLLoss`          | Log-probabilities | nll_loss only          |
 
 > **Best practice:** Use `nn.CrossEntropyLoss` with raw logits — it's numerically stable and handles the softmax internally. Do **not** apply softmax before `CrossEntropyLoss`.
 
@@ -385,12 +385,12 @@ What type of task?
 
 ### Quick Reference
 
-| Task | Loss Function | Output Activation | PyTorch |
-|------|--------------|-------------------|---------|
-| Regression | MSE | None (linear) | `nn.MSELoss()` |
-| Regression (robust) | Huber | None (linear) | `nn.HuberLoss()` |
-| Binary classification | BCE | Sigmoid | `nn.BCEWithLogitsLoss()` |
-| Multi-class | Cross-entropy | None (softmax inside loss) | `nn.CrossEntropyLoss()` |
+| Task                  | Loss Function | Output Activation          | PyTorch                  |
+| --------------------- | ------------- | -------------------------- | ------------------------ |
+| Regression            | MSE           | None (linear)              | `nn.MSELoss()`           |
+| Regression (robust)   | Huber         | None (linear)              | `nn.HuberLoss()`         |
+| Binary classification | BCE           | Sigmoid                    | `nn.BCEWithLogitsLoss()` |
+| Multi-class           | Cross-entropy | None (softmax inside loss) | `nn.CrossEntropyLoss()`  |
 
 ---
 
@@ -580,15 +580,16 @@ for epoch in range(200):
 
 ## Summary
 
-| Loss Function | Formula | Task | PyTorch |
-|--------------|---------|------|---------|
-| **MSE** | $\frac{1}{n}\sum(y - \hat{y})^2$ | Regression | `nn.MSELoss()` |
-| **MAE** | $\frac{1}{n}\sum\|y - \hat{y}\|$ | Regression (robust) | `nn.L1Loss()` |
-| **Huber** | MSE for small errors, MAE for large | Regression (balanced) | `nn.HuberLoss()` |
-| **BCE** | $-[y\log\hat{y} + (1-y)\log(1-\hat{y})]$ | Binary classification | `nn.BCEWithLogitsLoss()` |
-| **Cross-Entropy** | $-\log(\hat{y}_c)$ | Multi-class classification | `nn.CrossEntropyLoss()` |
+| Loss Function     | Formula                                  | Task                       | PyTorch                  |
+| ----------------- | ---------------------------------------- | -------------------------- | ------------------------ |
+| **MSE**           | $\frac{1}{n}\sum(y - \hat{y})^2$         | Regression                 | `nn.MSELoss()`           |
+| **MAE**           | $\frac{1}{n}\sum\|y - \hat{y}\|$         | Regression (robust)        | `nn.L1Loss()`            |
+| **Huber**         | MSE for small errors, MAE for large      | Regression (balanced)      | `nn.HuberLoss()`         |
+| **BCE**           | $-[y\log\hat{y} + (1-y)\log(1-\hat{y})]$ | Binary classification      | `nn.BCEWithLogitsLoss()` |
+| **Cross-Entropy** | $-\log(\hat{y}_c)$                       | Multi-class classification | `nn.CrossEntropyLoss()`  |
 
 **Rules of thumb:**
+
 - Regression → start with MSE; use Huber if outliers exist
 - Binary classification → use `BCEWithLogitsLoss` (numerically stable)
 - Multi-class → use `CrossEntropyLoss` with raw logits (handles softmax internally)

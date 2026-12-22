@@ -19,6 +19,7 @@ $$\mathcal{P}(A) = \{ S \mid S \subseteq A \}$$
 **Example 1:** Let $A = \{1, 2\}$.
 
 The subsets of $A$ are:
+
 - $\emptyset$ (the empty set is a subset of every set)
 - $\{1\}$
 - $\{2\}$
@@ -57,6 +58,7 @@ By the multiplication principle:
 $$|\mathcal{P}(A)| = \underbrace{2 \times 2 \times \cdots \times 2}_{n \text{ times}} = 2^n$$
 
 **Verification with our examples:**
+
 - $|A| = 2 \Rightarrow |\mathcal{P}(A)| = 2^2 = 4$ ✓
 - $|B| = 3 \Rightarrow |\mathcal{P}(B)| = 2^3 = 8$ ✓
 - $|\emptyset| = 0 \Rightarrow |\mathcal{P}(\emptyset)| = 2^0 = 1$ ✓
@@ -89,14 +91,14 @@ There are exactly $2^n$ binary strings of length $n$, so there are $2^n$ subsets
 
 The power set grows **exponentially**:
 
-| $|A|$ | $|\mathcal{P}(A)|$ |
-|--------|---------------------|
-| 0      | 1                   |
-| 1      | 2                   |
-| 5      | 32                  |
-| 10     | 1,024               |
-| 20     | 1,048,576           |
-| 30     | 1,073,741,824       |
+| $\|A\|$ | $\|\mathcal{P}(A)\|$ |
+| ------- | -------------------- |
+| 0       | 1                    |
+| 1       | 2                    |
+| 5       | 32                   |
+| 10      | 1,024                |
+| 20      | 1,048,576            |
+| 30      | 1,073,741,824        |
 
 This exponential growth is why algorithms that enumerate all subsets (e.g., brute-force solutions) become impractical for large inputs.
 
@@ -154,6 +156,7 @@ In general, $A \times B \neq B \times A$.
 These are different sets because $(1, a) \neq (a, 1)$ — order matters in ordered pairs.
 
 **When are they equal?**
+
 - $A \times B = B \times A$ when $A = B$, or when $A = \emptyset$, or when $B = \emptyset$.
 
 ---
@@ -286,7 +289,7 @@ function powerSet(elements) {
   const n = elements.length;
   const result = [];
 
-  for (let mask = 0; mask < (1 << n); mask++) {
+  for (let mask = 0; mask < 1 << n; mask++) {
     const subset = [];
     for (let j = 0; j < n; j++) {
       if (mask & (1 << j)) {

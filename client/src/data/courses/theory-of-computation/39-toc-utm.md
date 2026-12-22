@@ -177,13 +177,13 @@ $$
 
 When $U$ receives $\langle M, 0011 \rangle$:
 
-| Step | Tape 1 | Tape 3 (state) | Action |
-|------|--------|----------------|--------|
-| 0 | $\underline{0}011$ | $q_0$ | Look up $\delta(q_0, 0)$ on tape 2 |
-| 1 | $X\underline{0}11$ | $q_1$ | Found $(q_1, X, R)$; applied |
-| 2 | $X0\underline{1}1$ | $q_1$ | Look up $\delta(q_1, 1)$ |
-| 3 | $X\underline{0}Y1$ | $q_2$ | Found $(q_2, Y, L)$; applied |
-| ... | ... | ... | ... continues ... |
+| Step | Tape 1             | Tape 3 (state) | Action                             |
+| ---- | ------------------ | -------------- | ---------------------------------- |
+| 0    | $\underline{0}011$ | $q_0$          | Look up $\delta(q_0, 0)$ on tape 2 |
+| 1    | $X\underline{0}11$ | $q_1$          | Found $(q_1, X, R)$; applied       |
+| 2    | $X0\underline{1}1$ | $q_1$          | Look up $\delta(q_1, 1)$           |
+| 3    | $X\underline{0}Y1$ | $q_2$          | Found $(q_2, Y, L)$; applied       |
+| ...  | ...                | ...            | ... continues ...                  |
 
 $U$ faithfully reproduces every step of $M$.
 
@@ -283,14 +283,14 @@ $$
 
 Every programming language is essentially a UTM:
 
-| Concept | UTM | Python |
-|---------|-----|--------|
-| Machine description | $\langle M \rangle$ | Source code (`.py` file) |
-| Input | $w$ | `stdin` / function arguments |
-| Simulation | Step-by-step execution | Python interpreter |
-| Accept | Halt and accept | Return `True` / exit 0 |
-| Reject | Halt and reject | Return `False` / exit 1 |
-| Loop | Never halt | Infinite loop |
+| Concept             | UTM                    | Python                       |
+| ------------------- | ---------------------- | ---------------------------- |
+| Machine description | $\langle M \rangle$    | Source code (`.py` file)     |
+| Input               | $w$                    | `stdin` / function arguments |
+| Simulation          | Step-by-step execution | Python interpreter           |
+| Accept              | Halt and accept        | Return `True` / exit 0       |
+| Reject              | Halt and reject        | Return `False` / exit 1      |
+| Loop                | Never halt             | Infinite loop                |
 
 When you run `python program.py input`, Python acts as a UTM simulating `program.py` on `input`!
 
@@ -329,12 +329,12 @@ How simple can a UTM be?
 
 Researchers have found surprisingly small UTMs:
 
-| States | Symbols | Year | Researcher |
-|--------|---------|------|-----------|
-| 7 | 4 | 1962 | Minsky |
-| 4 | 6 | 1967 | Minsky |
-| 2 | 18 | 2007 | Rogozhin |
-| 6 | 4 | 2007 | Neary & Woods |
+| States | Symbols | Year | Researcher    |
+| ------ | ------- | ---- | ------------- |
+| 7      | 4       | 1962 | Minsky        |
+| 4      | 6       | 1967 | Minsky        |
+| 2      | 18      | 2007 | Rogozhin      |
+| 6      | 4       | 2007 | Neary & Woods |
 
 These results show that universality doesn't require complex machines — even very small TMs can be universal!
 
@@ -436,7 +436,7 @@ Prove that if $L$ is Turing-recognizable, then $L = L(M)$ for some TM $M$, and t
 
 How many distinct TMs exist with 2 states, 2 tape symbols, and alphabet $\{0, \sqcup\}$?
 
-*Hint:* Count the number of possible transition functions.
+_Hint:_ Count the number of possible transition functions.
 
 For each of the $2 \times 2 = 4$ state-symbol pairs, the transition chooses from $2 \times 2 \times 2 = 8$ options (new state × new symbol × direction):
 
@@ -448,7 +448,7 @@ $$
 
 Can a TM compute its own description? That is, can we build $M$ such that on empty input, $M$ writes $\langle M \rangle$ on the tape?
 
-*Answer:* Yes! This is the **Recursion Theorem** (Kleene's fixed-point theorem). Such programs are called **quines**.
+_Answer:_ Yes! This is the **Recursion Theorem** (Kleene's fixed-point theorem). Such programs are called **quines**.
 
 ### Exercise 6: UTM Overhead
 
@@ -490,17 +490,16 @@ In the next lesson, we'll explore the **Church-Turing Thesis** — the claim tha
 
 ## Quick Reference
 
-| Concept | Description |
-|---------|-------------|
-| Encoding $\langle M \rangle$ | Finite string representing TM $M$ |
-| $\langle M, w \rangle$ | Encoding of machine $M$ with input $w$ |
-| UTM $U$ | Fixed TM that simulates any $M$ on any $w$ |
-| Tape 1 of $U$ | Simulated tape of $M$ |
-| Tape 2 of $U$ | Description $\langle M \rangle$ (lookup table) |
-| Tape 3 of $U$ | Current state of $M$ |
-| $A_{TM}$ | $\{\langle M, w \rangle \mid M \text{ accepts } w\}$ — recognizable, not decidable |
-| Time overhead | $O(t(n) \cdot |\langle M \rangle|)$ — constant factor for fixed $M$ |
-| Significance | Foundation of programmable computers |
+| Concept                      | Description                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------- |
+| Encoding $\langle M \rangle$ | Finite string representing TM $M$                                                  |
+| $\langle M, w \rangle$       | Encoding of machine $M$ with input $w$                                             |
+| UTM $U$                      | Fixed TM that simulates any $M$ on any $w$                                         |
+| Tape 1 of $U$                | Simulated tape of $M$                                                              |
+| Tape 2 of $U$                | Description $\langle M \rangle$ (lookup table)                                     |
+| Tape 3 of $U$                | Current state of $M$                                                               |
+| $A_{TM}$                     | $\{\langle M, w \rangle \mid M \text{ accepts } w\}$ — recognizable, not decidable |
+| Time overhead                | $O(t(n) \cdot \|\langle M \rangle\|)$ — constant factor for fixed $M$              |
+| Significance                 | Foundation of programmable computers                                               |
 
 ---
-

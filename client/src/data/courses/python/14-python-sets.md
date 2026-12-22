@@ -49,8 +49,8 @@ If you find yourself doing many `in` checks against the same data, convert it to
 ## Set algebra
 
 | Operator          | Method                      | Meaning              |
-| ----------------- | --------------------------- | -------------------- | --------------- |
-| `a                | b`                          | `a.union(b)`         | items in a or b |
+| ----------------- | --------------------------- | -------------------- |
+| `a \| b`          | `a.union(b)`                | items in a or b      |
 | `a & b`           | `a.intersection(b)`         | items in both        |
 | `a - b`           | `a.difference(b)`           | items in a but not b |
 | `a ^ b`           | `a.symmetric_difference(b)` | items in exactly one |

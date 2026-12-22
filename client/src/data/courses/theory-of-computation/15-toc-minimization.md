@@ -105,13 +105,13 @@ Consider this DFA over $\Sigma = \{a, b\}$:
 Transition table:
 
 | State | $\delta(\cdot, a)$ | $\delta(\cdot, b)$ |
-|---|---|---|
-| $q_0$ | $q_1$ | $q_2$ |
-| $q_1$ | $q_3$ | $q_4$ |
-| $q_2$ | $q_4$ | $q_3$ |
-| $q_3$ | $q_5$ | $q_5$ |
-| $q_4$ | $q_5$ | $q_5$ |
-| $q_5$ | $q_5$ | $q_5$ |
+| ----- | ------------------ | ------------------ |
+| $q_0$ | $q_1$              | $q_2$              |
+| $q_1$ | $q_3$              | $q_4$              |
+| $q_2$ | $q_4$              | $q_3$              |
+| $q_3$ | $q_5$              | $q_5$              |
+| $q_4$ | $q_5$              | $q_5$              |
+| $q_5$ | $q_5$              | $q_5$              |
 
 ### Step 1: Initial Marks
 
@@ -120,6 +120,7 @@ Mark all pairs where one is accepting and the other is not:
 Accept states: $\{q_3, q_4\}$. Non-accept: $\{q_0, q_1, q_2, q_5\}$.
 
 Marked pairs:
+
 - $(q_0, q_3)$, $(q_0, q_4)$
 - $(q_1, q_3)$, $(q_1, q_4)$
 - $(q_2, q_3)$, $(q_2, q_4)$
@@ -128,47 +129,57 @@ Marked pairs:
 ### Step 2: Build Distinguishability Table
 
 Remaining unmarked pairs to examine:
+
 - $(q_0, q_1)$, $(q_0, q_2)$, $(q_0, q_5)$
 - $(q_1, q_2)$, $(q_1, q_5)$
 - $(q_2, q_5)$
 - $(q_3, q_4)$
 
 **Check $(q_0, q_1)$:**
+
 - On $a$: $\delta(q_0, a) = q_1$, $\delta(q_1, a) = q_3$. Is $(q_1, q_3)$ marked? **Yes!**
 - Mark $(q_0, q_1)$ ✓
 
 **Check $(q_0, q_2)$:**
+
 - On $a$: $\delta(q_0, a) = q_1$, $\delta(q_2, a) = q_4$. Is $(q_1, q_4)$ marked? **Yes!**
 - Mark $(q_0, q_2)$ ✓
 
 **Check $(q_0, q_5)$:**
+
 - On $a$: $\delta(q_0, a) = q_1$, $\delta(q_5, a) = q_5$. Is $(q_1, q_5)$ marked? Not yet.
 - On $b$: $\delta(q_0, b) = q_2$, $\delta(q_5, b) = q_5$. Is $(q_2, q_5)$ marked? Not yet.
 - Can't mark yet. Skip for now.
 
 **Check $(q_1, q_2)$:**
+
 - On $a$: $\delta(q_1, a) = q_3$, $\delta(q_2, a) = q_4$. Is $(q_3, q_4)$ marked? Not yet.
 - On $b$: $\delta(q_1, b) = q_4$, $\delta(q_2, b) = q_3$. Is $(q_3, q_4)$ marked? Not yet (same pair).
 - Can't mark yet. Skip.
 
 **Check $(q_1, q_5)$:**
+
 - On $a$: $\delta(q_1, a) = q_3$, $\delta(q_5, a) = q_5$. Is $(q_3, q_5)$ marked? **Yes!** (different accept/reject)
 - Mark $(q_1, q_5)$ ✓
 
 **Check $(q_2, q_5)$:**
+
 - On $a$: $\delta(q_2, a) = q_4$, $\delta(q_5, a) = q_5$. Is $(q_4, q_5)$ marked? **Yes!**
 - Mark $(q_2, q_5)$ ✓
 
 **Check $(q_3, q_4)$:**
+
 - On $a$: $\delta(q_3, a) = q_5$, $\delta(q_4, a) = q_5$. Is $(q_5, q_5)$ marked? **No** (same state — never distinguishable).
 - On $b$: $\delta(q_3, b) = q_5$, $\delta(q_4, b) = q_5$. Same.
 - Cannot mark $(q_3, q_4)$.
 
 **Second pass — re-check $(q_0, q_5)$:**
+
 - On $a$: $\delta(q_0, a) = q_1$, $\delta(q_5, a) = q_5$. Is $(q_1, q_5)$ marked? **Yes!** (just marked)
 - Mark $(q_0, q_5)$ ✓
 
 **Re-check $(q_1, q_2)$:**
+
 - On $a$: $\delta(q_1, a) = q_3$, $\delta(q_2, a) = q_4$. Is $(q_3, q_4)$ marked? **No.**
 - On $b$: $\delta(q_1, b) = q_4$, $\delta(q_2, b) = q_3$. Is $(q_4, q_3)$ marked? **No.**
 - Still can't mark.
@@ -180,6 +191,7 @@ Remaining unmarked pairs to examine:
 Unmarked pairs: $(q_1, q_2)$ and $(q_3, q_4)$
 
 Equivalence classes:
+
 - $\{q_0\}$
 - $\{q_1, q_2\}$ (merge!)
 - $\{q_3, q_4\}$ (merge!)
@@ -189,12 +201,12 @@ Equivalence classes:
 
 Rename: $A = \{q_0\}$, $B = \{q_1, q_2\}$, $C = \{q_3, q_4\}$, $D = \{q_5\}$
 
-| State | $a$ | $b$ | Accept? |
-|---|---|---|---|
-| $A$ (start) | $B$ | $B$ | No |
-| $B$ | $C$ | $C$ | No |
-| $C$ | $D$ | $D$ | **Yes** |
-| $D$ | $D$ | $D$ | No |
+| State       | $a$ | $b$ | Accept? |
+| ----------- | --- | --- | ------- |
+| $A$ (start) | $B$ | $B$ | No      |
+| $B$         | $C$ | $C$ | No      |
+| $C$         | $D$ | $D$ | **Yes** |
+| $D$         | $D$ | $D$ | No      |
 
 The minimized DFA has **4 states** (down from 6)!
 
@@ -231,6 +243,7 @@ $$\text{index}(\equiv_L) = |\Sigma^* / \equiv_L|$$
 ### The Theorem
 
 > **Myhill-Nerode Theorem:** The following are equivalent:
+>
 > 1. $L$ is regular (recognized by some DFA)
 > 2. $L$ is the union of some equivalence classes of a right-invariant equivalence relation of **finite index**
 > 3. The relation $\equiv_L$ has finite index
@@ -259,6 +272,7 @@ To show $L$ is not regular, find infinitely many pairwise distinguishable string
 Consider the strings $a, a^2, a^3, a^4, \ldots$
 
 For any $i \neq j$, take $z = b^i$:
+
 - $a^i b^i \in L$ ✓
 - $a^j b^i \notin L$ (since $j \neq i$) ✗
 
@@ -267,13 +281,16 @@ So $a^i \not\equiv_L a^j$ for all $i \neq j$. This gives infinitely many equival
 ### Example: $L = \{ww \mid w \in \{a, b\}^*\}$ Is Not Regular
 
 Consider strings $a^n$ for all $n \geq 0$. For $i \neq j$, take $z = a^i$:
+
 - $a^i \cdot a^i = a^{2i} \in L$ ✓
 - $a^j \cdot a^i = a^{i+j}$: this is in $L$ iff $i + j$ is even.
 
 Hmm, that doesn't quite work for all pairs. Let's use $z = b a^i$:
+
 - $a^i \cdot b a^i$: is this in $L$? We need $a^i b a^i = ww$ for some $w$. This requires $w = a^{i/2} b a^{i/2}$... only if structured correctly.
 
 Actually, a simpler approach: take $z = b^i a^i$:
+
 - Not quite right either. The Myhill-Nerode approach works best for simpler languages. For $\{ww\}$, the pumping lemma or direct arguments work better.
 
 ---
@@ -321,13 +338,13 @@ Over $\Sigma = \{0, 1\}$:
 - Accept: $\{C, D, E\}$
 
 | State | $\delta(\cdot, 0)$ | $\delta(\cdot, 1)$ |
-|---|---|---|
-| $A$ | $B$ | $C$ |
-| $B$ | $A$ | $D$ |
-| $C$ | $E$ | $F$ |
-| $D$ | $E$ | $F$ |
-| $E$ | $E$ | $F$ |
-| $F$ | $F$ | $F$ |
+| ----- | ------------------ | ------------------ |
+| $A$   | $B$                | $C$                |
+| $B$   | $A$                | $D$                |
+| $C$   | $E$                | $F$                |
+| $D$   | $E$                | $F$                |
+| $E$   | $E$                | $F$                |
+| $F$   | $F$                | $F$                |
 
 ### Check Reachability
 
@@ -347,37 +364,45 @@ Unmarked pairs among non-accept: $(A,B), (A,F), (B,F)$
 Unmarked pairs among accept: $(C,D), (C,E), (D,E)$
 
 **Check $(A, B)$:**
+
 - On 0: $\delta(A,0)=B$, $\delta(B,0)=A$. Is $(A,B)$ marked? That's the pair itself — skip (need a different pair).
 
   Actually, $(B,A)$ is the same as $(A,B)$. Since we're checking if the successor pair is marked, and it's the same pair (unmarked), this doesn't help.
+
 - On 1: $\delta(A,1)=C$, $\delta(B,1)=D$. Is $(C,D)$ marked? Not yet.
 - Can't mark.
 
 **Check $(A, F)$:**
+
 - On 0: $\delta(A,0)=B$, $\delta(F,0)=F$. Is $(B,F)$ marked? Not yet.
 - On 1: $\delta(A,1)=C$, $\delta(F,1)=F$. Is $(C,F)$ marked? **Yes!**
 - Mark $(A,F)$ ✓
 
 **Check $(B, F)$:**
+
 - On 0: $\delta(B,0)=A$, $\delta(F,0)=F$. Is $(A,F)$ marked? **Yes!** (just marked)
 - Mark $(B,F)$ ✓
 
 **Check $(C, D)$:**
+
 - On 0: $\delta(C,0)=E$, $\delta(D,0)=E$. Same state — unmarked.
 - On 1: $\delta(C,1)=F$, $\delta(D,1)=F$. Same state — unmarked.
 - Cannot mark.
 
 **Check $(C, E)$:**
+
 - On 0: $\delta(C,0)=E$, $\delta(E,0)=E$. Same state.
 - On 1: $\delta(C,1)=F$, $\delta(E,1)=F$. Same state.
 - Cannot mark.
 
 **Check $(D, E)$:**
+
 - On 0: $\delta(D,0)=E$, $\delta(E,0)=E$. Same.
 - On 1: $\delta(D,1)=F$, $\delta(E,1)=F$. Same.
 - Cannot mark.
 
 **Re-check $(A, B)$:**
+
 - On 1: $(C,D)$ still unmarked. Still can't mark.
 - On 0: $(B,A) = (A,B)$ still unmarked. Can't mark.
 
@@ -388,6 +413,7 @@ No more progress. Algorithm terminates.
 Unmarked: $(A,B)$, $(C,D)$, $(C,E)$, $(D,E)$
 
 Equivalence classes:
+
 - $\{A, B\}$
 - $\{C, D, E\}$
 - $\{F\}$
@@ -396,11 +422,11 @@ Equivalence classes:
 
 Rename: $P = \{A,B\}$, $Q = \{C,D,E\}$, $R = \{F\}$
 
-| State | $0$ | $1$ | Accept? |
-|---|---|---|---|
-| $P$ (start) | $P$ | $Q$ | No |
-| $Q$ | $Q$ | $R$ | **Yes** |
-| $R$ | $R$ | $R$ | No |
+| State       | $0$ | $1$ | Accept? |
+| ----------- | --- | --- | ------- |
+| $P$ (start) | $P$ | $Q$ | No      |
+| $Q$         | $Q$ | $R$ | **Yes** |
+| $R$         | $R$ | $R$ | No      |
 
 3 states (down from 6)! This DFA accepts strings containing at least one 1, with no 1 after the first block of 1's... actually let's trace: any string with at least one 1 that doesn't have two "groups" of 1's separated by 0's — hmm, let me trace more carefully.
 
@@ -421,6 +447,7 @@ This is a remarkable property — it gives us a **canonical representation** for
 ### Application: Language Equivalence
 
 To test whether two DFAs $M_1$ and $M_2$ recognize the same language:
+
 1. Minimize both
 2. Check if the minimized DFAs are isomorphic
 
@@ -430,12 +457,12 @@ This is decidable and efficient.
 
 ## Complexity
 
-| Operation | Time Complexity |
-|---|---|
-| Remove unreachable states | $O(n \cdot |\Sigma|)$ |
-| Table-filling (naive) | $O(n^2 \cdot |\Sigma|)$ |
-| Table-filling (with dependency lists) | $O(n^2 \cdot |\Sigma|)$ |
-| Hopcroft's algorithm (optimal) | $O(n \log n \cdot |\Sigma|)$ |
+| Operation                             | Time Complexity                |
+| ------------------------------------- | ------------------------------ |
+| Remove unreachable states             | $O(n \cdot \|\Sigma\|)$        |
+| Table-filling (naive)                 | $O(n^2 \cdot \|\Sigma\|)$      |
+| Table-filling (with dependency lists) | $O(n^2 \cdot \|\Sigma\|)$      |
+| Hopcroft's algorithm (optimal)        | $O(n \log n \cdot \|\Sigma\|)$ |
 
 where $n = |Q|$.
 
@@ -448,6 +475,7 @@ For most practical purposes, the $O(n^2)$ table-filling algorithm is perfectly a
 ### Exercise 1
 
 Minimize this DFA over $\{a, b\}$:
+
 - States: $\{q_0, q_1, q_2, q_3\}$, Start: $q_0$, Accept: $\{q_1, q_3\}$
 - $\delta(q_0, a) = q_1$, $\delta(q_0, b) = q_2$
 - $\delta(q_1, a) = q_3$, $\delta(q_1, b) = q_0$
@@ -474,6 +502,7 @@ Minimize the DFA from the subset construction of Example 1 in Lesson 14 (the "st
 Use the Myhill-Nerode theorem to determine the number of states in the minimal DFA for $L = \{w \in \{a,b\}^* \mid |w| \text{ is even}\}$.
 
 **Solution:** The equivalence classes of $\equiv_L$ are:
+
 - Strings of even length (equivalent to each other)
 - Strings of odd length (equivalent to each other)
 
@@ -495,13 +524,13 @@ A DFA has a state $q$ that is reachable but from which no accept state is reacha
 
 ## Summary
 
-| Concept | Key Point |
-|---|---|
-| Distinguishable states | Some string $w$ causes them to differ on acceptance |
+| Concept                 | Key Point                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| Distinguishable states  | Some string $w$ causes them to differ on acceptance                                         |
 | Table-filling algorithm | Base: accept ≠ reject. Induction: successors distinguishable → predecessors distinguishable |
-| Minimal DFA | Unique for each language; obtained by merging equivalent states |
-| Myhill-Nerode | Index of $\equiv_L$ = number of states in minimal DFA |
-| Non-regularity proof | Infinite index → not regular |
+| Minimal DFA             | Unique for each language; obtained by merging equivalent states                             |
+| Myhill-Nerode           | Index of $\equiv_L$ = number of states in minimal DFA                                       |
+| Non-regularity proof    | Infinite index → not regular                                                                |
 
 ---
 

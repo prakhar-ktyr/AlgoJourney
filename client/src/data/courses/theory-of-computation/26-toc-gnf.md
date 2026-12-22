@@ -15,6 +15,7 @@ A context-free grammar $G = (V, \Sigma, R, S)$ is in **Greibach Normal Form (GNF
 $$A \to a\alpha$$
 
 where:
+
 - $A \in V$ is a variable (non-terminal)
 - $a \in \Sigma$ is a terminal symbol
 - $\alpha \in V^*$ is a (possibly empty) string of variables
@@ -25,14 +26,14 @@ In other words, every rule starts with **exactly one terminal**, followed by **z
 
 ## GNF Rules — What's Allowed
 
-| Rule Form | Allowed in GNF? | Example |
-|-----------|-----------------|---------|
-| $A \to aBC$ | Yes | Terminal first, then variables |
-| $A \to a$ | Yes | Terminal only (special case where $\alpha = \varepsilon$) |
-| $A \to aB$ | Yes | Terminal + one variable |
-| $A \to AB$ | No | Starts with a variable |
-| $A \to ab$ | No | Second symbol is a terminal |
-| $S \to \varepsilon$ | Only if $S$ doesn't appear on RHS | Special case for empty string |
+| Rule Form           | Allowed in GNF?                   | Example                                                   |
+| ------------------- | --------------------------------- | --------------------------------------------------------- |
+| $A \to aBC$         | Yes                               | Terminal first, then variables                            |
+| $A \to a$           | Yes                               | Terminal only (special case where $\alpha = \varepsilon$) |
+| $A \to aB$          | Yes                               | Terminal + one variable                                   |
+| $A \to AB$          | No                                | Starts with a variable                                    |
+| $A \to ab$          | No                                | Second symbol is a terminal                               |
+| $S \to \varepsilon$ | Only if $S$ doesn't appear on RHS | Special case for empty string                             |
 
 ---
 
@@ -47,6 +48,7 @@ $$\text{Exactly } n \text{ derivation steps are needed}$$
 **Why?** Each step applies a rule $A \to a\alpha$, which introduces exactly **one terminal**. To produce $n$ terminals, you need exactly $n$ steps.
 
 This is extremely useful because:
+
 - No rule can "waste" a step without producing output
 - The derivation length is bounded and predictable
 - Parsing algorithms become simpler
@@ -89,6 +91,7 @@ where $A_1 = S$ (the start symbol).
 We want every rule $A_i \to A_j \gamma$ to satisfy $j > i$ (the first symbol on the RHS has a higher index than the LHS variable).
 
 Process variables from $A_1$ to $A_k$ in order. For each $A_i$:
+
 - For each rule $A_i \to A_j \gamma$ where $j < i$:
   - **Substitute**: Replace $A_j$ with all its productions
   - Repeat until all rules for $A_i$ start with $A_j$ where $j \geq i$
@@ -110,6 +113,7 @@ $$B_i \to \alpha_1 \mid \alpha_2 \mid \ldots \mid \alpha_m \mid \alpha_1 B_i \mi
 ### Step 4: Back-Substitute to Get Terminal-First
 
 After eliminating left recursion:
+
 - $A_k$ (the last variable) will have rules starting with terminals (from CNF's $A \to a$ rules)
 - Substitute backwards: $A_{k-1}, A_{k-2}, \ldots, A_1$
 - Replace leading variables with their productions until every rule starts with a terminal
@@ -165,6 +169,7 @@ So $B$'s rules are now: $B \to BSBA \mid aBA \mid b$
 $B$ has left recursion: $B \to BSBA$
 
 Identify:
+
 - Left-recursive: $\alpha_1 = SBA$
 - Non-left-recursive: $\beta_1 = aBA$, $\beta_2 = b$
 
@@ -237,6 +242,7 @@ $$B \to \alpha_i \mid \alpha_i B \quad \text{(for each } i\text{)}$$
 Original generates: $\beta_j \alpha_{i_1} \alpha_{i_2} \ldots \alpha_{i_n}$ for any sequence of $\alpha$'s.
 
 New grammar generates the same:
+
 - $A \Rightarrow \beta_j B \Rightarrow \beta_j \alpha_{i_1} B \Rightarrow \ldots \Rightarrow \beta_j \alpha_{i_1} \ldots \alpha_{i_n}$
 
 The languages are identical, but **left recursion is eliminated**.
@@ -263,6 +269,7 @@ $$A \to AAA \mid aA \mid b$$
 Now $A$ has left recursion: $A \to AAA$.
 
 Eliminate:
+
 - Left-recursive: $\alpha = AA$
 - Non-left-recursive: $\beta_1 = aA$, $\beta_2 = b$
 
@@ -293,13 +300,13 @@ Done! All in GNF! ✓
 
 ## Properties of GNF
 
-| Property | Description |
-|----------|-------------|
-| Derivation length | Exactly $|w|$ steps for string $w$ |
-| No left recursion | GNF grammars are never left-recursive |
-| No $\varepsilon$-rules | Except possibly $S \to \varepsilon$ |
-| No unit rules | $A \to B$ is impossible (RHS must start with terminal) |
-| PDA construction | Direct and mechanical |
+| Property               | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| Derivation length      | Exactly $\|w\|$ steps for string $w$                   |
+| No left recursion      | GNF grammars are never left-recursive                  |
+| No $\varepsilon$-rules | Except possibly $S \to \varepsilon$                    |
+| No unit rules          | $A \to B$ is impossible (RHS must start with terminal) |
+| PDA construction       | Direct and mechanical                                  |
 
 ---
 
@@ -312,6 +319,7 @@ Given GNF rule $A \to a B_1 B_2 \ldots B_k$, create PDA transition:
 $$\delta(q, a, A) \ni (q, B_1 B_2 \ldots B_k)$$
 
 The resulting PDA:
+
 - Has a single state $q$ (plus possibly start/accept states)
 - Reads one input symbol per step
 - Simulates the grammar by managing the stack
@@ -332,13 +340,13 @@ GNF is useful for proving that every CFL (without $\varepsilon$) can be recogniz
 
 ## GNF vs CNF Comparison
 
-| Feature | CNF | GNF |
-|---------|-----|-----|
-| Rule form | $A \to BC$ or $A \to a$ | $A \to a\alpha$ where $\alpha \in V^*$ |
-| Derivation length for $|w| = n$ | $2n - 1$ | $n$ |
-| Best for | CYK algorithm | PDA construction |
-| Left recursion | May have | Never has |
-| Conversion complexity | Moderate | More involved |
+| Feature                           | CNF                     | GNF                                    |
+| --------------------------------- | ----------------------- | -------------------------------------- |
+| Rule form                         | $A \to BC$ or $A \to a$ | $A \to a\alpha$ where $\alpha \in V^*$ |
+| Derivation length for $\|w\| = n$ | $2n - 1$                | $n$                                    |
+| Best for                          | CYK algorithm           | PDA construction                       |
+| Left recursion                    | May have                | Never has                              |
+| Conversion complexity             | Moderate                | More involved                          |
 
 ---
 
@@ -399,11 +407,11 @@ Let's write the full conversion algorithm as a clear step-by-step procedure:
 
 The GNF conversion can significantly increase the size of the grammar:
 
-| Measure | CNF | After GNF Conversion |
-|---------|-----|---------------------|
-| Variables | $k$ | Up to $2k$ (original + $B_i$'s) |
-| Rules | $r$ | Up to $O(r \cdot k^2)$ |
-| Total size | $O(r)$ | Potentially $O(r \cdot k^2)$ |
+| Measure    | CNF    | After GNF Conversion            |
+| ---------- | ------ | ------------------------------- |
+| Variables  | $k$    | Up to $2k$ (original + $B_i$'s) |
+| Rules      | $r$    | Up to $O(r \cdot k^2)$          |
+| Total size | $O(r)$ | Potentially $O(r \cdot k^2)$    |
 
 This blowup is polynomial, so the conversion is always feasible. However, for practical parsing, we often use other normal forms or techniques.
 
@@ -497,13 +505,13 @@ GNF is a powerful normal form that bridges grammars and automata, making the con
 
 ## Key Takeaways
 
-| Concept | Formula/Rule |
-|---------|-------------|
-| GNF rule form | $A \to a\alpha$, $a \in \Sigma$, $\alpha \in V^*$ |
-| Derivation length | $|w| = n \implies n$ steps |
+| Concept            | Formula/Rule                                                               |
+| ------------------ | -------------------------------------------------------------------------- |
+| GNF rule form      | $A \to a\alpha$, $a \in \Sigma$, $\alpha \in V^*$                          |
+| Derivation length  | $\|w\| = n \implies n$ steps                                               |
 | Left recursion fix | $A \to A\alpha \mid \beta$ → $A \to \beta B$, $B \to \alpha B \mid \alpha$ |
-| PDA transition | $A \to a\gamma$ → $\delta(q, a, A) \ni (q, \gamma)$ |
+| PDA transition     | $A \to a\gamma$ → $\delta(q, a, A) \ni (q, \gamma)$                        |
 
 ---
 
-*Next lesson: We explore **Pushdown Automata** — the machines that recognize context-free languages!*
+_Next lesson: We explore **Pushdown Automata** — the machines that recognize context-free languages!_

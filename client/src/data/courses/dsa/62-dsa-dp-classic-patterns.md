@@ -147,7 +147,7 @@ function knapsack(weights, values, W) {
 
 **Time:** $O(n \times W)$ | **Space:** $O(W)$
 
-> **Why reverse?** If we go left-to-right, `dp[c - weights[i]]` might already reflect taking item `i` in this iteration, effectively allowing the item to be taken multiple times (that's the *unbounded* knapsack). Reverse order ensures we only use values from the previous "row."
+> **Why reverse?** If we go left-to-right, `dp[c - weights[i]]` might already reflect taking item `i` in this iteration, effectively allowing the item to be taken multiple times (that's the _unbounded_ knapsack). Reverse order ensures we only use values from the previous "row."
 
 ---
 
@@ -236,14 +236,14 @@ function canPartition(nums) {
 
 Once you understand the 0/1 Knapsack pattern, many problems reduce to it:
 
-| Problem | Reduction |
-|---------|-----------|
-| Partition Equal Subset Sum | Knapsack with target = sum/2 |
-| Target Sum (+/- signs) | Knapsack with target = (sum + target)/2 |
-| Coin Change (min coins) | Unbounded knapsack (forward iteration) |
-| Coin Change II (count ways) | Unbounded knapsack counting |
-| Last Stone Weight II | Knapsack minimizing `|sum - 2*subset|` |
-| Ones and Zeroes | 2D knapsack (0s and 1s as capacities) |
+| Problem                     | Reduction                                |
+| --------------------------- | ---------------------------------------- |
+| Partition Equal Subset Sum  | Knapsack with target = sum/2             |
+| Target Sum (+/- signs)      | Knapsack with target = (sum + target)/2  |
+| Coin Change (min coins)     | Unbounded knapsack (forward iteration)   |
+| Coin Change II (count ways) | Unbounded knapsack counting              |
+| Last Stone Weight II        | Knapsack minimizing `\|sum - 2*subset\|` |
+| Ones and Zeroes             | 2D knapsack (0s and 1s as capacities)    |
 
 ### Quick Comparison: 0/1 vs Unbounded Knapsack
 
@@ -324,13 +324,13 @@ function countSubsets(nums, target) {
 
 ## Summary
 
-| Pattern | Key Idea | Inner Loop Direction |
-|---------|----------|---------------------|
-| 0/1 Knapsack | Take or skip each item once | **Reverse** (high → low) |
-| Unbounded Knapsack | Items can repeat | **Forward** (low → high) |
-| Subset Sum (boolean) | Can we reach target? | Reverse, OR operation |
-| Subset Count | How many ways to reach target? | Reverse, addition |
-| Partition | Split into two equal halves | Target = sum/2 |
+| Pattern              | Key Idea                       | Inner Loop Direction     |
+| -------------------- | ------------------------------ | ------------------------ |
+| 0/1 Knapsack         | Take or skip each item once    | **Reverse** (high → low) |
+| Unbounded Knapsack   | Items can repeat               | **Forward** (low → high) |
+| Subset Sum (boolean) | Can we reach target?           | Reverse, OR operation    |
+| Subset Count         | How many ways to reach target? | Reverse, addition        |
+| Partition            | Split into two equal halves    | Target = sum/2           |
 
 ---
 

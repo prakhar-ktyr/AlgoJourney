@@ -71,6 +71,8 @@ All sections are optional. Order does not matter. The parser splits on `## ` hea
 
 Any section may also contain arbitrary prose and code blocks — everything is rendered via the shared Markdown component used by tutorial lessons, so problem notes support the same core rich-text features such as paragraphs, lists, inline code, bold text, KaTeX math, and fenced blocks.
 
+In a table, a `|` ends the cell, even inside code or a formula. To show one, write `\|`. A test checks that every row has as many cells as its header.
+
 ---
 
 ## Solution Code Blocks

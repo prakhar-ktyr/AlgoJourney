@@ -78,25 +78,25 @@ For $S \to ABaC$ (positions 1, 2, 4 are nullable):
 
 All combinations of including/excluding nullable positions (but not all excluded unless it produces $\varepsilon$):
 
-| Include A | Include B | Include C | Rule |
-|-----------|-----------|-----------|------|
-| ✓ | ✓ | ✓ | $S \to ABaC$ |
-| ✗ | ✓ | ✓ | $S \to BaC$ |
-| ✓ | ✗ | ✓ | $S \to AaC$ |
-| ✓ | ✓ | ✗ | $S \to ABa$ |
-| ✗ | ✗ | ✓ | $S \to aC$ |
-| ✗ | ✓ | ✗ | $S \to Ba$ |
-| ✓ | ✗ | ✗ | $S \to Aa$ |
-| ✗ | ✗ | ✗ | $S \to a$ |
+| Include A | Include B | Include C | Rule         |
+| --------- | --------- | --------- | ------------ |
+| ✓         | ✓         | ✓         | $S \to ABaC$ |
+| ✗         | ✓         | ✓         | $S \to BaC$  |
+| ✓         | ✗         | ✓         | $S \to AaC$  |
+| ✓         | ✓         | ✗         | $S \to ABa$  |
+| ✗         | ✗         | ✓         | $S \to aC$   |
+| ✗         | ✓         | ✗         | $S \to Ba$   |
+| ✓         | ✗         | ✗         | $S \to Aa$   |
+| ✗         | ✗         | ✗         | $S \to a$    |
 
 For $A \to BC$ (both positions nullable):
 
-| Include B | Include C | Rule |
-|-----------|-----------|------|
-| ✓ | ✓ | $A \to BC$ |
-| ✗ | ✓ | $A \to C$ |
-| ✓ | ✗ | $A \to B$ |
-| ✗ | ✗ | (would give $A \to \varepsilon$, skip) |
+| Include B | Include C | Rule                                   |
+| --------- | --------- | -------------------------------------- |
+| ✓         | ✓         | $A \to BC$                             |
+| ✗         | ✓         | $A \to C$                              |
+| ✓         | ✗         | $A \to B$                              |
+| ✗         | ✗         | (would give $A \to \varepsilon$, skip) |
 
 For $B \to b \mid \varepsilon$: Keep $B \to b$, remove $B \to \varepsilon$
 
@@ -221,11 +221,13 @@ $$D \to dAd$$
 
 Iteration 1 (base): terminals $a, b, c, d$ are generating
 
-Iteration 2: 
+Iteration 2:
+
 - $B \to b$: $b$ generating → $B$ is generating
 - $S \to a$: $a$ generating → $S$ is generating
 
 Iteration 3:
+
 - $S \to AB$: need both $A, B$ generating. $B$ yes, $A$?
 - $A \to bB$: $b$ generating, $B$ generating → $A$ is generating
 - $S \to AB$: both generating → confirmed
@@ -280,6 +282,7 @@ $$B \to SbS \mid A \mid bb$$
 ### Step 1: Eliminate $\varepsilon$-productions
 
 **Find nullable:**
+
 - $S$ is nullable (rule $S \to \varepsilon$)
 - $A$ is nullable (rule $A \to \varepsilon$)
 - $B$ is nullable? $B \to A$ and $A$ is nullable, so we need $A \Rightarrow^* \varepsilon$. Yes! $B$ is nullable.
@@ -339,6 +342,7 @@ $$\text{Unit pairs} = \{(S_0,S_0), (S,S), (A,A), (B,B), (S_0,S), (S,A), (S,B), (
 **Add non-unit rules for each pair:**
 
 Non-unit rules for each variable:
+
 - $S$: $ASB, AB, SB, AS$
 - $A$: $aAS, aS, aA, a$
 - $B$: $SbS, bS, Sb, b, bb$
@@ -403,14 +407,14 @@ This is the standard starting point for converting to Chomsky Normal Form.
 
 ## Time Complexity
 
-| Step | Complexity |
-|------|-----------|
-| Find nullable variables | $O(|G|)$ where $|G|$ = grammar size |
-| Eliminate $\varepsilon$-productions | $O(2^k \cdot |G|)$ where $k$ = max rule length |
-| Find unit pairs | $O(|V|^2 \cdot |G|)$ |
-| Eliminate unit productions | $O(|V|^2 \cdot |G|)$ |
-| Find generating symbols | $O(|G|)$ |
-| Find reachable symbols | $O(|G|)$ |
+| Step                                | Complexity                                       |
+| ----------------------------------- | ------------------------------------------------ |
+| Find nullable variables             | $O(\|G\|)$ where $\|G\|$ = grammar size          |
+| Eliminate $\varepsilon$-productions | $O(2^k \cdot \|G\|)$ where $k$ = max rule length |
+| Find unit pairs                     | $O(\|V\|^2 \cdot \|G\|)$                         |
+| Eliminate unit productions          | $O(\|V\|^2 \cdot \|G\|)$                         |
+| Find generating symbols             | $O(\|G\|)$                                       |
+| Find reachable symbols              | $O(\|G\|)$                                       |
 
 In the worst case, $\varepsilon$-elimination can cause exponential blowup (a rule with $k$ nullable symbols produces up to $2^k - 1$ new rules). In practice, rules are short, so this is manageable.
 
@@ -513,11 +517,11 @@ Give an example showing that if you eliminate useless symbols **before** $\varep
 
 ## Summary
 
-| Step | Input | Output |
-|------|-------|--------|
+| Step                                | Input                                  | Output                                          |
+| ----------------------------------- | -------------------------------------- | ----------------------------------------------- |
 | Eliminate $\varepsilon$-productions | Grammar with $A \to \varepsilon$ rules | No $\varepsilon$-productions (except new start) |
-| Eliminate unit productions | Grammar with $A \to B$ rules | No single-variable RHS |
-| Eliminate useless symbols | Grammar with dead ends | Every symbol is useful |
+| Eliminate unit productions          | Grammar with $A \to B$ rules           | No single-variable RHS                          |
+| Eliminate useless symbols           | Grammar with dead ends                 | Every symbol is useful                          |
 
 ---
 

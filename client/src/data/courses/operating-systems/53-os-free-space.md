@@ -464,11 +464,11 @@ Binary: `1000 1100 1110 0001` = `0x8CE1`
 
 **Counting free list:**
 
-| Start Block | Count |
-| ----------- | ----- | ----------------------- |
-| 1           | 3     | (blocks 1, 2, 3)        |
-| 6           | 2     | (blocks 6, 7)           |
-| 11          | 4     | (blocks 11, 12, 13, 14) |
+| Start Block | Count | Blocks         |
+| ----------- | ----- | -------------- |
+| 1           | 3     | 1, 2, 3        |
+| 6           | 2     | 6, 7           |
+| 11          | 4     | 11, 12, 13, 14 |
 
 Only 3 entries to track 9 free blocks — much more compact than a 9-entry linked list!
 :::

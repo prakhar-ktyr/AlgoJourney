@@ -13,6 +13,7 @@ One theorem to rule them all — Rice's Theorem replaces dozens of individual un
 ## Motivation
 
 In previous lessons, we proved individual problems undecidable:
+
 - Is $L(M) = \emptyset$? (Lesson 47)
 - Is $L(M)$ regular? (Lesson 47)
 - Is $L(M) = \Sigma^*$? (Lesson 47)
@@ -45,14 +46,14 @@ Think of $P$ as a "yes/no question" about a language. The set $P$ contains all l
 
 ### Examples
 
-| Property $P$ | Which languages are in $P$? |
-|-------------|---------------------------|
-| "Is empty" | $P = \{\emptyset\}$ |
-| "Is regular" | $P = \{L \mid L \text{ is regular}\}$ |
-| "Contains $\epsilon$" | $P = \{L \mid \epsilon \in L\}$ |
-| "Is finite" | $P = \{L \mid L \text{ is finite}\}$ |
-| "Equals $\Sigma^*$" | $P = \{\Sigma^*\}$ |
-| "Is context-free" | $P = \{L \mid L \text{ is context-free}\}$ |
+| Property $P$          | Which languages are in $P$?                |
+| --------------------- | ------------------------------------------ |
+| "Is empty"            | $P = \{\emptyset\}$                        |
+| "Is regular"          | $P = \{L \mid L \text{ is regular}\}$      |
+| "Contains $\epsilon$" | $P = \{L \mid \epsilon \in L\}$            |
+| "Is finite"           | $P = \{L \mid L \text{ is finite}\}$       |
+| "Equals $\Sigma^*$"   | $P = \{\Sigma^*\}$                         |
+| "Is context-free"     | $P = \{L \mid L \text{ is context-free}\}$ |
 
 ### The Associated Decision Problem
 
@@ -67,6 +68,7 @@ This is the set of TM descriptions whose language has property $P$.
 ## Trivial vs. Non-Trivial Properties
 
 A property $P$ is **trivial** if:
+
 - $P = \emptyset$ (no r.e. language has it), OR
 - $P$ = all r.e. languages (every r.e. language has it)
 
@@ -122,6 +124,7 @@ More precisely: we can always "embed" the question "does $M$ accept $w$?" into t
 **Proof:** We reduce $A_{TM}$ to $L_P$.
 
 **Setup:** Since $P$ is non-trivial:
+
 - There exists some r.e. language in $P$ (call it $L_0$, recognized by TM $M_0$)
 - There exists some r.e. language NOT in $P$
 
@@ -130,6 +133,7 @@ Without loss of generality, assume $\emptyset \notin P$.
 (If $\emptyset \in P$, we work with the complement property $\overline{P}$ instead. Since $P$ is non-trivial, $\overline{P}$ is also non-trivial. And $L_P$ is decidable iff $L_{\overline{P}}$ is decidable.)
 
 So we have:
+
 - $\emptyset \notin P$ (the empty language does NOT have property $P$)
 - $L_0 \in P$ (some specific language DOES have property $P$)
 - $M_0$ recognizes $L_0$
@@ -137,6 +141,7 @@ So we have:
 **Reduction:** Given $\langle M, w \rangle$ (an instance of $A_{TM}$), construct $M'$:
 
 **$M'$ on input $x$:**
+
 1. Simulate $M$ on $w$
 2. If $M$ accepts $w$: simulate $M_0$ on $x$, accept if $M_0$ accepts
 3. (If $M$ doesn't accept $w$: $M'$ never reaches step 2, so it loops/rejects)
@@ -144,12 +149,14 @@ So we have:
 **Analysis of $L(M')$:**
 
 **Case 1:** $M$ accepts $w$
+
 - $M'$ reaches step 2 for every input $x$
 - $M'$ accepts $x$ iff $M_0$ accepts $x$
 - So $L(M') = L(M_0) = L_0$
 - Since $L_0 \in P$: $\langle M' \rangle \in L_P$ ✓
 
 **Case 2:** $M$ does not accept $w$ (rejects or loops)
+
 - $M'$ never reaches step 2
 - $M'$ never accepts anything
 - So $L(M') = \emptyset$
@@ -201,27 +208,27 @@ If both hold → **undecidable**. Done. No reduction needed!
 
 All of the following are undecidable:
 
-| Problem | Property $P$ | Non-trivial? |
-|---------|-------------|-------------|
-| Is $L(M) = \emptyset$? | $P = \{\emptyset\}$ | Yes ($\emptyset$ has it; $\Sigma^*$ doesn't) |
-| Is $L(M)$ finite? | $P = \{L \mid L \text{ finite}\}$ | Yes (finite sets have it; $\Sigma^*$ doesn't) |
-| Is $L(M)$ regular? | $P = \{L \mid L \text{ regular}\}$ | Yes ($a^*$ is regular; $\{a^nb^n\}$ isn't) |
-| Is $L(M)$ context-free? | $P = \{L \mid L \text{ is CFL}\}$ | Yes |
-| Is $L(M) = \Sigma^*$? | $P = \{\Sigma^*\}$ | Yes |
-| Does $M$ accept $\epsilon$? | $P = \{L \mid \epsilon \in L\}$ | Yes ($\Sigma^*$ has it; $\emptyset$ doesn't) |
-| Does $L(M)$ contain "hello"? | $P = \{L \mid \text{"hello"} \in L\}$ | Yes |
-| Is $|L(M)| = 42$? | $P = \{L \mid |L| = 42\}$ | Yes |
-| Is $L(M)$ a subset of $\{0,1\}^*$? | $P = \{L \mid L \subseteq \{0,1\}^*\}$ | Yes (over larger alphabet) |
+| Problem                            | Property $P$                           | Non-trivial?                                  |
+| ---------------------------------- | -------------------------------------- | --------------------------------------------- |
+| Is $L(M) = \emptyset$?             | $P = \{\emptyset\}$                    | Yes ($\emptyset$ has it; $\Sigma^*$ doesn't)  |
+| Is $L(M)$ finite?                  | $P = \{L \mid L \text{ finite}\}$      | Yes (finite sets have it; $\Sigma^*$ doesn't) |
+| Is $L(M)$ regular?                 | $P = \{L \mid L \text{ regular}\}$     | Yes ($a^*$ is regular; $\{a^nb^n\}$ isn't)    |
+| Is $L(M)$ context-free?            | $P = \{L \mid L \text{ is CFL}\}$      | Yes                                           |
+| Is $L(M) = \Sigma^*$?              | $P = \{\Sigma^*\}$                     | Yes                                           |
+| Does $M$ accept $\epsilon$?        | $P = \{L \mid \epsilon \in L\}$        | Yes ($\Sigma^*$ has it; $\emptyset$ doesn't)  |
+| Does $L(M)$ contain "hello"?       | $P = \{L \mid \text{"hello"} \in L\}$  | Yes                                           |
+| Is $\|L(M)\| = 42$?                | $P = \{L \mid \|L\| = 42\}$            | Yes                                           |
+| Is $L(M)$ a subset of $\{0,1\}^*$? | $P = \{L \mid L \subseteq \{0,1\}^*\}$ | Yes (over larger alphabet)                    |
 
 ### Not Covered by Rice's Theorem (May Be Decidable)
 
-| Problem | Why Not Covered | Decidable? |
-|---------|----------------|-----------|
-| Does $M$ have exactly 5 states? | Property of the machine, not its language | Yes |
-| Does $M$ ever move left? | Property of the machine's behavior | Yes |
-| Does $M$ halt on $\epsilon$ within 100 steps? | Property of the machine on a fixed input | Yes |
-| Is the description $\langle M \rangle$ a palindrome? | Property of the encoding | Yes |
-| Does $M$ have more states than tape symbols? | Structural property of $M$ | Yes |
+| Problem                                              | Why Not Covered                           | Decidable? |
+| ---------------------------------------------------- | ----------------------------------------- | ---------- |
+| Does $M$ have exactly 5 states?                      | Property of the machine, not its language | Yes        |
+| Does $M$ ever move left?                             | Property of the machine's behavior        | Yes        |
+| Does $M$ halt on $\epsilon$ within 100 steps?        | Property of the machine on a fixed input  | Yes        |
+| Is the description $\langle M \rangle$ a palindrome? | Property of the encoding                  | Yes        |
+| Does $M$ have more states than tape symbols?         | Structural property of $M$                | Yes        |
 
 These are all decidable because they can be determined by examining the TM description $\langle M \rangle$ directly, without running the machine.
 
@@ -240,6 +247,7 @@ Questions about the **machine itself** (its structure, its syntax) may be decida
 - "Does $M$ halt on input $w$ within $k$ steps?" → **Decidable** (simulate for $k$ steps)
 
 The key distinction:
+
 - **Semantic properties** (about $L(M)$, what $M$ computes) → usually undecidable
 - **Syntactic properties** (about $\langle M \rangle$, how $M$ looks) → often decidable
 
@@ -267,18 +275,22 @@ Ask: "If two TMs $M_1$ and $M_2$ have $L(M_1) = L(M_2)$, must they give the same
 ### Examples
 
 "Does $M$ have an even number of states?"
+
 - Two TMs with the same language can have different numbers of states
 - NOT a language property → Rice's Theorem doesn't apply → decidable!
 
 "Does $L(M)$ contain an even number of strings?"
+
 - This depends only on what $M$ accepts, not how $M$ is built
 - IS a language property → Rice's Theorem applies → undecidable!
 
 "Does $M$ accept at least one even-length string?"
+
 - If $L(M_1) = L(M_2)$, they accept the same strings, so the answer is the same
 - IS a language property → Rice's Theorem applies → undecidable!
 
 "Does $M$ use at least 10 tape cells on input $\epsilon$?"
+
 - Two TMs with the same language can use different amounts of tape
 - NOT a language property → Rice's Theorem doesn't apply (may be decidable)
 
@@ -310,10 +322,12 @@ For the same problem ($FINITE_{TM}$), here's what the direct reduction looks lik
 Reduce $A_{TM}$ to $\overline{FINITE_{TM}}$:
 
 Given $\langle M, w \rangle$, construct $M'$:
+
 - $M'$ on input $x$: simulate $M$ on $w$ for $|x|$ steps
 - If $M$ accepts within $|x|$ steps → accept $x$
 
 Analysis:
+
 - If $M$ accepts $w$ (in $k$ steps): $M'$ accepts all $x$ with $|x| \geq k$ → $L(M')$ is infinite (co-finite) → $\langle M' \rangle \in \overline{FINITE_{TM}}$
 - If $M$ doesn't accept $w$: $M'$ accepts nothing → $L(M') = \emptyset$ is finite → $\langle M' \rangle \notin \overline{FINITE_{TM}}$
 
@@ -346,6 +360,7 @@ Rice's Theorem has direct implications for programming:
 ### 1. Perfect Static Analysis Is Impossible
 
 No tool can perfectly answer questions like:
+
 - "Does this function always return a non-null value?"
 - "Does this program ever access freed memory?"
 - "Does this program output valid HTML?"
@@ -404,7 +419,7 @@ Explain why Rice's Theorem cannot be used to prove the following undecidable:
 
 $$\{\langle M, w \rangle \mid M \text{ halts on } w\}$$
 
-*Hint: What is the "property" here? Is it a property of $L(M)$ alone?*
+_Hint: What is the "property" here? Is it a property of $L(M)$ alone?_
 
 ### Exercise 4: The Converse
 
@@ -415,6 +430,7 @@ Give trivial properties and verify.
 ### Exercise 5: Construct the Proof
 
 For $P$ = "contains at least one string of length 5", carry out the full Rice's Theorem proof:
+
 - Identify $L_0 \in P$ and $M_0$
 - Verify $\emptyset \notin P$
 - Write the reduction function explicitly
@@ -426,13 +442,13 @@ Consider the property: "$L$ is decidable" (i.e., $P = \{L \mid L \text{ is decid
 
 Does Rice's Theorem apply? Is $\{\langle M \rangle \mid L(M) \text{ is decidable}\}$ undecidable?
 
-*Hint: Is "decidable" a property of r.e. languages? Is it non-trivial among r.e. languages?*
+_Hint: Is "decidable" a property of r.e. languages? Is it non-trivial among r.e. languages?_
 
 ### Exercise 7: Combining Properties
 
 Is $\{\langle M \rangle \mid L(M) \text{ is regular AND infinite}\}$ undecidable? Use Rice's Theorem.
 
-*Hint: The intersection of two properties is still a property. Is it non-trivial?*
+_Hint: The intersection of two properties is still a property. Is it non-trivial?_
 
 ### Exercise 8: Quotient Property
 
@@ -478,15 +494,15 @@ $$\boxed{\text{Language property} + \text{Non-trivial} = \text{Undecidable}}$$
 
 ## Summary
 
-| Aspect | Details |
-|--------|---------|
-| Statement | Non-trivial properties of $L(M)$ are undecidable |
-| Applies to | Properties of the LANGUAGE recognized by a TM |
-| Does NOT apply to | Properties of the TM itself (states, transitions, etc.) |
-| Power | Proves infinitely many problems undecidable at once |
-| Limitation | Doesn't help with problems involving both $M$ and input $w$ |
-| Key test | "Same language → same answer?" If yes, Rice applies |
-| Formal | $P$ non-trivial, $L_P = \{\langle M \rangle \mid L(M) \in P\}$ → $L_P$ undecidable |
+| Aspect            | Details                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Statement         | Non-trivial properties of $L(M)$ are undecidable                                   |
+| Applies to        | Properties of the LANGUAGE recognized by a TM                                      |
+| Does NOT apply to | Properties of the TM itself (states, transitions, etc.)                            |
+| Power             | Proves infinitely many problems undecidable at once                                |
+| Limitation        | Doesn't help with problems involving both $M$ and input $w$                        |
+| Key test          | "Same language → same answer?" If yes, Rice applies                                |
+| Formal            | $P$ non-trivial, $L_P = \{\langle M \rangle \mid L(M) \in P\}$ → $L_P$ undecidable |
 
 ---
 

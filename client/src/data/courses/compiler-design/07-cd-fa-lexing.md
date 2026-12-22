@@ -78,6 +78,7 @@ The start state can skip the NFA entirely ($\epsilon$ to accept) or enter it; th
 ### Properties of Thompson's NFA
 
 For a regex of length $m$:
+
 - At most $2m$ states
 - At most $4m$ transitions
 - Exactly one start state, one accept state
@@ -112,38 +113,38 @@ def subset_construction(nfa):
     """Convert NFA to DFA using subset construction."""
     # Start state of DFA = epsilon-closure of NFA start
     start = epsilon_closure({nfa.start_state})
-    
+
     dfa_states = {frozenset(start)}
     worklist = [frozenset(start)]
     transitions = {}
-    
+
     while worklist:
         current = worklist.pop()
-        
+
         for char in alphabet:
             # Move: states reachable from current on 'char'
             moved = set()
             for state in current:
                 for target in nfa.transition(state, char):
                     moved.add(target)
-            
+
             # Epsilon-closure of moved states
             next_state = frozenset(epsilon_closure(moved))
-            
+
             if not next_state:
                 continue
-                
+
             if next_state not in dfa_states:
                 dfa_states.add(next_state)
                 worklist.append(next_state)
-            
+
             transitions[(current, char)] = next_state
-    
+
     # DFA accept states: any DFA state containing an NFA accept state
     accept_states = {
         s for s in dfa_states if nfa.accept_state in s
     }
-    
+
     return DFA(start, dfa_states, transitions, accept_states)
 
 
@@ -151,14 +152,14 @@ def epsilon_closure(states):
     """Find all states reachable via epsilon transitions."""
     closure = set(states)
     worklist = list(states)
-    
+
     while worklist:
         state = worklist.pop()
         for target in nfa.epsilon_transitions(state):
             if target not in closure:
                 closure.add(target)
                 worklist.append(target)
-    
+
     return closure
 ```
 
@@ -182,31 +183,31 @@ def minimize_dfa(dfa):
     # Initial partition: accept states vs non-accept states
     accept = frozenset(dfa.accept_states)
     non_accept = frozenset(dfa.states - dfa.accept_states)
-    
+
     partition = {accept, non_accept} - {frozenset()}
     worklist = list(partition)
-    
+
     while worklist:
         splitter = worklist.pop()
-        
+
         for char in alphabet:
             # States that transition into 'splitter' on 'char'
             predecessors = {
                 s for s in dfa.states
                 if dfa.transition(s, char) in splitter
             }
-            
+
             for group in list(partition):
                 # Split group into states that go to splitter and states that don't
                 intersection = group & predecessors
                 difference = group - predecessors
-                
+
                 if intersection and difference:
                     # Split this group
                     partition.remove(group)
                     partition.add(frozenset(intersection))
                     partition.add(frozenset(difference))
-                    
+
                     if group in worklist:
                         worklist.remove(group)
                         worklist.append(frozenset(intersection))
@@ -217,7 +218,7 @@ def minimize_dfa(dfa):
                             worklist.append(frozenset(intersection))
                         else:
                             worklist.append(frozenset(difference))
-    
+
     return build_minimized_dfa(partition, dfa)
 ```
 
@@ -296,35 +297,35 @@ typedef struct {
 Token scan_next_token(char **input, int *line, int *col) {
     char *start = *input;
     int start_col = *col;
-    
+
     int state = start_state;
     char *current = start;
-    
+
     // Track last accepting position
     int last_accept_state = -1;
     char *last_accept_pos = NULL;
-    
+
     // Read characters until no transition available
     while (*current != '\0') {
         int ch = (unsigned char)*current;
         int next = transition[state][ch];
-        
+
         if (next == -1) {
             break;  // No transition — stop
         }
-        
+
         state = next;
         current++;
-        
+
         // Record if this is an accepting state
         if (token_type[state] != NO_TOKEN) {
             last_accept_state = state;
             last_accept_pos = current;
         }
     }
-    
+
     Token tok;
-    
+
     if (last_accept_state != -1) {
         // Found a token — output it
         tok.type = token_type[last_accept_state];
@@ -332,7 +333,7 @@ Token scan_next_token(char **input, int *line, int *col) {
         tok.length = last_accept_pos - start;
         tok.line = *line;
         tok.col = start_col;
-        
+
         // Advance input to end of token
         *input = last_accept_pos;
         *col += tok.length;
@@ -343,11 +344,11 @@ Token scan_next_token(char **input, int *line, int *col) {
         tok.length = 1;
         tok.line = *line;
         tok.col = start_col;
-        
+
         *input = start + 1;
         (*col)++;
     }
-    
+
     return tok;
 }
 ```
@@ -358,14 +359,14 @@ The scanner doesn't stop at the **first** accepting state — it continues readi
 
 **Example:** Scanning `"ifvar"` with keyword `if` and identifier patterns:
 
-| Position | Char | State | Accepting? |
-|----------|------|-------|-----------|
-| 0 | `i` | 2 | No |
-| 1 | `f` | 5 | Yes (IF), Yes (IDENT) |
-| 2 | `v` | 7 | Yes (IDENT) |
-| 3 | `a` | 7 | Yes (IDENT) |
-| 4 | `r` | 7 | Yes (IDENT) |
-| 5 | (end) | — | No transition |
+| Position | Char  | State | Accepting?            |
+| -------- | ----- | ----- | --------------------- |
+| 0        | `i`   | 2     | No                    |
+| 1        | `f`   | 5     | Yes (IF), Yes (IDENT) |
+| 2        | `v`   | 7     | Yes (IDENT)           |
+| 3        | `a`   | 7     | Yes (IDENT)           |
+| 4        | `r`   | 7     | Yes (IDENT)           |
+| 5        | (end) | —     | No transition         |
 
 Last accepting state at position 5 → token is IDENT `"ifvar"`.
 
@@ -513,12 +514,12 @@ IDENT NFA:
 
 ### Step 3: Subset Construction
 
-| DFA State | NFA States | Transitions |
-|-----------|-----------|-------------|
-| $D_0$ | $\{S, 0, 2, 4\}$ | digit→$D_1$, `+`→$D_2$, letter→$D_3$ |
-| $D_1$ | $\{1\}$ | digit→$D_1$ |
-| $D_2$ | $\{3\}$ | (none) |
-| $D_3$ | $\{5\}$ | letter→$D_3$ |
+| DFA State | NFA States       | Transitions                          |
+| --------- | ---------------- | ------------------------------------ |
+| $D_0$     | $\{S, 0, 2, 4\}$ | digit→$D_1$, `+`→$D_2$, letter→$D_3$ |
+| $D_1$     | $\{1\}$          | digit→$D_1$                          |
+| $D_2$     | $\{3\}$          | (none)                               |
+| $D_3$     | $\{5\}$          | letter→$D_3$                         |
 
 ### Step 4: Label Accept States
 
@@ -528,12 +529,12 @@ IDENT NFA:
 
 ### Step 5: DFA Transition Table
 
-| State | digit | `+` | letter | Other |
-|-------|-------|-----|--------|-------|
-| $D_0$ (start) | $D_1$ | $D_2$ | $D_3$ | error |
-| $D_1$ (INTEGER) | $D_1$ | — | — | — |
-| $D_2$ (PLUS) | — | — | — | — |
-| $D_3$ (IDENT) | — | — | $D_3$ | — |
+| State           | digit | `+`   | letter | Other |
+| --------------- | ----- | ----- | ------ | ----- |
+| $D_0$ (start)   | $D_1$ | $D_2$ | $D_3$  | error |
+| $D_1$ (INTEGER) | $D_1$ | —     | —      | —     |
+| $D_2$ (PLUS)    | —     | —     | —      | —     |
+| $D_3$ (IDENT)   | —     | —     | $D_3$  | —     |
 
 ### Scanning Example
 
@@ -552,6 +553,7 @@ Input: `"abc + 123"`
 ### Time Complexity
 
 For input of length $n$:
+
 - Each character is examined at most **twice** (once forward, once on backup)
 - Total scanning time: $O(n)$
 - Per-character cost: one table lookup (array indexing)
@@ -564,12 +566,12 @@ For input of length $n$:
 
 ### Comparison of Approaches
 
-| Method | Time per char | Space | Flexibility |
-|--------|---------------|-------|-------------|
-| Table-driven DFA | 1 table lookup | Medium | Automatic |
-| Direct-coded DFA | 1 branch | Low | Manual |
-| NFA simulation | $O(|S|)$ | Low | Flexible |
-| Backtracking | Exponential worst case | Low | Full regex |
+| Method           | Time per char          | Space  | Flexibility |
+| ---------------- | ---------------------- | ------ | ----------- |
+| Table-driven DFA | 1 table lookup         | Medium | Automatic   |
+| Direct-coded DFA | 1 branch               | Low    | Manual      |
+| NFA simulation   | $O(\|S\|)$             | Low    | Flexible    |
+| Backtracking     | Exponential worst case | Low    | Full regex  |
 
 Table-driven DFA is the standard choice for generated scanners.
 
@@ -577,14 +579,15 @@ Table-driven DFA is the standard choice for generated scanners.
 
 ## Summary
 
-| Step | Input | Output | Algorithm |
-|------|-------|--------|-----------|
-| 1 | Regex | NFA | Thompson's construction |
-| 2 | NFA | DFA | Subset construction |
-| 3 | DFA | Min DFA | Hopcroft's algorithm |
-| 4 | Min DFA | Scanner | Table generation |
+| Step | Input   | Output  | Algorithm               |
+| ---- | ------- | ------- | ----------------------- |
+| 1    | Regex   | NFA     | Thompson's construction |
+| 2    | NFA     | DFA     | Subset construction     |
+| 3    | DFA     | Min DFA | Hopcroft's algorithm    |
+| 4    | Min DFA | Scanner | Table generation        |
 
 The combined scanner DFA:
+
 - Handles all token patterns simultaneously
 - Implements longest match automatically
 - Uses priority to resolve ambiguous matches
@@ -603,13 +606,13 @@ The combined scanner DFA:
 
 4. A DFA has the following transition table. Identify which states can be merged by minimization:
 
-   | State | `a` | `b` | Accept? |
-   |-------|-----|-----|---------|
-   | 0 | 1 | 2 | No |
-   | 1 | 3 | 4 | Yes (T1) |
-   | 2 | 3 | 4 | Yes (T1) |
-   | 3 | 1 | 2 | No |
-   | 4 | 1 | 2 | No |
+   | State | `a` | `b` | Accept?  |
+   | ----- | --- | --- | -------- |
+   | 0     | 1   | 2   | No       |
+   | 1     | 3   | 4   | Yes (T1) |
+   | 2     | 3   | 4   | Yes (T1) |
+   | 3     | 1   | 2   | No       |
+   | 4     | 1   | 2   | No       |
 
 5. Explain why the scanner backs up to the "last accepting state" rather than stopping at the first accepting state. Give an example where stopping at the first would produce incorrect tokens.
 

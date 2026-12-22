@@ -4,7 +4,7 @@ title: Variational Autoencoders
 
 # Variational Autoencoders (VAE)
 
-A **Variational Autoencoder** extends the standard autoencoder by learning a *probabilistic* latent space. Instead of encoding inputs to fixed points, a VAE encodes them as distributions — enabling smooth interpolation and meaningful generation.
+A **Variational Autoencoder** extends the standard autoencoder by learning a _probabilistic_ latent space. Instead of encoding inputs to fixed points, a VAE encodes them as distributions — enabling smooth interpolation and meaningful generation.
 
 ---
 
@@ -17,6 +17,7 @@ Standard autoencoders map each input to a **single point** in latent space:
 $$z = \text{Encoder}(x)$$
 
 This leads to:
+
 - **Gaps** in latent space (no guarantee nearby points decode to similar outputs)
 - **No sampling** — you can't generate new data by picking random $z$ values
 - Points between training examples may decode to garbage
@@ -86,6 +87,7 @@ Instead of sampling directly, we reparameterize:
 $$z = \mu + \sigma \odot \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)$$
 
 Where:
+
 - $\mu$ and $\sigma$ are deterministic outputs of the encoder (differentiable)
 - $\epsilon$ is random noise sampled from a standard normal (treated as constant)
 - $\odot$ is element-wise multiplication
@@ -106,11 +108,11 @@ def reparameterize(mu, logvar):
 
 ### Why This Works
 
-| Without trick | With trick |
-|---------------|-----------|
-| $z \sim \mathcal{N}(\mu, \sigma^2)$ | $z = \mu + \sigma \cdot \epsilon$ |
+| Without trick                           | With trick                          |
+| --------------------------------------- | ----------------------------------- |
+| $z \sim \mathcal{N}(\mu, \sigma^2)$     | $z = \mu + \sigma \cdot \epsilon$   |
 | Not differentiable w.r.t. $\mu, \sigma$ | Differentiable w.r.t. $\mu, \sigma$ |
-| Can't train with backprop | Backprop works! |
+| Can't train with backprop               | Backprop works!                     |
 
 ---
 
@@ -143,6 +145,7 @@ Regularizes the latent space by pushing $q(z|x)$ close to the prior $p(z) = \mat
 $$D_{KL}\big(q(z|x) \| p(z)\big) = -\frac{1}{2} \sum_{j=1}^{d} \left(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2\right)$$
 
 This ensures:
+
 - Latent distributions are close to standard normal
 - Latent space is smooth and continuous
 - Different inputs share overlapping latent regions
@@ -161,10 +164,10 @@ def kl_divergence(mu, logvar):
 
 The $\beta$ coefficient balances reconstruction quality vs latent space regularity:
 
-| $\beta$ | Effect |
-|---------|--------|
+| $\beta$     | Effect                                           |
+| ----------- | ------------------------------------------------ |
 | $\beta < 1$ | Better reconstruction, less regular latent space |
-| $\beta = 1$ | Standard VAE (ELBO objective) |
+| $\beta = 1$ | Standard VAE (ELBO objective)                    |
 | $\beta > 1$ | More disentangled latent space, blurrier outputs |
 
 $\beta$-VAE uses $\beta > 1$ to encourage disentangled representations.
@@ -513,23 +516,23 @@ for epoch in range(30):
 
 ## VAE vs Standard Autoencoder
 
-| Property | Autoencoder | VAE |
-|----------|-------------|-----|
-| Latent space | Deterministic point | Probability distribution |
-| Generation | Not reliable | Sample from $\mathcal{N}(0, I)$ |
-| Interpolation | May have gaps | Smooth and meaningful |
-| Loss | Reconstruction only | Reconstruction + KL |
-| Latent structure | Unstructured | Regularized, continuous |
+| Property         | Autoencoder         | VAE                             |
+| ---------------- | ------------------- | ------------------------------- |
+| Latent space     | Deterministic point | Probability distribution        |
+| Generation       | Not reliable        | Sample from $\mathcal{N}(0, I)$ |
+| Interpolation    | May have gaps       | Smooth and meaningful           |
+| Loss             | Reconstruction only | Reconstruction + KL             |
+| Latent structure | Unstructured        | Regularized, continuous         |
 
 ---
 
 ## Common Issues and Solutions
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| **KL collapse** | KL → 0, decoder ignores $z$ | KL annealing: start $\beta=0$, increase slowly |
-| **Blurry outputs** | MSE averages over modes | Use perceptual loss or adversarial training |
-| **Poor generation** | Latent space not well-organized | Increase $\beta$, more training, larger model |
+| Issue               | Cause                           | Solution                                       |
+| ------------------- | ------------------------------- | ---------------------------------------------- |
+| **KL collapse**     | KL → 0, decoder ignores $z$     | KL annealing: start $\beta=0$, increase slowly |
+| **Blurry outputs**  | MSE averages over modes         | Use perceptual loss or adversarial training    |
+| **Poor generation** | Latent space not well-organized | Increase $\beta$, more training, larger model  |
 
 ### KL Annealing
 
@@ -560,10 +563,10 @@ loss = recon_loss + beta * kl_loss
 
 ## Key Equations
 
-| Concept | Formula |
-|---------|---------|
-| Reparameterization | $z = \mu + \sigma \odot \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)$ |
-| VAE Loss | $\mathcal{L} = \mathcal{L}_{\text{recon}} + \beta \cdot D_{KL}(q(z|x) \| p(z))$ |
-| KL Divergence | $D_{KL} = -\frac{1}{2}\sum_j(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2)$ |
-| Generation | $z \sim \mathcal{N}(0, I) \rightarrow \text{Decoder}(z) \rightarrow x_{\text{new}}$ |
-| Interpolation | $z_{\alpha} = (1-\alpha)\mu_1 + \alpha\mu_2$ |
+| Concept            | Formula                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| Reparameterization | $z = \mu + \sigma \odot \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)$            |
+| VAE Loss           | $\mathcal{L} = \mathcal{L}_{\text{recon}} + \beta \cdot D_{KL}(q(z\|x) \Vert p(z))$ |
+| KL Divergence      | $D_{KL} = -\frac{1}{2}\sum_j(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2)$            |
+| Generation         | $z \sim \mathcal{N}(0, I) \rightarrow \text{Decoder}(z) \rightarrow x_{\text{new}}$ |
+| Interpolation      | $z_{\alpha} = (1-\alpha)\mu_1 + \alpha\mu_2$                                        |

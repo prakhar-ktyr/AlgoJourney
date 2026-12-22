@@ -99,6 +99,7 @@ Given NFAs $N_1$ for $R_1$ and $N_2$ for $R_2$, build an NFA for $R_1 \cup R_2$.
 ```
 
 Steps:
+
 1. Create a **new start state** $q_0$
 2. Create a **new accept state** $q_f$
 3. Add $\varepsilon$-transition from $q_0$ to the start state of $N_1$
@@ -114,6 +115,7 @@ Steps:
 $$N = (Q_1 \cup Q_2 \cup \{q_0, q_f\}, \Sigma, \delta, q_0, \{q_f\})$$
 
 where $\delta$ includes all transitions from $\delta_1$ and $\delta_2$ plus:
+
 - $\delta(q_0, \varepsilon) = \{s_1, s_2\}$
 - $\delta(f_1, \varepsilon) = \{q_f\}$
 - $\delta(f_2, \varepsilon) = \{q_f\}$
@@ -129,6 +131,7 @@ Given NFAs $N_1$ for $R_1$ and $N_2$ for $R_2$, build an NFA for $R_1 R_2$.
 ```
 
 Steps:
+
 1. The start state is the start state of $N_1$
 2. The accept state is the accept state of $N_2$
 3. Add $\varepsilon$-transition from the accept state of $N_1$ to the start state of $N_2$
@@ -141,6 +144,7 @@ Steps:
 $$N = (Q_1 \cup Q_2, \Sigma, \delta, s_1, \{f_2\})$$
 
 where $\delta$ includes all transitions from $\delta_1$ and $\delta_2$ plus:
+
 - $\delta(f_1, \varepsilon) = \{s_2\}$ (added to any existing $\varepsilon$-transitions from $f_1$)
 
 ### Kleene Star: $R_1^*$
@@ -157,6 +161,7 @@ Given NFA $N_1$ for $R_1$, build an NFA for $R_1^*$.
 ```
 
 Steps:
+
 1. Create a **new start state** $q_0$
 2. Create a **new accept state** $q_f$
 3. Add $\varepsilon$-transition from $q_0$ to the start state of $N_1$ (to begin matching)
@@ -166,6 +171,7 @@ Steps:
 7. The old accept state of $N_1$ is no longer an accept state
 
 **Why it works:**
+
 - The $q_0 \to q_f$ transition handles zero repetitions ($\varepsilon \in L(R_1^*)$)
 - The loop from $N_1$'s accept back to $N_1$'s start allows multiple repetitions
 - After any number of successful passes through $N_1$, we can exit to $q_f$
@@ -175,6 +181,7 @@ Steps:
 $$N = (Q_1 \cup \{q_0, q_f\}, \Sigma, \delta, q_0, \{q_f\})$$
 
 where $\delta$ includes all transitions from $\delta_1$ plus:
+
 - $\delta(q_0, \varepsilon) = \{s_1, q_f\}$
 - $\delta(f_1, \varepsilon) = \{s_1, q_f\}$
 
@@ -190,7 +197,7 @@ Every Thompson NFA has exactly **one start state** and exactly **one accept stat
 
 ### Property 2: No Incoming Transitions to Start
 
-The start state has **no incoming transitions**. No arrow ever points back to the start state (the loop in star goes to the *inner* NFA's start, not the outer start).
+The start state has **no incoming transitions**. No arrow ever points back to the start state (the loop in star goes to the _inner_ NFA's start, not the outer start).
 
 ### Property 3: No Outgoing Transitions from Accept
 
@@ -209,6 +216,7 @@ This linear bound is important for efficiency — it means the NFA doesn't blow 
 ### Property 5: Limited Branching
 
 Each state has at most **two outgoing transitions**:
+
 - Either one transition on a symbol (for base case $a$)
 - Or at most two $\varepsilon$-transitions (for union, concat, star)
 
@@ -245,6 +253,7 @@ States: $\{3, 4\}$, start: 3, accept: 4.
 States: $\{1, 2, 3, 4, 5, 6\}$, start: 5, accept: 6.
 
 Transitions:
+
 - $\delta(5, \varepsilon) = \{1, 3\}$
 - $\delta(1, a) = \{2\}$
 - $\delta(3, b) = \{4\}$
@@ -264,6 +273,7 @@ Transitions:
 States: $\{1, 2, 3, 4, 5, 6, 7, 8\}$, start: 7, accept: 8.
 
 New transitions:
+
 - $\delta(7, \varepsilon) = \{5, 8\}$ (enter inner NFA or accept $\varepsilon$)
 - $\delta(6, \varepsilon) = \{5, 8\}$ (loop back or exit)
 
@@ -304,6 +314,7 @@ Wait — but Property 3 says the accept state has no outgoing transitions. Actua
 The complete NFA has **12 states** (and $|R| = 7$ symbols/operators, so $2 \times 7 = 14$ is the upper bound — we're under it).
 
 **Verification:** Let's trace the string "aba":
+
 - Start at 7
 - $\varepsilon$ to 5 (entering the star)
 - $\varepsilon$ to 1 (choosing $a$ branch in union)
@@ -322,6 +333,7 @@ The complete NFA has **12 states** (and $|R| = 7$ symbols/operators, so $2 \time
 So "aba" is **not** accepted. Correct! The string "ab" would be accepted (skip the star, go straight to the $ab$ part).
 
 Let's verify "ab":
+
 - Start at 7, $\varepsilon$ to 8 (zero repetitions of star), $\varepsilon$ to 9, read 'a' to 10, $\varepsilon$ to 11, read 'b' to 12. Accept! ✓
 
 ---
@@ -350,6 +362,7 @@ Let's verify "ab":
 ```
 
 Transitions:
+
 - $\delta(5, \varepsilon) = \{3, 6\}$
 - $\delta(4, \varepsilon) = \{3, 6\}$
 
@@ -382,6 +395,7 @@ Start: 7, accept: 12.
 ```
 
 Transitions:
+
 - $\delta(13, \varepsilon) = \{1, 7\}$
 - $\delta(6, \varepsilon) = \{14\}$
 - $\delta(12, \varepsilon) = \{14\}$
@@ -428,6 +442,7 @@ Many regex implementations use Thompson's construction (or a variant) internally
 This is much better than backtracking engines (used in Python, Java, JavaScript) which can take **exponential time** on pathological inputs.
 
 **Tools using Thompson-style NFAs:**
+
 - `grep` and `egrep` (original Unix implementation)
 - `awk`
 - RE2 (Google's regex library)
@@ -517,15 +532,15 @@ So 12 states total. The regex has 6 "units" (3 symbols + union + union + star), 
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Thompson's construction | Recursive algorithm: regex → NFA |
-| Base cases | $\emptyset$, $\varepsilon$, $a$ → 2-state NFAs |
-| Union | New start with $\varepsilon$ branches to both sub-NFAs |
-| Concatenation | Connect accept of first to start of second via $\varepsilon$ |
-| Star | Loop: accept back to start, plus $\varepsilon$ bypass for zero matches |
-| Size bound | At most $2|R|$ states |
-| Key properties | One accept state, no incoming to start, no outgoing from accept |
-| Real-world use | grep, RE2, rust regex crate |
+| Concept                 | Key Point                                                              |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Thompson's construction | Recursive algorithm: regex → NFA                                       |
+| Base cases              | $\emptyset$, $\varepsilon$, $a$ → 2-state NFAs                         |
+| Union                   | New start with $\varepsilon$ branches to both sub-NFAs                 |
+| Concatenation           | Connect accept of first to start of second via $\varepsilon$           |
+| Star                    | Loop: accept back to start, plus $\varepsilon$ bypass for zero matches |
+| Size bound              | At most $2\|R\|$ states                                                |
+| Key properties          | One accept state, no incoming to start, no outgoing from accept        |
+| Real-world use          | grep, RE2, rust regex crate                                            |
 
 Next, we'll look at the reverse direction: converting a DFA back to a regular expression using **state elimination**.

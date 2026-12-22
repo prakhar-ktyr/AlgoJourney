@@ -25,10 +25,12 @@ The intuition comes from **parse trees** in Chomsky Normal Form (CNF).
 ### The Key Observation
 
 In a CNF grammar, every production is either:
+
 - $A \to BC$ (binary branching), or
 - $A \to a$ (terminal production)
 
 A parse tree for a string of length $n$ in CNF has:
+
 - Exactly $n$ leaves (one per character)
 - A binary tree structure above the leaves
 
@@ -81,6 +83,7 @@ w:  [ u ][ v ][ x ][ y ][ z ]
 ### Pumping Up and Down
 
 When we "pump" with $i$:
+
 - $i = 0$: we get $uxz$ (pump **down** — both $v$ and $y$ removed)
 - $i = 1$: we get $uvxyz = w$ (original string)
 - $i = 2$: we get $uvvxyyz$ (pump **up** once)
@@ -105,6 +108,7 @@ Choose the **longest** root-to-leaf path. This path has length $> |V|$, so it co
 By Pigeonhole, some variable $A$ appears at least twice on this path. Choose the **lowest** such repetition (the two occurrences closest to the leaf).
 
 Let:
+
 - The upper $A$ generate substring $vxy$
 - The lower $A$ generate substring $x$
 
@@ -142,12 +146,12 @@ The Pumping Lemma is used in **proof by contradiction** to show a language is **
 
 Think of it as a game between you and an adversary:
 
-| Step | Who | Action |
-|------|-----|--------|
-| 1 | Adversary | Chooses pumping length $p$ (you don't know its value) |
-| 2 | You | Choose a string $w \in L$ with $|w| \geq p$ |
-| 3 | Adversary | Decomposes $w = uvxyz$ with $|vy| > 0$ and $|vxy| \leq p$ |
-| 4 | You | Find some $i \geq 0$ such that $uv^i xy^i z \notin L$ |
+| Step | Who       | Action                                                        |
+| ---- | --------- | ------------------------------------------------------------- |
+| 1    | Adversary | Chooses pumping length $p$ (you don't know its value)         |
+| 2    | You       | Choose a string $w \in L$ with $\|w\| \geq p$                 |
+| 3    | Adversary | Decomposes $w = uvxyz$ with $\|vy\| > 0$ and $\|vxy\| \leq p$ |
+| 4    | You       | Find some $i \geq 0$ such that $uv^i xy^i z \notin L$         |
 
 If you can **always** win step 4 regardless of the adversary's choices, then $L$ is not context-free.
 
@@ -362,13 +366,13 @@ The Pumping Lemma is a **necessary** condition, not a **sufficient** condition. 
 
 ## Comparison with Regular Language Pumping Lemma
 
-| Feature | Regular PL | CFL PL |
-|---------|-----------|--------|
-| Decomposition | $w = xyz$ (3 parts) | $w = uvxyz$ (5 parts) |
-| Constraint | $|xy| \leq p$ | $|vxy| \leq p$ |
-| Non-empty | $|y| > 0$ | $|vy| > 0$ |
-| Pumping | $xy^i z \in L$ | $uv^i xy^i z \in L$ |
-| Pump count | One piece ($y$) | Two pieces ($v$ and $y$), same exponent |
+| Feature       | Regular PL          | CFL PL                                  |
+| ------------- | ------------------- | --------------------------------------- |
+| Decomposition | $w = xyz$ (3 parts) | $w = uvxyz$ (5 parts)                   |
+| Constraint    | $\|xy\| \leq p$     | $\|vxy\| \leq p$                        |
+| Non-empty     | $\|y\| > 0$         | $\|vy\| > 0$                            |
+| Pumping       | $xy^i z \in L$      | $uv^i xy^i z \in L$                     |
+| Pump count    | One piece ($y$)     | Two pieces ($v$ and $y$), same exponent |
 
 The CFL version has **two** pumpable sections because parse trees can repeat a variable with context on both sides.
 
@@ -386,6 +390,7 @@ Prove that $L = \{a^n b^n c^m d^m \mid n \neq m\}$ is not context-free.
 This one is tricky! Actually, this language **IS** context-free. Be careful — not every language that "looks hard" is non-CFL.
 
 Grammar: $S \to AB \mid CD$ where:
+
 - $A$ generates strings with more $a^n b^n$ than $c^m d^m$ ($n > m$)
 - And so on...
 
@@ -464,6 +469,7 @@ Is $L = \{a^n b^n \mid n \geq 0\} \cup \{a^n b^{2n} \mid n \geq 0\}$ context-fre
 <summary>Solution</summary>
 
 Yes! $L$ is context-free because it's the union of two CFLs:
+
 - $L_1 = \{a^n b^n\}$ with grammar $S_1 \to aS_1 b \mid \varepsilon$
 - $L_2 = \{a^n b^{2n}\}$ with grammar $S_2 \to aS_2 bb \mid \varepsilon$
 
@@ -477,30 +483,30 @@ Grammar: $S \to S_1 \mid S_2$, $S_1 \to aS_1 b \mid \varepsilon$, $S_2 \to aS_2 
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Purpose | Prove a language is NOT context-free |
-| Method | Proof by contradiction |
-| Decomposition | $w = uvxyz$ with $|vy| > 0$, $|vxy| \leq p$ |
-| Pumping | $uv^i xy^i z \in L$ for all $i \geq 0$ |
-| Your job | Choose $w$, then for ALL decompositions find bad $i$ |
-| Common choice | $i = 0$ (pump down) or $i = 2$ (pump up) |
-| Limitation | Can only disprove CFL membership, never prove it |
-| Strengthening | Ogden's Lemma (mark positions for more control) |
+| Concept       | Key Point                                            |
+| ------------- | ---------------------------------------------------- |
+| Purpose       | Prove a language is NOT context-free                 |
+| Method        | Proof by contradiction                               |
+| Decomposition | $w = uvxyz$ with $\|vy\| > 0$, $\|vxy\| \leq p$      |
+| Pumping       | $uv^i xy^i z \in L$ for all $i \geq 0$               |
+| Your job      | Choose $w$, then for ALL decompositions find bad $i$ |
+| Common choice | $i = 0$ (pump down) or $i = 2$ (pump up)             |
+| Limitation    | Can only disprove CFL membership, never prove it     |
+| Strengthening | Ogden's Lemma (mark positions for more control)      |
 
 ---
 
 ## Quick Reference: Languages We've Classified
 
-| Language | Regular? | CFL? | Proof of Non-membership |
-|----------|:--------:|:----:|------------------------|
-| $\{a^n b^n \mid n \geq 0\}$ | ✗ | ✓ | Regular PL (non-regular); has CFG |
-| $\{a^n b^n c^n \mid n \geq 0\}$ | ✗ | ✗ | CFL PL (Example 1 above) |
-| $\{ww \mid w \in \{a,b\}^*\}$ | ✗ | ✗ | CFL PL (Example 2 above) |
-| $\{a^{n^2} \mid n \geq 0\}$ | ✗ | ✗ | CFL PL (Example 3 above) |
-| $\{a^p \mid p \text{ prime}\}$ | ✗ | ✗ | CFL PL (Example 4 above) |
-| $\{a^n b^m \mid n \neq m\}$ | ✗ | ✓ | Has CFG: $S \to aSb \mid aA \mid Bb$, $A \to aA \mid a$, $B \to bB \mid b$ |
-| $\{a^n b^n\} \cup \{a^n b^{2n}\}$ | ✗ | ✓ | Union of two CFLs |
+| Language                          | Regular? | CFL? | Proof of Non-membership                                                    |
+| --------------------------------- | :------: | :--: | -------------------------------------------------------------------------- |
+| $\{a^n b^n \mid n \geq 0\}$       |    ✗     |  ✓   | Regular PL (non-regular); has CFG                                          |
+| $\{a^n b^n c^n \mid n \geq 0\}$   |    ✗     |  ✗   | CFL PL (Example 1 above)                                                   |
+| $\{ww \mid w \in \{a,b\}^*\}$     |    ✗     |  ✗   | CFL PL (Example 2 above)                                                   |
+| $\{a^{n^2} \mid n \geq 0\}$       |    ✗     |  ✗   | CFL PL (Example 3 above)                                                   |
+| $\{a^p \mid p \text{ prime}\}$    |    ✗     |  ✗   | CFL PL (Example 4 above)                                                   |
+| $\{a^n b^m \mid n \neq m\}$       |    ✗     |  ✓   | Has CFG: $S \to aSb \mid aA \mid Bb$, $A \to aA \mid a$, $B \to bB \mid b$ |
+| $\{a^n b^n\} \cup \{a^n b^{2n}\}$ |    ✗     |  ✓   | Union of two CFLs                                                          |
 
 This table helps build intuition for when to apply the Pumping Lemma versus when to look for a grammar.
 

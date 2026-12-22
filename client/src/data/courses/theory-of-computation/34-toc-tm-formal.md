@@ -14,15 +14,15 @@ A Turing Machine is formally defined as:
 
 $$M = (Q, \Sigma, \Gamma, \delta, q_0, q_{accept}, q_{reject})$$
 
-| Symbol | Name | Requirements |
-|--------|------|-------------|
-| $Q$ | State set | Finite, non-empty |
-| $\Sigma$ | Input alphabet | Finite, $\sqcup \notin \Sigma$ |
-| $\Gamma$ | Tape alphabet | Finite, $\Sigma \subset \Gamma$, $\sqcup \in \Gamma$ |
-| $\delta$ | Transition function | $\delta: (Q \setminus \{q_{accept}, q_{reject}\}) \times \Gamma \to Q \times \Gamma \times \{L, R\}$ |
-| $q_0$ | Start state | $q_0 \in Q$ |
-| $q_{accept}$ | Accept state | $q_{accept} \in Q$ |
-| $q_{reject}$ | Reject state | $q_{reject} \in Q$, $q_{reject} \neq q_{accept}$ |
+| Symbol       | Name                | Requirements                                                                                         |
+| ------------ | ------------------- | ---------------------------------------------------------------------------------------------------- |
+| $Q$          | State set           | Finite, non-empty                                                                                    |
+| $\Sigma$     | Input alphabet      | Finite, $\sqcup \notin \Sigma$                                                                       |
+| $\Gamma$     | Tape alphabet       | Finite, $\Sigma \subset \Gamma$, $\sqcup \in \Gamma$                                                 |
+| $\delta$     | Transition function | $\delta: (Q \setminus \{q_{accept}, q_{reject}\}) \times \Gamma \to Q \times \Gamma \times \{L, R\}$ |
+| $q_0$        | Start state         | $q_0 \in Q$                                                                                          |
+| $q_{accept}$ | Accept state        | $q_{accept} \in Q$                                                                                   |
+| $q_{reject}$ | Reject state        | $q_{reject} \in Q$, $q_{reject} \neq q_{accept}$                                                     |
 
 ### Key Observations
 
@@ -47,6 +47,7 @@ We encode a configuration as a string over $Q \cup \Gamma$:
 $$u \, q \, v$$
 
 where:
+
 - $u \in \Gamma^*$ — tape content **to the left** of the head
 - $q \in Q$ — current state (its position indicates the head)
 - $v \in \Gamma^+$ — tape content **starting from the head position** (first symbol of $v$ is under the head)
@@ -120,6 +121,7 @@ $$u \, a \, q_i \, b \, v \;\vdash\; u \, a \, c \, q_j \, v$$
 The head was on $b$, writes $c$, and moves right (now on first symbol of $v$).
 
 More precisely:
+
 - The symbol $b$ under the head is replaced by $c$
 - The state changes from $q_i$ to $q_j$
 - The head moves one position to the right
@@ -189,6 +191,7 @@ A string $w$ is in $L(M)$ if and only if the computation of $M$ on $w$ eventuall
 ### What About Strings NOT in $L(M)$?
 
 If $w \notin L(M)$, there are two possibilities:
+
 1. $M$ **rejects** $w$: computation reaches $q_{reject}$ (halts, says "no")
 2. $M$ **loops** on $w$: computation runs forever (never halts)
 
@@ -203,6 +206,7 @@ This distinction leads to the two most important language classes.
 A TM $M$ is a **recognizer** for language $L$ if $L = L(M)$.
 
 Behavior of a recognizer on input $w$:
+
 - If $w \in L$: $M$ accepts (guaranteed)
 - If $w \notin L$: $M$ rejects OR loops (no guarantee which)
 
@@ -215,6 +219,7 @@ A TM $M$ is a **decider** if $M$ **halts on every input**:
 $$\forall w \in \Sigma^*: \text{$M$ on $w$ either accepts or rejects (never loops)}$$
 
 A decider for language $L$ satisfies:
+
 - If $w \in L$: $M$ accepts
 - If $w \notin L$: $M$ rejects
 
@@ -235,6 +240,7 @@ A language $L$ is **Turing-recognizable** (also called **recursively enumerable*
 $$\text{RE} = \{ L \mid \exists \text{ TM } M: L(M) = L \}$$
 
 Properties:
+
 - Closed under union, intersection, concatenation, Kleene star
 - **NOT** closed under complement (in general)
 - If $L$ and $\overline{L}$ are both Turing-recognizable, then $L$ is decidable
@@ -254,6 +260,7 @@ A language $L$ is **Turing-decidable** (also called **recursive** or **decidable
 $$\text{Decidable} = \{ L \mid \exists \text{ decider } M: L(M) = L \}$$
 
 Properties:
+
 - Closed under union, intersection, complement, concatenation, Kleene star
 - Every decidable language is also Turing-recognizable
 - $L$ is decidable $\iff$ both $L$ and $\overline{L}$ are Turing-recognizable
@@ -310,42 +317,42 @@ $$\varepsilon\#\varepsilon = \#, \quad 01\#01, \quad 110\#110, \quad \text{etc.}
 
 ### Formal Transition Table (Partial)
 
-| State | Read | Write | Move | Next State | Comment |
-|-------|------|-------|------|------------|---------|
-| $q_0$ | $0$ | $X$ | $R$ | $q_1$ | Mark 0, remember it |
-| $q_0$ | $1$ | $X$ | $R$ | $q_2$ | Mark 1, remember it |
-| $q_0$ | $\#$ | $\#$ | $R$ | $q_4$ | Left half done, check right |
-| $q_1$ | $0, 1$ | same | $R$ | $q_1$ | Scan right (skip left half) |
-| $q_1$ | $\#$ | $\#$ | $R$ | $q_5$ | Crossed into right half |
-| $q_5$ | $X$ | $X$ | $R$ | $q_5$ | Skip crossed symbols |
-| $q_5$ | $0$ | $X$ | $L$ | $q_3$ | Match! Mark and go back |
-| $q_5$ | $1$ | $1$ | $R$ | $q_{reject}$ | Mismatch |
-| $q_5$ | $\sqcup$ | $\sqcup$ | $R$ | $q_{reject}$ | Right side too short |
-| $q_2$ | $0, 1$ | same | $R$ | $q_2$ | Scan right |
-| $q_2$ | $\#$ | $\#$ | $R$ | $q_6$ | Crossed into right half |
-| $q_6$ | $X$ | $X$ | $R$ | $q_6$ | Skip crossed symbols |
-| $q_6$ | $1$ | $X$ | $L$ | $q_3$ | Match! |
-| $q_6$ | $0$ | $0$ | $R$ | $q_{reject}$ | Mismatch |
-| $q_3$ | any | same | $L$ | $q_3$ | Scan left (until start) |
-| $q_3$ | $X$ (at left boundary) | $X$ | $R$ | $q_0$ | Restart |
-| $q_4$ | $X$ | $X$ | $R$ | $q_4$ | Verify right half is all X |
-| $q_4$ | $\sqcup$ | $\sqcup$ | $R$ | $q_{accept}$ | All matched! |
-| $q_4$ | $0, 1$ | — | — | $q_{reject}$ | Unmatched right symbols |
+| State | Read                   | Write    | Move | Next State   | Comment                     |
+| ----- | ---------------------- | -------- | ---- | ------------ | --------------------------- |
+| $q_0$ | $0$                    | $X$      | $R$  | $q_1$        | Mark 0, remember it         |
+| $q_0$ | $1$                    | $X$      | $R$  | $q_2$        | Mark 1, remember it         |
+| $q_0$ | $\#$                   | $\#$     | $R$  | $q_4$        | Left half done, check right |
+| $q_1$ | $0, 1$                 | same     | $R$  | $q_1$        | Scan right (skip left half) |
+| $q_1$ | $\#$                   | $\#$     | $R$  | $q_5$        | Crossed into right half     |
+| $q_5$ | $X$                    | $X$      | $R$  | $q_5$        | Skip crossed symbols        |
+| $q_5$ | $0$                    | $X$      | $L$  | $q_3$        | Match! Mark and go back     |
+| $q_5$ | $1$                    | $1$      | $R$  | $q_{reject}$ | Mismatch                    |
+| $q_5$ | $\sqcup$               | $\sqcup$ | $R$  | $q_{reject}$ | Right side too short        |
+| $q_2$ | $0, 1$                 | same     | $R$  | $q_2$        | Scan right                  |
+| $q_2$ | $\#$                   | $\#$     | $R$  | $q_6$        | Crossed into right half     |
+| $q_6$ | $X$                    | $X$      | $R$  | $q_6$        | Skip crossed symbols        |
+| $q_6$ | $1$                    | $X$      | $L$  | $q_3$        | Match!                      |
+| $q_6$ | $0$                    | $0$      | $R$  | $q_{reject}$ | Mismatch                    |
+| $q_3$ | any                    | same     | $L$  | $q_3$        | Scan left (until start)     |
+| $q_3$ | $X$ (at left boundary) | $X$      | $R$  | $q_0$        | Restart                     |
+| $q_4$ | $X$                    | $X$      | $R$  | $q_4$        | Verify right half is all X  |
+| $q_4$ | $\sqcup$               | $\sqcup$ | $R$  | $q_{accept}$ | All matched!                |
+| $q_4$ | $0, 1$                 | —        | —    | $q_{reject}$ | Unmatched right symbols     |
 
 ### Trace on Input $01\#01$
 
-| Config | Step |
-|--------|------|
-| $q_0 \, 01\#01$ | Read 0, mark X, → $q_1$ |
-| $X \, q_1 \, 1\#01$ | Scan right |
-| $X1 \, q_1 \, \#01$ | See #, → $q_5$ |
+| Config              | Step                          |
+| ------------------- | ----------------------------- |
+| $q_0 \, 01\#01$     | Read 0, mark X, → $q_1$       |
+| $X \, q_1 \, 1\#01$ | Scan right                    |
+| $X1 \, q_1 \, \#01$ | See #, → $q_5$                |
 | $X1\# \, q_5 \, 01$ | See 0, match! Mark X, → $q_3$ |
-| $X1 \, q_3 \, \#X1$ | Scan left |
-| $X \, q_3 \, 1\#X1$ | Continue left |
-| $q_3 \, X1\#X1$ | See X at boundary, → $q_0$ |
-| $X \, q_0 \, 1\#X1$ | Read 1, mark X, → $q_2$ |
-| ... (similar zig-zag for 1) ... |
-| Eventually: all matched, → $q_{accept}$ |
+| $X1 \, q_3 \, \#X1$ | Scan left                     |
+| $X \, q_3 \, 1\#X1$ | Continue left                 |
+| $q_3 \, X1\#X1$     | See X at boundary, → $q_0$    |
+| $X \, q_0 \, 1\#X1$ | Read 1, mark X, → $q_2$       |
+| ...                 | Similar zig-zag for 1         |
+| ...                 | All matched, → $q_{accept}$   |
 
 ---
 
@@ -420,6 +427,7 @@ Prove: if $L$ is decidable, then $\overline{L}$ (the complement) is also decidab
 <summary>Solution</summary>
 
 Let $M$ be a decider for $L$. Construct $M'$ that:
+
 1. Runs $M$ on input $w$.
 2. If $M$ accepts, $M'$ rejects.
 3. If $M$ rejects, $M'$ accepts.
@@ -442,6 +450,7 @@ Prove: $L$ is decidable if and only if both $L$ and $\overline{L}$ are Turing-re
 **($\Leftarrow$)** Suppose $M_1$ recognizes $L$ and $M_2$ recognizes $\overline{L}$. Construct decider $M$:
 
 On input $w$:
+
 1. Run $M_1$ and $M_2$ **in parallel** (simulate one step of $M_1$, then one step of $M_2$, alternating).
 2. If $M_1$ accepts: accept.
 3. If $M_2$ accepts: reject.
@@ -453,6 +462,7 @@ Since $w \in L \cup \overline{L} = \Sigma^*$, one of $M_1$ or $M_2$ must eventua
 ### Exercise 5
 
 Give a complete configuration trace for the TM with:
+
 - $Q = \{q_0, q_1, q_2, q_{accept}, q_{reject}\}$
 - $\Sigma = \{a, b\}$, $\Gamma = \{a, b, \sqcup\}$
 - $\delta(q_0, a) = (q_1, b, R)$
@@ -495,6 +505,7 @@ Note: the bound $2^n$ could be replaced with any computable function $f(n)$ — 
 ### Pitfall 1: Confusing Recognizer and Decider
 
 Remember:
+
 - Every decider is a recognizer ✓
 - Not every recognizer is a decider ✗
 - "Recognizes $L$" and "decides $L$" are different!
@@ -508,6 +519,7 @@ The tape alphabet $\Gamma$ always includes $\sqcup$. When designing transitions,
 ### Pitfall 3: Configuration Notation
 
 In $uqv$:
+
 - The head is on the **first symbol of $v$**
 - $u$ is everything **to the left** of the head
 - If $v = \varepsilon$, the head is on a blank cell (tape extends)
@@ -517,6 +529,7 @@ Common error: writing $q$ at the wrong position and confusing which cell the hea
 ### Pitfall 4: Assuming TMs Always Halt
 
 Unlike DFAs (which always halt because they process one symbol per step and the input is finite), TMs can:
+
 - Move left indefinitely
 - Rewrite the same cells forever
 - Enter infinite loops
@@ -548,6 +561,7 @@ Let's summarize the relationships between language classes and machine types:
 ```
 
 Each inclusion is **strict**:
+
 - $\{a^n b^n \mid n \geq 0\}$ is CFL but not regular
 - $\{a^n b^n c^n \mid n \geq 0\}$ is decidable but not CFL
 - The Halting Problem is RE but not decidable
@@ -557,18 +571,18 @@ Each inclusion is **strict**:
 
 ## Summary
 
-| Concept | Definition |
-|---------|-----------|
-| Configuration | $uqv$ — encodes tape + state + head position |
-| Start config | $q_0 w$ |
-| Halting config | Contains $q_{accept}$ or $q_{reject}$ |
-| Yields ($\vdash$) | One-step transition between configurations |
-| $L(M)$ | $\{w \mid q_0 w \vdash^* u \, q_{accept} \, v\}$ |
-| Recognizer | Accepts $L$, may loop on $\overline{L}$ |
-| Decider | Halts on all inputs (never loops) |
-| Turing-recognizable (RE) | $\exists$ TM that recognizes it |
-| Decidable (recursive) | $\exists$ decider that decides it |
-| Key theorem | $L$ decidable $\iff$ $L$ and $\overline{L}$ both RE |
+| Concept                  | Definition                                          |
+| ------------------------ | --------------------------------------------------- |
+| Configuration            | $uqv$ — encodes tape + state + head position        |
+| Start config             | $q_0 w$                                             |
+| Halting config           | Contains $q_{accept}$ or $q_{reject}$               |
+| Yields ($\vdash$)        | One-step transition between configurations          |
+| $L(M)$                   | $\{w \mid q_0 w \vdash^* u \, q_{accept} \, v\}$    |
+| Recognizer               | Accepts $L$, may loop on $\overline{L}$             |
+| Decider                  | Halts on all inputs (never loops)                   |
+| Turing-recognizable (RE) | $\exists$ TM that recognizes it                     |
+| Decidable (recursive)    | $\exists$ decider that decides it                   |
+| Key theorem              | $L$ decidable $\iff$ $L$ and $\overline{L}$ both RE |
 
 ---
 

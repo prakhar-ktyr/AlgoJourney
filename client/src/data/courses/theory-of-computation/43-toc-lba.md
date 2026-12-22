@@ -93,6 +93,7 @@ $$
 $$
 
 where:
+
 - $A \in V$ (a single variable)
 - $\alpha, \beta \in (V \cup \Sigma)^*$ (the "context")
 - $\gamma \in (V \cup \Sigma)^+$ (the replacement, non-empty)
@@ -133,6 +134,7 @@ $$
 ### Proof Sketch (CSG → LBA)
 
 Given a CSG $G$, build an LBA that on input $w$:
+
 1. Nondeterministically guess a derivation $S \Rightarrow^* w$
 2. Start with $w$ on the tape
 3. At each step, nondeterministically choose a rule and apply it **in reverse**
@@ -158,6 +160,7 @@ This is the classic language that is context-sensitive but NOT context-free.
 **LBA recognition:**
 
 On input $w$:
+
 1. Check that $w$ has the form $a^+ b^+ c^+$ (reject otherwise)
 2. Repeat:
    - Cross off one $a$, one $b$, and one $c$ (mark them)
@@ -192,6 +195,7 @@ The language of "double copies" — strings that are the concatenation of a stri
 **LBA recognition:**
 
 On input $x$ (where $|x| = 2n$):
+
 1. If $|x|$ is odd, reject
 2. Mark the middle of the string (find it by alternately marking from both ends)
 3. Compare the first half with the second half, symbol by symbol
@@ -208,6 +212,7 @@ Strings of $a$'s whose length is a factorial number: $1, 2, 6, 24, 120, \ldots$
 **LBA recognition:**
 
 On input $a^m$:
+
 1. Try $n = 1, 2, 3, \ldots$
 2. For each $n$, compute $n!$ using the tape
 3. If $n! = m$, accept
@@ -224,6 +229,7 @@ Strings of $a$'s whose length is a power of 2: $1, 2, 4, 8, 16, \ldots$
 **LBA recognition:**
 
 On input $a^m$:
+
 1. If $m = 1$, accept
 2. If $m$ is odd (and $> 1$), reject
 3. Cross off every other $a$ (halving the count)
@@ -248,6 +254,7 @@ $$
 The key insight is that an LBA on input of length $n$ has a **bounded number of configurations**.
 
 A configuration of an LBA consists of:
+
 - Current state: $|Q|$ choices
 - Head position: $n$ choices (restricted to input cells)
 - Tape contents: $|\Gamma|^n$ choices
@@ -263,6 +270,7 @@ This is a **finite** number for any fixed input!
 **Algorithm:**
 
 On input $\langle M, w \rangle$ (where $|w| = n$):
+
 1. Compute $C = |Q| \cdot n \cdot |\Gamma|^n$
 2. Simulate $M$ on $w$ for at most $C$ steps (on each nondeterministic branch)
 3. If any branch accepts within $C$ steps → accept
@@ -290,13 +298,13 @@ So deciding $E_{LBA}$ would decide $A_{TM}$, which is impossible.
 
 ### Summary of LBA Decidability
 
-| Problem | Status |
-|---------|--------|
-| Membership ($A_{LBA}$) | **Decidable** |
-| Emptiness ($E_{LBA}$) | Undecidable |
-| Equivalence ($EQ_{LBA}$) | Undecidable |
-| Universality ($ALL_{LBA}$) | Undecidable |
-| Finiteness | Undecidable |
+| Problem                    | Status        |
+| -------------------------- | ------------- |
+| Membership ($A_{LBA}$)     | **Decidable** |
+| Emptiness ($E_{LBA}$)      | Undecidable   |
+| Equivalence ($EQ_{LBA}$)   | Undecidable   |
+| Universality ($ALL_{LBA}$) | Undecidable   |
+| Finiteness                 | Undecidable   |
 
 ---
 
@@ -327,6 +335,7 @@ So an LBA with these parameters on a 3-symbol input can have at most 3750 distin
 ### Why This Makes Membership Decidable
 
 Since configurations are finite:
+
 - The computation graph (where nodes are configurations and edges are transitions) is **finite**
 - We can explore it completely
 - We can determine if any accepting configuration is reachable from the start
@@ -337,14 +346,14 @@ This is fundamentally different from unrestricted TMs, where the tape (and thus 
 
 ## LBA vs Turing Machine
 
-| Feature | LBA | TM |
-|---------|-----|-----|
-| Tape | Bounded by input length | Unbounded |
-| Nondeterminism | Yes (standard) | Yes (but deterministic suffices) |
-| Membership decidable? | **Yes** | No ($A_{TM}$ undecidable) |
-| Emptiness decidable? | No | No |
-| Power | Context-sensitive languages | R.E. languages |
-| Configurations on input $n$ | Finite: $|Q| \cdot n \cdot |\Gamma|^n$ | Infinite |
+| Feature                     | LBA                                        | TM                               |
+| --------------------------- | ------------------------------------------ | -------------------------------- |
+| Tape                        | Bounded by input length                    | Unbounded                        |
+| Nondeterminism              | Yes (standard)                             | Yes (but deterministic suffices) |
+| Membership decidable?       | **Yes**                                    | No ($A_{TM}$ undecidable)        |
+| Emptiness decidable?        | No                                         | No                               |
+| Power                       | Context-sensitive languages                | R.E. languages                   |
+| Configurations on input $n$ | Finite: $\|Q\| \cdot n \cdot \|\Gamma\|^n$ | Infinite                         |
 
 ### Why the Restriction Helps
 
@@ -362,12 +371,12 @@ For unrestricted TMs, the tape can grow indefinitely, creating an infinite confi
 
 LBAs correspond to **Type 1** in the Chomsky hierarchy:
 
-| Type | Grammar | Automaton | Languages |
-|------|---------|-----------|-----------|
-| 3 | Right-linear | DFA/NFA | Regular |
-| 2 | Context-free ($A \to \alpha$) | PDA | Context-free |
-| **1** | **Context-sensitive** | **LBA** | **Context-sensitive** |
-| 0 | Unrestricted | TM | Recursively enumerable |
+| Type  | Grammar                       | Automaton | Languages              |
+| ----- | ----------------------------- | --------- | ---------------------- |
+| 3     | Right-linear                  | DFA/NFA   | Regular                |
+| 2     | Context-free ($A \to \alpha$) | PDA       | Context-free           |
+| **1** | **Context-sensitive**         | **LBA**   | **Context-sensitive**  |
+| 0     | Unrestricted                  | TM        | Recursively enumerable |
 
 ### Strict Containments
 
@@ -376,6 +385,7 @@ $$
 $$
 
 Each containment is strict:
+
 - $\{a^n b^n\}$ is CFL but not regular
 - $\{a^n b^n c^n\}$ is CSL but not CFL
 - $A_{TM}$ is R.E. but not recursive (hence not CSL, since all CSLs are decidable by the membership theorem)
@@ -383,6 +393,7 @@ Each containment is strict:
 ### CSL ⊂ Decidable
 
 Every context-sensitive language is decidable! This follows from:
+
 - LBAs have bounded configurations
 - Membership is decidable for LBAs
 - Therefore CSL ⊆ Decidable
@@ -400,6 +411,7 @@ One of the oldest open problems in theoretical computer science:
 That is: can every nondeterministic LBA be simulated by a deterministic LBA?
 
 This is analogous to:
+
 - NFA = DFA (for regular languages — TRUE)
 - NPDA ≠ DPDA (for context-free languages — nondeterminism helps)
 - NTM = DTM (for Turing machines — TRUE, both recognize R.E.)
@@ -426,6 +438,7 @@ This connects to space complexity theory:
 - CSL = $\text{NSPACE}(n)$ (Immerman–Szelepcsényi theorem implies CSL is closed under complement)
 
 More generally:
+
 - $\text{DSPACE}(n)$ = deterministic linear space (what DLBAs recognize)
 - Open: $\text{DSPACE}(n) \stackrel{?}{=} \text{NSPACE}(n)$
 
@@ -441,6 +454,7 @@ Design an LBA that recognizes $\{a^n b^n c^n \mid n \geq 1\}$. Describe the algo
 <summary>Solution</summary>
 
 LBA $M$ on input $w$:
+
 1. Scan to verify $w = a^* b^* c^*$ (reject if not)
 2. Repeat until all symbols are marked:
    a. Scan right, find the first unmarked $a$, mark it (e.g., replace with $X$)
@@ -479,6 +493,7 @@ Prove that every context-free language is also context-sensitive.
 A CFG has rules of the form $A \to \alpha$ where $A$ is a variable and $\alpha \in (V \cup \Sigma)^*$.
 
 For the CSG requirement $\alpha A \beta \to \alpha \gamma \beta$ with $|\gamma| \geq 1$:
+
 - Take each CFG rule $A \to \alpha$ where $|\alpha| \geq 1$
 - This is already in CSG form (with empty context: $\alpha = \beta = \varepsilon$)
 
@@ -511,6 +526,7 @@ Is $\{a^p \mid p \text{ is prime}\}$ a context-sensitive language?
 Yes! We can build an LBA that checks if the input length is prime:
 
 On input $a^n$:
+
 1. If $n \leq 1$, reject
 2. For $d = 2, 3, \ldots, \lfloor\sqrt{n}\rfloor$:
    - Check if $d$ divides $n$ (by repeatedly marking groups of $d$ symbols)

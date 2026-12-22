@@ -50,6 +50,7 @@ print(f"With lowercase: {len(set(normalized))} unique")
 ```
 
 **Output:**
+
 ```
 Without lowercase: 5 unique
 With lowercase: 2 unique
@@ -192,6 +193,7 @@ for word in words:
 ```
 
 **Output:**
+
 ```
 'Hello':  alpha=True   digit=False  alnum=True   space=False
 '123':  alpha=False  digit=True   alnum=True   space=False
@@ -235,6 +237,7 @@ for word, count in data:
 ```
 
 **Output:**
+
 ```
 Word              Count Bar
 -----------------------------------
@@ -311,6 +314,7 @@ print(f"Words (first 10): {words[:10]}")
 ```
 
 **Output:**
+
 ```
 URLs: ['https://www.example.com', 'http://nlp-course.org']
 Phones: ['555-123-4567', '(555) 987-6543']
@@ -354,21 +358,21 @@ print(no_punct)
 
 ### Regex Quick Reference
 
-| Pattern | Matches | Example |
-|---------|---------|---------|
-| `\d` | Any digit | `\d+` matches "123" |
-| `\w` | Word character (letter, digit, _) | `\w+` matches "hello_2" |
-| `\s` | Whitespace | `\s+` matches spaces, tabs |
-| `\b` | Word boundary | `\bcat\b` matches "cat" not "cats" |
-| `.` | Any character (except newline) | `a.b` matches "acb" |
-| `*` | Zero or more | `ab*` matches "a", "ab", "abb" |
-| `+` | One or more | `ab+` matches "ab", "abb" |
-| `?` | Zero or one | `colou?r` matches "color", "colour" |
-| `{n,m}` | Between n and m times | `\d{2,4}` matches "12", "1234" |
-| `[abc]` | Character class | `[aeiou]` matches vowels |
-| `[^abc]` | Negated class | `[^0-9]` matches non-digits |
-| `(...)` | Capture group | `(\w+)@(\w+)` captures parts |
-| `|` | Alternation (OR) | `cat|dog` matches either |
+| Pattern  | Matches                             | Example                             |
+| -------- | ----------------------------------- | ----------------------------------- |
+| `\d`     | Any digit                           | `\d+` matches "123"                 |
+| `\w`     | Word character (letter, digit, `_`) | `\w+` matches "hello_2"             |
+| `\s`     | Whitespace                          | `\s+` matches spaces, tabs          |
+| `\b`     | Word boundary                       | `\bcat\b` matches "cat" not "cats"  |
+| `.`      | Any character (except newline)      | `a.b` matches "acb"                 |
+| `*`      | Zero or more                        | `ab*` matches "a", "ab", "abb"      |
+| `+`      | One or more                         | `ab+` matches "ab", "abb"           |
+| `?`      | Zero or one                         | `colou?r` matches "color", "colour" |
+| `{n,m}`  | Between n and m times               | `\d{2,4}` matches "12", "1234"      |
+| `[abc]`  | Character class                     | `[aeiou]` matches vowels            |
+| `[^abc]` | Negated class                       | `[^0-9]` matches non-digits         |
+| `(...)`  | Capture group                       | `(\w+)@(\w+)` captures parts        |
+| `\|`     | Alternation (OR)                    | `cat\|dog` matches either           |
 
 ---
 
@@ -403,13 +407,13 @@ def process_large_file(filepath, chunk_size=1024*1024):
     word_count = 0
     char_count = 0
     line_count = 0
-    
+
     with open(filepath, 'r', encoding='utf-8') as f:
         for line in f:
             line_count += 1
             char_count += len(line)
             word_count += len(line.split())
-    
+
     return {
         'lines': line_count,
         'words': word_count,
@@ -431,7 +435,7 @@ import os
 def read_corpus(directory):
     """Read all .txt files from a directory into a list."""
     documents = []
-    
+
     for filename in sorted(os.listdir(directory)):
         if filename.endswith('.txt'):
             filepath = os.path.join(directory, filename)
@@ -442,7 +446,7 @@ def read_corpus(directory):
                     'text': text,
                     'word_count': len(text.split())
                 })
-    
+
     return documents
 
 # Example:
@@ -478,6 +482,7 @@ for lang, text in text_examples.items():
 ```
 
 **Output:**
+
 ```
 English   : Hello, World!        (chars: 13, bytes: 13)
 Spanish   : ¡Hola, Mundo!        (chars: 13, bytes: 14)
@@ -540,6 +545,7 @@ print(f"After NFC normalization equal? {norm1 == norm2}")
 ```
 
 **Output:**
+
 ```
 word1: café (len=4)
 word2: café (len=5)
@@ -565,6 +571,7 @@ for word in examples:
 ```
 
 **Output:**
+
 ```
 café       → cafe
 naïve      → naive
@@ -585,13 +592,13 @@ import string
 import unicodedata
 
 
-def clean_text(text, lowercase=True, remove_urls=True, 
+def clean_text(text, lowercase=True, remove_urls=True,
                remove_emails=True, remove_numbers=False,
                remove_punctuation=True, remove_extra_spaces=True,
                remove_accents=False):
     """
     Clean text for NLP processing.
-    
+
     Parameters:
         text (str): Input text to clean
         lowercase (bool): Convert to lowercase
@@ -601,58 +608,58 @@ def clean_text(text, lowercase=True, remove_urls=True,
         remove_punctuation (bool): Remove punctuation
         remove_extra_spaces (bool): Collapse multiple spaces
         remove_accents (bool): Remove diacritical marks
-    
+
     Returns:
         str: Cleaned text
     """
     # Remove URLs
     if remove_urls:
         text = re.sub(r'https?://\S+|www\.\S+', '', text)
-    
+
     # Remove emails
     if remove_emails:
         text = re.sub(r'[\w.+-]+@[\w-]+\.[\w.-]+', '', text)
-    
+
     # Remove HTML tags
     text = re.sub(r'<[^>]+>', '', text)
-    
+
     # Handle Unicode normalization
     text = unicodedata.normalize('NFC', text)
-    
+
     # Remove accents if requested
     if remove_accents:
         nfkd = unicodedata.normalize('NFKD', text)
         text = ''.join(c for c in nfkd if not unicodedata.combining(c))
-    
+
     # Lowercase
     if lowercase:
         text = text.lower()
-    
+
     # Remove numbers
     if remove_numbers:
         text = re.sub(r'\d+', '', text)
-    
+
     # Remove punctuation
     if remove_punctuation:
         text = text.translate(str.maketrans('', '', string.punctuation))
-    
+
     # Remove extra whitespace
     if remove_extra_spaces:
         text = re.sub(r'\s+', ' ', text).strip()
-    
+
     return text
 
 
 # --- Demo: Clean messy real-world text ---
 messy_text = """
     Check out https://www.nlp-course.com for more info!!!
-    Contact: admin@nlp-course.com    
-    
+    Contact: admin@nlp-course.com
+
     <p>NLP is AMAZING — it powers Google's search,
     Apple's Siri, and   OpenAI's ChatGPT.</p>
-    
+
     Price: $99.99 (50% off!!!)
-    
+
     #NLP #AI #MachineLearning @nlp_guru
 """
 
@@ -669,11 +676,12 @@ print(cleaned2)
 ```
 
 **Output:**
+
 ```
 === Original Text ===
 
     Check out https://www.nlp-course.com for more info!!!
-    Contact: admin@nlp-course.com    
+    Contact: admin@nlp-course.com
     ...
 
 === Cleaned Text ===
@@ -689,12 +697,12 @@ check out for more info contact nlp is amazing  it powers googles search apples 
 def text_to_tokens(text, min_length=2, stop_words=None):
     """
     Complete pipeline: raw text → clean tokens.
-    
+
     Parameters:
         text (str): Raw input text
         min_length (int): Minimum token length to keep
         stop_words (set): Words to remove (optional)
-    
+
     Returns:
         list: Clean tokens ready for NLP
     """
@@ -713,13 +721,13 @@ def text_to_tokens(text, min_length=2, stop_words=None):
             'i', 'me', 'my', 'we', 'our', 'you', 'your',
             'he', 'him', 'his', 'she', 'her', 'they', 'them',
         }
-    
+
     # Step 1: Clean the text
     cleaned = clean_text(text)
-    
+
     # Step 2: Tokenize (split into words)
     tokens = cleaned.split()
-    
+
     # Step 3: Filter tokens
     filtered = [
         token for token in tokens
@@ -727,16 +735,16 @@ def text_to_tokens(text, min_length=2, stop_words=None):
         and token not in stop_words       # Remove stop words
         and token.isalpha()               # Keep only alphabetic tokens
     ]
-    
+
     return filtered
 
 
 # --- Demo ---
 sample = """
-Natural Language Processing (NLP) is a subfield of artificial 
-intelligence that focuses on the interaction between computers 
-and humans through natural language. The ultimate goal of NLP 
-is to enable computers to understand, interpret, and generate 
+Natural Language Processing (NLP) is a subfield of artificial
+intelligence that focuses on the interaction between computers
+and humans through natural language. The ultimate goal of NLP
+is to enable computers to understand, interpret, and generate
 human language in a way that is both meaningful and useful.
 """
 
@@ -747,6 +755,7 @@ print(f"Tokens: {tokens}")
 ```
 
 **Output:**
+
 ```
 Raw text length: 328 chars
 Clean tokens: 17
@@ -836,17 +845,17 @@ print(f"translate result:  '{clean2}'")
 
 In this lesson, you mastered:
 
-| Topic | Key Methods |
-|-------|-------------|
-| Case conversion | `lower()`, `upper()`, `title()` |
-| Whitespace | `strip()`, `split()`, `splitlines()` |
-| Search | `find()`, `count()`, `in` operator |
-| Replace | `replace()`, `re.sub()` |
-| Testing | `isalpha()`, `isdigit()`, `isalnum()` |
-| Regex | `re.findall()`, `re.sub()`, `re.search()` |
-| File I/O | `open()`, `read()`, encoding parameter |
-| Unicode | `unicodedata.normalize()`, UTF-8 |
-| Pipeline | Combined cleaning → tokenization → filtering |
+| Topic           | Key Methods                                  |
+| --------------- | -------------------------------------------- |
+| Case conversion | `lower()`, `upper()`, `title()`              |
+| Whitespace      | `strip()`, `split()`, `splitlines()`         |
+| Search          | `find()`, `count()`, `in` operator           |
+| Replace         | `replace()`, `re.sub()`                      |
+| Testing         | `isalpha()`, `isdigit()`, `isalnum()`        |
+| Regex           | `re.findall()`, `re.sub()`, `re.search()`    |
+| File I/O        | `open()`, `read()`, encoding parameter       |
+| Unicode         | `unicodedata.normalize()`, UTF-8             |
+| Pipeline        | Combined cleaning → tokenization → filtering |
 
 ---
 
@@ -870,4 +879,4 @@ In this lesson, you mastered:
 
 ---
 
-*← Previous: Python Setup for NLP | Next: Tokenization →*
+_← Previous: Python Setup for NLP | Next: Tokenization →_

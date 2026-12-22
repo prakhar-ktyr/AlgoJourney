@@ -67,30 +67,30 @@ $$
 
 ### Closure Properties
 
-| Operation | Closed? |
-|-----------|---------|
-| Union ($L_1 \cup L_2$) | **Yes** |
-| Intersection ($L_1 \cap L_2$) | **Yes** |
-| Complement ($\bar{L}$) | **Yes** |
-| Concatenation ($L_1 \cdot L_2$) | **Yes** |
-| Kleene star ($L^*$) | **Yes** |
+| Operation                        | Closed? |
+| -------------------------------- | ------- |
+| Union ($L_1 \cup L_2$)           | **Yes** |
+| Intersection ($L_1 \cap L_2$)    | **Yes** |
+| Complement ($\bar{L}$)           | **Yes** |
+| Concatenation ($L_1 \cdot L_2$)  | **Yes** |
+| Kleene star ($L^*$)              | **Yes** |
 | Difference ($L_1 \setminus L_2$) | **Yes** |
-| Reversal ($L^R$) | **Yes** |
-| Homomorphism | **Yes** |
-| Inverse homomorphism | **Yes** |
+| Reversal ($L^R$)                 | **Yes** |
+| Homomorphism                     | **Yes** |
+| Inverse homomorphism             | **Yes** |
 
 > Regular languages are closed under ALL standard operations. This makes them extremely well-behaved.
 
 ### Decision Problems
 
-| Problem | Decidable? | Complexity |
-|---------|-----------|------------|
-| Membership ($w \in L$?) | **Yes** | $O(n)$ — simulate DFA |
-| Emptiness ($L = \emptyset$?) | **Yes** | $O(|Q|)$ — reachability |
-| Finiteness ($|L| < \infty$?) | **Yes** | $O(|Q|)$ — cycle detection |
-| Equivalence ($L_1 = L_2$?) | **Yes** | $O(n \log n)$ — minimization |
-| Containment ($L_1 \subseteq L_2$?) | **Yes** | Reduce to emptiness |
-| Universality ($L = \Sigma^*$?) | **Yes** | Complement + emptiness |
+| Problem                            | Decidable? | Complexity                   |
+| ---------------------------------- | ---------- | ---------------------------- |
+| Membership ($w \in L$?)            | **Yes**    | $O(n)$ — simulate DFA        |
+| Emptiness ($L = \emptyset$?)       | **Yes**    | $O(\|Q\|)$ — reachability    |
+| Finiteness ($\|L\| < \infty$?)     | **Yes**    | $O(\|Q\|)$ — cycle detection |
+| Equivalence ($L_1 = L_2$?)         | **Yes**    | $O(n \log n)$ — minimization |
+| Containment ($L_1 \subseteq L_2$?) | **Yes**    | Reduce to emptiness          |
+| Universality ($L = \Sigma^*$?)     | **Yes**    | Complement + emptiness       |
 
 **All properties of regular languages are decidable!**
 
@@ -103,6 +103,7 @@ s = xyz
 $$
 
 where:
+
 1. $|y| > 0$
 2. $|xy| \leq p$
 3. $xy^i z \in L$ for all $i \geq 0$
@@ -141,15 +142,15 @@ Nondeterminism genuinely adds power for context-free languages.
 
 ### Closure Properties
 
-| Operation | Closed? |
-|-----------|---------|
-| Union ($L_1 \cup L_2$) | **Yes** |
-| Concatenation ($L_1 \cdot L_2$) | **Yes** |
-| Kleene star ($L^*$) | **Yes** |
-| Intersection ($L_1 \cap L_2$) | **No** |
-| Complement ($\bar{L}$) | **No** |
-| Difference ($L_1 \setminus L_2$) | **No** |
-| Intersection with regular | **Yes** |
+| Operation                        | Closed? |
+| -------------------------------- | ------- |
+| Union ($L_1 \cup L_2$)           | **Yes** |
+| Concatenation ($L_1 \cdot L_2$)  | **Yes** |
+| Kleene star ($L^*$)              | **Yes** |
+| Intersection ($L_1 \cap L_2$)    | **No**  |
+| Complement ($\bar{L}$)           | **No**  |
+| Difference ($L_1 \setminus L_2$) | **No**  |
+| Intersection with regular        | **Yes** |
 
 > **Key fact:** CFLs are NOT closed under intersection or complement. This is a major source of undecidability at this level.
 
@@ -158,24 +159,26 @@ Nondeterminism genuinely adds power for context-free languages.
 $$
 L_1 = \{a^n b^n c^m \mid n, m \geq 0\} \quad (\text{CFL})
 $$
+
 $$
 L_2 = \{a^m b^n c^n \mid n, m \geq 0\} \quad (\text{CFL})
 $$
+
 $$
 L_1 \cap L_2 = \{a^n b^n c^n \mid n \geq 0\} \quad (\text{NOT CFL!})
 $$
 
 ### Decision Problems
 
-| Problem | Decidable? | Complexity |
-|---------|-----------|------------|
-| Membership ($w \in L$?) | **Yes** | $O(n^3)$ — CYK algorithm |
-| Emptiness ($L = \emptyset$?) | **Yes** | $O(|G|)$ — generating symbols |
-| Finiteness ($|L| < \infty$?) | **Yes** | Cycle detection in CNF |
-| Equivalence ($L_1 = L_2$?) | **No** | Undecidable! |
-| Containment ($L_1 \subseteq L_2$?) | **No** | Undecidable! |
-| Universality ($L = \Sigma^*$?) | **No** | Undecidable! |
-| Ambiguity | **No** | Undecidable! |
+| Problem                            | Decidable? | Complexity                      |
+| ---------------------------------- | ---------- | ------------------------------- |
+| Membership ($w \in L$?)            | **Yes**    | $O(n^3)$ — CYK algorithm        |
+| Emptiness ($L = \emptyset$?)       | **Yes**    | $O(\|G\|)$ — generating symbols |
+| Finiteness ($\|L\| < \infty$?)     | **Yes**    | Cycle detection in CNF          |
+| Equivalence ($L_1 = L_2$?)         | **No**     | Undecidable!                    |
+| Containment ($L_1 \subseteq L_2$?) | **No**     | Undecidable!                    |
+| Universality ($L = \Sigma^*$?)     | **No**     | Undecidable!                    |
+| Ambiguity                          | **No**     | Undecidable!                    |
 
 ### Pumping Lemma
 
@@ -186,6 +189,7 @@ s = uvxyz
 $$
 
 where:
+
 1. $|vy| > 0$
 2. $|vxy| \leq p$
 3. $uv^i xy^i z \in L$ for all $i \geq 0$
@@ -203,6 +207,7 @@ $$
 $$
 
 where:
+
 - $A \in V$ (single variable being rewritten)
 - $\alpha, \beta \in (V \cup \Sigma)^*$ (context — must be preserved)
 - $\gamma \in (V \cup \Sigma)^+$ ($|\gamma| \geq 1$, non-shrinking)
@@ -215,26 +220,26 @@ where:
 
 ### Closure Properties
 
-| Operation | Closed? |
-|-----------|---------|
-| Union ($L_1 \cup L_2$) | **Yes** |
-| Intersection ($L_1 \cap L_2$) | **Yes** |
-| Complement ($\bar{L}$) | **Yes** (Immerman–Szelepcsényi) |
-| Concatenation ($L_1 \cdot L_2$) | **Yes** |
-| Kleene star ($L^*$) | **Yes** |
+| Operation                       | Closed?                         |
+| ------------------------------- | ------------------------------- |
+| Union ($L_1 \cup L_2$)          | **Yes**                         |
+| Intersection ($L_1 \cap L_2$)   | **Yes**                         |
+| Complement ($\bar{L}$)          | **Yes** (Immerman–Szelepcsényi) |
+| Concatenation ($L_1 \cdot L_2$) | **Yes**                         |
+| Kleene star ($L^*$)             | **Yes**                         |
 
 > **Notable:** CSLs are closed under complement! This was proved by Immerman and Szelepcsényi (1988) and was a major result ($\text{NSPACE}(s) = \text{co-NSPACE}(s)$).
 
 ### Decision Problems
 
-| Problem | Decidable? |
-|---------|-----------|
-| Membership ($w \in L$?) | **Yes** (bounded configurations) |
-| Emptiness ($L = \emptyset$?) | **No** |
-| Equivalence ($L_1 = L_2$?) | **No** |
-| Containment ($L_1 \subseteq L_2$?) | **No** |
-| Universality ($L = \Sigma^*$?) | **No** |
-| Finiteness ($|L| < \infty$?) | **No** |
+| Problem                            | Decidable?                       |
+| ---------------------------------- | -------------------------------- |
+| Membership ($w \in L$?)            | **Yes** (bounded configurations) |
+| Emptiness ($L = \emptyset$?)       | **No**                           |
+| Equivalence ($L_1 = L_2$?)         | **No**                           |
+| Containment ($L_1 \subseteq L_2$?) | **No**                           |
+| Universality ($L = \Sigma^*$?)     | **No**                           |
+| Finiteness ($\|L\| < \infty$?)     | **No**                           |
 
 ---
 
@@ -258,40 +263,40 @@ No restrictions — rules can shrink, grow, or transform arbitrarily.
 
 ### Closure Properties
 
-| Operation | Closed? |
-|-----------|---------|
-| Union ($L_1 \cup L_2$) | **Yes** |
-| Intersection ($L_1 \cap L_2$) | **Yes** |
+| Operation                       | Closed? |
+| ------------------------------- | ------- |
+| Union ($L_1 \cup L_2$)          | **Yes** |
+| Intersection ($L_1 \cap L_2$)   | **Yes** |
 | Concatenation ($L_1 \cdot L_2$) | **Yes** |
-| Kleene star ($L^*$) | **Yes** |
-| Complement ($\bar{L}$) | **No** |
+| Kleene star ($L^*$)             | **Yes** |
+| Complement ($\bar{L}$)          | **No**  |
 
 > R.E. languages are NOT closed under complement. If they were, then R.E. = decidable (since $L$ decidable iff both $L$ and $\bar{L}$ are R.E.).
 
 ### Decision Problems
 
-| Problem | Decidable? |
-|---------|-----------|
-| Membership ($w \in L$?) | **No** (only semi-decidable) |
-| Emptiness ($L = \emptyset$?) | **No** |
-| Equivalence ($L_1 = L_2$?) | **No** |
-| Everything | **No** (in general) |
+| Problem                      | Decidable?                   |
+| ---------------------------- | ---------------------------- |
+| Membership ($w \in L$?)      | **No** (only semi-decidable) |
+| Emptiness ($L = \emptyset$?) | **No**                       |
+| Equivalence ($L_1 = L_2$?)   | **No**                       |
+| Everything                   | **No** (in general)          |
 
 ---
 
 ## Complete Comparison Table
 
-| Property | Type 3 (Regular) | Type 2 (CFL) | Type 1 (CSL) | Type 0 (R.E.) |
-|----------|-----------------|--------------|-------------|---------------|
-| Grammar | $A \to aB$, $A \to a$ | $A \to \alpha$ | $\alpha A \beta \to \alpha \gamma \beta$ | $\alpha \to \beta$ |
-| Automaton | DFA/NFA | PDA | LBA | TM |
-| Membership | $O(n)$ | $O(n^3)$ | Decidable (exp) | Undecidable |
-| Emptiness | Decidable | Decidable | Undecidable | Undecidable |
-| Equivalence | Decidable | Undecidable | Undecidable | Undecidable |
-| ∪ closed | Yes | Yes | Yes | Yes |
-| ∩ closed | Yes | **No** | Yes | Yes |
-| Complement | Yes | **No** | Yes | **No** |
-| Pumping | $xyz$ | $uvxyz$ | — | — |
+| Property    | Type 3 (Regular)      | Type 2 (CFL)   | Type 1 (CSL)                             | Type 0 (R.E.)      |
+| ----------- | --------------------- | -------------- | ---------------------------------------- | ------------------ |
+| Grammar     | $A \to aB$, $A \to a$ | $A \to \alpha$ | $\alpha A \beta \to \alpha \gamma \beta$ | $\alpha \to \beta$ |
+| Automaton   | DFA/NFA               | PDA            | LBA                                      | TM                 |
+| Membership  | $O(n)$                | $O(n^3)$       | Decidable (exp)                          | Undecidable        |
+| Emptiness   | Decidable             | Decidable      | Undecidable                              | Undecidable        |
+| Equivalence | Decidable             | Undecidable    | Undecidable                              | Undecidable        |
+| ∪ closed    | Yes                   | Yes            | Yes                                      | Yes                |
+| ∩ closed    | Yes                   | **No**         | Yes                                      | Yes                |
+| Complement  | Yes                   | **No**         | Yes                                      | **No**             |
+| Pumping     | $xyz$                 | $uvxyz$        | —                                        | —                  |
 
 ---
 
@@ -360,13 +365,13 @@ A language is **deterministic context-free** if it's recognized by a **determini
 
 ### Properties of DCFLs
 
-| Property | DCFL |
-|----------|------|
-| Recognized by | DPDA |
-| Complement closed | **Yes** (unlike full CFL!) |
-| Intersection closed | **No** |
-| Equivalence | **Decidable** (Sénizergues, 1997 — major result) |
-| Containment | Decidable |
+| Property            | DCFL                                             |
+| ------------------- | ------------------------------------------------ |
+| Recognized by       | DPDA                                             |
+| Complement closed   | **Yes** (unlike full CFL!)                       |
+| Intersection closed | **No**                                           |
+| Equivalence         | **Decidable** (Sénizergues, 1997 — major result) |
+| Containment         | Decidable                                        |
 
 ### Examples
 
@@ -422,14 +427,15 @@ The Chomsky hierarchy doesn't tell the full story. Here's the complete picture:
 
 Most programming language constructs correspond to levels of the hierarchy:
 
-| Language Feature | Hierarchy Level |
-|-----------------|-----------------|
-| Token patterns (identifiers, numbers) | Regular (Type 3) |
-| Expression syntax, nesting | Context-free (Type 2) |
-| Type checking, scope rules | Context-sensitive (Type 1) |
-| Semantic analysis | Beyond formal grammars |
+| Language Feature                      | Hierarchy Level            |
+| ------------------------------------- | -------------------------- |
+| Token patterns (identifiers, numbers) | Regular (Type 3)           |
+| Expression syntax, nesting            | Context-free (Type 2)      |
+| Type checking, scope rules            | Context-sensitive (Type 1) |
+| Semantic analysis                     | Beyond formal grammars     |
 
 In practice:
+
 - **Lexers** use regular expressions (Type 3)
 - **Parsers** use CFGs (Type 2) — specifically DCFL subsets (LL, LR)
 - **Type checkers** handle context-sensitive constraints (Type 1) but typically via ad-hoc methods, not formal CSGs
@@ -481,6 +487,7 @@ Prove that the intersection of a CFL and a regular language is always a CFL.
 Let $L_1$ be CFL (recognized by PDA $P$) and $L_2$ be regular (recognized by DFA $D$).
 
 Construct a new PDA $P'$ that simulates both $P$ and $D$ simultaneously:
+
 - States: $Q_P \times Q_D$ (cross product)
 - Stack: same as $P$'s stack
 - Transitions: on input $a$, update both the PDA state and DFA state
@@ -498,6 +505,7 @@ Which closure properties distinguish CFL from regular languages?
 <summary>Solution</summary>
 
 The key differences:
+
 - **Intersection:** Regular = Yes, CFL = No
 - **Complement:** Regular = Yes, CFL = No
 
@@ -528,11 +536,13 @@ Why is $EQ_{CFG}$ undecidable but $EQ_{DFA}$ decidable?
 <summary>Solution</summary>
 
 **$EQ_{DFA}$ is decidable** because:
+
 - Regular languages are closed under complement and intersection
 - So we can build a DFA for the symmetric difference $L(A) \triangle L(B)$
 - Then test emptiness of this DFA
 
 **$EQ_{CFG}$ is undecidable** because:
+
 - CFLs are NOT closed under complement or intersection
 - We cannot construct a "difference" PDA
 - In fact, even universality ($L = \Sigma^*$?) is undecidable for CFGs

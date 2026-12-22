@@ -4,18 +4,18 @@ title: Introduction to Generative Models
 
 # Introduction to Generative Models
 
-So far we've focused on **discriminative** models that classify or predict. **Generative models** go further — they learn to *create* new data that looks like the training data.
+So far we've focused on **discriminative** models that classify or predict. **Generative models** go further — they learn to _create_ new data that looks like the training data.
 
 ---
 
 ## Discriminative vs Generative Models
 
-| Aspect | Discriminative | Generative |
-|--------|---------------|------------|
-| **Goal** | Learn $P(Y|X)$ | Learn $P(X)$ or $P(X|Z)$ |
-| **Task** | Classify / predict | Create / generate |
-| **Output** | Label or value | New data samples |
-| **Example** | "This is a cat" | "Here's a new cat image" |
+| Aspect      | Discriminative     | Generative                |
+| ----------- | ------------------ | ------------------------- |
+| **Goal**    | Learn $P(Y\|X)$    | Learn $P(X)$ or $P(X\|Z)$ |
+| **Task**    | Classify / predict | Create / generate         |
+| **Output**  | Label or value     | New data samples          |
+| **Example** | "This is a cat"    | "Here's a new cat image"  |
 
 ### Discriminative Models
 
@@ -130,13 +130,13 @@ $$\log P(x) = \log P(z) + \log \left| \det \frac{\partial f^{-1}}{\partial x} \r
 
 ## Comparison Table
 
-| Model | Quality | Speed | Training | Likelihood |
-|-------|---------|-------|----------|------------|
-| VAE | Medium | Fast | Stable | Approximate |
-| GAN | High | Fast | Unstable | None |
-| Diffusion | Best | Slow | Stable | Approximate |
-| Autoregressive | High | Slow | Stable | Exact |
-| Flow | Medium | Fast | Stable | Exact |
+| Model          | Quality | Speed | Training | Likelihood  |
+| -------------- | ------- | ----- | -------- | ----------- |
+| VAE            | Medium  | Fast  | Stable   | Approximate |
+| GAN            | High    | Fast  | Unstable | None        |
+| Diffusion      | Best    | Slow  | Stable   | Approximate |
+| Autoregressive | High    | Slow  | Stable   | Exact       |
+| Flow           | Medium  | Fast  | Stable   | Exact       |
 
 ---
 
@@ -205,13 +205,13 @@ $$\text{IS} = \exp\left(\mathbb{E}_x \left[ D_{KL}(p(y|x) || p(y)) \right]\right
 
 ### Other Metrics
 
-| Metric | Measures | Used For |
-|--------|----------|----------|
-| FID | Distribution similarity | Images |
-| IS | Quality + Diversity | Images |
-| LPIPS | Perceptual similarity | Image pairs |
-| BLEU/ROUGE | Text similarity | Text generation |
-| Perplexity | Likelihood | Language models |
+| Metric     | Measures                | Used For        |
+| ---------- | ----------------------- | --------------- |
+| FID        | Distribution similarity | Images          |
+| IS         | Quality + Diversity     | Images          |
+| LPIPS      | Perceptual similarity   | Image pairs     |
+| BLEU/ROUGE | Text similarity         | Text generation |
+| Perplexity | Likelihood              | Language models |
 
 ---
 
@@ -332,15 +332,15 @@ print(f"Generated range:  x=[{generated_points[:,0].min():.2f}, {generated_point
 
 ## The Generative AI Landscape (2024+)
 
-| Domain | Model | Company |
-|--------|-------|---------|
-| Text | GPT-4, Claude | OpenAI, Anthropic |
-| Images | DALL-E 3, Midjourney, Stable Diffusion | OpenAI, Midjourney, Stability AI |
-| Video | Sora, Runway | OpenAI, Runway |
-| Audio | MusicLM, Suno | Google, Suno |
-| Code | Copilot, CodeLlama | GitHub, Meta |
-| 3D | Point-E, DreamFusion | OpenAI, Google |
-| Protein | AlphaFold, ESMFold | DeepMind, Meta |
+| Domain  | Model                                  | Company                          |
+| ------- | -------------------------------------- | -------------------------------- |
+| Text    | GPT-4, Claude                          | OpenAI, Anthropic                |
+| Images  | DALL-E 3, Midjourney, Stable Diffusion | OpenAI, Midjourney, Stability AI |
+| Video   | Sora, Runway                           | OpenAI, Runway                   |
+| Audio   | MusicLM, Suno                          | Google, Suno                     |
+| Code    | Copilot, CodeLlama                     | GitHub, Meta                     |
+| 3D      | Point-E, DreamFusion                   | OpenAI, Google                   |
+| Protein | AlphaFold, ESMFold                     | DeepMind, Meta                   |
 
 ---
 
@@ -350,13 +350,13 @@ Most practical generative models are **conditional** — they generate data give
 
 $$P(X | C) \quad \text{where } C \text{ is a condition}$$
 
-| Type | Condition | Example |
-|------|-----------|---------|
-| Class-conditional | Class label | "Generate a cat" |
-| Text-to-image | Text prompt | "A sunset over mountains" |
-| Image-to-image | Input image | Style transfer, colorization |
-| Inpainting | Masked image | Fill in missing regions |
-| Super-resolution | Low-res image | Enhance to high resolution |
+| Type              | Condition     | Example                      |
+| ----------------- | ------------- | ---------------------------- |
+| Class-conditional | Class label   | "Generate a cat"             |
+| Text-to-image     | Text prompt   | "A sunset over mountains"    |
+| Image-to-image    | Input image   | Style transfer, colorization |
+| Inpainting        | Masked image  | Fill in missing regions      |
+| Super-resolution  | Low-res image | Enhance to high resolution   |
 
 ```python
 # Conditional generation: provide class label as input
@@ -396,6 +396,7 @@ All generative models work with a **latent space** — a lower-dimensional space
 $$Z \text{ (latent space)} \xrightarrow{\text{Decoder/Generator}} X \text{ (data space)}$$
 
 Properties of a good latent space:
+
 - **Smooth**: nearby points decode to similar outputs
 - **Complete**: every point decodes to a realistic output
 - **Disentangled**: each dimension controls one factor of variation

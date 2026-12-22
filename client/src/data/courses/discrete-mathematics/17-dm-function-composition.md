@@ -43,6 +43,7 @@ $$(g \circ f)(x) = (2x + 1)^2$$
 $$(f \circ g)(x) = f(g(x)) = f(x^2) = 2x^2 + 1$$
 
 For $x = 3$:
+
 - $(g \circ f)(3) = 49$
 - $(f \circ g)(3) = 19$
 
@@ -128,6 +129,7 @@ $$(f \circ f^{-1})(y) = f\left(\frac{y-1}{2}\right) = 2 \cdot \frac{y-1}{2} + 1 
 ### Non-Example
 
 $g: \mathbb{R} \to \mathbb{R}$ with $g(x) = x^2$ is **not** bijective:
+
 - Not injective: $g(2) = g(-2) = 4$
 - Not surjective: $-1$ has no preimage
 
@@ -154,6 +156,7 @@ $$[(f^{-1} \circ g^{-1}) \circ (g \circ f)](x) = f^{-1}(g^{-1}(g(f(x)))) = f^{-1
 When functions are defined on finite sets, we can represent them as mappings (arrays or hash maps) and compose them by table lookup.
 
 Let $A = \{1, 2, 3, 4\}$ and:
+
 - $f: A \to A$ defined by $f = \{1 \mapsto 2,\ 2 \mapsto 3,\ 3 \mapsto 4,\ 4 \mapsto 1\}$
 - $g: A \to A$ defined by $g = \{1 \mapsto 3,\ 2 \mapsto 1,\ 3 \mapsto 4,\ 4 \mapsto 2\}$
 
@@ -395,12 +398,12 @@ console.log("g ∘ f === f ∘ g?", JSON.stringify(gf) === JSON.stringify(fg));
 
 Beyond finite mappings, composition is used constantly with real-valued functions in calculus and algorithms:
 
-| $f(x)$ | $g(x)$ | $(g \circ f)(x)$ |
-|---------|---------|-------------------|
-| $2x$ | $x + 3$ | $2x + 3$ |
-| $x^2$ | $\sqrt{x}$ | $|x|$ |
-| $\ln(x)$ | $e^x$ | $x$ (for $x > 0$) |
-| $e^x$ | $\ln(x)$ | $x$ |
+| $f(x)$   | $g(x)$     | $(g \circ f)(x)$  |
+| -------- | ---------- | ----------------- |
+| $2x$     | $x + 3$    | $2x + 3$          |
+| $x^2$    | $\sqrt{x}$ | $\|x\|$           |
+| $\ln(x)$ | $e^x$      | $x$ (for $x > 0$) |
+| $e^x$    | $\ln(x)$   | $x$               |
 
 The last two rows show that $\ln$ and $\exp$ are inverses of each other (on appropriate domains).
 
@@ -408,12 +411,12 @@ The last two rows show that $\ln$ and $\exp$ are inverses of each other (on appr
 
 ## Properties Summary
 
-| Property | Holds? |
-|----------|--------|
-| Commutative ($g \circ f = f \circ g$) | No (in general) |
-| Associative ($h \circ (g \circ f) = (h \circ g) \circ f$) | Yes |
-| Identity element exists | Yes ($\text{id}$) |
-| Every function has an inverse | No (only bijections) |
+| Property                                                  | Holds?               |
+| --------------------------------------------------------- | -------------------- |
+| Commutative ($g \circ f = f \circ g$)                     | No (in general)      |
+| Associative ($h \circ (g \circ f) = (h \circ g) \circ f$) | Yes                  |
+| Identity element exists                                   | Yes ($\text{id}$)    |
+| Every function has an inverse                             | No (only bijections) |
 
 ---
 

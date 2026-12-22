@@ -35,6 +35,7 @@ The hyperplane is defined by:
 $$\mathbf{w} \cdot \mathbf{x} + b = 0$$
 
 Where:
+
 - $\mathbf{w}$ = weight vector (normal to the hyperplane)
 - $b$ = bias (offset from origin)
 - $\mathbf{x}$ = input feature vector
@@ -110,11 +111,11 @@ Real data is rarely perfectly separable. **Soft margin SVM** allows some misclas
 
 The C parameter controls the trade-off:
 
-| C Value | Effect |
-|---------|--------|
-| Large C (e.g., 100) | Less tolerance for errors, tight margin, potential overfit |
-| Small C (e.g., 0.01) | More tolerance, wider margin, potential underfit |
-| C = 1.0 | Default balance |
+| C Value              | Effect                                                     |
+| -------------------- | ---------------------------------------------------------- |
+| Large C (e.g., 100)  | Less tolerance for errors, tight margin, potential overfit |
+| Small C (e.g., 0.01) | More tolerance, wider margin, potential underfit           |
+| C = 1.0              | Default balance                                            |
 
 ```python
 from sklearn.svm import SVC
@@ -163,12 +164,12 @@ The **kernel trick** computes dot products in this higher-dimensional space **wi
 
 ### Common Kernels
 
-| Kernel | Formula | Best For |
-|--------|---------|----------|
-| Linear | $K(\mathbf{x}, \mathbf{y}) = \mathbf{x} \cdot \mathbf{y}$ | Linearly separable data |
-| Polynomial | $K(\mathbf{x}, \mathbf{y}) = (\mathbf{x} \cdot \mathbf{y} + c)^d$ | Polynomial boundaries |
-| RBF (Gaussian) | $K(\mathbf{x}, \mathbf{y}) = \exp(-\gamma||\mathbf{x} - \mathbf{y}||^2)$ | Most cases (default) |
-| Sigmoid | $K(\mathbf{x}, \mathbf{y}) = \tanh(\gamma \mathbf{x} \cdot \mathbf{y} + c)$ | Neural network-like |
+| Kernel         | Formula                                                                      | Best For                |
+| -------------- | ---------------------------------------------------------------------------- | ----------------------- |
+| Linear         | $K(\mathbf{x}, \mathbf{y}) = \mathbf{x} \cdot \mathbf{y}$                    | Linearly separable data |
+| Polynomial     | $K(\mathbf{x}, \mathbf{y}) = (\mathbf{x} \cdot \mathbf{y} + c)^d$            | Polynomial boundaries   |
+| RBF (Gaussian) | $K(\mathbf{x}, \mathbf{y}) = \exp(-\gamma\|\|\mathbf{x} - \mathbf{y}\|\|^2)$ | Most cases (default)    |
+| Sigmoid        | $K(\mathbf{x}, \mathbf{y}) = \tanh(\gamma \mathbf{x} \cdot \mathbf{y} + c)$  | Neural network-like     |
 
 ### RBF Kernel
 
@@ -177,6 +178,7 @@ The RBF (Radial Basis Function) kernel is the most commonly used:
 $$K(\mathbf{x}, \mathbf{y}) = \exp(-\gamma||\mathbf{x} - \mathbf{y}||^2)$$
 
 The $\gamma$ parameter controls the "reach" of each training sample:
+
 - **Large $\gamma$**: each point has local influence → complex boundary, may overfit
 - **Small $\gamma$**: each point has wide influence → smoother boundary, may underfit
 
@@ -300,10 +302,10 @@ print(f"R²:   {r2_score(y_test, y_pred):.4f}")
 
 SVM is inherently binary. For multi-class problems:
 
-| Strategy | Description | Models Trained |
-|----------|-------------|----------------|
-| One-vs-One (OvO) | One classifier per pair of classes | $\frac{k(k-1)}{2}$ |
-| One-vs-Rest (OvR) | One classifier per class vs all others | $k$ |
+| Strategy          | Description                            | Models Trained     |
+| ----------------- | -------------------------------------- | ------------------ |
+| One-vs-One (OvO)  | One classifier per pair of classes     | $\frac{k(k-1)}{2}$ |
+| One-vs-Rest (OvR) | One classifier per class vs all others | $k$                |
 
 Scikit-learn uses **One-vs-One** by default for SVC.
 
@@ -334,12 +336,12 @@ print(f"OvR accuracy: {svm_ovr.score(X, y):.4f}")
 
 The key parameters to tune:
 
-| Parameter | Controls | Values to Try |
-|-----------|----------|---------------|
-| `C` | Error tolerance | 0.01, 0.1, 1, 10, 100 |
-| `kernel` | Boundary shape | "linear", "rbf", "poly" |
-| `gamma` | RBF influence radius | "scale", "auto", 0.01, 0.1, 1 |
-| `degree` | Polynomial degree | 2, 3, 4, 5 |
+| Parameter | Controls             | Values to Try                 |
+| --------- | -------------------- | ----------------------------- |
+| `C`       | Error tolerance      | 0.01, 0.1, 1, 10, 100         |
+| `kernel`  | Boundary shape       | "linear", "rbf", "poly"       |
+| `gamma`   | RBF influence radius | "scale", "auto", 0.01, 0.1, 1 |
+| `degree`  | Polynomial degree    | 2, 3, 4, 5                    |
 
 ```python
 from sklearn.model_selection import GridSearchCV
@@ -370,26 +372,26 @@ print(f"Test Score:      {grid.score(X_test, y_test):.4f}")
 
 ## Pros and Cons
 
-| Pros | Cons |
-|------|------|
-| Effective in high dimensions | Slow on large datasets ($O(n^2)$ to $O(n^3)$) |
-| Memory efficient (only stores support vectors) | Sensitive to feature scaling |
-| Versatile (kernel trick) | Less interpretable (black-box with kernels) |
-| Works well with clear margins | Doesn't output probabilities directly |
-| Robust to overfitting in high-D | Poor on very noisy data (overlapping classes) |
+| Pros                                           | Cons                                          |
+| ---------------------------------------------- | --------------------------------------------- |
+| Effective in high dimensions                   | Slow on large datasets ($O(n^2)$ to $O(n^3)$) |
+| Memory efficient (only stores support vectors) | Sensitive to feature scaling                  |
+| Versatile (kernel trick)                       | Less interpretable (black-box with kernels)   |
+| Works well with clear margins                  | Doesn't output probabilities directly         |
+| Robust to overfitting in high-D                | Poor on very noisy data (overlapping classes) |
 
 ---
 
 ## When to Use SVM
 
-| Scenario | Use SVM? | Alternative |
-|----------|----------|-------------|
-| Small-medium dataset, many features | Yes | — |
-| Large dataset (>100K samples) | No | Random Forest, LightGBM |
-| Need interpretability | No | Decision Tree, Logistic Regression |
-| Image classification (before deep learning) | Yes (RBF) | CNN (better) |
-| Text classification (high-D sparse) | Yes (linear) | Naive Bayes |
-| Need probabilities | Maybe | Logistic Regression |
+| Scenario                                    | Use SVM?     | Alternative                        |
+| ------------------------------------------- | ------------ | ---------------------------------- |
+| Small-medium dataset, many features         | Yes          | —                                  |
+| Large dataset (>100K samples)               | No           | Random Forest, LightGBM            |
+| Need interpretability                       | No           | Decision Tree, Logistic Regression |
+| Image classification (before deep learning) | Yes (RBF)    | CNN (better)                       |
+| Text classification (high-D sparse)         | Yes (linear) | Naive Bayes                        |
+| Need probabilities                          | Maybe        | Logistic Regression                |
 
 ---
 
@@ -519,15 +521,15 @@ plt.show()
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Goal | Maximize margin between classes |
-| Support Vectors | Points closest to boundary — define it |
-| C Parameter | Trade-off: margin width vs misclassification |
-| Kernel Trick | Map to higher dimensions without computing |
-| RBF Kernel | $\exp(-\gamma||x-y||^2)$ — most common |
-| Scaling | **Required** — use StandardScaler |
-| Pros | High-D, memory efficient, versatile |
-| Cons | Slow on large data, needs scaling |
+| Concept         | Key Point                                    |
+| --------------- | -------------------------------------------- |
+| Goal            | Maximize margin between classes              |
+| Support Vectors | Points closest to boundary — define it       |
+| C Parameter     | Trade-off: margin width vs misclassification |
+| Kernel Trick    | Map to higher dimensions without computing   |
+| RBF Kernel      | $\exp(-\gamma\|\|x-y\|\|^2)$ — most common   |
+| Scaling         | **Required** — use StandardScaler            |
+| Pros            | High-D, memory efficient, versatile          |
+| Cons            | Slow on large data, needs scaling            |
 
 SVM is excellent for **medium-sized datasets** with clear margins. For large datasets, prefer tree-based methods. For deep learning tasks, prefer neural networks. But for many classic ML problems, SVM remains a strong contender!

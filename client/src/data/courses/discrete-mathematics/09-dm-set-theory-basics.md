@@ -67,14 +67,14 @@ The vertical bar $\mid$ (or colon $:$) means "such that."
 
 Mathematics uses standard symbols for common number sets:
 
-| Symbol | Name | Description |
-|--------|------|-------------|
-| $\mathbb{N}$ | Natural numbers | $\{0, 1, 2, 3, \ldots\}$ (sometimes starts at 1) |
-| $\mathbb{Z}$ | Integers | $\{\ldots, -2, -1, 0, 1, 2, \ldots\}$ |
-| $\mathbb{Z}^+$ | Positive integers | $\{1, 2, 3, \ldots\}$ |
-| $\mathbb{Q}$ | Rational numbers | $\{p/q \mid p, q \in \mathbb{Z}, q \neq 0\}$ |
-| $\mathbb{R}$ | Real numbers | All points on the number line |
-| $\mathbb{C}$ | Complex numbers | $\{a + bi \mid a, b \in \mathbb{R}\}$ |
+| Symbol         | Name              | Description                                      |
+| -------------- | ----------------- | ------------------------------------------------ |
+| $\mathbb{N}$   | Natural numbers   | $\{0, 1, 2, 3, \ldots\}$ (sometimes starts at 1) |
+| $\mathbb{Z}$   | Integers          | $\{\ldots, -2, -1, 0, 1, 2, \ldots\}$            |
+| $\mathbb{Z}^+$ | Positive integers | $\{1, 2, 3, \ldots\}$                            |
+| $\mathbb{Q}$   | Rational numbers  | $\{p/q \mid p, q \in \mathbb{Z}, q \neq 0\}$     |
+| $\mathbb{R}$   | Real numbers      | All points on the number line                    |
+| $\mathbb{C}$   | Complex numbers   | $\{a + bi \mid a, b \in \mathbb{R}\}$            |
 
 These sets have a hierarchy: $\mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R} \subseteq \mathbb{C}$
 
@@ -91,6 +91,7 @@ If $x$ is an element of set $A$, we write:
 $$x \in A$$
 
 Examples:
+
 - $3 \in \{1, 2, 3, 4, 5\}$
 - $\pi \in \mathbb{R}$
 - $-5 \in \mathbb{Z}$
@@ -102,6 +103,7 @@ If $x$ is NOT an element of set $A$, we write:
 $$x \notin A$$
 
 Examples:
+
 - $6 \notin \{1, 2, 3, 4, 5\}$
 - $\sqrt{2} \notin \mathbb{Q}$
 - $0.5 \notin \mathbb{Z}$
@@ -136,6 +138,7 @@ Think of it as an empty bag — the bag exists, but nothing is inside.
 ### Why Is $\emptyset$ Important?
 
 In programming, the empty set corresponds to:
+
 - An empty array `[]` (with no duplicates)
 - An empty `Set()` object
 - A query returning no results
@@ -150,6 +153,7 @@ The **universal set** $U$ is the set of all elements under consideration in a pa
 $$U = \text{the "universe of discourse"}$$
 
 Examples:
+
 - In a number theory course: $U = \mathbb{Z}$
 - In a survey of students: $U = \text{all students in the class}$
 - In character encoding: $U = \text{all Unicode characters}$
@@ -169,6 +173,7 @@ $$A \subseteq B \iff \forall x (x \in A \rightarrow x \in B)$$
 This reads: "$A$ is a subset of $B$ if and only if for every $x$, if $x$ is in $A$ then $x$ is in $B$."
 
 Examples:
+
 - $\{1, 2\} \subseteq \{1, 2, 3, 4\}$ ✓
 - $\{a, e\} \subseteq \{a, e, i, o, u\}$ ✓
 - $\mathbb{N} \subseteq \mathbb{Z}$ ✓
@@ -181,6 +186,7 @@ A set $A$ is a **proper subset** of $B$ if $A \subseteq B$ and $A \neq B$ (i.e.,
 $$A \subset B \iff A \subseteq B \text{ and } A \neq B$$
 
 Examples:
+
 - $\{1, 2\} \subset \{1, 2, 3\}$ ✓ (proper — 3 is in $B$ but not $A$)
 - $\{1, 2, 3\} \subset \{1, 2, 3\}$ ✗ (not proper — they're equal)
 
@@ -243,6 +249,7 @@ $$|\{a, a, b\}| = 2 \quad \text{(duplicates don't count)}$$
 ### Infinite Sets
 
 Some sets have infinitely many elements:
+
 - $|\mathbb{N}| = \aleph_0$ (aleph-null — countably infinite)
 - $|\mathbb{Z}| = \aleph_0$
 - $|\mathbb{R}| = \mathfrak{c}$ (uncountably infinite, strictly larger)
@@ -385,12 +392,12 @@ const A = new MySet([1, 2, 3, 2, 1]);
 const B = new MySet([1, 2, 3, 4, 5]);
 const empty = new MySet();
 
-console.log(`A = ${A}`);                    // {1, 2, 3}
-console.log(`|A| = ${A.cardinality()}`);    // 3
-console.log(`2 ∈ A? ${A.contains(2)}`);     // true
-console.log(`A ⊆ B? ${A.isSubsetOf(B)}`);   // true
+console.log(`A = ${A}`); // {1, 2, 3}
+console.log(`|A| = ${A.cardinality()}`); // 3
+console.log(`2 ∈ A? ${A.contains(2)}`); // true
+console.log(`A ⊆ B? ${A.isSubsetOf(B)}`); // true
 console.log(`A ⊂ B? ${A.isProperSubsetOf(B)}`); // true
-console.log(`∅ ⊆ A? ${empty.isSubsetOf(A)}`);   // true
+console.log(`∅ ⊆ A? ${empty.isSubsetOf(A)}`); // true
 ```
 
 ```java
@@ -575,13 +582,13 @@ class SetTheory
 
 ## Common Mistakes to Avoid
 
-| Mistake | Why It's Wrong |
-|---------|---------------|
-| Confusing $\in$ with $\subseteq$ | $1 \in \{1,2,3\}$ but $1 \not\subseteq \{1,2,3\}$; use $\{1\} \subseteq \{1,2,3\}$ |
-| Writing $\emptyset = \{0\}$ | The empty set has no elements; $\{0\}$ has one element (zero) |
-| Assuming sets are ordered | $\{1,2,3\} = \{3,1,2\}$; sets have no inherent order |
-| Counting duplicates | $|\{a, a, b\}| = 2$, not 3 |
-| Confusing $\subset$ and $\subseteq$ | $\subset$ excludes equality; $\subseteq$ allows it |
+| Mistake                             | Why It's Wrong                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------- |
+| Confusing $\in$ with $\subseteq$    | $1 \in \{1,2,3\}$ but $1 \not\subseteq \{1,2,3\}$; use $\{1\} \subseteq \{1,2,3\}$ |
+| Writing $\emptyset = \{0\}$         | The empty set has no elements; $\{0\}$ has one element (zero)                      |
+| Assuming sets are ordered           | $\{1,2,3\} = \{3,1,2\}$; sets have no inherent order                               |
+| Counting duplicates                 | $\|\{a, a, b\}\| = 2$, not 3                                                       |
+| Confusing $\subset$ and $\subseteq$ | $\subset$ excludes equality; $\subseteq$ allows it                                 |
 
 ---
 

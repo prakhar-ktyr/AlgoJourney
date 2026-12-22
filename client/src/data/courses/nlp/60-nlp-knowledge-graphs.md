@@ -21,12 +21,12 @@ A knowledge graph is a network of **entities** (nodes) connected by **relationsh
 
 ### Key Properties
 
-| Property | Description |
-|----------|-------------|
-| **Entities** | Real-world things: people, places, concepts |
-| **Relations** | How entities connect: "born_in", "works_at", "is_a" |
+| Property       | Description                                          |
+| -------------- | ---------------------------------------------------- |
+| **Entities**   | Real-world things: people, places, concepts          |
+| **Relations**  | How entities connect: "born_in", "works_at", "is_a"  |
 | **Attributes** | Properties of entities: dates, numbers, descriptions |
-| **Schema** | Optional type system defining entity/relation types |
+| **Schema**     | Optional type system defining entity/relation types  |
 
 ---
 
@@ -36,13 +36,13 @@ Every fact in a knowledge graph is stored as a **triple**:
 
 $$(\text{subject}, \text{predicate}, \text{object})$$
 
-| Subject | Predicate | Object |
-|---------|-----------|--------|
-| Albert Einstein | born_in | Ulm |
-| Albert Einstein | occupation | Physicist |
-| Python | created_by | Guido van Rossum |
-| Python | first_released | 1991 |
-| Earth | orbits | Sun |
+| Subject         | Predicate      | Object           |
+| --------------- | -------------- | ---------------- |
+| Albert Einstein | born_in        | Ulm              |
+| Albert Einstein | occupation     | Physicist        |
+| Python          | created_by     | Guido van Rossum |
+| Python          | first_released | 1991             |
+| Earth           | orbits         | Sun              |
 
 ```python
 # Representing triples in Python
@@ -90,6 +90,7 @@ for s, p, o in query_kg(predicate="field", obj="Physics"):
 ```
 
 **Output:**
+
 ```
 Born in Warsaw:
   Marie Curie
@@ -107,14 +108,14 @@ Physicists:
 
 ## Popular Knowledge Graphs
 
-| KG | Creator | Size | Access |
-|----|---------|------|--------|
-| **Wikidata** | Wikimedia | 100M+ entities | Free, SPARQL endpoint |
-| **DBpedia** | Community | 6M+ entities | Free, SPARQL endpoint |
-| **YAGO** | Max Planck | 10M+ entities | Free download |
-| **Freebase** | Google | 3B+ triples | Archived (use Wikidata) |
-| **Google KG** | Google | Billions | Limited API |
-| **ConceptNet** | MIT | Common sense knowledge | Free API |
+| KG             | Creator    | Size                   | Access                  |
+| -------------- | ---------- | ---------------------- | ----------------------- |
+| **Wikidata**   | Wikimedia  | 100M+ entities         | Free, SPARQL endpoint   |
+| **DBpedia**    | Community  | 6M+ entities           | Free, SPARQL endpoint   |
+| **YAGO**       | Max Planck | 10M+ entities          | Free download           |
+| **Freebase**   | Google     | 3B+ triples            | Archived (use Wikidata) |
+| **Google KG**  | Google     | Billions               | Limited API             |
+| **ConceptNet** | MIT        | Common sense knowledge | Free API                |
 
 ### Wikidata Example
 
@@ -163,6 +164,7 @@ for ent in doc.ents:
 ```
 
 **Output:**
+
 ```
 Entities found:
 Text                      Label        Description
@@ -249,6 +251,7 @@ for u, v, data in kg.edges(data=True):
 ```
 
 **Output:**
+
 ```
 Knowledge Graph: 9 nodes, 8 edges
 
@@ -286,13 +289,13 @@ Higher score = more likely to be true.
 
 ### Other Models
 
-| Model | Idea | Scoring Function |
-|-------|------|-----------------|
-| **TransE** | Translation: $h + r \approx t$ | $-\|\mathbf{h} + \mathbf{r} - \mathbf{t}\|$ |
-| **TransR** | Separate entity/relation spaces | Project entities into relation space |
-| **ComplEx** | Complex-valued embeddings | $\text{Re}(\langle \mathbf{h}, \mathbf{r}, \bar{\mathbf{t}} \rangle)$ |
-| **RotatE** | Rotation in complex plane | $\|\mathbf{h} \circ \mathbf{r} - \mathbf{t}\|$ |
-| **DistMult** | Bilinear diagonal model | $\langle \mathbf{h}, \mathbf{r}, \mathbf{t} \rangle$ |
+| Model        | Idea                            | Scoring Function                                                      |
+| ------------ | ------------------------------- | --------------------------------------------------------------------- |
+| **TransE**   | Translation: $h + r \approx t$  | $-\Vert\mathbf{h} + \mathbf{r} - \mathbf{t}\Vert$                     |
+| **TransR**   | Separate entity/relation spaces | Project entities into relation space                                  |
+| **ComplEx**  | Complex-valued embeddings       | $\text{Re}(\langle \mathbf{h}, \mathbf{r}, \bar{\mathbf{t}} \rangle)$ |
+| **RotatE**   | Rotation in complex plane       | $\Vert\mathbf{h} \circ \mathbf{r} - \mathbf{t}\Vert$                  |
+| **DistMult** | Bilinear diagonal model         | $\langle \mathbf{h}, \mathbf{r}, \mathbf{t} \rangle$                  |
 
 ```python
 import numpy as np
@@ -343,12 +346,12 @@ print(f"\n  (Einstein, born_in, Warsaw) [FALSE]: {model.score('Einstein', 'born_
 
 Language models generate plausible text but may hallucinate facts. KGs provide **verified facts** to ground generation.
 
-| Approach | How It Works |
-|----------|-------------|
-| **KG-augmented prompts** | Inject relevant triples into the LLM prompt |
-| **Entity linking** | Connect text mentions to KG entities |
-| **KG-guided generation** | Constrain outputs to facts in the KG |
-| **Graph neural networks** | Encode KG structure alongside text |
+| Approach                  | How It Works                                |
+| ------------------------- | ------------------------------------------- |
+| **KG-augmented prompts**  | Inject relevant triples into the LLM prompt |
+| **Entity linking**        | Connect text mentions to KG entities        |
+| **KG-guided generation**  | Constrain outputs to facts in the KG        |
+| **Graph neural networks** | Encode KG structure alongside text          |
 
 ```python
 def kg_augmented_prompt(question, kg_triples):
@@ -382,6 +385,7 @@ print(prompt)
 ```
 
 **Output:**
+
 ```
 Answer the question using the facts below.
 
@@ -531,16 +535,16 @@ for entity, score in sorted(centrality.items(), key=lambda x: -x[1])[:3]:
 
 ## Summary
 
-| Concept | Key Takeaway |
-|---------|-------------|
-| Knowledge graph | Network of entities connected by typed relationships |
-| Triples | (subject, predicate, object) — the atomic unit of a KG |
-| Building KGs | NER + relation extraction from text |
-| Popular KGs | Wikidata, DBpedia, YAGO — millions of facts |
-| KG embeddings | TransE, ComplEx — represent entities/relations as vectors |
-| KG + LLMs | Ground language model outputs in verified facts |
-| SPARQL | Query language for structured knowledge graphs |
-| Applications | QA, fact checking, recommendation, reasoning |
+| Concept         | Key Takeaway                                              |
+| --------------- | --------------------------------------------------------- |
+| Knowledge graph | Network of entities connected by typed relationships      |
+| Triples         | (subject, predicate, object) — the atomic unit of a KG    |
+| Building KGs    | NER + relation extraction from text                       |
+| Popular KGs     | Wikidata, DBpedia, YAGO — millions of facts               |
+| KG embeddings   | TransE, ComplEx — represent entities/relations as vectors |
+| KG + LLMs       | Ground language model outputs in verified facts           |
+| SPARQL          | Query language for structured knowledge graphs            |
+| Applications    | QA, fact checking, recommendation, reasoning              |
 
 Knowledge graphs give NLP systems something language models alone can't provide: **structured, verifiable facts**. Combining the fluency of LLMs with the precision of KGs is one of the most promising directions in modern NLP.
 

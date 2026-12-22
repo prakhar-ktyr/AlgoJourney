@@ -14,12 +14,12 @@ This lesson covers Lamport clocks — the foundational logical clock algorithm �
 
 In a single-machine program, you can timestamp every event with the local clock and sort events by time. In a distributed system, this breaks down for several reasons:
 
-| Problem | Description |
-|---|---|
-| **Clock drift** | Each machine's hardware clock runs at a slightly different rate |
-| **Clock skew** | At any instant, two machines' clocks may show different times |
+| Problem                        | Description                                                              |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| **Clock drift**                | Each machine's hardware clock runs at a slightly different rate          |
+| **Clock skew**                 | At any instant, two machines' clocks may show different times            |
 | **No instant synchronization** | Network messages take variable time, so clocks can't be perfectly synced |
-| **Relativity** | There is no single "true" global time across distant machines |
+| **Relativity**                 | There is no single "true" global time across distant machines            |
 
 ### Example: The Ordering Problem
 
@@ -28,7 +28,7 @@ Consider two servers, $A$ and $B$:
 1. Server $A$ writes `x = 5` at its local time $t_A = 100$
 2. Server $B$ reads `x` at its local time $t_B = 99$
 
-If $B$'s clock is slightly behind $A$'s, we might conclude that the read happened *before* the write — even if it actually happened *after*. This can lead to:
+If $B$'s clock is slightly behind $A$'s, we might conclude that the read happened _before_ the write — even if it actually happened _after_. This can lead to:
 
 - **Stale reads** being treated as fresh
 - **Causal violations** where an effect appears before its cause
@@ -36,7 +36,7 @@ If $B$'s clock is slightly behind $A$'s, we might conclude that the read happene
 
 Physical clock synchronization protocols (like NTP) reduce skew to milliseconds, but they can never eliminate it entirely. For many distributed algorithms, we need **certainty** about event ordering, not approximations.
 
-> **Key insight:** We don't always need to know *when* something happened. We need to know *in what order* things happened relative to each other.
+> **Key insight:** We don't always need to know _when_ something happened. We need to know _in what order_ things happened relative to each other.
 
 ---
 
@@ -48,11 +48,11 @@ Leslie Lamport introduced the **happens-before** relation (denoted $\rightarrow$
 
 The relation $a \rightarrow b$ ("$a$ happens before $b$") holds if any of these conditions is true:
 
-| Rule | Condition |
-|---|---|
-| **Process order** | $a$ and $b$ are events in the same process, and $a$ occurs before $b$ |
+| Rule                | Condition                                                                   |
+| ------------------- | --------------------------------------------------------------------------- |
+| **Process order**   | $a$ and $b$ are events in the same process, and $a$ occurs before $b$       |
 | **Message passing** | $a$ is the sending of a message and $b$ is the receipt of that same message |
-| **Transitivity** | There exists an event $c$ such that $a \rightarrow c$ and $c \rightarrow b$ |
+| **Transitivity**    | There exists an event $c$ such that $a \rightarrow c$ and $c \rightarrow b$ |
 
 ### Concurrent Events
 
@@ -68,7 +68,7 @@ The happens-before relation is a **strict partial order**:
 - **Antisymmetric:** if $a \rightarrow b$, then $\neg(b \rightarrow a)$
 - **Transitive:** if $a \rightarrow b$ and $b \rightarrow c$, then $a \rightarrow c$
 
-It is *partial* because not all pairs of events are comparable (concurrent events exist).
+It is _partial_ because not all pairs of events are comparable (concurrent events exist).
 
 ---
 
@@ -104,19 +104,19 @@ Consider three processes $P_1$, $P_2$, $P_3$:
 P1: a(1) ----send m1----> b(2)         e(5)
                             |             ^
 P2:          c(1)          d(3) --send m2--|
-                                          
+
 P3:                   f(1)      g(2)
 ```
 
-| Event | Process | Rule Applied | Timestamp |
-|---|---|---|---|
-| $a$ | $P_1$ | Internal: $C_1 = 0 + 1 = 1$ | $L(a) = 1$ |
-| $c$ | $P_2$ | Internal: $C_2 = 0 + 1 = 1$ | $L(c) = 1$ |
-| $f$ | $P_3$ | Internal: $C_3 = 0 + 1 = 1$ | $L(f) = 1$ |
-| $b$ | $P_2$ | Receive $m_1$ with $t=1$: $C_2 = \max(1,1)+1 = 2$ | $L(b) = 2$ |
-| $d$ | $P_2$ | Send: $C_2 = 2 + 1 = 3$ | $L(d) = 3$ |
-| $g$ | $P_3$ | Internal: $C_3 = 1 + 1 = 2$ | $L(g) = 2$ |
-| $e$ | $P_1$ | Receive $m_2$ with $t=3$: $C_1 = \max(1,3)+1 = 4+1 = 5$ | $L(e) = 5$ |
+| Event | Process | Rule Applied                                            | Timestamp  |
+| ----- | ------- | ------------------------------------------------------- | ---------- |
+| $a$   | $P_1$   | Internal: $C_1 = 0 + 1 = 1$                             | $L(a) = 1$ |
+| $c$   | $P_2$   | Internal: $C_2 = 0 + 1 = 1$                             | $L(c) = 1$ |
+| $f$   | $P_3$   | Internal: $C_3 = 0 + 1 = 1$                             | $L(f) = 1$ |
+| $b$   | $P_2$   | Receive $m_1$ with $t=1$: $C_2 = \max(1,1)+1 = 2$       | $L(b) = 2$ |
+| $d$   | $P_2$   | Send: $C_2 = 2 + 1 = 3$                                 | $L(d) = 3$ |
+| $g$   | $P_3$   | Internal: $C_3 = 1 + 1 = 2$                             | $L(g) = 2$ |
+| $e$   | $P_1$   | Receive $m_2$ with $t=3$: $C_1 = \max(1,3)+1 = 4+1 = 5$ | $L(e) = 5$ |
 
 ---
 
@@ -142,18 +142,18 @@ This is a critical limitation. In the example above:
 
 ### Formal Summary
 
-| Statement | True? |
-|---|---|
-| $a \rightarrow b \implies L(a) < L(b)$ | Yes (clock condition) |
-| $L(a) < L(b) \implies a \rightarrow b$ | **No** (converse fails) |
-| $L(a) \geq L(b) \implies \neg(a \rightarrow b)$ | Yes (contrapositive) |
-| $a \| b \implies L(a) = L(b)$ is possible | Yes (concurrent events may share timestamps) |
+| Statement                                       | True?                                        |
+| ----------------------------------------------- | -------------------------------------------- |
+| $a \rightarrow b \implies L(a) < L(b)$          | Yes (clock condition)                        |
+| $L(a) < L(b) \implies a \rightarrow b$          | **No** (converse fails)                      |
+| $L(a) \geq L(b) \implies \neg(a \rightarrow b)$ | Yes (contrapositive)                         |
+| $a \Vert b \implies L(a) = L(b)$ is possible    | Yes (concurrent events may share timestamps) |
 
 ---
 
 ## Total Ordering with Lamport Timestamps
 
-Lamport clocks provide a **partial order**. Sometimes we need a **total order** — a way to sort *every* pair of events, including concurrent ones.
+Lamport clocks provide a **partial order**. Sometimes we need a **total order** — a way to sort _every_ pair of events, including concurrent ones.
 
 ### Construction
 
@@ -166,14 +166,14 @@ This is an **arbitrary but consistent** ordering of concurrent events.
 ### Example
 
 | Event | Timestamp | Process | Total Order Key |
-|---|---|---|---|
-| $a$ | 1 | $P_1$ | $(1, 1)$ |
-| $c$ | 1 | $P_2$ | $(1, 2)$ |
-| $f$ | 1 | $P_3$ | $(1, 3)$ |
-| $b$ | 2 | $P_2$ | $(2, 2)$ |
-| $g$ | 2 | $P_3$ | $(2, 3)$ |
-| $d$ | 3 | $P_2$ | $(3, 2)$ |
-| $e$ | 5 | $P_1$ | $(5, 1)$ |
+| ----- | --------- | ------- | --------------- |
+| $a$   | 1         | $P_1$   | $(1, 1)$        |
+| $c$   | 1         | $P_2$   | $(1, 2)$        |
+| $f$   | 1         | $P_3$   | $(1, 3)$        |
+| $b$   | 2         | $P_2$   | $(2, 2)$        |
+| $g$   | 2         | $P_3$   | $(2, 3)$        |
+| $d$   | 3         | $P_2$   | $(3, 2)$        |
+| $e$   | 5         | $P_1$   | $(5, 1)$        |
 
 Total order: $a \prec c \prec f \prec b \prec g \prec d \prec e$
 
@@ -340,13 +340,13 @@ P1 recv from P2: L=5
 
 ## Limitations of Lamport Clocks
 
-| Limitation | Explanation |
-|---|---|
-| **Cannot detect concurrency** | If $L(a) < L(b)$, you cannot tell whether $a \rightarrow b$ or $a \| b$ |
-| **No causal inference from timestamps** | The converse of the clock condition fails |
-| **Over-counting** | Counters grow monotonically; with many messages, timestamps can become very large |
-| **No gap detection** | You cannot look at two timestamps and determine how many events occurred between them |
-| **Single scalar** | All causal history is compressed into one integer — information loss is inevitable |
+| Limitation                              | Explanation                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Cannot detect concurrency**           | If $L(a) < L(b)$, you cannot tell whether $a \rightarrow b$ or $a \Vert b$            |
+| **No causal inference from timestamps** | The converse of the clock condition fails                                             |
+| **Over-counting**                       | Counters grow monotonically; with many messages, timestamps can become very large     |
+| **No gap detection**                    | You cannot look at two timestamps and determine how many events occurred between them |
+| **Single scalar**                       | All causal history is compressed into one integer — information loss is inevitable    |
 
 ### When Lamport Clocks Are Insufficient
 
@@ -426,16 +426,16 @@ Lamport timestamps provide a necessary (but not sufficient) condition: if event 
 
 ## Comparison: Logical vs. Physical Clocks
 
-| Property | Physical Clocks | Lamport Clocks |
-|---|---|---|
-| **What they measure** | Wall-clock time (seconds) | Causal ordering (count) |
-| **Synchronization needed** | Yes (NTP, PTP, GPS) | No |
-| **Precision** | Bounded by sync protocol (~ms with NTP) | Exact for causal ordering |
-| **Clock condition** | Approximated (skew may violate) | Guaranteed: $a \rightarrow b \implies L(a) < L(b)$ |
-| **Detect concurrency** | Cannot reliably | Cannot (need vector clocks) |
-| **Timestamp size** | Fixed (e.g., 64-bit ns) | Unbounded (grows with events) |
-| **Real-time correlation** | Yes | No |
-| **Use case** | Timeouts, TTLs, human-readable logs | Causal ordering, distributed algorithms |
+| Property                   | Physical Clocks                         | Lamport Clocks                                     |
+| -------------------------- | --------------------------------------- | -------------------------------------------------- |
+| **What they measure**      | Wall-clock time (seconds)               | Causal ordering (count)                            |
+| **Synchronization needed** | Yes (NTP, PTP, GPS)                     | No                                                 |
+| **Precision**              | Bounded by sync protocol (~ms with NTP) | Exact for causal ordering                          |
+| **Clock condition**        | Approximated (skew may violate)         | Guaranteed: $a \rightarrow b \implies L(a) < L(b)$ |
+| **Detect concurrency**     | Cannot reliably                         | Cannot (need vector clocks)                        |
+| **Timestamp size**         | Fixed (e.g., 64-bit ns)                 | Unbounded (grows with events)                      |
+| **Real-time correlation**  | Yes                                     | No                                                 |
+| **Use case**               | Timeouts, TTLs, human-readable logs     | Causal ordering, distributed algorithms            |
 
 ### When to Use Which
 
@@ -447,16 +447,16 @@ Lamport timestamps provide a necessary (but not sufficient) condition: if event 
 
 ## Summary
 
-| Concept | Key Point |
-|---|---|
-| **Problem** | Physical clocks can't reliably order events across machines |
-| **Happens-before ($\rightarrow$)** | Partial order defined by process order, messages, and transitivity |
-| **Lamport clock** | Single counter per process; increment on events, $\max + 1$ on receive |
-| **Clock condition** | $a \rightarrow b \implies L(a) < L(b)$ (guaranteed) |
-| **Converse** | $L(a) < L(b) \;\not\!\!\!\implies a \rightarrow b$ (fails — critical limitation) |
-| **Total order** | Break ties with process ID: $(L, \text{pid})$ |
-| **Limitation** | Cannot distinguish causal ordering from concurrency |
-| **Fix** | Vector clocks (covered later) provide both directions |
+| Concept                            | Key Point                                                                        |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| **Problem**                        | Physical clocks can't reliably order events across machines                      |
+| **Happens-before ($\rightarrow$)** | Partial order defined by process order, messages, and transitivity               |
+| **Lamport clock**                  | Single counter per process; increment on events, $\max + 1$ on receive           |
+| **Clock condition**                | $a \rightarrow b \implies L(a) < L(b)$ (guaranteed)                              |
+| **Converse**                       | $L(a) < L(b) \;\not\!\!\!\implies a \rightarrow b$ (fails — critical limitation) |
+| **Total order**                    | Break ties with process ID: $(L, \text{pid})$                                    |
+| **Limitation**                     | Cannot distinguish causal ordering from concurrency                              |
+| **Fix**                            | Vector clocks (covered later) provide both directions                            |
 
 ---
 

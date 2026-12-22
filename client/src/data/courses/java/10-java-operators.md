@@ -31,15 +31,15 @@ int b = ++y;   // pre-increment:  y = 6, then b = 6
 
 ## Assignment
 
-| Op                    | Equivalent to |
-| --------------------- | ------------- | ---------------- |
-| `=`                   | plain assign  |
-| `+=`                  | `x = x + y`   |
-| `-=`                  | `x = x - y`   |
-| `*=`                  | `x = x * y`   |
-| `/=`                  | `x = x / y`   |
-| `%=`                  | `x = x % y`   |
-| `<<=`, `>>=`, `&=`, ` | =`, `^=`      | bitwise variants |
+| Op                              | Equivalent to    |
+| ------------------------------- | ---------------- |
+| `=`                             | plain assign     |
+| `+=`                            | `x = x + y`      |
+| `-=`                            | `x = x - y`      |
+| `*=`                            | `x = x * y`      |
+| `/=`                            | `x = x / y`      |
+| `%=`                            | `x = x % y`      |
+| `<<=`, `>>=`, `&=`, `\|=`, `^=` | bitwise variants |
 
 ```java
 int total = 0;
@@ -71,14 +71,14 @@ All return `boolean`.
 
 ## Logical
 
-| Op   | Meaning     | Notes                       |
-| ---- | ----------- | --------------------------- | --------------------------- | -------------- |
-| `&&` | Logical AND | Short-circuits              |
-| `    |             | `                           | Logical OR                  | Short-circuits |
-| `!`  | Logical NOT |                             |
-| `&`  | Boolean AND | Always evaluates both sides |
-| `    | `           | Boolean OR                  | Always evaluates both sides |
-| `^`  | Boolean XOR |                             |
+| Op     | Meaning     | Notes                       |
+| ------ | ----------- | --------------------------- |
+| `&&`   | Logical AND | Short-circuits              |
+| `\|\|` | Logical OR  | Short-circuits              |
+| `!`    | Logical NOT |                             |
+| `&`    | Boolean AND | Always evaluates both sides |
+| `\|`   | Boolean OR  | Always evaluates both sides |
+| `^`    | Boolean XOR |                             |
 
 ```java
 int x = 5;
@@ -90,9 +90,9 @@ if (x != 0 && (10 / x) > 1) {  // safe — short-circuits if x == 0
 ## Bitwise (on integers)
 
 | Op    | Meaning                                  |
-| ----- | ---------------------------------------- | ---------- |
+| ----- | ---------------------------------------- |
 | `&`   | Bitwise AND                              |
-| `     | `                                        | Bitwise OR |
+| `\|`  | Bitwise OR                               |
 | `^`   | Bitwise XOR                              |
 | `~`   | Bitwise NOT                              |
 | `<<`  | Left shift                               |

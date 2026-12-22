@@ -4,7 +4,7 @@ title: "The Happens-Before Relation"
 
 # The Happens-Before Relation
 
-The **happens-before** relation is the foundational concept for reasoning about time and ordering in distributed systems. Introduced by Leslie Lamport in his landmark 1978 paper *"Time, Clocks, and the Ordering of Events in a Distributed System,"* it gives us a way to determine causality without relying on synchronized physical clocks.
+The **happens-before** relation is the foundational concept for reasoning about time and ordering in distributed systems. Introduced by Leslie Lamport in his landmark 1978 paper _"Time, Clocks, and the Ordering of Events in a Distributed System,"_ it gives us a way to determine causality without relying on synchronized physical clocks.
 
 ---
 
@@ -52,13 +52,13 @@ Transitivity lets us chain causality across multiple processes and messages.
 
 ## Summary of Rules
 
-| Rule | Condition | Conclusion |
-|------|-----------|------------|
-| **Process Order** | $e$ and $f$ in the same process, $e$ before $f$ locally | $e \rightarrow f$ |
-| **Send → Receive** | $e = \text{send}(m)$, $f = \text{recv}(m)$ | $e \rightarrow f$ |
-| **Transitivity** | $e \rightarrow f$ and $f \rightarrow g$ | $e \rightarrow g$ |
+| Rule               | Condition                                               | Conclusion        |
+| ------------------ | ------------------------------------------------------- | ----------------- |
+| **Process Order**  | $e$ and $f$ in the same process, $e$ before $f$ locally | $e \rightarrow f$ |
+| **Send → Receive** | $e = \text{send}(m)$, $f = \text{recv}(m)$              | $e \rightarrow f$ |
+| **Transitivity**   | $e \rightarrow f$ and $f \rightarrow g$                 | $e \rightarrow g$ |
 
-> **Key insight:** The happens-before relation captures **potential causality**. If $e \rightarrow f$, then $e$ *might* have influenced $f$. If $e \not\rightarrow f$ and $f \not\rightarrow e$, then $e$ and $f$ are guaranteed to be independent.
+> **Key insight:** The happens-before relation captures **potential causality**. If $e \rightarrow f$, then $e$ _might_ have influenced $f$. If $e \not\rightarrow f$ and $f \not\rightarrow e$, then $e$ and $f$ are guaranteed to be independent.
 
 ---
 
@@ -88,16 +88,16 @@ P3:            c1 -----------> c2 -----> c3
 
 From the rules:
 
-| Pair | Relation | Reason |
-|------|----------|--------|
-| $a1, a2$ | $a1 \rightarrow a2$ | Same process (Rule 1) |
-| $a2, b2$ | $a2 \rightarrow b2$ | Send → Receive of msg1 (Rule 2) |
-| $a1, b2$ | $a1 \rightarrow b2$ | Transitivity: $a1 \rightarrow a2 \rightarrow b2$ (Rule 3) |
-| $b3, c2$ | $b3 \rightarrow c2$ | Send → Receive of msg2 (Rule 2) |
+| Pair     | Relation            | Reason                                                          |
+| -------- | ------------------- | --------------------------------------------------------------- |
+| $a1, a2$ | $a1 \rightarrow a2$ | Same process (Rule 1)                                           |
+| $a2, b2$ | $a2 \rightarrow b2$ | Send → Receive of msg1 (Rule 2)                                 |
+| $a1, b2$ | $a1 \rightarrow b2$ | Transitivity: $a1 \rightarrow a2 \rightarrow b2$ (Rule 3)       |
+| $b3, c2$ | $b3 \rightarrow c2$ | Send → Receive of msg2 (Rule 2)                                 |
 | $a2, c2$ | $a2 \rightarrow c2$ | Transitivity: $a2 \rightarrow b2 \rightarrow b3 \rightarrow c2$ |
-| $a1, b1$ | $a1 \| b1$ | No causal path in either direction |
-| $c1, a3$ | $c1 \| a3$ | No causal path in either direction |
-| $b1, c1$ | $b1 \| c1$ | No causal path in either direction |
+| $a1, b1$ | $a1 \Vert b1$       | No causal path in either direction                              |
+| $c1, a3$ | $c1 \Vert a3$       | No causal path in either direction                              |
+| $b1, c1$ | $b1 \Vert c1$       | No causal path in either direction                              |
 
 ---
 
@@ -105,11 +105,11 @@ From the rules:
 
 The happens-before relation defines a **partial order** on events. A partial order is a relation that is:
 
-| Property | Definition | Happens-Before |
-|----------|------------|----------------|
-| **Irreflexive** | $\neg(a \rightarrow a)$ | An event does not happen before itself |
-| **Antisymmetric** | $a \rightarrow b \implies \neg(b \rightarrow a)$ | Causality does not cycle |
-| **Transitive** | $a \rightarrow b \land b \rightarrow c \implies a \rightarrow c$ | Rule 3 |
+| Property          | Definition                                                       | Happens-Before                         |
+| ----------------- | ---------------------------------------------------------------- | -------------------------------------- |
+| **Irreflexive**   | $\neg(a \rightarrow a)$                                          | An event does not happen before itself |
+| **Antisymmetric** | $a \rightarrow b \implies \neg(b \rightarrow a)$                 | Causality does not cycle               |
+| **Transitive**    | $a \rightarrow b \land b \rightarrow c \implies a \rightarrow c$ | Rule 3                                 |
 
 It is a **partial** order because not all pairs of events are comparable — concurrent events are incomparable.
 
@@ -162,11 +162,11 @@ If Carol receives msg2 ("Sure, let's go!") **before** msg1 ("Anyone free for lun
 
 ### Causal Ordering vs Other Guarantees
 
-| Ordering | Guarantee | Strength |
-|----------|-----------|----------|
-| **FIFO** | Messages from the same sender arrive in send order | Weakest |
-| **Causal** | If $\text{send}(m_1) \rightarrow \text{send}(m_2)$, deliver $m_1$ before $m_2$ | Medium |
-| **Total** | All processes deliver all messages in the same global order | Strongest |
+| Ordering   | Guarantee                                                                      | Strength  |
+| ---------- | ------------------------------------------------------------------------------ | --------- |
+| **FIFO**   | Messages from the same sender arrive in send order                             | Weakest   |
+| **Causal** | If $\text{send}(m_1) \rightarrow \text{send}(m_2)$, deliver $m_1$ before $m_2$ | Medium    |
+| **Total**  | All processes deliver all messages in the same global order                    | Strongest |
 
 $$\text{FIFO} \subset \text{Causal} \subset \text{Total}$$
 
@@ -260,12 +260,12 @@ From this diagram:
 
 **Happens-before pairs (direct and transitive):**
 
-| Direct | Transitive |
-|--------|------------|
-| $a \rightarrow b$ (m1) | $a \rightarrow d$ (via $b$, m2) |
+| Direct                 | Transitive                         |
+| ---------------------- | ---------------------------------- |
+| $a \rightarrow b$ (m1) | $a \rightarrow d$ (via $b$, m2)    |
 | $b \rightarrow d$ (m2) | $a \rightarrow g$ (via $b$ or $d$) |
-| $b \rightarrow e$ (m3) | $a \rightarrow e$ (via $b$, m3) |
-| $f \rightarrow g$ (m4) | |
+| $b \rightarrow e$ (m3) | $a \rightarrow e$ (via $b$, m3)    |
+| $f \rightarrow g$ (m4) |                                    |
 
 **Concurrent pairs:** $c \| d$, $c \| f$, $e \| f$, $e \| d$
 
@@ -290,8 +290,7 @@ function happensBefore(e1, e2) {
     return e1.seqNum < e2.seqNum;
   }
   // Message: send happens before receive
-  if (e1.type === "send" && e2.type === "recv"
-      && e1.msgId === e2.msgId) {
+  if (e1.type === "send" && e2.type === "recv" && e1.msgId === e2.msgId) {
     return true;
   }
   // Transitivity: check via vector clocks
@@ -377,14 +376,14 @@ where $V(e) < V(f)$ means $\forall i: V(e)[i] \leq V(f)[i]$ and $\exists j: V(e)
 
 ### Comparison Table
 
-| Property | Lamport Clocks | Vector Clocks |
-|----------|---------------|---------------|
-| Size | Single integer | Vector of $n$ integers |
-| $e \rightarrow f \implies C(e) < C(f)$ | Yes | Yes |
-| $C(e) < C(f) \implies e \rightarrow f$ | **No** | Yes |
-| Can detect concurrency | **No** | Yes |
-| Message overhead | $O(1)$ | $O(n)$ |
-| Captures happens-before exactly | **No** | **Yes** |
+| Property                               | Lamport Clocks | Vector Clocks          |
+| -------------------------------------- | -------------- | ---------------------- |
+| Size                                   | Single integer | Vector of $n$ integers |
+| $e \rightarrow f \implies C(e) < C(f)$ | Yes            | Yes                    |
+| $C(e) < C(f) \implies e \rightarrow f$ | **No**         | Yes                    |
+| Can detect concurrency                 | **No**         | Yes                    |
+| Message overhead                       | $O(1)$         | $O(n)$                 |
+| Captures happens-before exactly        | **No**         | **Yes**                |
 
 ### How They Implement the Rules
 
@@ -431,26 +430,26 @@ Three processes exchange messages. Let's trace happens-before and vector clocks 
 
 **Checking pairs with vector clocks:**
 
-| Pair | $V(x)$ | $V(y)$ | Relation | Reason |
-|------|--------|--------|----------|--------|
-| $a, b$ | $[1,0,0]$ | $[1,1,0]$ | $a \rightarrow b$ | $[1,0,0] < [1,1,0]$ |
-| $a, d$ | $[1,0,0]$ | $[1,1,1]$ | $a \rightarrow d$ | $[1,0,0] < [1,1,1]$ (transitive via $b$) |
-| $c, d$ | $[2,0,0]$ | $[1,1,1]$ | $c \| d$ | $2>1$ in first component, $0<1$ in second |
-| $c, f$ | $[2,0,0]$ | $[1,2,0]$ | $c \| f$ | $2>1$ in first, $0<2$ in second |
-| $e, g$ | $[2,2,0]$ | $[1,1,2]$ | $e \| g$ | $2>1$ in first, $0<2$ in third |
-| $b, e$ | $[1,1,0]$ | $[2,2,0]$ | $b \rightarrow e$ | $[1,1,0] < [2,2,0]$ (via m3) |
+| Pair   | $V(x)$    | $V(y)$    | Relation          | Reason                                    |
+| ------ | --------- | --------- | ----------------- | ----------------------------------------- |
+| $a, b$ | $[1,0,0]$ | $[1,1,0]$ | $a \rightarrow b$ | $[1,0,0] < [1,1,0]$                       |
+| $a, d$ | $[1,0,0]$ | $[1,1,1]$ | $a \rightarrow d$ | $[1,0,0] < [1,1,1]$ (transitive via $b$)  |
+| $c, d$ | $[2,0,0]$ | $[1,1,1]$ | $c \Vert d$       | $2>1$ in first component, $0<1$ in second |
+| $c, f$ | $[2,0,0]$ | $[1,2,0]$ | $c \Vert f$       | $2>1$ in first, $0<2$ in second           |
+| $e, g$ | $[2,2,0]$ | $[1,1,2]$ | $e \Vert g$       | $2>1$ in first, $0<2$ in third            |
+| $b, e$ | $[1,1,0]$ | $[2,2,0]$ | $b \rightarrow e$ | $[1,1,0] < [2,2,0]$ (via m3)              |
 
 ---
 
 ## Common Pitfalls
 
-| Pitfall | Explanation |
-|---------|-------------|
-| **Confusing happens-before with physical time** | $a \rightarrow b$ means $a$ *could have caused* $b$, not that $a$ occurred first in wall-clock time |
-| **Assuming all events are ordered** | Many event pairs are concurrent — the partial order leaves them incomparable |
-| **Thinking concurrent means simultaneous** | Concurrent means *no causal connection*, not the same physical instant |
-| **Ignoring transitivity** | Two events can be causally related through a long chain of messages across many processes |
-| **Using Lamport clocks to detect concurrency** | $L(a) < L(b)$ does **not** prove $a \rightarrow b$; only vector clocks can confirm concurrency |
+| Pitfall                                         | Explanation                                                                                         |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Confusing happens-before with physical time** | $a \rightarrow b$ means $a$ _could have caused_ $b$, not that $a$ occurred first in wall-clock time |
+| **Assuming all events are ordered**             | Many event pairs are concurrent — the partial order leaves them incomparable                        |
+| **Thinking concurrent means simultaneous**      | Concurrent means _no causal connection_, not the same physical instant                              |
+| **Ignoring transitivity**                       | Two events can be causally related through a long chain of messages across many processes           |
+| **Using Lamport clocks to detect concurrency**  | $L(a) < L(b)$ does **not** prove $a \rightarrow b$; only vector clocks can confirm concurrency      |
 
 ---
 
@@ -476,18 +475,18 @@ Given this space-time diagram, classify every pair of labeled events as $\righta
 <details>
 <summary>Solution</summary>
 
-| Pair | Relation | Reason |
-|------|----------|--------|
-| $a, b$ | $a \rightarrow b$ | m1: send → receive |
-| $a, e$ | $a \rightarrow e$ | $a \rightarrow b \rightarrow e$ (transitivity) |
-| $a, c$ | $a \rightarrow c$ | $a \rightarrow b$, $b$ before $c$ in P2 |
-| $a, d$ | $a \| d$ | No causal path |
-| $b, e$ | $b \rightarrow e$ | m2: send → receive |
-| $b, c$ | $b \rightarrow c$ | Same process, $b$ before $c$ |
-| $b, d$ | $b \| d$ | No causal path (d may have occurred before or after) |
-| $c, e$ | $c \| e$ | m2 was sent from $b$, not $c$; no path from $c$ to $e$ |
-| $c, d$ | $c \| d$ | No causal path |
-| $d, e$ | $d \rightarrow e$ | Same process, $d$ before $e$ |
+| Pair   | Relation          | Reason                                                 |
+| ------ | ----------------- | ------------------------------------------------------ |
+| $a, b$ | $a \rightarrow b$ | m1: send → receive                                     |
+| $a, e$ | $a \rightarrow e$ | $a \rightarrow b \rightarrow e$ (transitivity)         |
+| $a, c$ | $a \rightarrow c$ | $a \rightarrow b$, $b$ before $c$ in P2                |
+| $a, d$ | $a \Vert d$       | No causal path                                         |
+| $b, e$ | $b \rightarrow e$ | m2: send → receive                                     |
+| $b, c$ | $b \rightarrow c$ | Same process, $b$ before $c$                           |
+| $b, d$ | $b \Vert d$       | No causal path (d may have occurred before or after)   |
+| $c, e$ | $c \Vert e$       | m2 was sent from $b$, not $c$; no path from $c$ to $e$ |
+| $c, d$ | $c \Vert d$       | No causal path                                         |
+| $d, e$ | $d \rightarrow e$ | Same process, $d$ before $e$                           |
 
 </details>
 
@@ -539,13 +538,13 @@ Assign vector clocks to all events in this diagram and verify the happens-before
 <details>
 <summary>Solution</summary>
 
-| Event | Vector Clock | Derivation |
-|-------|-------------|------------|
-| $a$ | $[1, 0, 0]$ | P0 increments |
-| $b$ | $[1, 1, 0]$ | P1 merges m1: $\max([0,0,0],[1,0,0])=[1,0,0]$, then increments P1 |
-| $c$ | $[2, 0, 0]$ | P0 increments |
-| $d$ | $[1, 1, 1]$ | P2 merges m2: $\max([0,0,0],[1,1,0])=[1,1,0]$, then increments P2 |
-| $e$ | $[3, 1, 1]$ | P0 merges m3: $\max([2,0,0],[1,1,1])=[2,1,1]$, then increments P0 |
+| Event | Vector Clock | Derivation                                                        |
+| ----- | ------------ | ----------------------------------------------------------------- |
+| $a$   | $[1, 0, 0]$  | P0 increments                                                     |
+| $b$   | $[1, 1, 0]$  | P1 merges m1: $\max([0,0,0],[1,0,0])=[1,0,0]$, then increments P1 |
+| $c$   | $[2, 0, 0]$  | P0 increments                                                     |
+| $d$   | $[1, 1, 1]$  | P2 merges m2: $\max([0,0,0],[1,1,0])=[1,1,0]$, then increments P2 |
+| $e$   | $[3, 1, 1]$  | P0 merges m3: $\max([2,0,0],[1,1,1])=[2,1,1]$, then increments P0 |
 
 Verification: $c \| d$ because $[2,0,0]$ vs $[1,1,1]$: $2>1$ but $0<1$ — confirmed concurrent.
 
@@ -566,7 +565,7 @@ Verification: $c \| d$ because $[2,0,0]$ vs $[1,1,1]$: $2>1$ but $0<1$ — confi
 
 ## Further Reading
 
-- Lamport, L. (1978). *Time, Clocks, and the Ordering of Events in a Distributed System.* Communications of the ACM, 21(7), 558–565.
-- Mattern, F. (1989). *Virtual Time and Global States of Distributed Systems.* Parallel and Distributed Algorithms, 215–226.
-- Chandy, K. M. & Lamport, L. (1985). *Distributed Snapshots: Determining Global States of Distributed Systems.* ACM TOCS, 3(1), 63–75.
-- Schwarz, R. & Mattern, F. (1994). *Detecting Causal Relationships in Distributed Computations.* Distributed Computing, 7(3), 149–174.
+- Lamport, L. (1978). _Time, Clocks, and the Ordering of Events in a Distributed System._ Communications of the ACM, 21(7), 558–565.
+- Mattern, F. (1989). _Virtual Time and Global States of Distributed Systems._ Parallel and Distributed Algorithms, 215–226.
+- Chandy, K. M. & Lamport, L. (1985). _Distributed Snapshots: Determining Global States of Distributed Systems._ ACM TOCS, 3(1), 63–75.
+- Schwarz, R. & Mattern, F. (1994). _Detecting Causal Relationships in Distributed Computations._ Distributed Computing, 7(3), 149–174.

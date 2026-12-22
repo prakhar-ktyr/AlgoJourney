@@ -13,6 +13,7 @@ In this lesson, you'll learn the **Pumping Lemma** — the most important tool f
 The pumping lemma is used to prove that certain languages are **NOT regular**.
 
 Key points:
+
 - It is a **necessary condition** for regularity (all regular languages satisfy it)
 - It is **not a sufficient condition** (some non-regular languages also satisfy it)
 - You use it via **proof by contradiction**: assume the language is regular, show the pumping lemma is violated, conclude it's not regular
@@ -61,11 +62,11 @@ $$L \text{ regular} \implies \exists p \geq 1 : \forall w \in L, |w| \geq p : \e
 
 ### What Each Condition Means
 
-| Condition | Meaning | Why It's Needed |
-|-----------|---------|-----------------|
-| $w = xyz$ | The string splits into three parts | Sets up the decomposition |
-| $|y| > 0$ | $y$ is not empty | Otherwise pumping does nothing |
-| $\|xy\| \leq p$ | The split happens early | From pigeonhole on first $p$ states |
+| Condition                        | Meaning                             | Why It's Needed                               |
+| -------------------------------- | ----------------------------------- | --------------------------------------------- |
+| $w = xyz$                        | The string splits into three parts  | Sets up the decomposition                     |
+| $\|y\| > 0$                      | $y$ is not empty                    | Otherwise pumping does nothing                |
+| $\|xy\| \leq p$                  | The split happens early             | From pigeonhole on first $p$ states           |
 | $xy^iz \in L$ for all $i \geq 0$ | Repeating/removing $y$ stays in $L$ | The loop can be traversed any number of times |
 
 **Note:** $y^0 = \varepsilon$, so $xy^0z = xz \in L$ (pumping "down" — removing $y$).
@@ -89,18 +90,20 @@ where $r_0 = q_0$ and $r_k = \delta(r_{k-1}, w_k)$ for each $k$.
 This sequence has $n + 1 \geq p + 1$ elements, but there are only $p$ states. By the **Pigeonhole Principle**, there exist indices $0 \leq i < j \leq p$ such that $r_i = r_j$.
 
 Now define:
+
 - $x = w_1 w_2 \cdots w_i$ (the part before the loop)
 - $y = w_{i+1} w_{i+2} \cdots w_j$ (the loop)
 - $z = w_{j+1} w_{j+2} \cdots w_n$ (the part after the loop)
 
 Verify the conditions:
+
 1. $|y| = j - i > 0$ since $i < j$ ✓
 2. $|xy| = j \leq p$ since $j \leq p$ ✓
 3. For any $i \geq 0$: processing $xy^iz$ in $M$:
    - Reading $x$ takes us from $r_0$ to $r_i$
    - Each copy of $y$ takes us from $r_i$ to $r_j = r_i$ (it's a loop!)
    - Reading $z$ takes us from $r_i = r_j$ to $r_n \in F$
-   
+
    So $xy^iz$ is accepted. ✓
 
 $\square$
@@ -126,6 +129,7 @@ To prove a language $L$ is NOT regular:
 "Consider the string $w = \ldots$" (YOUR choice — choose wisely!)
 
 This is the creative step. You pick a string that will lead to a contradiction no matter how it's decomposed. The string should:
+
 - Be in $L$
 - Have length $\geq p$
 - Be "breakable" — pumping any early portion will leave $L$
@@ -152,12 +156,12 @@ Show that pumping (with your chosen $i$) produces a string outside $L$.
 
 The pumping lemma proof has the structure of a two-player game:
 
-| Step | Who chooses | What they choose |
-|------|------------|------------------|
-| 1 | **Adversary** (the lemma) | The pumping length $p$ |
-| 2 | **You** | The string $w \in L$ with $|w| \geq p$ |
-| 3 | **Adversary** | The decomposition $w = xyz$ (satisfying conditions 1-2) |
-| 4 | **You** | The pump count $i$ |
+| Step | Who chooses               | What they choose                                        |
+| ---- | ------------------------- | ------------------------------------------------------- |
+| 1    | **Adversary** (the lemma) | The pumping length $p$                                  |
+| 2    | **You**                   | The string $w \in L$ with $\|w\| \geq p$                |
+| 3    | **Adversary**             | The decomposition $w = xyz$ (satisfying conditions 1-2) |
+| 4    | **You**                   | The pump count $i$                                      |
 
 You win if $xy^iz \notin L$. You need a strategy that wins **regardless** of the adversary's choices.
 
@@ -227,7 +231,7 @@ If $b$ is odd, the length is odd, so it can't be $ww$ (which requires even lengt
 
 If $b$ is even, the string has length $2p + 2 + b$, so each half has length $p + 1 + b/2$. The first half is $0^{p+1+b/2}\ldots$ but let's look at this differently.
 
-Actually, let's use $i = 0$ instead. $xy^0z = 0^{p-b} 1 0^p 1$. For this to be $uu$: length is $2p + 2 - b$. Each half has length $p + 1 - b/2$... 
+Actually, let's use $i = 0$ instead. $xy^0z = 0^{p-b} 1 0^p 1$. For this to be $uu$: length is $2p + 2 - b$. Each half has length $p + 1 - b/2$...
 
 Let's restart with a cleaner choice.
 
@@ -369,6 +373,7 @@ Your chosen string must actually be in the language! Double-check this before pr
 The structure is: $\exists p$, $\forall w$, $\exists x,y,z$, $\forall i$.
 
 When YOU'RE doing the proof by contradiction:
+
 - $p$ is universal (works for any $p$) — you don't choose it
 - $w$ is your choice — you pick a specific string
 - $x,y,z$ is universal — you consider all valid splits
@@ -504,16 +509,16 @@ So $xy^3z \notin L$. Contradiction! $\square$
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Purpose | Prove languages are NOT regular |
-| Cannot prove | That a language IS regular |
-| Statement | Long strings in regular languages have a "pumpable" section |
-| Key conditions | $\|y\| > 0$, $\|xy\| \leq p$, $xy^iz \in L$ for all $i$ |
-| Proof technique | Contradiction — assume regular, violate the lemma |
-| Your choices | The string $w$ and the pump count $i$ |
-| Adversary chooses | The pumping length $p$ and the decomposition $xyz$ |
-| Common strategy | Choose $w$ so condition 2 forces $y$ into a "uniform" zone |
-| Limitation | Some non-regular languages satisfy the lemma (use Myhill-Nerode instead) |
+| Concept           | Key Point                                                                |
+| ----------------- | ------------------------------------------------------------------------ |
+| Purpose           | Prove languages are NOT regular                                          |
+| Cannot prove      | That a language IS regular                                               |
+| Statement         | Long strings in regular languages have a "pumpable" section              |
+| Key conditions    | $\|y\| > 0$, $\|xy\| \leq p$, $xy^iz \in L$ for all $i$                  |
+| Proof technique   | Contradiction — assume regular, violate the lemma                        |
+| Your choices      | The string $w$ and the pump count $i$                                    |
+| Adversary chooses | The pumping length $p$ and the decomposition $xyz$                       |
+| Common strategy   | Choose $w$ so condition 2 forces $y$ into a "uniform" zone               |
+| Limitation        | Some non-regular languages satisfy the lemma (use Myhill-Nerode instead) |
 
 The pumping lemma is your primary tool for establishing the boundary of what finite automata can do. When you encounter a language that seems to need "counting" or "memory," the pumping lemma often confirms your intuition rigorously.

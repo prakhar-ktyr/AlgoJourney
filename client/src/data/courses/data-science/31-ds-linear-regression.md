@@ -13,6 +13,7 @@ Linear regression is one of the most fundamental algorithms in machine learning 
 **Regression** is a supervised learning task where the goal is to predict a continuous output variable based on one or more input features.
 
 Examples:
+
 - Predict house prices based on square footage
 - Estimate salary based on years of experience
 - Forecast temperature based on historical data
@@ -28,6 +29,7 @@ Simple linear regression uses **one feature** to predict the target:
 $$\hat{y} = \beta_0 + \beta_1 x$$
 
 Where:
+
 - $\hat{y}$ = predicted value
 - $\beta_0$ = intercept (y-intercept, bias term)
 - $\beta_1$ = slope (coefficient, weight)
@@ -69,12 +71,14 @@ In matrix form:
 $$\hat{y} = X\beta$$
 
 Where:
+
 - $X$ is the feature matrix (with a column of 1s for the intercept)
 - $\beta$ is the vector of coefficients
 
 ### Example
 
 Predicting house price using:
+
 - $x_1$ = square footage
 - $x_2$ = number of bedrooms
 - $x_3$ = age of house
@@ -120,12 +124,12 @@ print(f"Slope: {beta[1]:.4f}")
 
 For OLS to give the best results, these assumptions should hold:
 
-| Assumption | Description |
-|------------|-------------|
-| **Linearity** | Relationship between X and y is linear |
-| **Independence** | Observations are independent of each other |
-| **Homoscedasticity** | Constant variance of residuals |
-| **Normality** | Residuals are normally distributed |
+| Assumption               | Description                                        |
+| ------------------------ | -------------------------------------------------- |
+| **Linearity**            | Relationship between X and y is linear             |
+| **Independence**         | Observations are independent of each other         |
+| **Homoscedasticity**     | Constant variance of residuals                     |
+| **Normality**            | Residuals are normally distributed                 |
 | **No multicollinearity** | Features are not highly correlated with each other |
 
 > Violating these assumptions doesn't break the model, but predictions may be less reliable.
@@ -163,11 +167,11 @@ print(f"Equation: y = {model.coef_[0]:.2f}x + {model.intercept_:.2f}")
 
 ### Key Attributes
 
-| Attribute | Description |
-|-----------|-------------|
-| `model.coef_` | Coefficients (slopes) for each feature |
-| `model.intercept_` | Intercept (bias) term |
-| `model.score(X, y)` | $R^2$ score on given data |
+| Attribute           | Description                            |
+| ------------------- | -------------------------------------- |
+| `model.coef_`       | Coefficients (slopes) for each feature |
+| `model.intercept_`  | Intercept (bias) term                  |
+| `model.score(X, y)` | $R^2$ score on given data              |
 
 ---
 
@@ -324,11 +328,11 @@ elastic = ElasticNet(alpha=0.1, l1_ratio=0.5)
 elastic.fit(X_train, y_train)
 ```
 
-| Method | Penalty | Feature Selection | Best For |
-|--------|---------|-------------------|----------|
-| Ridge | L2 ($\beta^2$) | No | Many small effects |
-| Lasso | L1 ($|\beta|$) | Yes | Few important features |
-| ElasticNet | L1 + L2 | Yes | Groups of correlated features |
+| Method     | Penalty          | Feature Selection | Best For                      |
+| ---------- | ---------------- | ----------------- | ----------------------------- |
+| Ridge      | L2 ($\beta^2$)   | No                | Many small effects            |
+| Lasso      | L1 ($\|\beta\|$) | Yes               | Few important features        |
+| ElasticNet | L1 + L2          | Yes               | Groups of correlated features |
 
 ---
 
@@ -401,14 +405,14 @@ plt.show()
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Simple LR | One feature: $\hat{y} = \beta_0 + \beta_1 x$ |
-| Multiple LR | Many features: $\hat{y} = X\beta$ |
-| OLS | Minimize MSE, Normal equation |
-| $R^2$ | Measures how well model explains variance |
-| Polynomial | Non-linear by adding $x^2, x^3, ...$ |
-| Ridge | L2 penalty — shrinks coefficients |
-| Lasso | L1 penalty — removes features |
+| Concept     | Key Point                                    |
+| ----------- | -------------------------------------------- |
+| Simple LR   | One feature: $\hat{y} = \beta_0 + \beta_1 x$ |
+| Multiple LR | Many features: $\hat{y} = X\beta$            |
+| OLS         | Minimize MSE, Normal equation                |
+| $R^2$       | Measures how well model explains variance    |
+| Polynomial  | Non-linear by adding $x^2, x^3, ...$         |
+| Ridge       | L2 penalty — shrinks coefficients            |
+| Lasso       | L1 penalty — removes features                |
 
 Linear regression is the **starting point** for most prediction tasks. Always try it first as a baseline before moving to complex models!

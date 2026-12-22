@@ -11,6 +11,7 @@ import {
   getCourseLanguages,
   filterLessonBody,
 } from "./courses";
+import { unevenTableRows } from "../test/unevenTableRows";
 
 describe("courses loader", () => {
   it("registers the C course", () => {
@@ -43,6 +44,15 @@ describe("courses loader", () => {
     expect(getCourse("not-a-real-course")).toBeNull();
     expect(getLesson("c", "no-such-lesson")).toBeNull();
     expect(hasCourse("not-a-real-course-xyz")).toBe(false);
+  });
+
+  it("has as many cells in every table row as in its header", () => {
+    const uneven = Object.values(COURSES).flatMap((course) =>
+      course.lessons.flatMap((lesson) =>
+        unevenTableRows(lesson.body).map((row) => `${lesson.slug}: ${row}`),
+      ),
+    );
+    expect(uneven).toEqual([]);
   });
 
   it("computes prev/next correctly", () => {

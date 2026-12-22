@@ -16,11 +16,11 @@ Recall the Lamport clock rule: if event $a$ causally precedes event $b$ (written
 
 But the **converse is not true**. If $L(a) < L(b)$, we **cannot** conclude that $a \to b$. The events might be concurrent.
 
-| Lamport Clock Property | Guaranteed? |
-|---|---|
-| $a \to b \implies L(a) < L(b)$ | Yes |
-| $L(a) < L(b) \implies a \to b$ | **No** |
-| Can detect if two events are concurrent | **No** |
+| Lamport Clock Property                  | Guaranteed? |
+| --------------------------------------- | ----------- |
+| $a \to b \implies L(a) < L(b)$          | Yes         |
+| $L(a) < L(b) \implies a \to b$          | **No**      |
+| Can detect if two events are concurrent | **No**      |
 
 **Example:**
 
@@ -73,11 +73,11 @@ When process $P_i$ receives a message with attached vector $VC_{msg}$:
 1. Merge: $VC_i[j] \leftarrow \max(VC_i[j], VC_{msg}[j])$ for all $j$
 2. Increment own entry: $VC_i[i] \leftarrow VC_i[i] + 1$
 
-| Step | Action | Update Rule |
-|---|---|---|
-| Local event | Increment self | $VC_i[i] + 1$ |
-| Send | Increment self, attach VC | $VC_i[i] + 1$, piggyback $VC_i$ |
-| Receive | Merge (element-wise max), then increment self | $\max$ then $VC_i[i] + 1$ |
+| Step        | Action                                        | Update Rule                     |
+| ----------- | --------------------------------------------- | ------------------------------- |
+| Local event | Increment self                                | $VC_i[i] + 1$                   |
+| Send        | Increment self, attach VC                     | $VC_i[i] + 1$, piggyback $VC_i$ |
+| Receive     | Merge (element-wise max), then increment self | $\max$ then $VC_i[i] + 1$       |
 
 ---
 
@@ -145,19 +145,20 @@ P2:                   [0,0,1]--recv→ [2,2,2] --send→ [2,2,3]
 
 **Step-by-step breakdown:**
 
-| Step | Process | Event | Vector Clock | Explanation |
-|---|---|---|---|---|
-| 1 | $P_0$ | Local event | $[1,0,0]$ | $P_0$ increments its own entry |
-| 2 | $P_0$ | Send to $P_1$ | $[2,0,0]$ | Increment, attach $[2,0,0]$ |
-| 3 | $P_1$ | Local event | $[0,1,0]$ | $P_1$ increments its own entry |
-| 4 | $P_1$ | Recv from $P_0$ | $[2,2,0]$ | $\max([0,1,0],[2,0,0]) = [2,1,0]$, then $P_1$++ → $[2,2,0]$ |
-| 5 | $P_2$ | Local event | $[0,0,1]$ | $P_2$ increments its own entry |
-| 6 | $P_1$ | Send to $P_2$ | $[2,3,0]$ | Increment $P_1$'s entry |
-| 7 | $P_2$ | Recv from $P_1$ | $[2,2,2]$ | $\max([0,0,1],[2,3,0]) = [2,3,1]$, then $P_2$++ → $[2,3,2]$ |
+| Step | Process | Event           | Vector Clock | Explanation                                                 |
+| ---- | ------- | --------------- | ------------ | ----------------------------------------------------------- |
+| 1    | $P_0$   | Local event     | $[1,0,0]$    | $P_0$ increments its own entry                              |
+| 2    | $P_0$   | Send to $P_1$   | $[2,0,0]$    | Increment, attach $[2,0,0]$                                 |
+| 3    | $P_1$   | Local event     | $[0,1,0]$    | $P_1$ increments its own entry                              |
+| 4    | $P_1$   | Recv from $P_0$ | $[2,2,0]$    | $\max([0,1,0],[2,0,0]) = [2,1,0]$, then $P_1$++ → $[2,2,0]$ |
+| 5    | $P_2$   | Local event     | $[0,0,1]$    | $P_2$ increments its own entry                              |
+| 6    | $P_1$   | Send to $P_2$   | $[2,3,0]$    | Increment $P_1$'s entry                                     |
+| 7    | $P_2$   | Recv from $P_1$ | $[2,2,2]$    | $\max([0,0,1],[2,3,0]) = [2,3,1]$, then $P_2$++ → $[2,3,2]$ |
 
 Wait — let me re-trace step 7 more carefully:
 
 $P_2$ has $[0,0,1]$, receives message with $[2,3,0]$:
+
 - $\max(0,2) = 2$, $\max(0,3) = 3$, $\max(1,0) = 1$ → merged = $[2,3,1]$
 - Increment $P_2$'s entry: $[2,3,2]$
 
@@ -175,6 +176,7 @@ The power of vector clocks comes from this **bi-conditional** property:
 $$a \to b \iff VC(a) < VC(b)$$
 
 This means:
+
 - If $VC(a) < VC(b)$, then $a$ **definitely** happened before $b$
 - If $VC(a) \| VC(b)$, then $a$ and $b$ are **definitely** concurrent
 
@@ -186,13 +188,13 @@ This is strictly stronger than what Lamport clocks provide.
 function compare(V, W):
     less = false
     greater = false
-    
+
     for i in 0..N-1:
         if V[i] < W[i]:
             less = true
         if V[i] > W[i]:
             greater = true
-    
+
     if less and not greater:
         return BEFORE       # V < W (V happened before W)
     if greater and not less:
@@ -242,7 +244,7 @@ class VectorClock:
 
 def compare(v, w):
     """Compare two vector timestamps.
-    
+
     Returns:
         'BEFORE'     if v < w
         'AFTER'      if v > w
@@ -349,11 +351,11 @@ Next read returns both → application merges:
   cart = {"milk", "eggs"}, VC = [A:2, B:1]
 ```
 
-| Scenario | Vector Clock Comparison | Dynamo Action |
-|---|---|---|
-| New write causally after old | $VC_{new} > VC_{old}$ | Replace old with new |
-| Two writes concurrent | $VC_1 \| VC_2$ | Keep both (sibling versions) |
-| Client reconciles siblings | Merged VC | Single version restored |
+| Scenario                     | Vector Clock Comparison | Dynamo Action                |
+| ---------------------------- | ----------------------- | ---------------------------- |
+| New write causally after old | $VC_{new} > VC_{old}$   | Replace old with new         |
+| Two writes concurrent        | $VC_1 \Vert VC_2$       | Keep both (sibling versions) |
+| Client reconciles siblings   | Merged VC               | Single version restored      |
 
 > **Note:** Later versions of DynamoDB moved away from vector clocks to a "last writer wins" strategy for simplicity, using physical timestamps. The tradeoff is losing the ability to detect all conflicts.
 
@@ -368,10 +370,12 @@ Standard vector clocks in Dynamo had a problem: the vector grows with each **coo
 $$DVV = (\text{dot}, \text{causal context})$$
 
 Where:
+
 - **dot** = $(actor, counter)$ — identifies the specific write event
 - **causal context** = a version vector of everything the write "knew about"
 
 This representation allows:
+
 - More accurate concurrency detection
 - Efficient pruning of old entries
 - Correct behavior even when the coordinating node changes between writes
@@ -392,12 +396,12 @@ The primary cost of vector clocks is space. For $N$ processes:
 $$\text{Space per event} = O(N)$$
 $$\text{Message overhead} = O(N)$$
 
-| System Size | Vector Size | Concern Level |
-|---|---|---|
-| 3–10 nodes | 3–10 integers | Negligible |
-| 100 nodes | 100 integers | Manageable |
-| 10,000+ nodes | 10,000+ integers | Problematic |
-| Per-client tracking | Unbounded | Serious issue |
+| System Size         | Vector Size      | Concern Level |
+| ------------------- | ---------------- | ------------- |
+| 3–10 nodes          | 3–10 integers    | Negligible    |
+| 100 nodes           | 100 integers     | Manageable    |
+| 10,000+ nodes       | 10,000+ integers | Problematic   |
+| Per-client tracking | Unbounded        | Serious issue |
 
 In large-scale systems, this $O(N)$ per-message overhead becomes a real bottleneck. Several strategies address this:
 
@@ -437,11 +441,11 @@ Fork again: [0, 0.25) and [0.25, 0.5)  ← three processes
 
 **Key advantages over vector clocks:**
 
-| Property | Vector Clocks | Interval Tree Clocks |
-|---|---|---|
-| Size grows with | Number of processes ever seen | Number of **active** processes |
-| Dynamic join/leave | Requires new slot | Naturally handled via fork/join |
-| Garbage collection | Manual pruning needed | Automatic via join operation |
+| Property           | Vector Clocks                 | Interval Tree Clocks            |
+| ------------------ | ----------------------------- | ------------------------------- |
+| Size grows with    | Number of processes ever seen | Number of **active** processes  |
+| Dynamic join/leave | Requires new slot             | Naturally handled via fork/join |
+| Garbage collection | Manual pruning needed         | Automatic via join operation    |
 
 **Operations:**
 
@@ -462,7 +466,7 @@ A primary use case for vector clocks is **conflict detection** in replicated dat
 def detect_conflicts(versions):
     """Given a list of (value, vector_clock) pairs,
     return the set of conflicting versions."""
-    
+
     surviving = []
 
     for value, vc in versions:
@@ -518,17 +522,17 @@ Three concurrent versions survive — [milk, butter] superseded the older [milk]
 
 ### Summary
 
-| Concept | Description |
-|---|---|
+| Concept                      | Description                                               |
+| ---------------------------- | --------------------------------------------------------- |
 | **Lamport clock limitation** | Can't distinguish concurrent from causally ordered events |
-| **Vector clock** | Array of $N$ counters — one per process |
-| **Update rules** | Local: inc self; Send: inc + attach; Receive: merge + inc |
-| **Comparison** | Element-wise: $<$ = causal, incomparable = concurrent |
-| **Key property** | $a \to b \iff VC(a) < VC(b)$ (bi-conditional) |
-| **Dynamo** | Used VCs for conflict detection across replicas |
-| **Dotted Version Vectors** | Fix false conflicts in coordinator-based systems |
-| **Space cost** | $O(N)$ per message — problematic at scale |
-| **Interval Tree Clocks** | Dynamic, compact alternative for join/leave-heavy systems |
+| **Vector clock**             | Array of $N$ counters — one per process                   |
+| **Update rules**             | Local: inc self; Send: inc + attach; Receive: merge + inc |
+| **Comparison**               | Element-wise: $<$ = causal, incomparable = concurrent     |
+| **Key property**             | $a \to b \iff VC(a) < VC(b)$ (bi-conditional)             |
+| **Dynamo**                   | Used VCs for conflict detection across replicas           |
+| **Dotted Version Vectors**   | Fix false conflicts in coordinator-based systems          |
+| **Space cost**               | $O(N)$ per message — problematic at scale                 |
+| **Interval Tree Clocks**     | Dynamic, compact alternative for join/leave-heavy systems |
 
 ---
 
@@ -551,15 +555,15 @@ Compute the vector clock after each event. Then determine whether step 2 and ste
 <details>
 <summary>Solution</summary>
 
-| Step | Process | Event | Vector Clock |
-|---|---|---|---|
-| 1 | $P_0$ | local | $[1, 0, 0]$ |
-| 2 | $P_1$ | local | $[0, 1, 0]$ |
-| 3 | $P_0$ | send → $P_2$ | $[2, 0, 0]$ |
-| 4 | $P_2$ | recv ← $P_0$ | $[2, 0, 1]$ |
-| 5 | $P_2$ | send → $P_1$ | $[2, 0, 2]$ |
-| 6 | $P_1$ | recv ← $P_2$ | $[2, 2, 2]$ |
-| 7 | $P_1$ | local | $[2, 3, 2]$ |
+| Step | Process | Event        | Vector Clock |
+| ---- | ------- | ------------ | ------------ |
+| 1    | $P_0$   | local        | $[1, 0, 0]$  |
+| 2    | $P_1$   | local        | $[0, 1, 0]$  |
+| 3    | $P_0$   | send → $P_2$ | $[2, 0, 0]$  |
+| 4    | $P_2$   | recv ← $P_0$ | $[2, 0, 1]$  |
+| 5    | $P_2$   | send → $P_1$ | $[2, 0, 2]$  |
+| 6    | $P_1$   | recv ← $P_2$ | $[2, 2, 2]$  |
+| 7    | $P_1$   | local        | $[2, 3, 2]$  |
 
 Step 2: $[0, 1, 0]$, Step 4: $[2, 0, 1]$.
 

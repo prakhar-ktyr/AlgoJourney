@@ -43,11 +43,11 @@ print(f"Sum of all probs: {sum(probs)}")  # 1.0
 
 ## Types of Probability
 
-| Type | Description | Example |
-|------|-------------|---------|
-| **Theoretical** | Based on known structure | Fair coin: P(heads) = 0.5 |
-| **Empirical** | Based on observed data | Flip 1000 times, count heads |
-| **Subjective** | Based on expert judgment | "70% chance of rain tomorrow" |
+| Type            | Description              | Example                       |
+| --------------- | ------------------------ | ----------------------------- |
+| **Theoretical** | Based on known structure | Fair coin: P(heads) = 0.5     |
+| **Empirical**   | Based on observed data   | Flip 1000 times, count heads  |
+| **Subjective**  | Based on expert judgment | "70% chance of rain tomorrow" |
 
 ```python
 import numpy as np
@@ -180,6 +180,7 @@ $$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$$
 ### Example: Medical Test Accuracy
 
 A disease affects 1% of the population. A test has:
+
 - **Sensitivity** (true positive rate): P(positive | disease) = 0.99
 - **Specificity** (true negative rate): P(negative | no disease) = 0.95
 
@@ -404,17 +405,17 @@ for n in [10, 20, 23, 30, 50, 70]:
 
 ## Summary
 
-| Concept | Formula |
-|---------|---------|
-| Probability | $P(A) = \text{favorable} / \text{total}$ |
-| Complement | $P(A') = 1 - P(A)$ |
-| Union (OR) | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ |
-| Independent AND | $P(A \cap B) = P(A) \cdot P(B)$ |
-| Conditional | $P(A|B) = P(A \cap B) / P(B)$ |
-| Bayes | $P(A|B) = P(B|A) \cdot P(A) / P(B)$ |
-| Expected value | $E[X] = \sum x_i \cdot P(x_i)$ |
-| Permutations | $P(n,r) = n! / (n-r)!$ |
-| Combinations | $C(n,r) = n! / [r!(n-r)!]$ |
+| Concept         | Formula                                   |
+| --------------- | ----------------------------------------- |
+| Probability     | $P(A) = \text{favorable} / \text{total}$  |
+| Complement      | $P(A') = 1 - P(A)$                        |
+| Union (OR)      | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ |
+| Independent AND | $P(A \cap B) = P(A) \cdot P(B)$           |
+| Conditional     | $P(A\|B) = P(A \cap B) / P(B)$            |
+| Bayes           | $P(A\|B) = P(B\|A) \cdot P(A) / P(B)$     |
+| Expected value  | $E[X] = \sum x_i \cdot P(x_i)$            |
+| Permutations    | $P(n,r) = n! / (n-r)!$                    |
+| Combinations    | $C(n,r) = n! / [r!(n-r)!]$                |
 
 **Key takeaway:** Probability is the language of uncertainty — master it to understand statistics, machine learning, and decision-making under uncertainty.
 

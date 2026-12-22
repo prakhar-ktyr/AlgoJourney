@@ -45,7 +45,7 @@ JavaScript's strengths come with trade-offs you should know about up front:
 | ES6 / ES2015  | 2015 | `let`/`const`, arrow functions, classes, modules, promises, `Map`/`Set` |
 | ES2017        | 2017 | `async`/`await`, `Object.entries`                                       |
 | ES2020        | 2020 | optional chaining `?.`, nullish coalescing `??`, `BigInt`               |
-| ES2021        | 2021 | `String.prototype.replaceAll`, logical assignment `||=` `&&=` `??=`     |
+| ES2021        | 2021 | `String.prototype.replaceAll`, logical assignment `\|\|=` `&&=` `??=`   |
 | ES2022        | 2022 | top-level `await`, class fields, `Array.prototype.at`                   |
 | ES2023        | 2023 | `Array.prototype.findLast`, `toSorted`/`toReversed` (immutable)         |
 | ES2024 / 2025 | 2024 | `Promise.withResolvers`, `Object.groupBy`, decorators                   |

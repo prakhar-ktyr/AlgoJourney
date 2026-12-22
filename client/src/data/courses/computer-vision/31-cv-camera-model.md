@@ -34,6 +34,7 @@ s\begin{bmatrix}u\\v\\1\end{bmatrix} = K[R|t]\begin{bmatrix}X\\Y\\Z\\1\end{bmatr
 $$
 
 Where:
+
 - $s$ is a scale factor
 - $K$ is the **intrinsic** (camera) matrix
 - $[R|t]$ contains **extrinsic** parameters (rotation and translation)
@@ -49,9 +50,9 @@ $$
 K = \begin{bmatrix}f_x & 0 & c_x\\0 & f_y & c_y\\0 & 0 & 1\end{bmatrix}
 $$
 
-| Parameter | Meaning |
-|-----------|---------|
-| $f_x, f_y$ | Focal length in pixels (horizontal, vertical) |
+| Parameter  | Meaning                                                    |
+| ---------- | ---------------------------------------------------------- |
+| $f_x, f_y$ | Focal length in pixels (horizontal, vertical)              |
 | $c_x, c_y$ | Principal point — where optical axis meets the image plane |
 
 ### What Each Parameter Controls
@@ -84,16 +85,17 @@ Real lenses are not perfect pinholes. They introduce **distortion**.
 
 Straight lines appear curved:
 
-| Type | Effect | Cause |
-|------|--------|-------|
-| **Barrel** | Lines bow outward | Short focal length (wide-angle) |
-| **Pincushion** | Lines bow inward | Long focal length (telephoto) |
+| Type           | Effect            | Cause                           |
+| -------------- | ----------------- | ------------------------------- |
+| **Barrel**     | Lines bow outward | Short focal length (wide-angle) |
+| **Pincushion** | Lines bow inward  | Long focal length (telephoto)   |
 
 The radial distortion model:
 
 $$
 x_{distorted} = x(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
 $$
+
 $$
 y_{distorted} = y(1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
 $$
@@ -107,6 +109,7 @@ Caused by lens elements not being perfectly parallel to the image plane:
 $$
 x_{distorted} = x + [2p_1 xy + p_2(r^2 + 2x^2)]
 $$
+
 $$
 y_{distorted} = y + [p_1(r^2 + 2y^2) + 2p_2 xy]
 $$
@@ -256,12 +259,12 @@ mean_error = total_error / len(objpoints)
 print(f"Mean reprojection error: {mean_error:.4f} pixels")
 ```
 
-| Error (pixels) | Quality |
-|----------------|---------|
-| < 0.5 | Excellent |
-| 0.5 – 1.0 | Good |
-| 1.0 – 2.0 | Acceptable |
-| > 2.0 | Poor — recalibrate |
+| Error (pixels) | Quality            |
+| -------------- | ------------------ |
+| < 0.5          | Excellent          |
+| 0.5 – 1.0      | Good               |
+| 1.0 – 2.0      | Acceptable         |
+| > 2.0          | Poor — recalibrate |
 
 ---
 
@@ -375,15 +378,15 @@ print("\nCalibration saved to camera_calibration.npz")
 
 ### Capturing Calibration Images
 
-| Tip | Why |
-|-----|-----|
-| Use 15–25 images | More images = more reliable results |
-| Cover the entire frame | Helps estimate distortion at edges |
-| Vary the angle (tilt board) | Constrains focal length estimation |
-| Vary the distance | Helps estimate all parameters |
-| Keep the board flat | Bent boards give wrong results |
-| Use good lighting | Avoid reflections on the board |
-| Keep images in focus | Blurry corners reduce accuracy |
+| Tip                         | Why                                 |
+| --------------------------- | ----------------------------------- |
+| Use 15–25 images            | More images = more reliable results |
+| Cover the entire frame      | Helps estimate distortion at edges  |
+| Vary the angle (tilt board) | Constrains focal length estimation  |
+| Vary the distance           | Helps estimate all parameters       |
+| Keep the board flat         | Bent boards give wrong results      |
+| Use good lighting           | Avoid reflections on the board      |
+| Keep images in focus        | Blurry corners reduce accuracy      |
 
 ### Common Mistakes
 
@@ -412,15 +415,15 @@ undistorted = cv2.undistort(img, camera_matrix, dist_coeffs)
 
 ## Summary
 
-| Concept | Description |
-|---------|-------------|
-| Pinhole model | Simplest projection: 3D → 2D |
-| Intrinsic matrix $K$ | Focal length + principal point |
-| Extrinsic $[R|t]$ | Camera pose in world |
-| Radial distortion | Barrel / pincushion |
-| Tangential distortion | Lens misalignment |
-| Calibration | Checkerboard → find $K$ + distortion |
-| Reprojection error | Quality metric (< 0.5 px = excellent) |
+| Concept               | Description                           |
+| --------------------- | ------------------------------------- |
+| Pinhole model         | Simplest projection: 3D → 2D          |
+| Intrinsic matrix $K$  | Focal length + principal point        |
+| Extrinsic $[R\|t]$    | Camera pose in world                  |
+| Radial distortion     | Barrel / pincushion                   |
+| Tangential distortion | Lens misalignment                     |
+| Calibration           | Checkerboard → find $K$ + distortion  |
+| Reprojection error    | Quality metric (< 0.5 px = excellent) |
 
 ---
 

@@ -33,12 +33,12 @@ A graph is called **Hamiltonian** if it contains a Hamiltonian cycle.
 
 ## 2. Euler vs Hamiltonian — Key Differences
 
-| | Euler Path/Circuit | Hamiltonian Path/Cycle |
-|---|---|---|
-| **Covers** | Every **edge** exactly once | Every **vertex** exactly once |
-| **Existence check** | Simple (degree conditions) | **No known efficient test** |
-| **Complexity** | Polynomial — $O(|V| + |E|)$ | **NP-complete** |
-| **Algorithm** | Hierholzer's (efficient) | Backtracking / DP (exponential) |
+|                     | Euler Path/Circuit              | Hamiltonian Path/Cycle          |
+| ------------------- | ------------------------------- | ------------------------------- |
+| **Covers**          | Every **edge** exactly once     | Every **vertex** exactly once   |
+| **Existence check** | Simple (degree conditions)      | **No known efficient test**     |
+| **Complexity**      | Polynomial — $O(\|V\| + \|E\|)$ | **NP-complete**                 |
+| **Algorithm**       | Hierholzer's (efficient)        | Backtracking / DP (exponential) |
 
 This distinction is one of the most important in computational complexity theory.
 
@@ -117,13 +117,13 @@ TSP is the **optimisation version** of the Hamiltonian cycle problem:
 
 ### 5.3 Approaches to TSP
 
-| Approach | Time Complexity | Notes |
-|----------|----------------|-------|
-| Brute force | $O(n!)$ | Try all permutations |
-| Dynamic programming (Held-Karp) | $O(n^2 \cdot 2^n)$ | Optimal for small $n$ |
-| Branch and bound | Varies | Prunes search tree |
-| Approximation (e.g., Christofides) | Polynomial | 1.5x optimal for metric TSP |
-| Heuristics (nearest neighbour, 2-opt) | Polynomial | No optimality guarantee |
+| Approach                              | Time Complexity    | Notes                       |
+| ------------------------------------- | ------------------ | --------------------------- |
+| Brute force                           | $O(n!)$            | Try all permutations        |
+| Dynamic programming (Held-Karp)       | $O(n^2 \cdot 2^n)$ | Optimal for small $n$       |
+| Branch and bound                      | Varies             | Prunes search tree          |
+| Approximation (e.g., Christofides)    | Polynomial         | 1.5x optimal for metric TSP |
+| Heuristics (nearest neighbour, 2-opt) | Polynomial         | No optimality guarantee     |
 
 ---
 
@@ -526,7 +526,7 @@ const adj = [
   [1, 0, 1, 1, 1],
   [0, 1, 0, 0, 1],
   [1, 1, 0, 0, 1],
-  [0, 1, 1, 1, 0]
+  [0, 1, 1, 1, 0],
 ];
 
 const path = findHamiltonianPath(n, adj, 0);

@@ -38,6 +38,7 @@ def gen_expr(node):
 Source: `result = a * b + c * d - e`
 
 AST structure (precedence already resolved):
+
 ```
         -
        / \
@@ -49,6 +50,7 @@ AST structure (precedence already resolved):
 ```
 
 Generated TAC:
+
 ```
 t1 = a * b
 t2 = c * d
@@ -64,6 +66,7 @@ result = t4
 A key insight: **precedence is handled by the parser**, not the IR generator.
 
 By the time we generate IR, the AST correctly represents:
+
 - `a + b * c` as `a + (b * c)` (multiply first)
 - `a - b - c` as `(a - b) - c` (left-to-right)
 
@@ -78,10 +81,12 @@ Boolean expressions need special handling because of **short-circuit evaluation*
 ### Short-Circuit Semantics
 
 In most languages (C, Java, Python):
+
 - `a && b`: if `a` is **false**, don't evaluate `b`
 - `a || b`: if `a` is **true**, don't evaluate `b`
 
 This is not just an optimization — it affects correctness:
+
 ```c
 // Safe because of short-circuit:
 if (ptr != NULL && ptr->value > 0) { ... }
@@ -186,6 +191,7 @@ L_end:
 ```
 
 Or in some compilers, directly:
+
 ```
 t1 = a > b      // t1 is 0 or 1
 x = t1
@@ -271,6 +277,7 @@ val = *t1           // load from computed address
 ```
 
 Or using the higher-level notation:
+
 ```
 val = p.y           // compiler knows offset is 4
 ```
@@ -310,6 +317,7 @@ double b = a + 3.14;  // 'a' widened to double
 ```
 
 TAC:
+
 ```
 t1 = (double) a      // int → double
 t2 = t1 + 3.14
@@ -326,6 +334,7 @@ int approx = (int) pi;  // explicit cast
 ```
 
 TAC:
+
 ```
 t1 = (int) pi        // double → int (truncates)
 approx = t1
@@ -344,6 +353,7 @@ float b = 2.5;
 ```
 
 TAC:
+
 ```
 t1 = (float) a
 t2 = t1 + b
@@ -380,6 +390,7 @@ def gen_binary_with_coercion(node):
 ## Complete Example
 
 Source:
+
 ```c
 double result = arr[i] * 2.0 + (double)(x + y);
 ```
@@ -401,14 +412,14 @@ result = t7
 
 ## Summary
 
-| Expression Type | Key Technique |
-|----------------|---------------|
-| Arithmetic | Post-order AST traversal |
-| Boolean (`&&`, `||`) | Short-circuit with labels/jumps |
-| Comparisons | Conditional jumps or 0/1 assignment |
-| Array access | Base + index × element_size |
-| Struct field | Base + field_offset |
-| Type conversion | Insert cast instructions |
+| Expression Type        | Key Technique                       |
+| ---------------------- | ----------------------------------- |
+| Arithmetic             | Post-order AST traversal            |
+| Boolean (`&&`, `\|\|`) | Short-circuit with labels/jumps     |
+| Comparisons            | Conditional jumps or 0/1 assignment |
+| Array access           | Base + index × element_size         |
+| Struct field           | Base + field_offset                 |
+| Type conversion        | Insert cast instructions            |
 
 ---
 
@@ -433,6 +444,7 @@ result = t7
 4. Generate TAC with type conversions for: `double d = (int_var + float_var) * long_var`
 
 5. Write the TAC for accessing a nested struct: `value = employee.address.zipcode` given:
+
    ```c
    struct Address { char street[50]; char city[30]; int zipcode; };
    struct Employee { char name[40]; int id; struct Address address; };

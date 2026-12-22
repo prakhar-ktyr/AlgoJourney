@@ -7,6 +7,7 @@ import {
   __resolveResource,
 } from "./problemResources";
 import { COURSES } from "./courses";
+import { unevenTableRows } from "../test/unevenTableRows";
 
 const md = (...lines) => [...lines, ""].join("\n");
 
@@ -310,6 +311,13 @@ describe("authored notes", () => {
       }),
     );
     expect(missing).toEqual([]);
+  });
+
+  it("has as many cells in every table row as in its header", () => {
+    const uneven = authored.flatMap(({ path, raw }) =>
+      unevenTableRows(raw).map((row) => `${path}: ${row}`),
+    );
+    expect(uneven).toEqual([]);
   });
 
   it("uses only the frontmatter fields the page reads", () => {

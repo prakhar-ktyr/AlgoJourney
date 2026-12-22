@@ -32,12 +32,12 @@ boolean rainy = !sunny;
 
 ## Truth table
 
-| `a`   | `b`   | `a && b` | `a    |       | b`  | `!a` |
-| ----- | ----- | -------- | ----- | ----- | --- | ---- |
-| true  | true  | true     | true  | false |
-| true  | false | false    | true  | false |
-| false | true  | false    | true  | true  |
-| false | false | false    | false | true  |
+| `a`   | `b`   | `a && b` | `a \|\| b` | `!a`  |
+| ----- | ----- | -------- | ---------- | ----- |
+| true  | true  | true     | true       | false |
+| true  | false | false    | true       | false |
+| false | true  | false    | true       | true  |
+| false | false | false    | false      | true  |
 
 ## Short-circuit evaluation
 

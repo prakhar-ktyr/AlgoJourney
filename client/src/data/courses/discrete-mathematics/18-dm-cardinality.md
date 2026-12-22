@@ -58,9 +58,9 @@ Formally:
 
 $$f(n) = \begin{cases} n/2 & \text{if } n \text{ is even} \\ -(n+1)/2 & \text{if } n \text{ is odd} \end{cases}$$
 
-| $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|-----|---|---|---|---|---|---|---|---|
-| $f(n)$ | 0 | -1 | 1 | -2 | 2 | -3 | 3 | -4 |
+| $n$    | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
+| ------ | --- | --- | --- | --- | --- | --- | --- | --- |
+| $f(n)$ | 0   | -1  | 1   | -2  | 2   | -3  | 3   | -4  |
 
 Every integer appears exactly once, so this is a bijection.
 
@@ -138,6 +138,7 @@ For infinite sets: there is no surjection from $A$ onto $\mathcal{P}(A)$.
 $$D = \\{x \in A : x \notin f(x)\\}$$
 
 Since $f$ is surjective, $D = f(d)$ for some $d \in A$. But then:
+
 - If $d \in D$, then $d \notin f(d) = D$ — contradiction.
 - If $d \notin D$, then $d \in f(d) = D$ — contradiction.
 
@@ -151,16 +152,16 @@ $$|\mathbb{N}| < |\mathcal{P}(\mathbb{N})| < |\mathcal{P}(\mathcal{P}(\mathbb{N}
 
 ## Comparing Cardinalities
 
-| Set | Cardinality | Countable? |
-|-----|-------------|------------|
-| $\\{1, 2, 3\\}$ | $3$ | Yes (finite) |
-| $\mathbb{N}$ | $\aleph_0$ | Yes |
-| $\mathbb{Z}$ | $\aleph_0$ | Yes |
-| $\mathbb{Q}$ | $\aleph_0$ | Yes |
-| $\mathbb{N} \times \mathbb{N}$ | $\aleph_0$ | Yes |
-| $\mathbb{R}$ | $\mathfrak{c} = 2^{\aleph_0}$ | **No** |
-| $\mathcal{P}(\mathbb{N})$ | $\mathfrak{c}$ | **No** |
-| Set of all functions $\mathbb{N} \to \\{0,1\\}$ | $\mathfrak{c}$ | **No** |
+| Set                                             | Cardinality                   | Countable?   |
+| ----------------------------------------------- | ----------------------------- | ------------ |
+| $\\{1, 2, 3\\}$                                 | $3$                           | Yes (finite) |
+| $\mathbb{N}$                                    | $\aleph_0$                    | Yes          |
+| $\mathbb{Z}$                                    | $\aleph_0$                    | Yes          |
+| $\mathbb{Q}$                                    | $\aleph_0$                    | Yes          |
+| $\mathbb{N} \times \mathbb{N}$                  | $\aleph_0$                    | Yes          |
+| $\mathbb{R}$                                    | $\mathfrak{c} = 2^{\aleph_0}$ | **No**       |
+| $\mathcal{P}(\mathbb{N})$                       | $\mathfrak{c}$                | **No**       |
+| Set of all functions $\mathbb{N} \to \\{0,1\\}$ | $\mathfrak{c}$                | **No**       |
 
 ---
 
@@ -446,13 +447,13 @@ The pairing functions above are not just mathematical curiosities — they have 
 
 ## Summary of Proof Techniques
 
-| Goal | Technique |
-|------|-----------|
-| Show $|A| = |B|$ | Construct a bijection $f: A \to B$ |
-| Show $A$ is countable | List elements as $a_0, a_1, a_2, \ldots$ |
+| Goal                    | Technique                                                           |
+| ----------------------- | ------------------------------------------------------------------- |
+| Show $\|A\| = \|B\|$    | Construct a bijection $f: A \to B$                                  |
+| Show $A$ is countable   | List elements as $a_0, a_1, a_2, \ldots$                            |
 | Show $A$ is uncountable | Cantor's diagonal argument (assume a listing, derive contradiction) |
-| Show $|A| \leq |B|$ | Construct an injection $f: A \to B$ |
-| Show $|A| < |B|$ | Show injection exists but no bijection (e.g., power set theorem) |
+| Show $\|A\| \leq \|B\|$ | Construct an injection $f: A \to B$                                 |
+| Show $\|A\| < \|B\|$    | Show injection exists but no bijection (e.g., power set theorem)    |
 
 ---
 

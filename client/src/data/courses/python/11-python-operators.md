@@ -111,14 +111,14 @@ Works for any **iterable**: strings, lists, tuples, sets, dict keys.
 
 Operate on the binary representation of integers.
 
-| Op   | Meaning                | Example / Result                 |
-| ---- | ---------------------- | -------------------------------- |
-| `&`  | AND                    | `0b1100 & 0b1010` → `0b1000` (8) |
-| `|`  | OR                     | `0b1100 | 0b1010` → `0b1110` (14) |
-| `^`  | XOR                    | `0b1100 ^ 0b1010` → `0b0110` (6) |
-| `~`  | NOT (one's complement) | `~0b1100` → `-13`                |
-| `<<` | left shift             | `0b1100 << 2` → `0b110000` (48)  |
-| `>>` | right shift            | `0b1100 >> 2` → `0b11` (3)       |
+| Op   | Meaning                | Example / Result                   |
+| ---- | ---------------------- | ---------------------------------- |
+| `&`  | AND                    | `0b1100 & 0b1010` → `0b1000` (8)   |
+| `\|` | OR                     | `0b1100 \| 0b1010` → `0b1110` (14) |
+| `^`  | XOR                    | `0b1100 ^ 0b1010` → `0b0110` (6)   |
+| `~`  | NOT (one's complement) | `~0b1100` → `-13`                  |
+| `<<` | left shift             | `0b1100 << 2` → `0b110000` (48)    |
+| `>>` | right shift            | `0b1100 >> 2` → `0b11` (3)         |
 
 `|` and `&` also work on `set` (union, intersection) and on `dict` (Python 3.9+ merge).
 

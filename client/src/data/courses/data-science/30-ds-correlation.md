@@ -47,11 +47,11 @@ print(f"Covariance (numpy): {cov_matrix[0, 1]:.4f}")
 
 ### Interpreting Covariance
 
-| Value | Meaning |
-|-------|---------|
-| Cov > 0 | Variables move in the **same** direction |
+| Value   | Meaning                                   |
+| ------- | ----------------------------------------- |
+| Cov > 0 | Variables move in the **same** direction  |
 | Cov < 0 | Variables move in **opposite** directions |
-| Cov ≈ 0 | No linear relationship |
+| Cov ≈ 0 | No linear relationship                    |
 
 **Problem:** Covariance depends on the **scale** of the variables. A covariance of 1000 doesn't mean a stronger relationship than 5 — the variables might just have larger units.
 
@@ -72,12 +72,12 @@ The Pearson correlation **normalizes** covariance to a fixed range:
 
 $$r = \frac{\text{Cov}(X, Y)}{s_X \cdot s_Y}$$
 
-| Property | Detail |
-|----------|--------|
-| Range | $-1 \leq r \leq +1$ |
+| Property | Detail                               |
+| -------- | ------------------------------------ |
+| Range    | $-1 \leq r \leq +1$                  |
 | $r = +1$ | Perfect positive linear relationship |
 | $r = -1$ | Perfect negative linear relationship |
-| $r = 0$ | No linear relationship |
+| $r = 0$  | No linear relationship               |
 
 ```python
 # Pearson correlation
@@ -96,11 +96,11 @@ print(f"p-value: {p_value:.6f}")
 
 ### Strength Guidelines
 
-| $|r|$ | Strength |
-|--------|----------|
-| 0.0 – 0.3 | Weak |
+| $\|r\|$   | Strength |
+| --------- | -------- |
+| 0.0 – 0.3 | Weak     |
 | 0.3 – 0.7 | Moderate |
-| 0.7 – 1.0 | Strong |
+| 0.7 – 1.0 | Strong   |
 
 ```python
 # Visualize different correlation strengths
@@ -170,6 +170,7 @@ print(f"Spearman p-value: {p_spearman:.6f}")
 ```
 
 **When to use Spearman:**
+
 - Data is ordinal (rankings, ratings)
 - Relationship is monotonic but not linear
 - Outliers are present (ranks are robust)
@@ -191,6 +192,7 @@ print(f"p-value: {p_value:.6f}")
 ```
 
 **Kendall's tau vs Spearman:**
+
 - Kendall's tau is more robust with small samples
 - Spearman is more commonly used in practice
 - Both handle non-linear monotonic relationships
@@ -296,6 +298,7 @@ print("Confound: temperature drives both.")
 ### Spurious Correlations
 
 Some correlations are pure coincidence:
+
 - Nicolas Cage films and pool drownings
 - Cheese consumption and bedsheet entanglement deaths
 - Divorce rate and margarine consumption
@@ -377,13 +380,13 @@ print("\nAge was the confound — removing it reveals the true relationship.")
 
 ## When to Use Each Correlation Measure
 
-| Measure | Use When | Assumptions |
-|---------|----------|-------------|
-| **Pearson** | Both variables continuous, linear relationship | Normality, no outliers |
-| **Spearman** | Ordinal data, non-linear monotonic, outliers | Monotonic relationship |
-| **Kendall** | Small samples, ordinal, many tied ranks | Monotonic relationship |
-| **Point-biserial** | One binary, one continuous | Normality of continuous var |
-| **Partial** | Need to control for confounders | Same as underlying measure |
+| Measure            | Use When                                       | Assumptions                 |
+| ------------------ | ---------------------------------------------- | --------------------------- |
+| **Pearson**        | Both variables continuous, linear relationship | Normality, no outliers      |
+| **Spearman**       | Ordinal data, non-linear monotonic, outliers   | Monotonic relationship      |
+| **Kendall**        | Small samples, ordinal, many tied ranks        | Monotonic relationship      |
+| **Point-biserial** | One binary, one continuous                     | Normality of continuous var |
+| **Partial**        | Need to control for confounders                | Same as underlying measure  |
 
 ---
 
@@ -475,14 +478,14 @@ plt.show()
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Covariance | Direction of relationship (scale-dependent) |
-| Pearson r | Strength + direction of linear relationship (-1 to +1) |
-| Spearman | Rank-based, handles non-linear monotonic |
-| Kendall | Rank-based, robust for small samples |
-| Correlation matrix | All pairwise relationships at a glance |
-| Partial correlation | Relationship after removing confounders |
+| Concept                 | Key Point                                              |
+| ----------------------- | ------------------------------------------------------ |
+| Covariance              | Direction of relationship (scale-dependent)            |
+| Pearson r               | Strength + direction of linear relationship (-1 to +1) |
+| Spearman                | Rank-based, handles non-linear monotonic               |
+| Kendall                 | Rank-based, robust for small samples                   |
+| Correlation matrix      | All pairwise relationships at a glance                 |
+| Partial correlation     | Relationship after removing confounders                |
 | Correlation ≠ Causation | Always consider confounds and alternative explanations |
 
 **Key takeaway:** Correlation is a powerful tool for discovering relationships, but always think critically about **why** variables might be related. Use the right measure for your data type, visualize the relationship, and never jump from correlation to causation without further evidence.

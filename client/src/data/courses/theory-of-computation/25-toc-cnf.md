@@ -20,16 +20,16 @@ where $A, B, C \in V$ (variables), $a \in \Sigma$ (terminal), and $S$ is the sta
 
 ### What's NOT Allowed in CNF
 
-| Rule Form | Allowed? | Reason |
-|-----------|----------|--------|
-| $A \to BC$ | ✓ | Exactly two variables |
-| $A \to a$ | ✓ | Exactly one terminal |
-| $A \to BCD$ | ✗ | More than two symbols on RHS |
-| $A \to aB$ | ✗ | Mixed terminal and variable |
-| $A \to B$ | ✗ | Unit production |
-| $A \to \varepsilon$ | ✗ | $\varepsilon$-production (unless $A = S$) |
-| $A \to ab$ | ✗ | Two terminals |
-| $A \to aBc$ | ✗ | Mixed, more than two symbols |
+| Rule Form           | Allowed? | Reason                                    |
+| ------------------- | -------- | ----------------------------------------- |
+| $A \to BC$          | ✓        | Exactly two variables                     |
+| $A \to a$           | ✓        | Exactly one terminal                      |
+| $A \to BCD$         | ✗        | More than two symbols on RHS              |
+| $A \to aB$          | ✗        | Mixed terminal and variable               |
+| $A \to B$           | ✗        | Unit production                           |
+| $A \to \varepsilon$ | ✗        | $\varepsilon$-production (unless $A = S$) |
+| $A \to ab$          | ✗        | Two terminals                             |
+| $A \to aBc$         | ✗        | Mixed, more than two symbols              |
 
 ---
 
@@ -148,6 +148,7 @@ $$B \to SbS \mid b$$
 **Unit production elimination:** No unit productions present. ✓
 
 **Useless symbol elimination:**
+
 - All variables are generating ($S \to ab$, $A \to a$, $B \to b$)
 - All variables are reachable from $S$
 
@@ -156,6 +157,7 @@ Grammar is already simplified. ✓
 ### Step 2: TERM
 
 Rules with terminals mixed with other symbols:
+
 - $S \to ab$ — two terminals, needs fixing: $S \to T_a T_b$
 - $A \to aAS$ — terminal $a$ mixed: $A \to T_a AS$
 - $B \to SbS$ — terminal $b$ mixed: $B \to S T_b S$
@@ -171,6 +173,7 @@ $$T_b \to b$$
 ### Step 3: BIN
 
 Rules with more than 2 RHS symbols:
+
 - $S \to ASB$ (length 3): introduce $D_1$
 
 $$S \to AD_1, \quad D_1 \to SB$$
@@ -213,6 +216,7 @@ $$F \to (E) \mid id$$
 Unit pairs: $(E, E), (T, T), (F, F), (E, T), (T, F), (E, F)$
 
 Non-unit rules:
+
 - $E$: $E + T$
 - $T$: $T * F$
 - $F$: $(E)$, $id$
@@ -305,10 +309,12 @@ This fact is crucial for the pumping lemma for CFLs.
 ## Size of CNF Grammar
 
 If the original simplified grammar has:
+
 - $r$ rules
 - Maximum RHS length $k$
 
 Then the CNF grammar has at most:
+
 - $O(r \cdot k)$ rules
 - $O(r \cdot k + |\Sigma|)$ variables
 
@@ -337,12 +343,12 @@ That is, the RHS starts with exactly one terminal followed by zero or more varia
 
 ### Comparison
 
-| Property | CNF | GNF |
-|----------|-----|-----|
-| Rule form | $A \to BC$ or $A \to a$ | $A \to a\alpha$ where $\alpha \in V^*$ |
-| Derivation length for $|w|=n$ | $2n-1$ | $n$ |
-| Parse tree shape | Binary | Left-branching |
-| Main use | CYK algorithm, proofs | PDA construction, LL parsing |
+| Property                        | CNF                     | GNF                                    |
+| ------------------------------- | ----------------------- | -------------------------------------- |
+| Rule form                       | $A \to BC$ or $A \to a$ | $A \to a\alpha$ where $\alpha \in V^*$ |
+| Derivation length for $\|w\|=n$ | $2n-1$                  | $n$                                    |
+| Parse tree shape                | Binary                  | Left-branching                         |
+| Main use                        | CYK algorithm, proofs   | PDA construction, LL parsing           |
 
 ### Conversion to GNF
 
@@ -427,6 +433,7 @@ $$X \to aX \mid bX \mid a \mid b$$
 ### TERM
 
 Rules with terminals mixed:
+
 - $S_0 \to aXa$ (length 3): $S_0 \to T_aXT_a$
 - $S_0 \to aa$ (length 2, two terminals): $S_0 \to T_aT_a$
 - $S_0 \to bXb$ (length 3): $S_0 \to T_bXT_b$
@@ -559,15 +566,15 @@ $$B \to SB \mid b$$
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| CNF form | $A \to BC$ or $A \to a$ only |
-| Derivation length | $2n - 1$ steps for string of length $n$ |
-| TERM step | Replace terminals with dedicated variables |
-| BIN step | Break long rules into binary chains |
-| CYK algorithm | $O(n^3)$ parsing using CNF |
-| GNF form | $A \to a\alpha$ (terminal-first) |
-| Tree height bound | Height $h$ → string length $\leq 2^{h-1}$ |
+| Concept           | Key Point                                  |
+| ----------------- | ------------------------------------------ |
+| CNF form          | $A \to BC$ or $A \to a$ only               |
+| Derivation length | $2n - 1$ steps for string of length $n$    |
+| TERM step         | Replace terminals with dedicated variables |
+| BIN step          | Break long rules into binary chains        |
+| CYK algorithm     | $O(n^3)$ parsing using CNF                 |
+| GNF form          | $A \to a\alpha$ (terminal-first)           |
+| Tree height bound | Height $h$ → string length $\leq 2^{h-1}$  |
 
 ---
 

@@ -32,6 +32,7 @@ A class of languages is **closed under an operation** if applying that operation
 **Theorem:** If $L_1$ and $L_2$ are regular, then $L_1 \cup L_2$ is regular.
 
 **Proof (NFA method):** Given NFAs $N_1$ for $L_1$ and $N_2$ for $L_2$, build a new NFA:
+
 - New start state with $\varepsilon$-transitions to starts of $N_1$ and $N_2$
 - Accept if either $N_1$ or $N_2$ accepts
 
@@ -76,6 +77,7 @@ Simply **swap** accept and non-accept states! A string rejected by $M$ is accept
 **Important:** This only works with a **complete DFA** (every state has a transition for every symbol). If using an NFA, first convert to a DFA, then complement.
 
 **Why NFA complementation doesn't work directly:** You can't just swap states in an NFA because:
+
 - An NFA accepts if **some** path leads to accept
 - Swapping makes it accept if **some** path leads to a (formerly non-accept) state
 - This is NOT the same as rejecting all strings that were previously accepted
@@ -87,6 +89,7 @@ Simply **swap** accept and non-accept states! A string rejected by $M$ is accept
 **Theorem:** If $L_1$ and $L_2$ are regular, then $L_1 \cdot L_2 = \{xy \mid x \in L_1, y \in L_2\}$ is regular.
 
 **Proof:** Given NFAs $N_1$ and $N_2$:
+
 - Connect accept states of $N_1$ to start of $N_2$ via $\varepsilon$-transitions
 - Start state is start of $N_1$
 - Accept states are accept states of $N_2$
@@ -100,6 +103,7 @@ This is Thompson's concatenation construction.
 **Theorem:** If $L$ is regular, then $L^* = \{\varepsilon\} \cup L \cup LL \cup LLL \cup \cdots$ is regular.
 
 **Proof:** Given NFA $N$ for $L$:
+
 - Add new start state (also an accept state, for $\varepsilon$)
 - $\varepsilon$-transition from new start to old start
 - $\varepsilon$-transitions from old accept states back to old start (for repetition)
@@ -133,8 +137,9 @@ Accept when the first component accepts AND the second rejects.
 **Proof:** Given an NFA $N = (Q, \Sigma, \delta, q_0, F)$ for $L$:
 
 Build NFA $N^R$:
+
 1. **Reverse all transitions:** if $q_j \in \delta(q_i, a)$, then add $q_i \in \delta^R(q_j, a)$
-2. **Swap start and accept:** 
+2. **Swap start and accept:**
    - New start state with $\varepsilon$-transitions to all states in $F$ (old accepts)
    - New accept state is the old start $q_0$
 
@@ -181,6 +186,7 @@ The product (cross-product) construction is one of the most useful techniques. L
 ### Setup
 
 Given two DFAs:
+
 - $M_1 = (Q_1, \Sigma, \delta_1, q_{0,1}, F_1)$ with $|Q_1| = m$
 - $M_2 = (Q_2, \Sigma, \delta_2, q_{0,2}, F_2)$ with $|Q_2| = n$
 
@@ -191,7 +197,7 @@ $$M = (Q_1 \times Q_2, \Sigma, \delta, (q_{0,1}, q_{0,2}), F)$$
 - **States:** All pairs $(q_i, q_j)$ where $q_i \in Q_1$ and $q_j \in Q_2$. Total: $m \times n$ states.
 
 - **Transition function:**
-$$\delta((q_i, q_j), a) = (\delta_1(q_i, a), \delta_2(q_j, a))$$
+  $$\delta((q_i, q_j), a) = (\delta_1(q_i, a), \delta_2(q_j, a))$$
 
 Both components advance simultaneously on the same input symbol.
 
@@ -199,23 +205,24 @@ Both components advance simultaneously on the same input symbol.
 
 - **Accept states** depend on the operation:
 
-| Operation | Accept states $F$ |
-|-----------|-------------------|
-| $L_1 \cap L_2$ | $F_1 \times F_2 = \{(q_i, q_j) \mid q_i \in F_1 \text{ and } q_j \in F_2\}$ |
-| $L_1 \cup L_2$ | $(F_1 \times Q_2) \cup (Q_1 \times F_2)$ |
-| $L_1 - L_2$ | $F_1 \times (Q_2 - F_2)$ |
-| $L_1 \oplus L_2$ (symmetric diff) | $(F_1 \times (Q_2 - F_2)) \cup ((Q_1 - F_1) \times F_2)$ |
+| Operation                         | Accept states $F$                                                           |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| $L_1 \cap L_2$                    | $F_1 \times F_2 = \{(q_i, q_j) \mid q_i \in F_1 \text{ and } q_j \in F_2\}$ |
+| $L_1 \cup L_2$                    | $(F_1 \times Q_2) \cup (Q_1 \times F_2)$                                    |
+| $L_1 - L_2$                       | $F_1 \times (Q_2 - F_2)$                                                    |
+| $L_1 \oplus L_2$ (symmetric diff) | $(F_1 \times (Q_2 - F_2)) \cup ((Q_1 - F_1) \times F_2)$                    |
 
 ### Example: Intersection
 
 Let's intersect two languages over $\Sigma = \{0, 1\}$:
+
 - $L_1$: strings with even number of 0s (DFA with states $\{E, O\}$, start $E$, accept $\{E\}$)
 - $L_2$: strings ending in 1 (DFA with states $\{A, B\}$, start $A$, accept $\{B\}$)
 
 Product DFA states: $\{(E,A), (E,B), (O,A), (O,B)\}$
 
-| State | On 0 | On 1 |
-|-------|------|------|
+| State   | On 0    | On 1    |
+| ------- | ------- | ------- |
 | $(E,A)$ | $(O,A)$ | $(E,B)$ |
 | $(E,B)$ | $(O,A)$ | $(E,B)$ |
 | $(O,A)$ | $(E,A)$ | $(O,B)$ |
@@ -284,6 +291,7 @@ $$L(M_1) = L(M_2) \iff (L_1 \cap \bar{L_2}) \cup (\bar{L_1} \cap L_2) = \emptyse
 The symmetric difference $L_1 \oplus L_2$ contains strings in one language but not both. If it's empty, the languages are equal.
 
 Steps:
+
 1. Build product DFA for symmetric difference
 2. Check if the resulting language is empty
 
@@ -310,14 +318,14 @@ Check if there's any string in $L_1$ that's NOT in $L_2$. If the intersection wi
 
 All the following problems are **decidable in polynomial time** for regular languages:
 
-| Problem | Question | Time |
-|---------|----------|------|
-| Membership | $w \in L$? | $O(|w|)$ |
-| Emptiness | $L = \emptyset$? | $O(|Q| + |\delta|)$ |
-| Finiteness | $|L| < \infty$? | $O(|Q| + |\delta|)$ |
-| Universality | $L = \Sigma^*$? | $O(|Q| + |\delta|)$ |
-| Equivalence | $L_1 = L_2$? | $O(n \log n)$ |
-| Inclusion | $L_1 \subseteq L_2$? | $O(|Q_1| \cdot |Q_2|)$ |
+| Problem      | Question             | Time                       |
+| ------------ | -------------------- | -------------------------- |
+| Membership   | $w \in L$?           | $O(\|w\|)$                 |
+| Emptiness    | $L = \emptyset$?     | $O(\|Q\| + \|\delta\|)$    |
+| Finiteness   | $\|L\| < \infty$?    | $O(\|Q\| + \|\delta\|)$    |
+| Universality | $L = \Sigma^*$?      | $O(\|Q\| + \|\delta\|)$    |
+| Equivalence  | $L_1 = L_2$?         | $O(n \log n)$              |
+| Inclusion    | $L_1 \subseteq L_2$? | $O(\|Q_1\| \cdot \|Q_2\|)$ |
 
 Compare this to context-free languages, where many of these problems are **undecidable**!
 
@@ -332,6 +340,7 @@ Closure properties let you prove a language is regular **without** building an a
 **Example:** Show that $L = \{w \in \{0,1\}^* \mid w \text{ has odd length and starts with 0}\}$ is regular.
 
 **Proof:**
+
 - $L_1 = \{w \mid |w| \text{ is odd}\}$ is regular (2-state DFA alternating accept/reject)
 - $L_2 = \{w \mid w \text{ starts with 0}\} = 0\Sigma^*$ is regular (simple regex)
 - $L = L_1 \cap L_2$ is regular (closure under intersection) $\square$
@@ -341,6 +350,7 @@ This avoids building a custom DFA entirely.
 **Example:** Show that $L = \{w \in \{a,b\}^* \mid w \text{ does NOT contain "aa"}\}$ is regular.
 
 **Proof:**
+
 - $L' = \{w \mid w \text{ contains "aa"}\} = \Sigma^* aa \Sigma^*$ is regular
 - $L = \overline{L'}$ is regular (closure under complement) $\square$
 
@@ -351,6 +361,7 @@ Conversely, closure properties provide an elegant technique for proving non-regu
 **Strategy:** If assuming $L$ is regular leads to a known non-regular language being regular (via closure operations), then $L$ must not be regular.
 
 **Template:**
+
 1. Assume $L$ is regular
 2. Apply closure operations to $L$ to produce some $L'$
 3. Show $L'$ is a known non-regular language
@@ -364,6 +375,7 @@ This is often cleaner than a direct pumping lemma proof!
 ### Compiler Optimization
 
 Compilers use closure properties to:
+
 - Combine lexer rules (union of token patterns)
 - Check if two regex patterns overlap (non-empty intersection)
 - Verify a pattern matches all expected inputs (universality)
@@ -371,6 +383,7 @@ Compilers use closure properties to:
 ### Pattern Matching Verification
 
 Given a regex for input validation:
+
 - Is the pattern too restrictive? (Check if some valid inputs are rejected)
 - Is it too permissive? (Check if invalid inputs are accepted)
 - Are two patterns equivalent? (Used in regex refactoring)
@@ -378,6 +391,7 @@ Given a regex for input validation:
 ### Network Security
 
 Firewall rules can be modeled as regular languages:
+
 - Do two rule sets provide the same filtering? (Equivalence)
 - Does one rule set subsume another? (Inclusion)
 - Is there any packet that passes all filters? (Non-emptiness of intersection)
@@ -385,6 +399,7 @@ Firewall rules can be modeled as regular languages:
 ### Model Checking
 
 In hardware/software verification:
+
 - System behaviors are modeled as regular languages
 - Properties to verify are also regular
 - Check: does the system satisfy the property? ($L_{system} \subseteq L_{property}$)
@@ -400,6 +415,7 @@ Prove that regular languages are closed under the **XOR** (symmetric difference)
 **Solution:**
 
 Since regular languages are closed under:
+
 - Complement: $\bar{L_1}$ and $\bar{L_2}$ are regular
 - Intersection: $L_1 \cap \bar{L_2}$ and $\bar{L_1} \cap L_2$ are regular
 - Union: $(L_1 \cap \bar{L_2}) \cup (\bar{L_1} \cap L_2)$ is regular
@@ -454,6 +470,7 @@ This demonstrates how closure properties can be used as a **proof technique** �
 ### Exercise 5
 
 Construct the product DFA for $L_1 \cap L_2$ where:
+
 - $L_1$: binary strings divisible by 2 (ending in 0). DFA: states $\{A, B\}$, start $A$, accept $\{B\}$, $\delta(A,0)=B, \delta(A,1)=A, \delta(B,0)=B, \delta(B,1)=A$
 - $L_2$: binary strings of odd length. DFA: states $\{P, Q\}$, start $P$, accept $\{Q\}$, $\delta(P,0)=Q, \delta(P,1)=Q, \delta(Q,0)=P, \delta(Q,1)=P$
 
@@ -461,8 +478,8 @@ Construct the product DFA for $L_1 \cap L_2$ where:
 
 Product states: $\{(A,P), (A,Q), (B,P), (B,Q)\}$
 
-| State | On 0 | On 1 |
-|-------|------|------|
+| State   | On 0    | On 1    |
+| ------- | ------- | ------- |
 | $(A,P)$ | $(B,Q)$ | $(A,Q)$ |
 | $(A,Q)$ | $(B,P)$ | $(A,P)$ |
 | $(B,P)$ | $(B,Q)$ | $(A,Q)$ |
@@ -476,16 +493,16 @@ This accepts binary strings that end in 0 AND have odd length.
 
 ## Summary
 
-| Property Type | Examples |
-|---------------|----------|
-| **Closure** (result is regular) | Union, intersection, complement, concatenation, star, difference, reversal, homomorphism, inverse homomorphism |
-| **Decision** (algorithmically answerable) | Membership, emptiness, finiteness, universality, equivalence, inclusion |
+| Property Type                             | Examples                                                                                                       |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Closure** (result is regular)           | Union, intersection, complement, concatenation, star, difference, reversal, homomorphism, inverse homomorphism |
+| **Decision** (algorithmically answerable) | Membership, emptiness, finiteness, universality, equivalence, inclusion                                        |
 
-| Key Construction | Used For |
-|-----------------|----------|
-| Product DFA | Intersection, union, difference, symmetric difference |
-| Complement DFA | Swap accept states in complete DFA |
-| NFA constructions | Union, concatenation, star, reversal |
+| Key Construction  | Used For                                              |
+| ----------------- | ----------------------------------------------------- |
+| Product DFA       | Intersection, union, difference, symmetric difference |
+| Complement DFA    | Swap accept states in complete DFA                    |
+| NFA constructions | Union, concatenation, star, reversal                  |
 
 **Key insight:** The rich closure and decision properties of regular languages make them a "well-behaved" language class — much more tractable than context-free or recursive languages.
 
@@ -521,17 +538,17 @@ If $L$ is regular over $\Sigma$ and for each $a \in \Sigma$ we have a regular la
 
 ## Quick Reference: Is It Closed?
 
-| Operation | Regular? | Context-Free? |
-|-----------|----------|---------------|
-| Union | ✓ | ✓ |
-| Intersection | ✓ | ✗ |
-| Complement | ✓ | ✗ |
-| Concatenation | ✓ | ✓ |
-| Kleene star | ✓ | ✓ |
-| Intersection with regular | ✓ | ✓ |
-| Homomorphism | ✓ | ✓ |
-| Inverse homomorphism | ✓ | ✓ |
-| Reversal | ✓ | ✓ |
+| Operation                 | Regular? | Context-Free? |
+| ------------------------- | -------- | ------------- |
+| Union                     | ✓        | ✓             |
+| Intersection              | ✓        | ✗             |
+| Complement                | ✓        | ✗             |
+| Concatenation             | ✓        | ✓             |
+| Kleene star               | ✓        | ✓             |
+| Intersection with regular | ✓        | ✓             |
+| Homomorphism              | ✓        | ✓             |
+| Inverse homomorphism      | ✓        | ✓             |
+| Reversal                  | ✓        | ✓             |
 
 This table is useful when comparing language classes — regular languages enjoy the most closure properties of any commonly studied class.
 

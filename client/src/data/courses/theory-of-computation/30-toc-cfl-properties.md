@@ -14,16 +14,16 @@ A class of languages is **closed** under an operation if applying that operation
 
 ### Summary Table
 
-| Operation | CFLs Closed? | Proof Method |
-|-----------|:------------:|--------------|
-| Union | ✓ Yes | Grammar construction |
-| Concatenation | ✓ Yes | Grammar construction |
-| Kleene Star | ✓ Yes | Grammar construction |
-| Reversal | ✓ Yes | Grammar construction |
-| Intersection with Regular | ✓ Yes | PDA × DFA product |
-| Intersection | ✗ No | Counterexample |
-| Complement | ✗ No | De Morgan's law argument |
-| Difference | ✗ No | Follows from complement |
+| Operation                 | CFLs Closed? | Proof Method             |
+| ------------------------- | :----------: | ------------------------ |
+| Union                     |    ✓ Yes     | Grammar construction     |
+| Concatenation             |    ✓ Yes     | Grammar construction     |
+| Kleene Star               |    ✓ Yes     | Grammar construction     |
+| Reversal                  |    ✓ Yes     | Grammar construction     |
+| Intersection with Regular |    ✓ Yes     | PDA × DFA product        |
+| Intersection              |     ✗ No     | Counterexample           |
+| Complement                |     ✗ No     | De Morgan's law argument |
+| Difference                |     ✗ No     | Follows from complement  |
 
 ---
 
@@ -40,6 +40,7 @@ Assume $V_1 \cap V_2 = \emptyset$ (rename variables if needed).
 Construct $G = (V_1 \cup V_2 \cup \{S\}, \Sigma, R_1 \cup R_2 \cup \{S \to S_1 \mid S_2\}, S)$
 
 The new grammar:
+
 - Introduces a fresh start symbol $S$
 - $S$ can derive either $S_1$ or $S_2$
 - From $S_1$, we generate any string in $L_1$
@@ -68,6 +69,7 @@ Using grammars $G_1$ and $G_2$ as before (with disjoint variables):
 $$G = (V_1 \cup V_2 \cup \{S\}, \Sigma, R_1 \cup R_2 \cup \{S \to S_1 S_2\}, S)$$
 
 The new start rule $S \to S_1 S_2$ forces:
+
 - First, derive a string from $L_1$ (using $S_1$)
 - Then, derive a string from $L_2$ (using $S_2$)
 - The concatenation is in $L_1 \cdot L_2$
@@ -87,6 +89,7 @@ Let $G_1 = (V_1, \Sigma, R_1, S_1)$ generate $L$.
 Construct $G = (V_1 \cup \{S\}, \Sigma, R_1 \cup \{S \to S_1 S \mid \varepsilon\}, S)$
 
 The new rules:
+
 - $S \to \varepsilon$ generates the empty string
 - $S \to S_1 S$ generates one copy of $L$ followed by $S$ (recursively, zero or more additional copies)
 
@@ -149,6 +152,7 @@ $$\delta'((q, s), \varepsilon, X) \ni ((r, s), \gamma)$$
 ### Intuition
 
 The product PDA:
+
 - Simulates the original PDA in its first component
 - Simultaneously simulates the DFA in its second component
 - Accepts only when BOTH the PDA accepts (in $F_P$) AND the DFA accepts (in $F_D$)
@@ -169,6 +173,7 @@ This property is a powerful tool for **proving languages are NOT context-free**:
 **Claim:** $L = \{w \in \{a, b, c\}^* \mid \#_a(w) = \#_b(w) = \#_c(w)\}$ is not context-free.
 
 **Proof:**
+
 - Let $R = a^* b^* c^*$ (regular!)
 - $L \cap R = \{a^n b^n c^n \mid n \geq 0\}$
 - If $L$ were context-free, then $L \cap R$ would be context-free
@@ -222,6 +227,7 @@ Suppose CFLs were closed under complement. Then for any CFLs $L_1, L_2$:
 $$L_1 \cap L_2 = \overline{\overline{L_1} \cup \overline{L_2}}$$
 
 By De Morgan's law. If CFLs were closed under complement:
+
 - $\overline{L_1}$ would be a CFL ✓ (by assumption)
 - $\overline{L_2}$ would be a CFL ✓ (by assumption)
 - $\overline{L_1} \cup \overline{L_2}$ would be a CFL ✓ (union closure)
@@ -240,6 +246,7 @@ This would mean $L_1 \cap L_2$ is always a CFL — but we just showed intersecti
 ### Proof
 
 Note that $\overline{L} = \Sigma^* - L$. If CFLs were closed under difference:
+
 - $\Sigma^*$ is context-free (it's even regular!)
 - $\Sigma^* - L$ would be context-free for any CFL $L$
 - This would mean CFLs are closed under complement
@@ -265,11 +272,11 @@ A property is **decidable** if there exists an algorithm that always terminates 
 
 ### Decidable Problems
 
-| Problem | Question | Algorithm |
-|---------|----------|-----------|
-| Membership | Is $w \in L$? | CYK algorithm: $O(n^3)$ |
-| Emptiness | Is $L = \emptyset$? | Check if start symbol is "generating" |
-| Finiteness | Is $L$ finite? | Check for cycles in the grammar |
+| Problem    | Question            | Algorithm                             |
+| ---------- | ------------------- | ------------------------------------- |
+| Membership | Is $w \in L$?       | CYK algorithm: $O(n^3)$               |
+| Emptiness  | Is $L = \emptyset$? | Check if start symbol is "generating" |
+| Finiteness | Is $L$ finite?      | Check for cycles in the grammar       |
 
 ### Membership: The CYK Algorithm
 
@@ -289,6 +296,7 @@ $$T[i][j] = \{A \mid A \to BC \in R, \text{ and } \exists k: B \in T[i][k] \text
 ### Emptiness
 
 **Algorithm:** Mark variables as "generating" (can derive a terminal string):
+
 1. Initially mark all $A$ where $A \to w$ for some $w \in \Sigma^*$
 2. Repeat: if $A \to \alpha$ and all variables in $\alpha$ are marked, mark $A$
 3. $L(G) \neq \emptyset$ iff $S$ is marked
@@ -296,6 +304,7 @@ $$T[i][j] = \{A \mid A \to BC \in R, \text{ and } \exists k: B \in T[i][k] \text
 ### Finiteness
 
 **Algorithm:** After removing useless symbols:
+
 1. Build a dependency graph: edge from $A$ to $B$ if $A \to \alpha B \beta$ for some $\alpha, \beta$
 2. $L(G)$ is infinite iff this graph has a **cycle**
 3. A cycle means some variable can derive itself with additional symbols → unbounded generation
@@ -304,18 +313,19 @@ $$T[i][j] = \{A \mid A \to BC \in R, \text{ and } \exists k: B \in T[i][k] \text
 
 ### Undecidable Problems
 
-| Problem | Question | Status |
-|---------|----------|--------|
-| Equivalence | Is $L(G_1) = L(G_2)$? | **Undecidable** |
-| Inclusion | Is $L(G_1) \subseteq L(G_2)$? | **Undecidable** |
-| Universality | Is $L(G) = \Sigma^*$? | **Undecidable** |
-| Ambiguity | Is $G$ ambiguous? | **Undecidable** |
-| Regularity | Is $L(G)$ regular? | **Undecidable** |
+| Problem      | Question                             | Status          |
+| ------------ | ------------------------------------ | --------------- |
+| Equivalence  | Is $L(G_1) = L(G_2)$?                | **Undecidable** |
+| Inclusion    | Is $L(G_1) \subseteq L(G_2)$?        | **Undecidable** |
+| Universality | Is $L(G) = \Sigma^*$?                | **Undecidable** |
+| Ambiguity    | Is $G$ ambiguous?                    | **Undecidable** |
+| Regularity   | Is $L(G)$ regular?                   | **Undecidable** |
 | Disjointness | Is $L(G_1) \cap L(G_2) = \emptyset$? | **Undecidable** |
 
 ### Why Universality is Undecidable
 
 If we could decide "$L(G) = \Sigma^*$?", we could decide the complement emptiness problem:
+
 - $L(G) = \Sigma^*$ iff $\overline{L(G)} = \emptyset$
 - This would let us decide properties of complements of CFLs
 - These problems can encode undecidable problems (like the Post Correspondence Problem)
@@ -323,6 +333,7 @@ If we could decide "$L(G) = \Sigma^*$?", we could decide the complement emptines
 ### Why Equivalence is Undecidable
 
 If we could decide equivalence:
+
 - We could check if $L(G) = \Sigma^*$ (compare with the grammar for $\Sigma^*$)
 - But universality is undecidable
 - Contradiction!
@@ -331,18 +342,18 @@ If we could decide equivalence:
 
 ## Comparison with Regular Languages
 
-| Property | Regular | Context-Free |
-|----------|:-------:|:------------:|
-| Closed under union | ✓ | ✓ |
-| Closed under concatenation | ✓ | ✓ |
-| Closed under Kleene star | ✓ | ✓ |
-| Closed under intersection | ✓ | ✗ |
-| Closed under complement | ✓ | ✗ |
-| Closed under difference | ✓ | ✗ |
-| Membership decidable | ✓ | ✓ |
-| Emptiness decidable | ✓ | ✓ |
-| Equivalence decidable | ✓ | ✗ |
-| Universality decidable | ✓ | ✗ |
+| Property                   | Regular | Context-Free |
+| -------------------------- | :-----: | :----------: |
+| Closed under union         |    ✓    |      ✓       |
+| Closed under concatenation |    ✓    |      ✓       |
+| Closed under Kleene star   |    ✓    |      ✓       |
+| Closed under intersection  |    ✓    |      ✗       |
+| Closed under complement    |    ✓    |      ✗       |
+| Closed under difference    |    ✓    |      ✗       |
+| Membership decidable       |    ✓    |      ✓       |
+| Emptiness decidable        |    ✓    |      ✓       |
+| Equivalence decidable      |    ✓    |      ✗       |
+| Universality decidable     |    ✓    |      ✗       |
 
 Regular languages have much nicer closure and decision properties!
 
@@ -408,6 +419,7 @@ $$h(a_1 a_2 \ldots a_n) = h(a_1) h(a_2) \ldots h(a_n)$$
 **Proof:** Given grammar $G$ for $L$, replace each terminal $a$ in every rule with $h(a)$. The resulting grammar generates $h(L)$.
 
 More precisely, if $G = (V, \Sigma, R, S)$, define $G' = (V, \Delta, R', S)$ where for each rule $A \to X_1 X_2 \ldots X_k$ in $R$:
+
 - Replace each terminal $X_i = a$ with $h(a)$
 - Keep each variable $X_i$ unchanged
 
@@ -438,6 +450,7 @@ Note: homomorphism is the special case where each $s(a) = \{h(a)\}$ is a singlet
 While the pumping lemma is the primary tool for proving non-context-freeness, **Ogden's Lemma** is a stronger version that is sometimes needed:
 
 **Ogden's Lemma:** For every CFL $L$, there exists $p > 0$ such that for any $s \in L$ with $|s| \geq p$, if we "mark" at least $p$ positions in $s$, then $s = uvxyz$ where:
+
 1. $vxy$ contains at most $p$ marked positions
 2. $vy$ contains at least 1 marked position
 3. $uv^i xy^i z \in L$ for all $i \geq 0$
@@ -461,6 +474,7 @@ Show that $\{a^n b^m c^n d^m \mid n, m \geq 0\}$ is not context-free using the i
 ### Exercise 3
 
 Are the following decidable for CFLs? Justify each answer.
+
 1. Is $|L| \geq 100$?
 2. Is $L \cap R = \emptyset$ for regular $R$?
 3. Is $L_1 \cap L_2 = \emptyset$ for CFLs $L_1, L_2$?
@@ -478,6 +492,7 @@ Prove that the class of **deterministic** context-free languages (DCFLs) IS clos
 ### Exercise 6
 
 Use closure properties to determine which of the following are context-free:
+
 1. $\{a^n b^n\} \cup \{c^n d^n\}$
 2. $\{a^n b^n\} \cap \{a^m b^{2m}\}$
 3. $\{a^n b^n \mid n \geq 0\}^*$
@@ -509,14 +524,14 @@ In this lesson, you learned:
 
 ## Key Formulas
 
-| Result | Statement |
-|--------|-----------|
-| CFL ∩ Regular = CFL | Product PDA construction |
-| CFL ∩ CFL ≠ CFL always | $\{a^nb^nc^m\} \cap \{a^mb^nc^n\} = \{a^nb^nc^n\}$ |
-| ¬(CFL closed under complement) | Follows from ¬(CFL ∩ CFL = CFL) + De Morgan |
-| Membership | CYK: $O(n^3 \cdot |G|)$ |
-| Emptiness | Reachability: mark generating variables |
+| Result                         | Statement                                          |
+| ------------------------------ | -------------------------------------------------- |
+| CFL ∩ Regular = CFL            | Product PDA construction                           |
+| CFL ∩ CFL ≠ CFL always         | $\{a^nb^nc^m\} \cap \{a^mb^nc^n\} = \{a^nb^nc^n\}$ |
+| ¬(CFL closed under complement) | Follows from ¬(CFL ∩ CFL = CFL) + De Morgan        |
+| Membership                     | CYK: $O(n^3 \cdot \|G\|)$                          |
+| Emptiness                      | Reachability: mark generating variables            |
 
 ---
 
-*Next lesson: We'll study the Pumping Lemma for Context-Free Languages — the key tool for proving languages are NOT context-free!*
+_Next lesson: We'll study the Pumping Lemma for Context-Free Languages — the key tool for proving languages are NOT context-free!_

@@ -19,6 +19,7 @@ Think of it like a hill: the gradient points in the steepest uphill direction, a
 ## Why Detect Edges?
 
 Edges carry the most important structural information:
+
 - **Object boundaries** — where one object ends and another begins
 - **Shape recognition** — identify geometric forms
 - **Feature detection** — corner points, lines, curves
@@ -228,25 +229,30 @@ The **Canny edge detector** is considered the gold standard for edge detection. 
 ### The 5-Step Algorithm
 
 **Step 1: Gaussian Blur**
+
 - Smooth the image to reduce noise
 - Typically 5×5 Gaussian kernel
 
 **Step 2: Gradient Computation**
+
 - Compute $G_x$ and $G_y$ using Sobel
 - Calculate magnitude and direction
 
 **Step 3: Non-Maximum Suppression**
+
 - Thin edges to 1 pixel wide
 - For each pixel, check if it's the local maximum along the gradient direction
 - If not → suppress (set to 0)
 
 **Step 4: Double Thresholding**
+
 - Classify edge pixels as:
   - **Strong** (above high threshold) — definitely an edge
   - **Weak** (between low and high) — maybe an edge
   - **Non-edge** (below low threshold) — discard
 
 **Step 5: Hysteresis (Edge Tracking)**
+
 - Keep all strong edges
 - Keep weak edges only if they connect to a strong edge
 - Discard isolated weak edges
@@ -264,7 +270,7 @@ edges = cv2.Canny(image, threshold1, threshold2, apertureSize=3, L2gradient=Fals
 | `threshold1` | Lower threshold for hysteresis |
 | `threshold2` | Upper threshold for hysteresis |
 | `apertureSize` | Sobel kernel size (3, 5, or 7) |
-| `L2gradient` | Use $\sqrt{G_x^2+G_y^2}$ if True, $|G_x|+|G_y|$ if False |
+| `L2gradient` | Use $\sqrt{G_x^2+G_y^2}$ if True, $\|G_x\|+\|G_y\|$ if False |
 
 > **Rule of thumb:** Set `threshold2` = 2× to 3× `threshold1`.
 
@@ -331,6 +337,7 @@ cv2.destroyAllWindows()
 ```
 
 The `sigma` parameter controls sensitivity:
+
 - Higher sigma (0.5) → wider threshold range → fewer edges
 - Lower sigma (0.2) → narrower range → more edges
 
@@ -436,12 +443,12 @@ cv2.destroyAllWindows()
 
 ## Edge Detection Comparison Table
 
-| Detector | Type | Thin Edges? | Noise Sensitive? | Speed | Best For |
-|----------|------|-------------|------------------|-------|----------|
-| **Sobel** | 1st derivative | No | Moderate | Fast | Directional gradients |
-| **Scharr** | 1st derivative | No | Moderate | Fast | Accurate 3×3 gradients |
-| **Laplacian** | 2nd derivative | No | High | Fast | Blob detection, fine detail |
-| **Canny** | Multi-step | Yes | Low | Moderate | General edge detection |
+| Detector      | Type           | Thin Edges? | Noise Sensitive? | Speed    | Best For                    |
+| ------------- | -------------- | ----------- | ---------------- | -------- | --------------------------- |
+| **Sobel**     | 1st derivative | No          | Moderate         | Fast     | Directional gradients       |
+| **Scharr**    | 1st derivative | No          | Moderate         | Fast     | Accurate 3×3 gradients      |
+| **Laplacian** | 2nd derivative | No          | High             | Fast     | Blob detection, fine detail |
+| **Canny**     | Multi-step     | Yes         | Low              | Moderate | General edge detection      |
 
 ### When to Use Which
 
