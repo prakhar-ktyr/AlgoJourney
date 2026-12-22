@@ -12,16 +12,16 @@ In this lesson, you will learn about data lakes, data warehouses, and the modern
 
 Before diving into details, let's clarify the three major approaches to storing and analyzing large volumes of data.
 
-| Feature | Data Lake | Data Warehouse | Data Lakehouse |
-|---|---|---|---|
-| **Data format** | Raw (structured, semi-structured, unstructured) | Structured (schema-on-write) | Both raw and structured |
-| **Schema** | Schema-on-read | Schema-on-write | Schema-on-read + enforcement |
-| **Processing** | ELT (Extract, Load, Transform) | ETL (Extract, Transform, Load) | Both ETL and ELT |
-| **Cost** | Low (object storage) | High (compute + storage coupled) | Medium (decoupled) |
-| **Users** | Data engineers, data scientists | Business analysts, BI teams | All data roles |
-| **Query performance** | Variable (depends on format) | Optimized (indexes, partitions) | Optimized (open table formats) |
-| **ACID transactions** | No (traditionally) | Yes | Yes |
-| **Example services** | S3, ADLS, GCS | Redshift, Synapse, BigQuery | Delta Lake, Apache Iceberg |
+| Feature               | Data Lake                                       | Data Warehouse                   | Data Lakehouse                 |
+| --------------------- | ----------------------------------------------- | -------------------------------- | ------------------------------ |
+| **Data format**       | Raw (structured, semi-structured, unstructured) | Structured (schema-on-write)     | Both raw and structured        |
+| **Schema**            | Schema-on-read                                  | Schema-on-write                  | Schema-on-read + enforcement   |
+| **Processing**        | ELT (Extract, Load, Transform)                  | ETL (Extract, Transform, Load)   | Both ETL and ELT               |
+| **Cost**              | Low (object storage)                            | High (compute + storage coupled) | Medium (decoupled)             |
+| **Users**             | Data engineers, data scientists                 | Business analysts, BI teams      | All data roles                 |
+| **Query performance** | Variable (depends on format)                    | Optimized (indexes, partitions)  | Optimized (open table formats) |
+| **ACID transactions** | No (traditionally)                              | Yes                              | Yes                            |
+| **Example services**  | S3, ADLS, GCS                                   | Redshift, Synapse, BigQuery      | Delta Lake, Apache Iceberg     |
 
 ### Visual Comparison
 
@@ -67,11 +67,11 @@ A data lake follows a **layered architecture** with four stages: ingest, store, 
 
 Data lakes organize data into zones (sometimes called layers or tiers):
 
-| Zone | Also Called | Description | Example |
-|---|---|---|---|
-| **Raw / Landing** | Bronze | Data as-is from the source | Raw JSON logs, CSV exports |
-| **Cleansed** | Silver | Cleaned, deduplicated, validated | Parsed log records, standardized formats |
-| **Curated** | Gold | Business-ready, aggregated | Revenue by region, daily active users |
+| Zone              | Also Called | Description                      | Example                                  |
+| ----------------- | ----------- | -------------------------------- | ---------------------------------------- |
+| **Raw / Landing** | Bronze      | Data as-is from the source       | Raw JSON logs, CSV exports               |
+| **Cleansed**      | Silver      | Cleaned, deduplicated, validated | Parsed log records, standardized formats |
+| **Curated**       | Gold        | Business-ready, aggregated       | Revenue by region, daily active users    |
 
 ```
 Sources ──► Raw (Bronze) ──► Cleansed (Silver) ──► Curated (Gold)
@@ -181,13 +181,13 @@ glueContext.write_dynamic_frame.from_options(
 
 Azure uses **Azure Data Lake Storage Gen2 (ADLS)** for storage and **Azure Synapse Analytics** as the unified analytics service.
 
-| Component | Purpose |
-|---|---|
-| **ADLS Gen2** | Hierarchical namespace on Blob Storage |
-| **Synapse Pipelines** | Data integration and orchestration |
-| **Synapse Spark** | Big data processing |
-| **Synapse SQL** | Serverless or dedicated SQL pools |
-| **Power BI** | Business intelligence and dashboards |
+| Component             | Purpose                                |
+| --------------------- | -------------------------------------- |
+| **ADLS Gen2**         | Hierarchical namespace on Blob Storage |
+| **Synapse Pipelines** | Data integration and orchestration     |
+| **Synapse Spark**     | Big data processing                    |
+| **Synapse SQL**       | Serverless or dedicated SQL pools      |
+| **Power BI**          | Business intelligence and dashboards   |
 
 #### Example: Synapse Serverless SQL Query
 
@@ -211,13 +211,13 @@ ORDER BY total_spent DESC;
 
 GCP combines **Cloud Storage** for raw data and **BigQuery** as a serverless data warehouse that can also query external data.
 
-| Component | Purpose |
-|---|---|
-| **Cloud Storage** | Object storage for raw data |
-| **Dataflow** | Stream and batch processing (Apache Beam) |
-| **Dataproc** | Managed Spark/Hadoop clusters |
-| **BigQuery** | Serverless data warehouse + external queries |
-| **Looker** | Business intelligence |
+| Component         | Purpose                                      |
+| ----------------- | -------------------------------------------- |
+| **Cloud Storage** | Object storage for raw data                  |
+| **Dataflow**      | Stream and batch processing (Apache Beam)    |
+| **Dataproc**      | Managed Spark/Hadoop clusters                |
+| **BigQuery**      | Serverless data warehouse + external queries |
+| **Looker**        | Business intelligence                        |
 
 #### Example: BigQuery External Table
 
@@ -248,44 +248,44 @@ LIMIT 100;
 
 ### Amazon Redshift
 
-| Feature | Details |
-|---|---|
-| **Type** | Columnar, MPP (massively parallel processing) |
-| **Scaling** | RA3 nodes with managed storage, Serverless option |
-| **Integrations** | S3, Glue, Kinesis, Lake Formation |
-| **Key feature** | Redshift Spectrum — query S3 data in place |
-| **Pricing** | On-demand or reserved nodes; Serverless pay-per-query |
+| Feature          | Details                                               |
+| ---------------- | ----------------------------------------------------- |
+| **Type**         | Columnar, MPP (massively parallel processing)         |
+| **Scaling**      | RA3 nodes with managed storage, Serverless option     |
+| **Integrations** | S3, Glue, Kinesis, Lake Formation                     |
+| **Key feature**  | Redshift Spectrum — query S3 data in place            |
+| **Pricing**      | On-demand or reserved nodes; Serverless pay-per-query |
 
 ### Azure Synapse Analytics
 
-| Feature | Details |
-|---|---|
-| **Type** | Unified analytics (SQL + Spark + Pipelines) |
-| **Scaling** | Dedicated SQL pools or Serverless SQL |
-| **Integrations** | ADLS, Power BI, Purview, Cosmos DB |
-| **Key feature** | Serverless SQL queries over ADLS data |
-| **Pricing** | Per DWU-hour (dedicated) or per TB scanned (serverless) |
+| Feature          | Details                                                 |
+| ---------------- | ------------------------------------------------------- |
+| **Type**         | Unified analytics (SQL + Spark + Pipelines)             |
+| **Scaling**      | Dedicated SQL pools or Serverless SQL                   |
+| **Integrations** | ADLS, Power BI, Purview, Cosmos DB                      |
+| **Key feature**  | Serverless SQL queries over ADLS data                   |
+| **Pricing**      | Per DWU-hour (dedicated) or per TB scanned (serverless) |
 
 ### Google BigQuery
 
-| Feature | Details |
-|---|---|
-| **Type** | Serverless, columnar, MPP |
-| **Scaling** | Fully automatic — no cluster management |
-| **Integrations** | Cloud Storage, Dataflow, Pub/Sub, Vertex AI |
-| **Key feature** | Automatic slot management, ML built-in (BQML) |
-| **Pricing** | On-demand ($5/TB scanned) or flat-rate slots |
+| Feature          | Details                                       |
+| ---------------- | --------------------------------------------- |
+| **Type**         | Serverless, columnar, MPP                     |
+| **Scaling**      | Fully automatic — no cluster management       |
+| **Integrations** | Cloud Storage, Dataflow, Pub/Sub, Vertex AI   |
+| **Key feature**  | Automatic slot management, ML built-in (BQML) |
+| **Pricing**      | On-demand ($5/TB scanned) or flat-rate slots  |
 
 ### Data Warehouse Comparison
 
-| Feature | Redshift | Synapse | BigQuery |
-|---|---|---|---|
-| **Serverless** | Yes (Serverless) | Yes (Serverless SQL) | Yes (default) |
-| **Storage format** | Proprietary columnar | Proprietary + open | Capacitor (internal) |
-| **ML integration** | Redshift ML | Synapse ML | BigQuery ML |
-| **Streaming** | Kinesis integration | Event Hubs | Pub/Sub + streaming inserts |
-| **Concurrency** | Moderate (WLM) | High (serverless) | Very high |
-| **External queries** | Spectrum (S3) | OPENROWSET (ADLS) | External tables (GCS) |
+| Feature              | Redshift             | Synapse              | BigQuery                    |
+| -------------------- | -------------------- | -------------------- | --------------------------- |
+| **Serverless**       | Yes (Serverless)     | Yes (Serverless SQL) | Yes (default)               |
+| **Storage format**   | Proprietary columnar | Proprietary + open   | Capacitor (internal)        |
+| **ML integration**   | Redshift ML          | Synapse ML           | BigQuery ML                 |
+| **Streaming**        | Kinesis integration  | Event Hubs           | Pub/Sub + streaming inserts |
+| **Concurrency**      | Moderate (WLM)       | High (serverless)    | Very high                   |
+| **External queries** | Spectrum (S3)        | OPENROWSET (ADLS)    | External tables (GCS)       |
 
 ---
 
@@ -321,15 +321,15 @@ Data is loaded **first**, then transformed inside the target system.
 
 ### Comparison
 
-| Aspect | ETL | ELT |
-|---|---|---|
-| **Transform timing** | Before loading | After loading |
-| **Raw data preserved?** | No (typically discarded) | Yes |
-| **Infrastructure** | Separate ETL server | Target system's compute |
-| **Flexibility** | Must re-extract if transform changes | Re-transform from raw data |
-| **Cost** | Higher compute upfront | Higher storage, lower compute |
-| **Tools** | Informatica, Talend, SSIS | dbt, Spark, Synapse SQL |
-| **Modern preference** | Legacy / warehouse-first | Cloud-native / lake-first |
+| Aspect                  | ETL                                  | ELT                           |
+| ----------------------- | ------------------------------------ | ----------------------------- |
+| **Transform timing**    | Before loading                       | After loading                 |
+| **Raw data preserved?** | No (typically discarded)             | Yes                           |
+| **Infrastructure**      | Separate ETL server                  | Target system's compute       |
+| **Flexibility**         | Must re-extract if transform changes | Re-transform from raw data    |
+| **Cost**                | Higher compute upfront               | Higher storage, lower compute |
+| **Tools**               | Informatica, Talend, SSIS            | dbt, Spark, Synapse SQL       |
+| **Modern preference**   | Legacy / warehouse-first             | Cloud-native / lake-first     |
 
 ### Example: dbt Transformation (ELT)
 
@@ -377,13 +377,13 @@ FROM daily_summary
 
 Choosing the right file format for your data lake has a major impact on query performance, storage cost, and compatibility.
 
-| Format | Type | Compression | Splittable | Schema Evolution | Best For |
-|---|---|---|---|---|---|
-| **Parquet** | Columnar | Excellent (Snappy, Zstd) | Yes | Yes | Analytics, BI queries |
-| **Avro** | Row-based | Good (Snappy, Deflate) | Yes | Yes | Streaming, data exchange |
-| **ORC** | Columnar | Excellent (Zlib, Snappy) | Yes | Yes | Hive/Spark workloads |
-| **JSON** | Row-based | Poor (text) | Yes (line-delimited) | Flexible | APIs, logs, ingestion |
-| **CSV** | Row-based | Poor (text) | Yes | No | Simple data exchange |
+| Format      | Type      | Compression              | Splittable           | Schema Evolution | Best For                 |
+| ----------- | --------- | ------------------------ | -------------------- | ---------------- | ------------------------ |
+| **Parquet** | Columnar  | Excellent (Snappy, Zstd) | Yes                  | Yes              | Analytics, BI queries    |
+| **Avro**    | Row-based | Good (Snappy, Deflate)   | Yes                  | Yes              | Streaming, data exchange |
+| **ORC**     | Columnar  | Excellent (Zlib, Snappy) | Yes                  | Yes              | Hive/Spark workloads     |
+| **JSON**    | Row-based | Poor (text)              | Yes (line-delimited) | Flexible         | APIs, logs, ingestion    |
+| **CSV**     | Row-based | Poor (text)              | Yes                  | No               | Simple data exchange     |
 
 ### Why Parquet is the Most Popular Choice
 
@@ -401,6 +401,7 @@ CSV file: 1 GB                 Parquet file: ~150 MB
 ```
 
 **Key benefits of Parquet:**
+
 - **Columnar:** Only reads the columns your query needs
 - **Compression:** 5–10x smaller than CSV
 - **Predicate pushdown:** Min/max stats skip irrelevant row groups
@@ -449,24 +450,24 @@ A data catalog is a centralized inventory of all datasets in your organization. 
 
 ### Why You Need a Data Catalog
 
-| Challenge | How a Catalog Helps |
-|---|---|
-| "Where is the customer data?" | Searchable metadata registry |
-| "Can I trust this dataset?" | Data quality scores and lineage |
-| "Who owns this table?" | Ownership and stewardship tracking |
-| "Is this data PII?" | Automated classification and tagging |
-| "How was this derived?" | Data lineage visualization |
+| Challenge                     | How a Catalog Helps                  |
+| ----------------------------- | ------------------------------------ |
+| "Where is the customer data?" | Searchable metadata registry         |
+| "Can I trust this dataset?"   | Data quality scores and lineage      |
+| "Who owns this table?"        | Ownership and stewardship tracking   |
+| "Is this data PII?"           | Automated classification and tagging |
+| "How was this derived?"       | Data lineage visualization           |
 
 ### Major Data Catalog Services
 
-| Service | Provider | Key Features |
-|---|---|---|
-| **AWS Glue Data Catalog** | AWS | Hive-compatible metastore, crawlers |
-| **AWS Lake Formation** | AWS | Fine-grained access control, catalog |
-| **Azure Purview (Microsoft Purview)** | Azure | Unified governance, lineage, classification |
-| **Google Dataplex** | GCP | Data mesh, quality, discovery |
-| **Google Data Catalog** | GCP | Metadata management, search |
-| **Apache Atlas** | Open source | Governance for Hadoop ecosystem |
+| Service                               | Provider    | Key Features                                |
+| ------------------------------------- | ----------- | ------------------------------------------- |
+| **AWS Glue Data Catalog**             | AWS         | Hive-compatible metastore, crawlers         |
+| **AWS Lake Formation**                | AWS         | Fine-grained access control, catalog        |
+| **Azure Purview (Microsoft Purview)** | Azure       | Unified governance, lineage, classification |
+| **Google Dataplex**                   | GCP         | Data mesh, quality, discovery               |
+| **Google Data Catalog**               | GCP         | Metadata management, search                 |
+| **Apache Atlas**                      | Open source | Governance for Hadoop ecosystem             |
 
 ### Data Governance Best Practices
 
@@ -512,15 +513,15 @@ The **data lakehouse** combines the best of data lakes and data warehouses. It u
 
 ### Delta Lake vs Apache Iceberg vs Apache Hudi
 
-| Feature | Delta Lake | Apache Iceberg | Apache Hudi |
-|---|---|---|---|
-| **Creator** | Databricks | Netflix → Apache | Uber → Apache |
-| **Transaction log** | JSON-based `_delta_log/` | Metadata files (Avro) | Timeline metadata |
-| **Time travel** | Yes | Yes | Yes |
-| **Schema evolution** | Yes | Yes (column mapping) | Yes |
-| **Partition evolution** | Limited | Yes (hidden partitioning) | Yes |
-| **Engine support** | Spark, Trino, Flink | Spark, Trino, Flink, Athena | Spark, Flink, Trino |
-| **Cloud adoption** | Databricks, Azure, AWS | AWS (Athena/EMR), Snowflake | AWS (EMR), limited |
+| Feature                 | Delta Lake               | Apache Iceberg              | Apache Hudi         |
+| ----------------------- | ------------------------ | --------------------------- | ------------------- |
+| **Creator**             | Databricks               | Netflix → Apache            | Uber → Apache       |
+| **Transaction log**     | JSON-based `_delta_log/` | Metadata files (Avro)       | Timeline metadata   |
+| **Time travel**         | Yes                      | Yes                         | Yes                 |
+| **Schema evolution**    | Yes                      | Yes (column mapping)        | Yes                 |
+| **Partition evolution** | Limited                  | Yes (hidden partitioning)   | Yes                 |
+| **Engine support**      | Spark, Trino, Flink      | Spark, Trino, Flink, Athena | Spark, Flink, Trino |
+| **Cloud adoption**      | Databricks, Azure, AWS   | AWS (Athena/EMR), Snowflake | AWS (EMR), limited  |
 
 #### Example: Delta Lake Operations (PySpark)
 
@@ -655,18 +656,18 @@ Let's design a complete data pipeline for an **e-commerce analytics platform**.
 
 ### Pipeline Steps
 
-| Step | Tool | Description |
-|---|---|---|
-| 1. CDC capture | AWS DMS | Captures row-level changes from PostgreSQL |
-| 2. Stream ingest | Kinesis Firehose | Buffers and delivers clickstream to S3 |
-| 3. Raw storage | S3 (Bronze) | Stores raw JSON with lifecycle policies |
-| 4. ETL job | Glue Spark | Cleans, deduplicates, converts to Parquet |
-| 5. Silver storage | S3 (Silver) | Delta Lake tables for validated data |
-| 6. Aggregation | dbt on Athena | Builds daily/weekly business metrics |
-| 7. Gold storage | S3 (Gold) | Final business-ready tables |
-| 8. Dashboards | QuickSight | Connects to Athena for visual analytics |
-| 9. ML training | SageMaker | Reads from Silver/Gold for model training |
-| 10. Orchestration | Step Functions | Schedules and monitors the full pipeline |
+| Step              | Tool             | Description                                |
+| ----------------- | ---------------- | ------------------------------------------ |
+| 1. CDC capture    | AWS DMS          | Captures row-level changes from PostgreSQL |
+| 2. Stream ingest  | Kinesis Firehose | Buffers and delivers clickstream to S3     |
+| 3. Raw storage    | S3 (Bronze)      | Stores raw JSON with lifecycle policies    |
+| 4. ETL job        | Glue Spark       | Cleans, deduplicates, converts to Parquet  |
+| 5. Silver storage | S3 (Silver)      | Delta Lake tables for validated data       |
+| 6. Aggregation    | dbt on Athena    | Builds daily/weekly business metrics       |
+| 7. Gold storage   | S3 (Gold)        | Final business-ready tables                |
+| 8. Dashboards     | QuickSight       | Connects to Athena for visual analytics    |
+| 9. ML training    | SageMaker        | Reads from Silver/Gold for model training  |
+| 10. Orchestration | Step Functions   | Schedules and monitors the full pipeline   |
 
 ---
 
@@ -676,17 +677,16 @@ Let's design a complete data pipeline for an **e-commerce analytics platform**.
 
 For each scenario, decide whether you would use a data lake, data warehouse, or data lakehouse:
 
-| Scenario | Your Choice |
-|---|---|
-| 1. Store raw server logs for future analysis | __________ |
-| 2. Daily sales reports for executives | __________ |
-| 3. Train ML models on user behavior data | __________ |
-| 4. Real-time fraud detection system | __________ |
-| 5. Archive 10 years of compliance data | __________ |
-| 6. Interactive BI dashboards with joins across 20 tables | __________ |
+| Scenario                                                 | Your Choice |
+| -------------------------------------------------------- | ----------- |
+| 1. Store raw server logs for future analysis             | ?           |
+| 2. Daily sales reports for executives                    | ?           |
+| 3. Train ML models on user behavior data                 | ?           |
+| 4. Real-time fraud detection system                      | ?           |
+| 5. Archive 10 years of compliance data                   | ?           |
+| 6. Interactive BI dashboards with joins across 20 tables | ?           |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Data lake** — raw, unstructured data, schema unknown at write time
 2. **Data warehouse** — structured, optimized for SQL queries and BI
@@ -695,7 +695,7 @@ For each scenario, decide whether you would use a data lake, data warehouse, or 
 5. **Data lake** — cheapest storage for long retention
 6. **Data warehouse** — complex joins perform best on warehouse engines
 
-</details>
+:::
 
 ---
 
@@ -703,16 +703,15 @@ For each scenario, decide whether you would use a data lake, data warehouse, or 
 
 Match each use case to the best data format:
 
-| Use Case | Best Format |
-|---|---|
-| 1. Analytical queries selecting 3 of 50 columns | __________ |
-| 2. Streaming events between microservices | __________ |
-| 3. Simple data export for Excel users | __________ |
-| 4. Hive/Spark heavy analytics workload | __________ |
-| 5. API response payloads | __________ |
+| Use Case                                        | Best Format |
+| ----------------------------------------------- | ----------- |
+| 1. Analytical queries selecting 3 of 50 columns | ?           |
+| 2. Streaming events between microservices       | ?           |
+| 3. Simple data export for Excel users           | ?           |
+| 4. Hive/Spark heavy analytics workload          | ?           |
+| 5. API response payloads                        | ?           |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Parquet** — columnar, reads only needed columns
 2. **Avro** — row-based, compact, schema included, great for streaming
@@ -720,7 +719,7 @@ Match each use case to the best data format:
 4. **ORC** — optimized for Hive/Spark with excellent compression
 5. **JSON** — human-readable, flexible schema, standard for APIs
 
-</details>
+:::
 
 ---
 
@@ -735,20 +734,19 @@ You work at a ride-sharing company. Design a data pipeline that:
 
 Specify: ingestion method, storage layers, file formats, processing tools, and serving layer.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Component | Choice | Reasoning |
-|---|---|---|
-| **Ingestion** | Kinesis Data Streams | Real-time ride events, high throughput |
-| **Raw storage** | S3 Bronze (JSON) | Preserve original events, 5-year lifecycle |
-| **Processing** | Glue Spark + Delta Lake | Clean, deduplicate, add Delta ACID |
-| **Silver storage** | S3 Silver (Parquet/Delta) | Validated ride records |
-| **Aggregation** | dbt on Athena | Daily driver earnings, regional metrics |
-| **Gold storage** | S3 Gold (Parquet/Delta) | Business-ready tables |
-| **Dashboards** | QuickSight | Driver earnings reports for ops team |
-| **ML** | SageMaker | Surge pricing model trained on Silver data |
-| **Orchestration** | Step Functions + EventBridge | Schedule ETL, trigger on new data |
+| Component          | Choice                       | Reasoning                                  |
+| ------------------ | ---------------------------- | ------------------------------------------ |
+| **Ingestion**      | Kinesis Data Streams         | Real-time ride events, high throughput     |
+| **Raw storage**    | S3 Bronze (JSON)             | Preserve original events, 5-year lifecycle |
+| **Processing**     | Glue Spark + Delta Lake      | Clean, deduplicate, add Delta ACID         |
+| **Silver storage** | S3 Silver (Parquet/Delta)    | Validated ride records                     |
+| **Aggregation**    | dbt on Athena                | Daily driver earnings, regional metrics    |
+| **Gold storage**   | S3 Gold (Parquet/Delta)      | Business-ready tables                      |
+| **Dashboards**     | QuickSight                   | Driver earnings reports for ops team       |
+| **ML**             | SageMaker                    | Surge pricing model trained on Silver data |
+| **Orchestration**  | Step Functions + EventBridge | Schedule ETL, trigger on new data          |
 
 Pipeline flow:
 
@@ -767,7 +765,7 @@ Ride App → Kinesis → Firehose → S3 (Bronze/JSON)
                    QuickSight
 ```
 
-</details>
+:::
 
 ---
 
@@ -780,15 +778,14 @@ For each scenario, determine whether ETL or ELT is more appropriate:
 3. Migrating an on-premises Oracle database to Aurora
 4. Building a real-time analytics dashboard from streaming data
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **ETL** — Transform before loading to save warehouse compute/storage costs
 2. **ELT** — Load raw data first, transform later based on evolving analysis needs
 3. **ETL** — Schema conversion and cleaning needed before loading into new engine
 4. **ELT** — Stream raw data in, transform in-place for real-time insights
 
-</details>
+:::
 
 ---
 

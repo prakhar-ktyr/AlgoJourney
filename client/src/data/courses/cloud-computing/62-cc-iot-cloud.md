@@ -16,14 +16,14 @@ IoT refers to the network of physical objects ("things") embedded with sensors, 
 
 **Examples of IoT Devices:**
 
-| Category | Examples |
-|----------|---------|
-| Consumer | Smart speakers, thermostats, wearables, doorbell cameras |
-| Industrial | Turbine sensors, robotic arms, quality inspection cameras |
-| Healthcare | Heart rate monitors, insulin pumps, patient tracking |
-| Transportation | Fleet GPS trackers, connected cars, traffic sensors |
-| Agriculture | Soil moisture sensors, drone crop monitors, livestock trackers |
-| Smart City | Street lighting, waste bin sensors, air quality monitors |
+| Category       | Examples                                                       |
+| -------------- | -------------------------------------------------------------- |
+| Consumer       | Smart speakers, thermostats, wearables, doorbell cameras       |
+| Industrial     | Turbine sensors, robotic arms, quality inspection cameras      |
+| Healthcare     | Heart rate monitors, insulin pumps, patient tracking           |
+| Transportation | Fleet GPS trackers, connected cars, traffic sensors            |
+| Agriculture    | Soil moisture sensors, drone crop monitors, livestock trackers |
+| Smart City     | Street lighting, waste bin sensors, air quality monitors       |
 
 ### IoT by the Numbers
 
@@ -66,12 +66,12 @@ A typical IoT solution has four layers:
 
 The "things" in IoT — hardware that collects data from the physical world.
 
-| Component | Purpose | Examples |
-|-----------|---------|---------|
-| Sensors | Measure physical properties | Thermometer, accelerometer, GPS |
-| Actuators | Perform physical actions | Motors, valves, relays |
-| Microcontrollers | Run embedded firmware | Arduino, ESP32, Raspberry Pi |
-| Connectivity | Send data to network | Wi-Fi, Bluetooth, LoRa, Cellular |
+| Component        | Purpose                     | Examples                         |
+| ---------------- | --------------------------- | -------------------------------- |
+| Sensors          | Measure physical properties | Thermometer, accelerometer, GPS  |
+| Actuators        | Perform physical actions    | Motors, valves, relays           |
+| Microcontrollers | Run embedded firmware       | Arduino, ESP32, Raspberry Pi     |
+| Connectivity     | Send data to network        | Wi-Fi, Bluetooth, LoRa, Cellular |
 
 ### Layer 2: Gateway / Edge
 
@@ -106,14 +106,14 @@ End-user applications that consume processed IoT data — dashboards, alerts, au
 
 IoT devices use specialized lightweight protocols optimized for constrained environments:
 
-| Protocol | Full Name | Transport | Use Case | Message Size |
-|----------|-----------|-----------|----------|-------------|
-| **MQTT** | Message Queuing Telemetry Transport | TCP | Most IoT scenarios | Very small |
-| **HTTP/HTTPS** | Hypertext Transfer Protocol | TCP | Web-based IoT, REST APIs | Medium |
-| **CoAP** | Constrained Application Protocol | UDP | Ultra-low-power devices | Very small |
-| **AMQP** | Advanced Message Queuing Protocol | TCP | Enterprise messaging | Medium |
-| **WebSocket** | — | TCP | Real-time bidirectional | Variable |
-| **LoRaWAN** | Long Range WAN | Radio | Long-range, low-power | Very small |
+| Protocol       | Full Name                           | Transport | Use Case                 | Message Size |
+| -------------- | ----------------------------------- | --------- | ------------------------ | ------------ |
+| **MQTT**       | Message Queuing Telemetry Transport | TCP       | Most IoT scenarios       | Very small   |
+| **HTTP/HTTPS** | Hypertext Transfer Protocol         | TCP       | Web-based IoT, REST APIs | Medium       |
+| **CoAP**       | Constrained Application Protocol    | UDP       | Ultra-low-power devices  | Very small   |
+| **AMQP**       | Advanced Message Queuing Protocol   | TCP       | Enterprise messaging     | Medium       |
+| **WebSocket**  | —                                   | TCP       | Real-time bidirectional  | Variable     |
+| **LoRaWAN**    | Long Range WAN                      | Radio     | Long-range, low-power    | Very small   |
 
 ### MQTT Deep Dive
 
@@ -131,14 +131,14 @@ MQTT is the **most popular IoT protocol**. It uses a publish/subscribe model:
 
 **Key MQTT Concepts:**
 
-| Concept | Description |
-|---------|-------------|
-| **Topic** | Hierarchical channel name (e.g., `home/living-room/light`) |
-| **QoS 0** | At most once — fire and forget |
-| **QoS 1** | At least once — guaranteed delivery, possible duplicates |
-| **QoS 2** | Exactly once — guaranteed, no duplicates (slowest) |
-| **Retain** | Broker stores last message for new subscribers |
-| **Last Will** | Message sent if device disconnects unexpectedly |
+| Concept       | Description                                                |
+| ------------- | ---------------------------------------------------------- |
+| **Topic**     | Hierarchical channel name (e.g., `home/living-room/light`) |
+| **QoS 0**     | At most once — fire and forget                             |
+| **QoS 1**     | At least once — guaranteed delivery, possible duplicates   |
+| **QoS 2**     | Exactly once — guaranteed, no duplicates (slowest)         |
+| **Retain**    | Broker stores last message for new subscribers             |
+| **Last Will** | Message sent if device disconnects unexpectedly            |
 
 **MQTT Example (Python with paho-mqtt):**
 
@@ -199,14 +199,14 @@ Decision Flow:
 
 AWS's managed IoT platform for connecting devices to the cloud.
 
-| Feature | Description |
-|---------|-------------|
-| **Device Gateway** | Handles millions of concurrent connections (MQTT, HTTP, WebSocket) |
-| **Message Broker** | Routes messages between devices and applications |
-| **Rules Engine** | Filter, transform, and route messages to AWS services |
-| **Device Shadow** | Virtual representation of device state |
-| **Device Defender** | Audit and monitor IoT security |
-| **Registry** | Identity and management for devices |
+| Feature             | Description                                                        |
+| ------------------- | ------------------------------------------------------------------ |
+| **Device Gateway**  | Handles millions of concurrent connections (MQTT, HTTP, WebSocket) |
+| **Message Broker**  | Routes messages between devices and applications                   |
+| **Rules Engine**    | Filter, transform, and route messages to AWS services              |
+| **Device Shadow**   | Virtual representation of device state                             |
+| **Device Defender** | Audit and monitor IoT security                                     |
+| **Registry**        | Identity and management for devices                                |
 
 **AWS IoT Architecture:**
 
@@ -245,15 +245,15 @@ WHERE
 
 Microsoft's IoT platform with deep integration into the Azure ecosystem.
 
-| Feature | Description |
-|---------|-------------|
-| **Device-to-Cloud** | Telemetry ingestion at scale |
-| **Cloud-to-Device** | Commands and notifications to devices |
-| **Device Twins** | JSON document representing device state |
-| **Direct Methods** | Synchronous calls to device firmware |
-| **IoT Edge** | Run cloud workloads on edge devices |
-| **Device Provisioning** | Zero-touch device enrollment |
-| **Message Routing** | Route to Event Hubs, Storage, Service Bus |
+| Feature                 | Description                               |
+| ----------------------- | ----------------------------------------- |
+| **Device-to-Cloud**     | Telemetry ingestion at scale              |
+| **Cloud-to-Device**     | Commands and notifications to devices     |
+| **Device Twins**        | JSON document representing device state   |
+| **Direct Methods**      | Synchronous calls to device firmware      |
+| **IoT Edge**            | Run cloud workloads on edge devices       |
+| **Device Provisioning** | Zero-touch device enrollment              |
+| **Message Routing**     | Route to Event Hubs, Storage, Service Bus |
 
 **Azure IoT Hub (Python SDK):**
 
@@ -296,13 +296,13 @@ client.disconnect()
 
 **Alternatives for GCP IoT:**
 
-| Alternative | Type | Description |
-|------------|------|-------------|
-| **MQTT broker on GCE** | Self-managed | Run Mosquitto/EMQX on Compute Engine |
-| **Pub/Sub + Cloud Functions** | Native GCP | Ingest via Pub/Sub, process with Functions |
-| **ClearBlade** | Partner | Google-recommended IoT platform |
-| **HiveMQ** | Partner | Enterprise MQTT platform on GKE |
-| **Arduino Cloud** | Partner | Managed IoT for Arduino devices |
+| Alternative                   | Type         | Description                                |
+| ----------------------------- | ------------ | ------------------------------------------ |
+| **MQTT broker on GCE**        | Self-managed | Run Mosquitto/EMQX on Compute Engine       |
+| **Pub/Sub + Cloud Functions** | Native GCP   | Ingest via Pub/Sub, process with Functions |
+| **ClearBlade**                | Partner      | Google-recommended IoT platform            |
+| **HiveMQ**                    | Partner      | Enterprise MQTT platform on GKE            |
+| **Arduino Cloud**             | Partner      | Managed IoT for Arduino devices            |
 
 **GCP IoT Pattern (Pub/Sub based):**
 
@@ -347,24 +347,24 @@ IoT data follows a standard pipeline from device to insight:
 
 ### Stage Details
 
-| Stage | Purpose | AWS Services | Azure Services |
-|-------|---------|-------------|----------------|
-| **Ingest** | Receive device data | IoT Core, Kinesis | IoT Hub, Event Hubs |
-| **Process** | Transform, filter, enrich | Lambda, Kinesis Analytics | Functions, Stream Analytics |
-| **Store** | Persist raw and processed data | S3, DynamoDB, Timestream | Blob Storage, Cosmos DB, ADX |
-| **Analyze** | Query, visualize, predict | Athena, QuickSight, SageMaker | Synapse, Power BI, Azure ML |
-| **Act** | Trigger alerts and actions | SNS, Lambda, IoT Actions | Logic Apps, Functions |
+| Stage       | Purpose                        | AWS Services                  | Azure Services               |
+| ----------- | ------------------------------ | ----------------------------- | ---------------------------- |
+| **Ingest**  | Receive device data            | IoT Core, Kinesis             | IoT Hub, Event Hubs          |
+| **Process** | Transform, filter, enrich      | Lambda, Kinesis Analytics     | Functions, Stream Analytics  |
+| **Store**   | Persist raw and processed data | S3, DynamoDB, Timestream      | Blob Storage, Cosmos DB, ADX |
+| **Analyze** | Query, visualize, predict      | Athena, QuickSight, SageMaker | Synapse, Power BI, Azure ML  |
+| **Act**     | Trigger alerts and actions     | SNS, Lambda, IoT Actions      | Logic Apps, Functions        |
 
 ### Time-Series Databases for IoT
 
 IoT data is inherently time-series. Specialized databases optimize for this:
 
-| Database | Provider | Key Feature |
-|----------|----------|-------------|
-| **Amazon Timestream** | AWS | Serverless, auto-tiered storage |
-| **Azure Data Explorer** | Azure | Fast analytics on streaming data |
-| **InfluxDB** | Open Source | Most popular open-source time-series DB |
-| **TimescaleDB** | Open Source | PostgreSQL extension for time-series |
+| Database                | Provider    | Key Feature                             |
+| ----------------------- | ----------- | --------------------------------------- |
+| **Amazon Timestream**   | AWS         | Serverless, auto-tiered storage         |
+| **Azure Data Explorer** | Azure       | Fast analytics on streaming data        |
+| **InfluxDB**            | Open Source | Most popular open-source time-series DB |
+| **TimescaleDB**         | Open Source | PostgreSQL extension for time-series    |
 
 ---
 
@@ -385,12 +385,12 @@ Managing thousands or millions of devices requires automation:
 
 ### Provisioning Methods
 
-| Method | Description | Best For |
-|--------|-------------|----------|
-| **Individual** | Manually register each device | Prototyping, small deployments |
-| **Bulk** | Upload CSV/JSON of device info | Medium deployments |
-| **Just-in-Time (JIT)** | Auto-register on first connection | Large-scale manufacturing |
-| **Fleet Provisioning** | Template-based auto-registration | Mass production |
+| Method                 | Description                       | Best For                       |
+| ---------------------- | --------------------------------- | ------------------------------ |
+| **Individual**         | Manually register each device     | Prototyping, small deployments |
+| **Bulk**               | Upload CSV/JSON of device info    | Medium deployments             |
+| **Just-in-Time (JIT)** | Auto-register on first connection | Large-scale manufacturing      |
+| **Fleet Provisioning** | Template-based auto-registration  | Mass production                |
 
 ### OTA (Over-the-Air) Updates
 
@@ -450,11 +450,11 @@ Physical World                    Digital World
 
 ### Cloud Digital Twin Services
 
-| Service | Provider | Key Features |
-|---------|----------|-------------|
-| **Azure Digital Twins** | Azure | Graph-based modeling, DTDL language, event routing |
-| **AWS IoT TwinMaker** | AWS | 3D scene visualization, data connectors, Grafana integration |
-| **GCP Supply Chain Twin** | GCP | Supply chain-specific digital twin |
+| Service                   | Provider | Key Features                                                 |
+| ------------------------- | -------- | ------------------------------------------------------------ |
+| **Azure Digital Twins**   | Azure    | Graph-based modeling, DTDL language, event routing           |
+| **AWS IoT TwinMaker**     | AWS      | 3D scene visualization, data connectors, Grafana integration |
+| **GCP Supply Chain Twin** | GCP      | Supply chain-specific digital twin                           |
 
 ### Azure Digital Twins Example
 
@@ -492,13 +492,13 @@ Physical World                    Digital World
 
 ### Digital Twin Use Cases
 
-| Use Case | Description |
-|----------|-------------|
+| Use Case                   | Description                                                 |
+| -------------------------- | ----------------------------------------------------------- |
 | **Predictive Maintenance** | Simulate wear patterns, predict failures before they happen |
-| **Building Management** | Model HVAC, lighting, occupancy for energy optimization |
-| **Manufacturing** | Optimize production lines, test changes virtually |
-| **Smart Cities** | Model traffic flow, utility networks, emergency response |
-| **Healthcare** | Patient digital twins for treatment simulation |
+| **Building Management**    | Model HVAC, lighting, occupancy for energy optimization     |
+| **Manufacturing**          | Optimize production lines, test changes virtually           |
+| **Smart Cities**           | Model traffic flow, utility networks, emergency response    |
+| **Healthcare**             | Patient digital twins for treatment simulation              |
 
 ---
 
@@ -508,23 +508,23 @@ Edge computing processes data closer to where it's generated, reducing latency a
 
 ### Why Edge Computing?
 
-| Challenge | Cloud-Only | Edge + Cloud |
-|-----------|-----------|-------------|
-| Latency | 50-200ms round trip | <10ms local processing |
-| Bandwidth | Send all raw data | Send only insights |
-| Connectivity | Fails without internet | Works offline |
-| Privacy | All data leaves premises | Sensitive data stays local |
-| Cost | Pay for all data transfer | Reduced data transfer costs |
+| Challenge    | Cloud-Only                | Edge + Cloud                |
+| ------------ | ------------------------- | --------------------------- |
+| Latency      | 50-200ms round trip       | <10ms local processing      |
+| Bandwidth    | Send all raw data         | Send only insights          |
+| Connectivity | Fails without internet    | Works offline               |
+| Privacy      | All data leaves premises  | Sensitive data stays local  |
+| Cost         | Pay for all data transfer | Reduced data transfer costs |
 
 ### Edge Computing Services
 
-| Service | Provider | Description |
-|---------|----------|-------------|
-| **AWS IoT Greengrass** | AWS | Run Lambda, ML models, containers at the edge |
-| **Azure IoT Edge** | Azure | Deploy cloud workloads as containers on edge devices |
-| **Google Distributed Cloud Edge** | GCP | Google infrastructure at the edge |
-| **AWS Outposts** | AWS | AWS hardware in your data center |
-| **Azure Stack Edge** | Azure | Azure services on-premises |
+| Service                           | Provider | Description                                          |
+| --------------------------------- | -------- | ---------------------------------------------------- |
+| **AWS IoT Greengrass**            | AWS      | Run Lambda, ML models, containers at the edge        |
+| **Azure IoT Edge**                | Azure    | Deploy cloud workloads as containers on edge devices |
+| **Google Distributed Cloud Edge** | GCP      | Google infrastructure at the edge                    |
+| **AWS Outposts**                  | AWS      | AWS hardware in your data center                     |
+| **Azure Stack Edge**              | Azure    | Azure services on-premises                           |
 
 ### Edge Architecture Example
 
@@ -579,12 +579,12 @@ IoT security is critical — compromised devices can cause physical harm, data b
 
 ### IoT Security Layers
 
-| Layer | Threats | Protections |
-|-------|---------|-------------|
-| **Device** | Firmware tampering, physical theft | Secure boot, hardware security modules (HSM) |
-| **Network** | Eavesdropping, man-in-the-middle | TLS encryption, certificate pinning |
-| **Cloud** | Unauthorized access, data breaches | IAM policies, encryption at rest |
-| **Application** | Injection attacks, privilege escalation | Input validation, least privilege |
+| Layer           | Threats                                 | Protections                                  |
+| --------------- | --------------------------------------- | -------------------------------------------- |
+| **Device**      | Firmware tampering, physical theft      | Secure boot, hardware security modules (HSM) |
+| **Network**     | Eavesdropping, man-in-the-middle        | TLS encryption, certificate pinning          |
+| **Cloud**       | Unauthorized access, data breaches      | IAM policies, encryption at rest             |
+| **Application** | Injection attacks, privilege escalation | Input validation, least privilege            |
 
 ### Device Authentication
 
@@ -612,16 +612,16 @@ Device Certificate Authentication Flow:
 
 ### Security Best Practices
 
-| Practice | Description |
-|----------|-------------|
-| **Unique identity per device** | Never share credentials across devices |
-| **Certificate rotation** | Rotate device certificates periodically |
-| **Least privilege policies** | Devices should only publish/subscribe to their own topics |
-| **Encrypted storage** | Encrypt sensitive data on the device |
-| **Secure OTA updates** | Sign firmware, verify before installing |
-| **Network segmentation** | Isolate IoT devices on separate VLANs |
-| **Anomaly detection** | Monitor for unusual device behavior |
-| **Disable unused ports** | Reduce attack surface |
+| Practice                       | Description                                               |
+| ------------------------------ | --------------------------------------------------------- |
+| **Unique identity per device** | Never share credentials across devices                    |
+| **Certificate rotation**       | Rotate device certificates periodically                   |
+| **Least privilege policies**   | Devices should only publish/subscribe to their own topics |
+| **Encrypted storage**          | Encrypt sensitive data on the device                      |
+| **Secure OTA updates**         | Sign firmware, verify before installing                   |
+| **Network segmentation**       | Isolate IoT devices on separate VLANs                     |
+| **Anomaly detection**          | Monitor for unusual device behavior                       |
+| **Disable unused ports**       | Reduce attack surface                                     |
 
 ---
 
@@ -652,14 +652,14 @@ Automation example:
 
 ### Smart Factory (Industry 4.0)
 
-| Component | IoT Application |
-|-----------|----------------|
-| Assembly Line | Real-time quality inspection with cameras + ML |
-| Machinery | Vibration sensors for predictive maintenance |
-| Inventory | RFID tracking for just-in-time manufacturing |
-| Energy | Smart meters for consumption optimization |
-| Workers | Wearables for safety monitoring (gas, heat) |
-| Environment | Temperature, humidity control for sensitive processes |
+| Component     | IoT Application                                       |
+| ------------- | ----------------------------------------------------- |
+| Assembly Line | Real-time quality inspection with cameras + ML        |
+| Machinery     | Vibration sensors for predictive maintenance          |
+| Inventory     | RFID tracking for just-in-time manufacturing          |
+| Energy        | Smart meters for consumption optimization             |
+| Workers       | Wearables for safety monitoring (gas, heat)           |
+| Environment   | Temperature, humidity control for sensitive processes |
 
 ---
 
@@ -674,19 +674,19 @@ Choose the best IoT protocol for each scenario:
 3. Smart home hub aggregating data from 20 Zigbee sensors.
 4. Hospital patient monitor requiring guaranteed message delivery.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **CoAP** — UDP-based, extremely lightweight, ideal for battery-powered devices with infrequent transmissions.
 2. **MQTT with QoS 0 or WebSocket** — low latency needed; MQTT is lightweight for real-time commands.
 3. **MQTT** — hub translates Zigbee to MQTT, then publishes to cloud broker. Perfect pub/sub pattern.
 4. **MQTT with QoS 2** — exactly-once delivery guarantee ensures no duplicate or lost patient data.
 
-</details>
+:::
 
 ### Exercise 2: Architecture Design
 
 Design an IoT architecture for a fleet of 10,000 delivery trucks. Requirements:
+
 - Track GPS location every 30 seconds
 - Monitor engine health (temperature, RPM, fuel)
 - Send alerts for speeding or geofence violations
@@ -694,16 +694,17 @@ Design an IoT architecture for a fleet of 10,000 delivery trucks. Requirements:
 
 Specify: protocols, cloud services, edge processing, and storage.
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 **Protocol:** MQTT over cellular (4G/5G) — reliable, low overhead
 **Edge:** Each truck has an OBD-II dongle + edge gateway that:
-  - Buffers data during connectivity loss
-  - Filters noise from engine sensors
-  - Detects speeding locally for immediate driver alerts
+
+- Buffers data during connectivity loss
+- Filters noise from engine sensors
+- Detects speeding locally for immediate driver alerts
 
 **Cloud Architecture (AWS):**
+
 - **IoT Core** — MQTT broker for 10K concurrent connections
 - **Rules Engine** — geofence check, route to different services
 - **Kinesis Data Streams** — real-time processing for alerts
@@ -715,11 +716,12 @@ Specify: protocols, cloud services, edge processing, and storage.
 
 **Storage:** ~10K trucks × 2 readings/min × 1KB = ~14.4 GB/day
 
-</details>
+:::
 
 ### Exercise 3: Security Audit
 
 A startup has deployed 500 IoT sensors with the following setup:
+
 - All devices share a single API key
 - Data sent over HTTP (not HTTPS)
 - No firmware update mechanism
@@ -728,33 +730,32 @@ A startup has deployed 500 IoT sensors with the following setup:
 
 List all security issues and how to fix each one.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| Issue | Risk | Fix |
-|-------|------|-----|
-| Shared API key | One compromised device exposes all | Unique X.509 certificate per device |
-| HTTP (not HTTPS) | Data intercepted in transit | Enforce TLS 1.2+ (MQTT over TLS or HTTPS) |
-| No OTA updates | Can't patch vulnerabilities | Implement signed OTA update mechanism |
-| Default passwords | Trivial to brute-force | Require password change at provisioning, use certificates instead |
+| Issue                  | Risk                                     | Fix                                                                  |
+| ---------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| Shared API key         | One compromised device exposes all       | Unique X.509 certificate per device                                  |
+| HTTP (not HTTPS)       | Data intercepted in transit              | Enforce TLS 1.2+ (MQTT over TLS or HTTPS)                            |
+| No OTA updates         | Can't patch vulnerabilities              | Implement signed OTA update mechanism                                |
+| Default passwords      | Trivial to brute-force                   | Require password change at provisioning, use certificates instead    |
 | Full cloud permissions | Compromised device can access everything | Least-privilege IAM — devices only access their own topics/resources |
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **IoT Architecture** | Four layers: Devices → Gateway/Edge → Cloud → Applications |
-| **MQTT** | The dominant IoT protocol — lightweight pub/sub over TCP |
-| **Cloud IoT Services** | AWS IoT Core, Azure IoT Hub; GCP IoT Core deprecated |
-| **Data Pipeline** | Ingest → Process → Store → Analyze → Act |
-| **Digital Twins** | Virtual mirrors of physical devices for simulation and monitoring |
-| **Edge Computing** | Process data locally for low latency, offline capability, and privacy |
-| **IoT Security** | Unique device identity, TLS, secure boot, OTA updates, least privilege |
-| **Device Management** | Automated provisioning, monitoring, firmware updates at scale |
+| Concept                | Summary                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| **IoT Architecture**   | Four layers: Devices → Gateway/Edge → Cloud → Applications             |
+| **MQTT**               | The dominant IoT protocol — lightweight pub/sub over TCP               |
+| **Cloud IoT Services** | AWS IoT Core, Azure IoT Hub; GCP IoT Core deprecated                   |
+| **Data Pipeline**      | Ingest → Process → Store → Analyze → Act                               |
+| **Digital Twins**      | Virtual mirrors of physical devices for simulation and monitoring      |
+| **Edge Computing**     | Process data locally for low latency, offline capability, and privacy  |
+| **IoT Security**       | Unique device identity, TLS, secure boot, OTA updates, least privilege |
+| **Device Management**  | Automated provisioning, monitoring, firmware updates at scale          |
 
 ---
 

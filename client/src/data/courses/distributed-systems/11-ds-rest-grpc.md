@@ -14,14 +14,14 @@ Communication between services is the backbone of any distributed system. **REST
 
 ### Core Constraints
 
-| Constraint | Description |
-|---|---|
-| **Client-Server** | Separation of concerns between UI and data storage |
-| **Stateless** | Each request contains all information needed to process it |
-| **Cacheable** | Responses must declare themselves cacheable or non-cacheable |
-| **Uniform Interface** | Standardised way to interact with resources |
-| **Layered System** | Client cannot tell if it is connected directly to the server |
-| **Code on Demand** | (Optional) Server can extend client functionality |
+| Constraint            | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| **Client-Server**     | Separation of concerns between UI and data storage           |
+| **Stateless**         | Each request contains all information needed to process it   |
+| **Cacheable**         | Responses must declare themselves cacheable or non-cacheable |
+| **Uniform Interface** | Standardised way to interact with resources                  |
+| **Layered System**    | Client cannot tell if it is connected directly to the server |
+| **Code on Demand**    | (Optional) Server can extend client functionality            |
 
 ### Uniform Interface Sub-Constraints
 
@@ -32,13 +32,13 @@ Communication between services is the backbone of any distributed system. **REST
 
 ### HTTP Methods Mapping
 
-| Method | Operation | Idempotent | Safe |
-|---|---|---|---|
-| `GET` | Read a resource | Yes | Yes |
-| `POST` | Create a resource | No | No |
-| `PUT` | Replace a resource | Yes | No |
-| `PATCH` | Partially update a resource | No* | No |
-| `DELETE` | Remove a resource | Yes | No |
+| Method   | Operation                   | Idempotent | Safe |
+| -------- | --------------------------- | ---------- | ---- |
+| `GET`    | Read a resource             | Yes        | Yes  |
+| `POST`   | Create a resource           | No         | No   |
+| `PUT`    | Replace a resource          | Yes        | No   |
+| `PATCH`  | Partially update a resource | No\*       | No   |
+| `DELETE` | Remove a resource           | Yes        | No   |
 
 > \* `PATCH` can be made idempotent depending on the patch format.
 
@@ -57,9 +57,7 @@ Response:
 {
   "id": 42,
   "status": "shipped",
-  "items": [
-    { "sku": "WIDGET-01", "qty": 3, "price": 9.99 }
-  ],
+  "items": [{ "sku": "WIDGET-01", "qty": 3, "price": 9.99 }],
   "total": 29.97,
   "_links": {
     "self": { "href": "/api/orders/42" },
@@ -84,19 +82,19 @@ Response:
 
 ### Status Codes for Distributed APIs
 
-| Code | Meaning | When to Use |
-|---|---|---|
-| `200` | OK | Successful GET/PUT/PATCH |
-| `201` | Created | Successful POST |
-| `202` | Accepted | Async operation queued |
-| `204` | No Content | Successful DELETE |
-| `400` | Bad Request | Validation error |
-| `401` | Unauthorized | Missing/invalid credentials |
-| `404` | Not Found | Resource does not exist |
-| `409` | Conflict | Concurrent modification |
-| `429` | Too Many Requests | Rate limit exceeded |
-| `500` | Internal Server Error | Unexpected server failure |
-| `503` | Service Unavailable | Downstream dependency down |
+| Code  | Meaning               | When to Use                 |
+| ----- | --------------------- | --------------------------- |
+| `200` | OK                    | Successful GET/PUT/PATCH    |
+| `201` | Created               | Successful POST             |
+| `202` | Accepted              | Async operation queued      |
+| `204` | No Content            | Successful DELETE           |
+| `400` | Bad Request           | Validation error            |
+| `401` | Unauthorized          | Missing/invalid credentials |
+| `404` | Not Found             | Resource does not exist     |
+| `409` | Conflict              | Concurrent modification     |
+| `429` | Too Many Requests     | Rate limit exceeded         |
+| `500` | Internal Server Error | Unexpected server failure   |
+| `503` | Service Unavailable   | Downstream dependency down  |
 
 ---
 
@@ -160,13 +158,13 @@ message ListOrdersResponse {
 
 ### Protobuf Field Rules
 
-| Rule | Syntax | Description |
-|---|---|---|
-| Singular | `string name = 1;` | Zero or one value (default) |
-| Repeated | `repeated Item items = 3;` | Zero or more values (list) |
-| Map | `map<string, int32> tags = 4;` | Key-value pairs |
-| Oneof | `oneof payload { A a = 1; B b = 2; }` | Exactly one of the fields |
-| Optional | `optional string note = 5;` | Explicit presence tracking |
+| Rule     | Syntax                                | Description                 |
+| -------- | ------------------------------------- | --------------------------- |
+| Singular | `string name = 1;`                    | Zero or one value (default) |
+| Repeated | `repeated Item items = 3;`            | Zero or more values (list)  |
+| Map      | `map<string, int32> tags = 4;`        | Key-value pairs             |
+| Oneof    | `oneof payload { A a = 1; B b = 2; }` | Exactly one of the fields   |
+| Optional | `optional string note = 5;`           | Explicit presence tracking  |
 
 ### Defining a gRPC Service
 
@@ -188,12 +186,12 @@ service OrderService {
 
 ### gRPC Streaming Modes
 
-| Mode | Client | Server | Use Case |
-|---|---|---|---|
-| **Unary** | 1 request | 1 response | Simple CRUD operations |
-| **Server streaming** | 1 request | N responses | Real-time feeds, log tailing |
-| **Client streaming** | N requests | 1 response | File upload, batch ingestion |
-| **Bidirectional** | N requests | N responses | Chat, multiplayer games |
+| Mode                 | Client     | Server      | Use Case                     |
+| -------------------- | ---------- | ----------- | ---------------------------- |
+| **Unary**            | 1 request  | 1 response  | Simple CRUD operations       |
+| **Server streaming** | 1 request  | N responses | Real-time feeds, log tailing |
+| **Client streaming** | N requests | 1 response  | File upload, batch ingestion |
+| **Bidirectional**    | N requests | N responses | Chat, multiplayer games      |
 
 #### Server Streaming Example (Go)
 
@@ -241,18 +239,18 @@ def UploadOrdersBatch(self, request_iterator, context):
 
 gRPC uses canonical status codes similar to HTTP but with clearer semantics:
 
-| gRPC Code | HTTP Equiv. | Meaning |
-|---|---|---|
-| `OK` | 200 | Success |
-| `INVALID_ARGUMENT` | 400 | Client sent bad data |
-| `NOT_FOUND` | 404 | Resource does not exist |
-| `ALREADY_EXISTS` | 409 | Duplicate creation |
-| `PERMISSION_DENIED` | 403 | Auth succeeded but not allowed |
-| `UNAUTHENTICATED` | 401 | Missing or invalid credentials |
-| `RESOURCE_EXHAUSTED` | 429 | Quota or rate limit hit |
-| `UNAVAILABLE` | 503 | Transient failure, retry |
-| `DEADLINE_EXCEEDED` | 504 | Timeout exceeded |
-| `INTERNAL` | 500 | Unexpected server error |
+| gRPC Code            | HTTP Equiv. | Meaning                        |
+| -------------------- | ----------- | ------------------------------ |
+| `OK`                 | 200         | Success                        |
+| `INVALID_ARGUMENT`   | 400         | Client sent bad data           |
+| `NOT_FOUND`          | 404         | Resource does not exist        |
+| `ALREADY_EXISTS`     | 409         | Duplicate creation             |
+| `PERMISSION_DENIED`  | 403         | Auth succeeded but not allowed |
+| `UNAUTHENTICATED`    | 401         | Missing or invalid credentials |
+| `RESOURCE_EXHAUSTED` | 429         | Quota or rate limit hit        |
+| `UNAVAILABLE`        | 503         | Transient failure, retry       |
+| `DEADLINE_EXCEEDED`  | 504         | Timeout exceeded               |
+| `INTERNAL`           | 500         | Unexpected server error        |
 
 ```go
 // Returning a rich gRPC error
@@ -276,20 +274,20 @@ func (s *server) GetOrder(ctx context.Context, req *pb.GetOrderRequest) (*pb.Ord
 
 ## REST vs gRPC Comparison
 
-| Aspect | REST | gRPC |
-|---|---|---|
-| **Protocol** | HTTP/1.1 or HTTP/2 | HTTP/2 only |
-| **Data format** | JSON (text) | Protobuf (binary) |
-| **Contract** | OpenAPI / Swagger (optional) | `.proto` file (required) |
-| **Code generation** | Optional (many tools) | Built-in (`protoc`) |
-| **Browser support** | Native | Requires gRPC-Web proxy |
-| **Streaming** | SSE, WebSocket (separate) | Native (4 modes) |
-| **Performance** | Good | Excellent (2-10× faster) |
-| **Payload size** | Larger (text + keys) | Smaller (binary + no keys) |
-| **Human readability** | Easy (JSON in browser) | Hard (binary) |
-| **Tooling** | curl, Postman, browser | grpcurl, BloomRPC |
-| **Learning curve** | Low | Medium |
-| **Ecosystem** | Ubiquitous | Growing rapidly |
+| Aspect                | REST                         | gRPC                       |
+| --------------------- | ---------------------------- | -------------------------- |
+| **Protocol**          | HTTP/1.1 or HTTP/2           | HTTP/2 only                |
+| **Data format**       | JSON (text)                  | Protobuf (binary)          |
+| **Contract**          | OpenAPI / Swagger (optional) | `.proto` file (required)   |
+| **Code generation**   | Optional (many tools)        | Built-in (`protoc`)        |
+| **Browser support**   | Native                       | Requires gRPC-Web proxy    |
+| **Streaming**         | SSE, WebSocket (separate)    | Native (4 modes)           |
+| **Performance**       | Good                         | Excellent (2-10× faster)   |
+| **Payload size**      | Larger (text + keys)         | Smaller (binary + no keys) |
+| **Human readability** | Easy (JSON in browser)       | Hard (binary)              |
+| **Tooling**           | curl, Postman, browser       | grpcurl, BloomRPC          |
+| **Learning curve**    | Low                          | Medium                     |
+| **Ecosystem**         | Ubiquitous                   | Growing rapidly            |
 
 ### Serialisation Comparison
 
@@ -342,16 +340,16 @@ An **API Gateway** sits between clients and backend services, routing requests a
 
 ### Gateway Responsibilities
 
-| Concern | Description |
-|---|---|
-| **Routing** | Map external URLs to internal services |
-| **Protocol translation** | REST ↔ gRPC conversion |
-| **Authentication** | Validate tokens before forwarding |
-| **Rate limiting** | Protect backends from overload |
-| **Load balancing** | Distribute traffic across instances |
-| **Response aggregation** | Combine multiple service calls |
-| **Caching** | Cache frequent read responses |
-| **Circuit breaking** | Stop forwarding to failing services |
+| Concern                  | Description                            |
+| ------------------------ | -------------------------------------- |
+| **Routing**              | Map external URLs to internal services |
+| **Protocol translation** | REST ↔ gRPC conversion                 |
+| **Authentication**       | Validate tokens before forwarding      |
+| **Rate limiting**        | Protect backends from overload         |
+| **Load balancing**       | Distribute traffic across instances    |
+| **Response aggregation** | Combine multiple service calls         |
+| **Caching**              | Cache frequent read responses          |
+| **Circuit breaking**     | Stop forwarding to failing services    |
 
 ### Gateway Configuration Example (Envoy)
 
@@ -388,7 +386,7 @@ static_resources:
       typed_extension_protocol_options:
         envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
           explicit_http_config:
-            http2_protocol_options: {}   # gRPC uses HTTP/2
+            http2_protocol_options: {} # gRPC uses HTTP/2
       load_assignment:
         cluster_name: order_service
         endpoints:
@@ -498,8 +496,7 @@ Design RESTful endpoints for a **distributed file storage** service. Define:
 - Appropriate status codes
 - Pagination for listing files
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```text
 Resources:
@@ -529,7 +526,7 @@ Headers:
   Content-Range: bytes     (for large file uploads)
 ```
 
-</details>
+:::
 
 ### Exercise 2: Write a Protobuf Definition
 
@@ -538,8 +535,7 @@ Define a `.proto` file for a **distributed task queue** with:
 - Task message (id, type, payload, priority, status)
 - Service with submit, get status, and stream results RPCs
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```protobuf
 syntax = "proto3";
@@ -602,45 +598,44 @@ service TaskQueueService {
 }
 ```
 
-</details>
+:::
 
 ### Exercise 3: REST vs gRPC Decision
 
 For each scenario, decide whether to use REST, gRPC, or both. Justify your choice.
 
-| # | Scenario |
-|---|---|
-| 1 | Public e-commerce product catalogue API |
-| 2 | Real-time stock price feed between services |
-| 3 | Mobile app talking to its backend |
-| 4 | Inter-service communication in a payment system |
-| 5 | Webhook delivery to third-party integrators |
+| #   | Scenario                                        |
+| --- | ----------------------------------------------- |
+| 1   | Public e-commerce product catalogue API         |
+| 2   | Real-time stock price feed between services     |
+| 3   | Mobile app talking to its backend               |
+| 4   | Inter-service communication in a payment system |
+| 5   | Webhook delivery to third-party integrators     |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| # | Choice | Reasoning |
-|---|---|---|
-| 1 | **REST** | Public API, browser-friendly, cacheable product data |
-| 2 | **gRPC** | Server streaming, low latency, internal service |
-| 3 | **REST** (external) + **gRPC** (internal) | Mobile uses REST via BFF; BFF talks gRPC to backends |
-| 4 | **gRPC** | Internal, strict contracts, low latency, idempotency at app level |
-| 5 | **REST** | Webhooks are HTTP POST callbacks; third parties expect REST |
+| #   | Choice                                    | Reasoning                                                         |
+| --- | ----------------------------------------- | ----------------------------------------------------------------- |
+| 1   | **REST**                                  | Public API, browser-friendly, cacheable product data              |
+| 2   | **gRPC**                                  | Server streaming, low latency, internal service                   |
+| 3   | **REST** (external) + **gRPC** (internal) | Mobile uses REST via BFF; BFF talks gRPC to backends              |
+| 4   | **gRPC**                                  | Internal, strict contracts, low latency, idempotency at app level |
+| 5   | **REST**                                  | Webhooks are HTTP POST callbacks; third parties expect REST       |
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Takeaway |
-|---|---|
-| **REST** | Resource-oriented, HTTP-native, universally supported |
-| **gRPC** | RPC-oriented, binary-efficient, streaming-native |
-| **Protocol Buffers** | Compact binary serialisation with strong typing |
-| **Streaming** | gRPC supports 4 modes; REST needs SSE or WebSocket |
-| **API Gateway** | Translates between external REST and internal gRPC |
-| **Hybrid approach** | REST for external, gRPC for internal is a common pattern |
+| Concept              | Key Takeaway                                             |
+| -------------------- | -------------------------------------------------------- |
+| **REST**             | Resource-oriented, HTTP-native, universally supported    |
+| **gRPC**             | RPC-oriented, binary-efficient, streaming-native         |
+| **Protocol Buffers** | Compact binary serialisation with strong typing          |
+| **Streaming**        | gRPC supports 4 modes; REST needs SSE or WebSocket       |
+| **API Gateway**      | Translates between external REST and internal gRPC       |
+| **Hybrid approach**  | REST for external, gRPC for internal is a common pattern |
 
 > **Rule of thumb:** Use REST at the edge (public APIs, browsers) and gRPC at the core (service-to-service). An API gateway bridges the two worlds.
 

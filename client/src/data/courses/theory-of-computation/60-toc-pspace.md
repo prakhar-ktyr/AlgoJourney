@@ -32,6 +32,7 @@ PSPACE-complete problems are the "hardest" problems in PSPACE — just as NP-com
 ### Relationship to NP-Completeness
 
 Since $NP \subseteq PSPACE$:
+
 - Every NP-hard problem that's in PSPACE is a candidate for PSPACE-completeness
 - But PSPACE-complete problems are believed to be **harder** than NP-complete ones
 - PSPACE-complete problems likely have no short certificates (they're probably not in NP)
@@ -47,6 +48,7 @@ A **Quantified Boolean Formula (QBF)** is a Boolean formula where every variable
 $$\psi = Q_1 x_1 \; Q_2 x_2 \; \cdots \; Q_n x_n \; \phi(x_1, x_2, \ldots, x_n)$$
 
 where:
+
 - Each $Q_i \in \{\forall, \exists\}$
 - $\phi$ is a Boolean formula (the "matrix")
 - The formula is **fully quantified** (no free variables)
@@ -70,6 +72,7 @@ Is this true? No! Setting $x_1 = F, x_2 = F$ gives $(F \lor F) = F$. ✗
 ### The TQBF Problem
 
 **TQBF** (True Quantified Boolean Formulas):
+
 - **Input:** A fully quantified Boolean formula $\psi$
 - **Question:** Is $\psi$ TRUE?
 
@@ -91,15 +94,16 @@ We prove both parts.
 EVAL(ψ):
   if ψ has no quantifiers:
     return evaluate ψ directly (it's a constant T or F)
-  
+
   if ψ = ∃x φ(x, ...):
     return EVAL(φ[x←T]) OR EVAL(φ[x←F])
-  
+
   if ψ = ∀x φ(x, ...):
     return EVAL(φ[x←T]) AND EVAL(φ[x←F])
 ```
 
 **Space analysis:**
+
 - Recursion depth: $n$ (one level per variable)
 - Each level stores: current variable assignment + constant bookkeeping = $O(1)$ per level
 - Evaluating $\phi$ once all variables are assigned: $O(n)$ to scan the formula
@@ -161,12 +165,12 @@ Therefore $A \leq_P \text{TQBF}$. ∎
 
 ## Why TQBF is Harder Than SAT
 
-| Feature | SAT | TQBF |
-|---------|-----|------|
+| Feature     | SAT                       | TQBF                         |
+| ----------- | ------------------------- | ---------------------------- |
 | Quantifiers | Only $\exists$ (implicit) | Both $\exists$ and $\forall$ |
-| Certificate | Short (polynomial) | None known |
-| Complexity | NP-complete | PSPACE-complete |
-| Nature | "Find a solution" | "Win a game" |
+| Certificate | Short (polynomial)        | None known                   |
+| Complexity  | NP-complete               | PSPACE-complete              |
+| Nature      | "Find a solution"         | "Win a game"                 |
 
 ### The Game Interpretation
 
@@ -201,6 +205,7 @@ The universal quantifiers are what make TQBF harder — they add an adversarial 
 **Geography** (the word game): Players take turns naming a city. Each city must start with the last letter of the previous city. No repeats. The player who cannot move loses.
 
 **Generalized Geography** (graph version):
+
 - **Input:** Directed graph $G = (V, E)$, starting vertex $v_0$
 - **Rules:** Two players alternate. Each player must follow an edge to an unvisited vertex. A player who cannot move **loses**.
 - **Question:** Does Player 1 have a winning strategy?
@@ -228,10 +233,12 @@ Space: $O(n)$ for the visited set + recursion depth $O(n)$ × $O(n)$ per level =
 **Generalized Geography is PSPACE-hard:**
 
 Reduction from TQBF. The alternation of quantifiers maps to alternation of players:
+
 - $\exists$ variables → Player 1's moves (choices)
 - $\forall$ variables → Player 2's moves (adversary)
 
 The graph structure ensures:
+
 - Player 1 wins $\iff$ the QBF is TRUE
 - The formula's quantifier structure matches the game tree exactly
 
@@ -243,14 +250,14 @@ The graph structure ensures:
 
 Many games become PSPACE-complete (or harder) when generalized to $n \times n$ boards:
 
-| Game | Board | Complexity |
-|------|-------|------------|
-| Checkers | $n \times n$ | EXPTIME-complete |
-| Chess | $n \times n$ | EXPTIME-complete |
-| Go | $n \times n$ | EXPTIME-complete |
-| Hex | $n \times n$ | PSPACE-complete |
-| Othello/Reversi | $n \times n$ | PSPACE-complete |
-| Generalized Geography | arbitrary graph | PSPACE-complete |
+| Game                  | Board           | Complexity       |
+| --------------------- | --------------- | ---------------- |
+| Checkers              | $n \times n$    | EXPTIME-complete |
+| Chess                 | $n \times n$    | EXPTIME-complete |
+| Go                    | $n \times n$    | EXPTIME-complete |
+| Hex                   | $n \times n$    | PSPACE-complete  |
+| Othello/Reversi       | $n \times n$    | PSPACE-complete  |
+| Generalized Geography | arbitrary graph | PSPACE-complete  |
 
 The common theme: **two-player games with perfect information** where positions don't repeat (polynomial-length games → PSPACE; exponential-length → EXPTIME).
 
@@ -283,6 +290,7 @@ The reachability question for sticker systems is PSPACE-complete.
 ### Planning Problems
 
 **PLANSAT** (Planning Satisfiability):
+
 - Given initial state, goal state, and a set of actions (with preconditions and effects)
 - Is there a sequence of actions reaching the goal?
 
@@ -298,18 +306,19 @@ $$NP \subseteq PSPACE$$
 
 The key differences (believed but unproven):
 
-| Property | NP-complete | PSPACE-complete |
-|----------|-------------|-----------------|
-| Short certificate? | YES (polynomial) | Probably NO |
-| Verifiable quickly? | YES | Probably NO |
-| Nature | "Find a solution" | "Win against all strategies" |
-| Quantifier pattern | $\exists$ only | $\exists$ and $\forall$ alternating |
+| Property            | NP-complete       | PSPACE-complete                     |
+| ------------------- | ----------------- | ----------------------------------- |
+| Short certificate?  | YES (polynomial)  | Probably NO                         |
+| Verifiable quickly? | YES               | Probably NO                         |
+| Nature              | "Find a solution" | "Win against all strategies"        |
+| Quantifier pattern  | $\exists$ only    | $\exists$ and $\forall$ alternating |
 
 ---
 
 ### If PSPACE = NP...
 
 If $PSPACE = NP$, then:
+
 - PSPACE-complete problems would be NP-complete
 - Every PSPACE-complete problem would have polynomial certificates
 - TQBF would be in NP (short proofs for game strategies!)
@@ -321,6 +330,7 @@ Most researchers believe $NP \subsetneq PSPACE$, but this is **unproven**.
 ### If P = PSPACE...
 
 If $P = PSPACE$, then:
+
 - All games could be solved efficiently
 - TQBF would be in P
 - Since $NP \subseteq PSPACE = P$: we'd also get $P = NP$!
@@ -367,6 +377,7 @@ To prove $L$ is PSPACE-complete:
 ### Common Reduction Strategy
 
 For game/planning problems:
+
 - $\exists$ quantifiers → Player 1 / system choices
 - $\forall$ quantifiers → Player 2 / adversary / environment
 - Matrix $\phi$ → win condition / goal state
@@ -385,13 +396,13 @@ When restricted to 3-CNF matrix: still PSPACE-complete (by the same clause-split
 
 ### Restricted Quantifier Patterns
 
-| Pattern | Class |
-|---------|-------|
-| $\exists \cdots \exists \; \phi$ | NP-complete (= SAT) |
-| $\forall \cdots \forall \; \phi$ | co-NP-complete |
-| $\exists \forall \; \phi$ | $\Sigma_2^P$-complete |
-| $\forall \exists \; \phi$ | $\Pi_2^P$-complete |
-| Unrestricted | PSPACE-complete |
+| Pattern                          | Class                 |
+| -------------------------------- | --------------------- |
+| $\exists \cdots \exists \; \phi$ | NP-complete (= SAT)   |
+| $\forall \cdots \forall \; \phi$ | co-NP-complete        |
+| $\exists \forall \; \phi$        | $\Sigma_2^P$-complete |
+| $\forall \exists \; \phi$        | $\Pi_2^P$-complete    |
+| Unrestricted                     | PSPACE-complete       |
 
 This connects to the **polynomial hierarchy** ($PH$), which sits between NP and PSPACE.
 
@@ -399,15 +410,15 @@ This connects to the **polynomial hierarchy** ($PH$), which sits between NP and 
 
 ## Summary
 
-| Concept | Details |
-|---------|---------|
-| PSPACE-hard | Every PSPACE problem reduces to it |
-| PSPACE-complete | PSPACE-hard + in PSPACE |
-| TQBF | Canonical PSPACE-complete problem |
-| Games → PSPACE | Alternating turns = alternating quantifiers |
-| TQBF ∈ PSPACE | Recursive evaluation, reuse space |
+| Concept             | Details                                                   |
+| ------------------- | --------------------------------------------------------- |
+| PSPACE-hard         | Every PSPACE problem reduces to it                        |
+| PSPACE-complete     | PSPACE-hard + in PSPACE                                   |
+| TQBF                | Canonical PSPACE-complete problem                         |
+| Games → PSPACE      | Alternating turns = alternating quantifiers               |
+| TQBF ∈ PSPACE       | Recursive evaluation, reuse space                         |
 | TQBF is PSPACE-hard | Encode computation as QBF using $\forall$ to avoid blowup |
-| NP vs PSPACE | $\exists$ only vs $\exists\forall$ alternation |
+| NP vs PSPACE        | $\exists$ only vs $\exists\forall$ alternation            |
 
 ---
 
@@ -429,8 +440,7 @@ Determine whether the following QBF is TRUE or FALSE:
 
 $$\forall x \; \exists y \; [(x \lor y) \land (\neg x \lor \neg y)]$$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 We need: for ALL $x$, there EXISTS $y$ such that $(x \lor y) \land (\neg x \lor \neg y)$.
 
@@ -441,42 +451,43 @@ We need: for ALL $x$, there EXISTS $y$ such that $(x \lor y) \land (\neg x \lor 
 Both cases work, so the QBF is **TRUE**.
 
 Note: $(x \lor y) \land (\neg x \lor \neg y)$ is equivalent to $x \oplus y$ (XOR). The formula says: for any $x$, there exists $y$ with $x \neq y$. This is clearly true (set $y = \neg x$).
-</details>
+
+:::
 
 ### Exercise 2: SAT vs TQBF
 
 Convert the SAT instance $\phi = (x_1 \lor \neg x_2) \land (x_2 \lor x_3)$ to an equivalent TQBF instance.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 SAT asks "is there a satisfying assignment?" This is:
 
 $$\exists x_1 \; \exists x_2 \; \exists x_3 \; [(x_1 \lor \neg x_2) \land (x_2 \lor x_3)]$$
 
 This is a TQBF instance with only existential quantifiers. TQBF is TRUE iff the SAT instance is satisfiable.
-</details>
+
+:::
 
 ### Exercise 3: Game Tree Depth
 
 In Generalized Geography on a graph with $n$ vertices, what is the maximum depth of the game tree?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Each move visits a new vertex (no revisits allowed). So the game lasts at most $n$ turns. The game tree has depth at most $n$.
 
 Since each node has at most $n$ children (possible moves), the game tree has at most $n^n$ nodes — exponential. But we only need polynomial SPACE to explore it (depth-first, reusing space at each level): $O(n)$ for the visited set × $O(n)$ recursion depth = $O(n^2)$ space.
-</details>
+
+:::
 
 ### Exercise 4: PSPACE Closure
 
 Prove that PSPACE is closed under complement (i.e., if $L \in PSPACE$ then $\bar{L} \in PSPACE$).
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 If $L \in PSPACE$, there's a TM $M$ deciding $L$ using $n^k$ space. Construct $M'$ that:
+
 1. Simulates $M$
 2. Flips the answer (accept ↔ reject)
 
@@ -485,7 +496,8 @@ $M'$ uses the same $n^k$ space and decides $\bar{L}$. So $\bar{L} \in PSPACE$.
 This is straightforward because PSPACE uses **deterministic** machines (or equivalently, by Savitch's theorem, nondeterministic machines with only quadratic overhead). Complement is easy for deterministic computation.
 
 Note: This is why there's no "co-PSPACE ≠ PSPACE" question — they're trivially equal for deterministic classes.
-</details>
+
+:::
 
 ### Exercise 5: Geography Instance
 
@@ -499,8 +511,7 @@ A → B → C → D
 
 Player 1 starts at A. Does Player 1 have a winning strategy?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The game plays on the path A → B → C → D → A → ..., but we can't revisit!
 
@@ -512,21 +523,22 @@ The game plays on the path A → B → C → D → A → ..., but we can't revis
 Player 2 loses. **Player 1 wins.**
 
 In this simple linear graph, the player who moves last wins. With 4 edges and alternating turns, Player 1 makes moves 1 and 3, Player 2 makes moves 2 and 4. Player 2 is stuck on move 4.
-</details>
+
+:::
 
 ### Exercise 6: Polynomial Hierarchy Connection
 
 If TQBF $\in NP$, what would this imply about the polynomial hierarchy?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 If TQBF $\in NP$, then since TQBF is PSPACE-complete, we'd have $PSPACE = NP$ (every PSPACE problem reduces to TQBF, and if TQBF is in NP, so is everything in PSPACE).
 
 Since the polynomial hierarchy $PH \subseteq PSPACE$, this would give $PH \subseteq NP = \Sigma_1^P$, meaning the polynomial hierarchy collapses to its first level.
 
 This is considered very unlikely, providing evidence that TQBF $\notin NP$ and hence $PSPACE \neq NP$.
-</details>
+
+:::
 
 ---
 

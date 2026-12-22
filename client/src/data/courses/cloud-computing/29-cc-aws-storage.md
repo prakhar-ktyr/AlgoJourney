@@ -18,13 +18,13 @@ Before cloud computing, organizations had to purchase and manage their own stora
 
 Cloud storage eliminates these problems by offering:
 
-| Benefit | Description |
-|---------|-------------|
-| **Elasticity** | Scale from gigabytes to petabytes on demand |
-| **Durability** | Data is replicated automatically across multiple facilities |
-| **Pay-as-you-go** | Only pay for what you actually use |
-| **Managed** | AWS handles hardware, firmware, and infrastructure |
-| **Global access** | Access your data from anywhere in the world |
+| Benefit           | Description                                                 |
+| ----------------- | ----------------------------------------------------------- |
+| **Elasticity**    | Scale from gigabytes to petabytes on demand                 |
+| **Durability**    | Data is replicated automatically across multiple facilities |
+| **Pay-as-you-go** | Only pay for what you actually use                          |
+| **Managed**       | AWS handles hardware, firmware, and infrastructure          |
+| **Global access** | Access your data from anywhere in the world                 |
 
 ---
 
@@ -32,11 +32,11 @@ Cloud storage eliminates these problems by offering:
 
 AWS storage services fall into three broad categories:
 
-| Category | Services | Use Cases |
-|----------|----------|-----------|
+| Category           | Services       | Use Cases                                         |
+| ------------------ | -------------- | ------------------------------------------------- |
 | **Object Storage** | S3, S3 Glacier | Media files, backups, data lakes, static websites |
-| **Block Storage** | EBS | Boot volumes, databases, high-performance apps |
-| **File Storage** | EFS, FSx | Shared file systems, home directories, CMS |
+| **Block Storage**  | EBS            | Boot volumes, databases, high-performance apps    |
+| **File Storage**   | EFS, FSx       | Shared file systems, home directories, CMS        |
 
 ---
 
@@ -52,13 +52,13 @@ Amazon S3 is the most widely used cloud storage service in the world. It stores 
 
 ### Bucket Naming Rules
 
-| Rule | Example |
-|------|---------|
-| Must be globally unique | `my-company-prod-assets-2026` |
-| 3–63 characters long | ✅ `data` / ❌ `ab` |
+| Rule                                     | Example                           |
+| ---------------------------------------- | --------------------------------- |
+| Must be globally unique                  | `my-company-prod-assets-2026`     |
+| 3–63 characters long                     | ✅ `data` / ❌ `ab`               |
 | Lowercase letters, numbers, hyphens only | ✅ `my-bucket-1` / ❌ `My_Bucket` |
-| Must start with a letter or number | ✅ `app-logs` / ❌ `-logs` |
-| Cannot be formatted as an IP address | ❌ `192.168.1.1` |
+| Must start with a letter or number       | ✅ `app-logs` / ❌ `-logs`        |
+| Cannot be formatted as an IP address     | ❌ `192.168.1.1`                  |
 
 ### Creating a Bucket (AWS CLI)
 
@@ -95,15 +95,15 @@ https://my-app-assets-2026.s3.amazonaws.com/reports/report.pdf
 
 AWS offers multiple storage classes so you can optimize costs based on how frequently data is accessed.
 
-| Storage Class | Access Pattern | Min Duration | Retrieval Fee | Use Case |
-|--------------|----------------|--------------|---------------|----------|
-| **S3 Standard** | Frequent | None | None | Active application data |
-| **S3 Intelligent-Tiering** | Unknown/changing | None | None | Unpredictable workloads |
-| **S3 Standard-IA** | Infrequent | 30 days | Per-GB fee | Backups, disaster recovery |
-| **S3 One Zone-IA** | Infrequent | 30 days | Per-GB fee | Reproducible infrequent data |
-| **S3 Glacier Instant** | Rare, needs ms access | 90 days | Per-GB fee | Medical images, news archives |
-| **S3 Glacier Flexible** | Rare, minutes–hours OK | 90 days | Per-GB fee | Compliance archives |
-| **S3 Glacier Deep Archive** | Very rare | 180 days | Per-GB fee | Long-term regulatory archives |
+| Storage Class               | Access Pattern         | Min Duration | Retrieval Fee | Use Case                      |
+| --------------------------- | ---------------------- | ------------ | ------------- | ----------------------------- |
+| **S3 Standard**             | Frequent               | None         | None          | Active application data       |
+| **S3 Intelligent-Tiering**  | Unknown/changing       | None         | None          | Unpredictable workloads       |
+| **S3 Standard-IA**          | Infrequent             | 30 days      | Per-GB fee    | Backups, disaster recovery    |
+| **S3 One Zone-IA**          | Infrequent             | 30 days      | Per-GB fee    | Reproducible infrequent data  |
+| **S3 Glacier Instant**      | Rare, needs ms access  | 90 days      | Per-GB fee    | Medical images, news archives |
+| **S3 Glacier Flexible**     | Rare, minutes–hours OK | 90 days      | Per-GB fee    | Compliance archives           |
+| **S3 Glacier Deep Archive** | Very rare              | 180 days     | Per-GB fee    | Long-term regulatory archives |
 
 ### Cost Comparison (Approximate per GB/month, US East)
 
@@ -174,6 +174,7 @@ Lifecycle policies automatically transition or expire objects based on rules you
 ```
 
 This rule:
+
 1. After **30 days** → moves to Standard-IA
 2. After **90 days** → moves to Glacier
 3. After **365 days** → deletes the object
@@ -182,12 +183,13 @@ This rule:
 
 S3 supports two types of replication:
 
-| Type | Description |
-|------|-------------|
+| Type                               | Description                                          |
+| ---------------------------------- | ---------------------------------------------------- |
 | **Cross-Region Replication (CRR)** | Copies objects to a bucket in a different AWS Region |
-| **Same-Region Replication (SRR)** | Copies objects to another bucket in the same Region |
+| **Same-Region Replication (SRR)**  | Copies objects to another bucket in the same Region  |
 
 **Requirements:**
+
 - Versioning must be enabled on both source and destination buckets
 - An IAM role with appropriate permissions must be configured
 - Replication applies to **new objects** after the rule is created
@@ -196,12 +198,12 @@ S3 supports two types of replication:
 
 S3 supports multiple encryption options:
 
-| Encryption Type | Key Management | Description |
-|----------------|----------------|-------------|
-| **SSE-S3** | AWS-managed | Default; Amazon manages keys entirely |
-| **SSE-KMS** | AWS KMS | You control key policies, audit with CloudTrail |
-| **SSE-C** | Customer-provided | You supply the key with every request |
-| **Client-side** | Your application | Data encrypted before upload |
+| Encryption Type | Key Management    | Description                                     |
+| --------------- | ----------------- | ----------------------------------------------- |
+| **SSE-S3**      | AWS-managed       | Default; Amazon manages keys entirely           |
+| **SSE-KMS**     | AWS KMS           | You control key policies, audit with CloudTrail |
+| **SSE-C**       | Customer-provided | You supply the key with every request           |
+| **Client-side** | Your application  | Data encrypted before upload                    |
 
 ```bash
 # Upload with SSE-KMS encryption
@@ -227,6 +229,7 @@ aws s3 sync ./dist s3://my-website-bucket/
 ```
 
 The website is accessible at:
+
 ```
 http://my-website-bucket.s3-website-us-east-1.amazonaws.com
 ```
@@ -241,23 +244,23 @@ EBS provides **block-level storage** volumes for use with EC2 instances. Think o
 
 ### EBS vs S3
 
-| Feature | EBS | S3 |
-|---------|-----|-----|
-| Storage type | Block | Object |
-| Attach to EC2 | Yes (required) | No (accessed via API) |
-| File system | You format it (ext4, NTFS) | No file system needed |
-| Latency | Sub-millisecond | Milliseconds |
-| Max size | 64 TiB per volume | Virtually unlimited |
-| Best for | Databases, boot volumes | Media, backups, data lakes |
+| Feature       | EBS                        | S3                         |
+| ------------- | -------------------------- | -------------------------- |
+| Storage type  | Block                      | Object                     |
+| Attach to EC2 | Yes (required)             | No (accessed via API)      |
+| File system   | You format it (ext4, NTFS) | No file system needed      |
+| Latency       | Sub-millisecond            | Milliseconds               |
+| Max size      | 64 TiB per volume          | Virtually unlimited        |
+| Best for      | Databases, boot volumes    | Media, backups, data lakes |
 
 ### EBS Volume Types
 
-| Volume Type | Code | IOPS (max) | Throughput (max) | Use Case |
-|-------------|------|------------|------------------|----------|
-| General Purpose SSD | `gp3` | 16,000 | 1,000 MiB/s | Boot volumes, dev/test |
-| Provisioned IOPS SSD | `io2` | 256,000 | 4,000 MiB/s | High-performance databases |
-| Throughput Optimized HDD | `st1` | 500 | 500 MiB/s | Big data, data warehouses |
-| Cold HDD | `sc1` | 250 | 250 MiB/s | Infrequent access, lowest cost |
+| Volume Type              | Code  | IOPS (max) | Throughput (max) | Use Case                       |
+| ------------------------ | ----- | ---------- | ---------------- | ------------------------------ |
+| General Purpose SSD      | `gp3` | 16,000     | 1,000 MiB/s      | Boot volumes, dev/test         |
+| Provisioned IOPS SSD     | `io2` | 256,000    | 4,000 MiB/s      | High-performance databases     |
+| Throughput Optimized HDD | `st1` | 500        | 500 MiB/s        | Big data, data warehouses      |
+| Cold HDD                 | `sc1` | 250        | 250 MiB/s        | Infrequent access, lowest cost |
 
 ```bash
 # Create a 100 GB gp3 volume
@@ -300,13 +303,13 @@ aws ec2 create-volume \
 
 EFS is a **fully managed, serverless** NFS file system that can be shared across multiple EC2 instances simultaneously.
 
-| Feature | EBS | EFS |
-|---------|-----|-----|
-| Attach to multiple instances | ❌ (one instance per volume*) | ✅ (thousands) |
-| Scales automatically | ❌ (fixed size) | ✅ (grows/shrinks) |
-| Protocol | Block device | NFS v4.1 |
-| Pricing model | Per provisioned GB | Per used GB |
-| Availability | Single AZ | Multi-AZ |
+| Feature                      | EBS                            | EFS                |
+| ---------------------------- | ------------------------------ | ------------------ |
+| Attach to multiple instances | ❌ (one instance per volume\*) | ✅ (thousands)     |
+| Scales automatically         | ❌ (fixed size)                | ✅ (grows/shrinks) |
+| Protocol                     | Block device                   | NFS v4.1           |
+| Pricing model                | Per provisioned GB             | Per used GB        |
+| Availability                 | Single AZ                      | Multi-AZ           |
 
 \* EBS Multi-Attach exists for `io2` volumes but is limited to up to 16 instances.
 
@@ -327,12 +330,12 @@ sudo mount -t efs fs-0123456789abcdef0:/ /mnt/efs
 
 FSx provides fully managed file systems for specialized workloads:
 
-| FSx Variant | Protocol | Best For |
-|-------------|----------|----------|
-| **FSx for Windows File Server** | SMB | Windows-based applications, Active Directory |
-| **FSx for Lustre** | Lustre | HPC, machine learning, media processing |
-| **FSx for NetApp ONTAP** | NFS, SMB, iSCSI | Migrating on-premises NetApp workloads |
-| **FSx for OpenZFS** | NFS | Linux workloads needing ZFS features |
+| FSx Variant                     | Protocol        | Best For                                     |
+| ------------------------------- | --------------- | -------------------------------------------- |
+| **FSx for Windows File Server** | SMB             | Windows-based applications, Active Directory |
+| **FSx for Lustre**              | Lustre          | HPC, machine learning, media processing      |
+| **FSx for NetApp ONTAP**        | NFS, SMB, iSCSI | Migrating on-premises NetApp workloads       |
+| **FSx for OpenZFS**             | NFS             | Linux workloads needing ZFS features         |
 
 ---
 
@@ -340,12 +343,12 @@ FSx provides fully managed file systems for specialized workloads:
 
 Storage Gateway is a **hybrid cloud storage** service that connects your on-premises environment to AWS cloud storage.
 
-| Gateway Type | Description | Use Case |
-|-------------|-------------|----------|
-| **S3 File Gateway** | NFS/SMB interface backed by S3 | Replace on-prem NAS with cloud storage |
-| **FSx File Gateway** | Low-latency access to FSx for Windows | Hybrid Windows file shares |
-| **Volume Gateway** | iSCSI block storage backed by S3 | Block-level cloud backups |
-| **Tape Gateway** | Virtual tape library backed by S3/Glacier | Replace physical tape backup systems |
+| Gateway Type         | Description                               | Use Case                               |
+| -------------------- | ----------------------------------------- | -------------------------------------- |
+| **S3 File Gateway**  | NFS/SMB interface backed by S3            | Replace on-prem NAS with cloud storage |
+| **FSx File Gateway** | Low-latency access to FSx for Windows     | Hybrid Windows file shares             |
+| **Volume Gateway**   | iSCSI block storage backed by S3          | Block-level cloud backups              |
+| **Tape Gateway**     | Virtual tape library backed by S3/Glacier | Replace physical tape backup systems   |
 
 ---
 
@@ -381,12 +384,12 @@ Moving large amounts of data to AWS over the internet can be slow. AWS offers se
 
 ### AWS Snow Family
 
-| Device | Storage | Use Case |
-|--------|---------|----------|
-| **Snowcone** | 8 TB HDD / 14 TB SSD | Edge computing, small migrations |
-| **Snowball Edge Storage** | 80 TB | Large data migrations |
-| **Snowball Edge Compute** | 80 TB + compute | Data processing at the edge |
-| **Snowmobile** | 100 PB (a truck!) | Exabyte-scale data center migrations |
+| Device                    | Storage              | Use Case                             |
+| ------------------------- | -------------------- | ------------------------------------ |
+| **Snowcone**              | 8 TB HDD / 14 TB SSD | Edge computing, small migrations     |
+| **Snowball Edge Storage** | 80 TB                | Large data migrations                |
+| **Snowball Edge Compute** | 80 TB + compute      | Data processing at the edge          |
+| **Snowmobile**            | 100 PB (a truck!)    | Exabyte-scale data center migrations |
 
 ### AWS DataSync
 
@@ -472,17 +475,17 @@ If others download data from your bucket frequently, enable **Requester Pays** t
 
 ## Summary Table: Choosing the Right Storage Service
 
-| Requirement | Recommended Service |
-|-------------|-------------------|
-| Store images, videos, documents | S3 |
-| Host a static website | S3 + CloudFront |
-| Database storage for EC2 | EBS (gp3 or io2) |
-| Shared file system for Linux instances | EFS |
-| Shared file system for Windows instances | FSx for Windows |
-| Archive data for compliance (7+ years) | S3 Glacier Deep Archive |
-| Migrate 50 TB from on-prem data center | Snowball Edge |
-| Automated cross-service backups | AWS Backup |
-| Hybrid cloud file shares | Storage Gateway |
+| Requirement                              | Recommended Service     |
+| ---------------------------------------- | ----------------------- |
+| Store images, videos, documents          | S3                      |
+| Host a static website                    | S3 + CloudFront         |
+| Database storage for EC2                 | EBS (gp3 or io2)        |
+| Shared file system for Linux instances   | EFS                     |
+| Shared file system for Windows instances | FSx for Windows         |
+| Archive data for compliance (7+ years)   | S3 Glacier Deep Archive |
+| Migrate 50 TB from on-prem data center   | Snowball Edge           |
+| Automated cross-service backups          | AWS Backup              |
+| Hybrid cloud file shares                 | Storage Gateway         |
 
 ---
 
@@ -497,15 +500,14 @@ For each scenario, choose the best S3 storage class:
 3. A bank must retain transaction logs for 10 years due to regulations and will almost never access them.
 4. A startup is unsure how often their analytics reports will be accessed.
 
-<details>
-<summary>Solutions</summary>
+:::details Solutions
 
 1. **S3 Standard** — frequently accessed data needs low latency.
 2. **S3 Glacier Instant Retrieval** — rare access but requires millisecond retrieval.
 3. **S3 Glacier Deep Archive** — very long retention, almost no access.
 4. **S3 Intelligent-Tiering** — automatically optimizes costs for unknown access patterns.
 
-</details>
+:::
 
 ### Exercise 2: EBS Volume Selection
 
@@ -516,19 +518,19 @@ Match each workload to the best EBS volume type:
 3. A Hadoop cluster processing large sequential reads.
 4. An archive server storing cold log files.
 
-<details>
-<summary>Solutions</summary>
+:::details Solutions
 
 1. **io2** — Provisioned IOPS SSD for demanding database workloads.
 2. **gp3** — General Purpose SSD with good baseline performance.
 3. **st1** — Throughput Optimized HDD for sequential big data workloads.
 4. **sc1** — Cold HDD for lowest-cost infrequent access.
 
-</details>
+:::
 
 ### Exercise 3: Design a Storage Architecture
 
 A media company needs to:
+
 - Store raw video files (10 TB/month of new footage)
 - Serve edited videos to millions of users worldwide
 - Archive raw footage after 60 days (must be retrievable within 12 hours)
@@ -536,8 +538,7 @@ A media company needs to:
 
 Design a storage architecture using AWS services. Which services and storage classes would you use?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Raw footage upload** → S3 Standard (active editing phase)
 2. **Edited video delivery** → S3 Standard + CloudFront CDN (global low-latency delivery)
@@ -545,7 +546,7 @@ Design a storage architecture using AWS services. Which services and storage cla
 4. **Backups** → AWS Backup with a plan that creates daily snapshots and retains them for 365 days
 5. **Data transfer** → If on-premises, use DataSync for ongoing uploads or Snowball for the initial bulk migration
 
-</details>
+:::
 
 ---
 

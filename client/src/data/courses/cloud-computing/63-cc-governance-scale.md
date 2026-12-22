@@ -14,14 +14,14 @@ Cloud governance is the framework of policies, processes, and tools that ensure 
 
 Consider what happens without governance in a large organization:
 
-| Problem | Impact |
-|---------|--------|
-| No account structure | Resources mixed across teams, impossible to track ownership |
-| No cost controls | Shadow IT, runaway spending, no accountability |
-| No security baselines | Publicly exposed databases, unencrypted storage |
-| No compliance enforcement | Audit failures, regulatory fines |
-| No standardization | Every team builds differently, duplicated effort |
-| No change management | Breaking changes in production, no rollback plan |
+| Problem                   | Impact                                                      |
+| ------------------------- | ----------------------------------------------------------- |
+| No account structure      | Resources mixed across teams, impossible to track ownership |
+| No cost controls          | Shadow IT, runaway spending, no accountability              |
+| No security baselines     | Publicly exposed databases, unencrypted storage             |
+| No compliance enforcement | Audit failures, regulatory fines                            |
+| No standardization        | Every team builds differently, duplicated effort            |
+| No change management      | Breaking changes in production, no rollback plan            |
 
 > **Key Insight:** Governance is not about slowing teams down — it's about enabling teams to move fast **safely**. Good governance is invisible to developers; bad governance is a bottleneck.
 
@@ -33,14 +33,14 @@ The foundation of cloud governance is **account separation**. A single account f
 
 ### Why Multiple Accounts?
 
-| Benefit | Description |
-|---------|-------------|
-| **Blast radius** | Issues in one account don't affect others |
-| **Security boundary** | IAM policies scoped per account |
-| **Cost allocation** | Clear billing per team/project/environment |
-| **Compliance isolation** | Regulated workloads in dedicated accounts |
-| **Service limits** | Each account gets its own quotas |
-| **Autonomy** | Teams manage their own accounts within guardrails |
+| Benefit                  | Description                                       |
+| ------------------------ | ------------------------------------------------- |
+| **Blast radius**         | Issues in one account don't affect others         |
+| **Security boundary**    | IAM policies scoped per account                   |
+| **Cost allocation**      | Clear billing per team/project/environment        |
+| **Compliance isolation** | Regulated workloads in dedicated accounts         |
+| **Service limits**       | Each account gets its own quotas                  |
+| **Autonomy**             | Teams manage their own accounts within guardrails |
 
 ### Account Structure Patterns
 
@@ -75,13 +75,13 @@ Organization Root
 
 ### Provider-Specific Hierarchy
 
-| Concept | AWS | Azure | GCP |
-|---------|-----|-------|-----|
-| **Top-level** | Organization | Tenant (Azure AD) | Organization |
-| **Grouping** | Organizational Units (OUs) | Management Groups | Folders |
-| **Workload boundary** | Account | Subscription | Project |
-| **Policy attachment** | SCP on OU/Account | Azure Policy on MG/Sub | Org Policy on Folder/Project |
-| **Billing** | Consolidated billing | EA / MCA | Billing Account |
+| Concept               | AWS                        | Azure                  | GCP                          |
+| --------------------- | -------------------------- | ---------------------- | ---------------------------- |
+| **Top-level**         | Organization               | Tenant (Azure AD)      | Organization                 |
+| **Grouping**          | Organizational Units (OUs) | Management Groups      | Folders                      |
+| **Workload boundary** | Account                    | Subscription           | Project                      |
+| **Policy attachment** | SCP on OU/Account          | Azure Policy on MG/Sub | Org Policy on Folder/Project |
+| **Billing**           | Consolidated billing       | EA / MCA               | Billing Account              |
 
 ---
 
@@ -91,14 +91,14 @@ AWS Organizations lets you centrally manage multiple AWS accounts.
 
 ### Key Features
 
-| Feature | Description |
-|---------|-------------|
-| **Consolidated Billing** | Single bill for all accounts, volume discounts |
-| **Service Control Policies** | Guardrails that restrict what accounts can do |
-| **Tag Policies** | Enforce consistent resource tagging |
-| **Backup Policies** | Centralized backup rules |
-| **AI Services Opt-out** | Control data usage by AI services |
-| **Account Factory** | Programmatic account creation |
+| Feature                      | Description                                    |
+| ---------------------------- | ---------------------------------------------- |
+| **Consolidated Billing**     | Single bill for all accounts, volume discounts |
+| **Service Control Policies** | Guardrails that restrict what accounts can do  |
+| **Tag Policies**             | Enforce consistent resource tagging            |
+| **Backup Policies**          | Centralized backup rules                       |
+| **AI Services Opt-out**      | Control data usage by AI services              |
+| **Account Factory**          | Programmatic account creation                  |
 
 ### Service Control Policies (SCPs)
 
@@ -112,20 +112,11 @@ SCPs are **preventive guardrails** — they define the maximum permissions an ac
     {
       "Sid": "DenyNonApprovedRegions",
       "Effect": "Deny",
-      "NotAction": [
-        "iam:*",
-        "sts:*",
-        "organizations:*",
-        "support:*",
-        "budgets:*"
-      ],
+      "NotAction": ["iam:*", "sts:*", "organizations:*", "support:*", "budgets:*"],
       "Resource": "*",
       "Condition": {
         "StringNotEquals": {
-          "aws:RequestedRegion": [
-            "us-east-1",
-            "eu-west-1"
-          ]
+          "aws:RequestedRegion": ["us-east-1", "eu-west-1"]
         }
       }
     }
@@ -141,11 +132,7 @@ SCPs are **preventive guardrails** — they define the maximum permissions an ac
     {
       "Sid": "ProtectCloudTrail",
       "Effect": "Deny",
-      "Action": [
-        "cloudtrail:StopLogging",
-        "cloudtrail:DeleteTrail",
-        "cloudtrail:UpdateTrail"
-      ],
+      "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail"],
       "Resource": "*"
     }
   ]
@@ -225,11 +212,7 @@ Azure Policy evaluates resources for compliance and can **deny**, **audit**, or 
         {
           "not": {
             "field": "Microsoft.Compute/virtualMachines/sku.name",
-            "in": [
-              "Standard_D2s_v3",
-              "Standard_D4s_v3",
-              "Standard_D8s_v3"
-            ]
+            "in": ["Standard_D2s_v3", "Standard_D4s_v3", "Standard_D8s_v3"]
           }
         }
       ]
@@ -243,15 +226,15 @@ Azure Policy evaluates resources for compliance and can **deny**, **audit**, or 
 
 ### Policy Effects
 
-| Effect | Behavior |
-|--------|----------|
-| **Deny** | Block non-compliant resource creation/modification |
-| **Audit** | Allow but flag as non-compliant |
-| **Append** | Add fields to resources (e.g., add tags) |
-| **Modify** | Change properties on existing resources |
-| **DeployIfNotExists** | Deploy a related resource if missing |
-| **AuditIfNotExists** | Audit if a related resource is missing |
-| **Disabled** | Policy exists but is not enforced |
+| Effect                | Behavior                                           |
+| --------------------- | -------------------------------------------------- |
+| **Deny**              | Block non-compliant resource creation/modification |
+| **Audit**             | Allow but flag as non-compliant                    |
+| **Append**            | Add fields to resources (e.g., add tags)           |
+| **Modify**            | Change properties on existing resources            |
+| **DeployIfNotExists** | Deploy a related resource if missing               |
+| **AuditIfNotExists**  | Audit if a related resource is missing             |
+| **Disabled**          | Policy exists but is not enforced                  |
 
 ---
 
@@ -286,10 +269,9 @@ Organization (example.com)
 constraint: constraints/compute.vmExternalIpAccess
 listPolicy:
   deniedValues:
-    - "ALL"  # No VMs in production can have external IPs
+    - "ALL" # No VMs in production can have external IPs
 
 ---
-
 # Organization Policy: Restrict resource locations
 constraint: constraints/gcp.resourceLocations
 listPolicy:
@@ -306,23 +288,23 @@ A **landing zone** is a pre-configured, secure, multi-account cloud environment 
 
 ### What a Landing Zone Provides
 
-| Component | Purpose |
-|-----------|---------|
-| Account/subscription structure | Organized hierarchy |
-| Identity and access | SSO, federated identity, baseline roles |
-| Networking | Hub-and-spoke or mesh, DNS, firewall |
-| Security baseline | Logging, monitoring, encryption defaults |
-| Guardrails | Preventive and detective controls |
-| Compliance | Regulatory frameworks pre-configured |
-| Cost management | Budgets, alerts, tagging policies |
+| Component                      | Purpose                                  |
+| ------------------------------ | ---------------------------------------- |
+| Account/subscription structure | Organized hierarchy                      |
+| Identity and access            | SSO, federated identity, baseline roles  |
+| Networking                     | Hub-and-spoke or mesh, DNS, firewall     |
+| Security baseline              | Logging, monitoring, encryption defaults |
+| Guardrails                     | Preventive and detective controls        |
+| Compliance                     | Regulatory frameworks pre-configured     |
+| Cost management                | Budgets, alerts, tagging policies        |
 
 ### Landing Zone Solutions
 
-| Provider | Solution | Description |
-|----------|----------|-------------|
-| **AWS** | Control Tower | Automated landing zone with Account Factory, guardrails |
-| **Azure** | Azure Landing Zones (ALZ) | Reference architecture with Bicep/Terraform modules |
-| **GCP** | Cloud Foundation Toolkit | Terraform modules for GCP best practices |
+| Provider  | Solution                  | Description                                             |
+| --------- | ------------------------- | ------------------------------------------------------- |
+| **AWS**   | Control Tower             | Automated landing zone with Account Factory, guardrails |
+| **Azure** | Azure Landing Zones (ALZ) | Reference architecture with Bicep/Terraform modules     |
+| **GCP**   | Cloud Foundation Toolkit  | Terraform modules for GCP best practices                |
 
 ### AWS Control Tower
 
@@ -354,10 +336,10 @@ AWS Control Tower provides:
 
 Guardrails enforce governance automatically. They come in two types:
 
-| Type | When It Acts | How It Works | Example |
-|------|-------------|-------------|---------|
-| **Preventive** | Before a violation | Blocks the action | SCP denying public S3 buckets |
-| **Detective** | After a violation | Alerts on the violation | AWS Config rule flagging unencrypted EBS volumes |
+| Type           | When It Acts       | How It Works            | Example                                          |
+| -------------- | ------------------ | ----------------------- | ------------------------------------------------ |
+| **Preventive** | Before a violation | Blocks the action       | SCP denying public S3 buckets                    |
+| **Detective**  | After a violation  | Alerts on the violation | AWS Config rule flagging unencrypted EBS volumes |
 
 ### Preventive Guardrail Examples
 
@@ -392,14 +374,14 @@ Guardrails enforce governance automatically. They come in two types:
 
 ### Implementation Comparison
 
-| Mechanism | Type | Provider | Scope |
-|-----------|------|----------|-------|
-| **SCP** | Preventive | AWS | OU / Account |
-| **Azure Policy (Deny)** | Preventive | Azure | Management Group / Subscription |
-| **GCP Org Policy** | Preventive | GCP | Organization / Folder / Project |
-| **AWS Config Rules** | Detective | AWS | Account / Organization |
-| **Azure Policy (Audit)** | Detective | Azure | Management Group / Subscription |
-| **GCP Security Command Center** | Detective | GCP | Organization |
+| Mechanism                       | Type       | Provider | Scope                           |
+| ------------------------------- | ---------- | -------- | ------------------------------- |
+| **SCP**                         | Preventive | AWS      | OU / Account                    |
+| **Azure Policy (Deny)**         | Preventive | Azure    | Management Group / Subscription |
+| **GCP Org Policy**              | Preventive | GCP      | Organization / Folder / Project |
+| **AWS Config Rules**            | Detective  | AWS      | Account / Organization          |
+| **Azure Policy (Audit)**        | Detective  | Azure    | Management Group / Subscription |
+| **GCP Security Command Center** | Detective  | GCP      | Organization                    |
 
 ---
 
@@ -427,15 +409,15 @@ Controlling cloud spending across hundreds of accounts requires structure and au
 
 Tags are the **foundation** of cost governance. Without them, you cannot attribute costs.
 
-| Tag Key | Purpose | Example Values |
-|---------|---------|---------------|
-| `CostCenter` | Financial attribution | `CC-1234`, `CC-5678` |
-| `Owner` | Responsible person/team | `team-platform`, `jane.doe` |
-| `Environment` | Deployment stage | `production`, `staging`, `development` |
-| `Project` | Business project | `project-phoenix`, `internal-tools` |
-| `Application` | Application name | `web-frontend`, `payment-api` |
-| `ManagedBy` | Provisioning method | `terraform`, `manual`, `cloudformation` |
-| `DataClassification` | Data sensitivity | `public`, `internal`, `confidential` |
+| Tag Key              | Purpose                 | Example Values                          |
+| -------------------- | ----------------------- | --------------------------------------- |
+| `CostCenter`         | Financial attribution   | `CC-1234`, `CC-5678`                    |
+| `Owner`              | Responsible person/team | `team-platform`, `jane.doe`             |
+| `Environment`        | Deployment stage        | `production`, `staging`, `development`  |
+| `Project`            | Business project        | `project-phoenix`, `internal-tools`     |
+| `Application`        | Application name        | `web-frontend`, `payment-api`           |
+| `ManagedBy`          | Provisioning method     | `terraform`, `manual`, `cloudformation` |
+| `DataClassification` | Data sensitivity        | `public`, `internal`, `confidential`    |
 
 ### Budget and Alerts
 
@@ -496,11 +478,11 @@ budgets.create_budget(
 
 All major providers offer cost anomaly detection:
 
-| Provider | Service | Features |
-|----------|---------|----------|
-| **AWS** | Cost Anomaly Detection | ML-based, monitors by service/account/tag |
-| **Azure** | Cost Management Alerts | Budget, anomaly, and scheduled alerts |
-| **GCP** | Budget Alerts + Recommender | Budget thresholds + optimization recommendations |
+| Provider  | Service                     | Features                                         |
+| --------- | --------------------------- | ------------------------------------------------ |
+| **AWS**   | Cost Anomaly Detection      | ML-based, monitors by service/account/tag        |
+| **Azure** | Cost Management Alerts      | Budget, anomaly, and scheduled alerts            |
+| **GCP**   | Budget Alerts + Recommender | Budget thresholds + optimization recommendations |
 
 ### Quota Management
 
@@ -519,11 +501,7 @@ Quotas prevent runaway resource consumption:
         },
         {
           "field": "Microsoft.Compute/virtualMachines/sku.name",
-          "in": [
-            "Standard_D64s_v3",
-            "Standard_E64s_v3",
-            "Standard_M128s"
-          ]
+          "in": ["Standard_D64s_v3", "Standard_E64s_v3", "Standard_M128s"]
         }
       ]
     },
@@ -564,13 +542,13 @@ Corporate Identity Provider (IdP)
 
 ### Permission Sets / Roles
 
-| Principle | Description |
-|-----------|-------------|
-| **Least Privilege** | Grant only the permissions needed for the task |
-| **Time-bound Access** | Temporary elevated access (JIT) |
-| **Separation of Duties** | No single person can deploy and approve |
-| **Regular Access Reviews** | Quarterly review of who has what access |
-| **Break-glass Accounts** | Emergency access with full audit trail |
+| Principle                  | Description                                    |
+| -------------------------- | ---------------------------------------------- |
+| **Least Privilege**        | Grant only the permissions needed for the task |
+| **Time-bound Access**      | Temporary elevated access (JIT)                |
+| **Separation of Duties**   | No single person can deploy and approve        |
+| **Regular Access Reviews** | Quarterly review of who has what access        |
+| **Break-glass Accounts**   | Emergency access with full audit trail         |
 
 ### Just-in-Time (JIT) Access
 
@@ -590,15 +568,15 @@ JIT Elevation:
 
 ## Data Governance
 
-| Aspect | Description | Tools |
-|--------|-------------|-------|
-| **Classification** | Label data by sensitivity | AWS Macie, Azure Purview, GCP DLP |
-| **Residency** | Ensure data stays in approved regions | Org policies, resource location constraints |
-| **Encryption** | Encrypt at rest and in transit | KMS, customer-managed keys |
-| **Retention** | Define how long data is kept | Lifecycle policies, legal holds |
-| **Access Control** | Who can read/write data | IAM, bucket policies, ACLs |
-| **Lineage** | Track where data came from and went | Data catalogs, lineage tools |
-| **Quality** | Monitor data accuracy and completeness | Glue Data Quality, Great Expectations |
+| Aspect             | Description                            | Tools                                       |
+| ------------------ | -------------------------------------- | ------------------------------------------- |
+| **Classification** | Label data by sensitivity              | AWS Macie, Azure Purview, GCP DLP           |
+| **Residency**      | Ensure data stays in approved regions  | Org policies, resource location constraints |
+| **Encryption**     | Encrypt at rest and in transit         | KMS, customer-managed keys                  |
+| **Retention**      | Define how long data is kept           | Lifecycle policies, legal holds             |
+| **Access Control** | Who can read/write data                | IAM, bucket policies, ACLs                  |
+| **Lineage**        | Track where data came from and went    | Data catalogs, lineage tools                |
+| **Quality**        | Monitor data accuracy and completeness | Glue Data Quality, Great Expectations       |
 
 ### Data Classification Levels
 
@@ -626,14 +604,14 @@ Controlling how changes are made to cloud infrastructure:
 
 ### Infrastructure as Code (IaC) Governance
 
-| Practice | Description |
-|----------|-------------|
-| **IaC-only changes** | No manual console changes in production |
-| **Code review** | All infrastructure changes reviewed via PR |
-| **Drift detection** | Alert when actual state differs from code |
-| **Policy as Code** | Validate IaC before deployment (OPA, Sentinel, Checkov) |
-| **Blast radius limits** | Limit resources per Terraform state file |
-| **Approval gates** | Required approvals for production deployments |
+| Practice                | Description                                             |
+| ----------------------- | ------------------------------------------------------- |
+| **IaC-only changes**    | No manual console changes in production                 |
+| **Code review**         | All infrastructure changes reviewed via PR              |
+| **Drift detection**     | Alert when actual state differs from code               |
+| **Policy as Code**      | Validate IaC before deployment (OPA, Sentinel, Checkov) |
+| **Blast radius limits** | Limit resources per Terraform state file                |
+| **Approval gates**      | Required approvals for production deployments           |
 
 ### Policy as Code Example (OPA/Rego)
 
@@ -700,15 +678,15 @@ A CCoE is a cross-functional team that drives cloud adoption and governance acro
 
 ### CCoE Responsibilities
 
-| Area | Activities |
-|------|-----------|
-| **Architecture** | Define reference architectures, approve patterns |
-| **Security** | Set security baselines, review controls |
-| **Cost Management** | Monitor spending, drive optimization |
-| **Automation** | Build self-service platforms, IaC templates |
-| **Training** | Upskill teams, create internal documentation |
-| **Compliance** | Map regulatory requirements to cloud controls |
-| **Standards** | Define tagging, naming conventions, approved services |
+| Area                | Activities                                            |
+| ------------------- | ----------------------------------------------------- |
+| **Architecture**    | Define reference architectures, approve patterns      |
+| **Security**        | Set security baselines, review controls               |
+| **Cost Management** | Monitor spending, drive optimization                  |
+| **Automation**      | Build self-service platforms, IaC templates           |
+| **Training**        | Upskill teams, create internal documentation          |
+| **Compliance**      | Map regulatory requirements to cloud controls         |
+| **Standards**       | Define tagging, naming conventions, approved services |
 
 ### CCoE Operating Model
 
@@ -775,15 +753,15 @@ def handler(event, context):
 
 ### Compliance Dashboard
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| **Guardrail compliance** | % of accounts with all guardrails passing | 100% |
-| **Tag compliance** | % of resources with required tags | >95% |
-| **Encryption compliance** | % of storage encrypted at rest | 100% |
-| **Cost variance** | Actual vs. budgeted spend | <10% |
-| **Drift detection** | % of resources matching IaC | >98% |
-| **Access review completion** | % of access reviews completed on time | 100% |
-| **Patch compliance** | % of instances with current patches | >95% |
+| Metric                       | Description                               | Target |
+| ---------------------------- | ----------------------------------------- | ------ |
+| **Guardrail compliance**     | % of accounts with all guardrails passing | 100%   |
+| **Tag compliance**           | % of resources with required tags         | >95%   |
+| **Encryption compliance**    | % of storage encrypted at rest            | 100%   |
+| **Cost variance**            | Actual vs. budgeted spend                 | <10%   |
+| **Drift detection**          | % of resources matching IaC               | >98%   |
+| **Access review completion** | % of access reviews completed on time     | 100%   |
+| **Patch compliance**         | % of instances with current patches       | >95%   |
 
 ---
 
@@ -792,6 +770,7 @@ def handler(event, context):
 ### Exercise 1: Account Structure Design
 
 Your company has:
+
 - 4 business units (BU-A, BU-B, BU-C, BU-D)
 - Each BU needs dev, staging, and production environments
 - A shared platform team manages networking and CI/CD
@@ -800,8 +779,7 @@ Your company has:
 
 Design the AWS Organization structure (OUs and accounts).
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 ```
 Organization Root
@@ -834,17 +812,17 @@ SCPs applied: Security OU (strictest), Prod OU (no console changes),
               Sandbox OU (budget limits, no prod services)
 ```
 
-</details>
+:::
 
 ### Exercise 2: Policy Design
 
 Write an AWS SCP that:
+
 1. Prevents anyone from creating IAM users (force SSO usage)
 2. Allows IAM role creation (needed for service roles)
 3. Exempts the Identity account from this restriction
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 ```json
 {
@@ -853,17 +831,11 @@ Write an AWS SCP that:
     {
       "Sid": "DenyIAMUserCreation",
       "Effect": "Deny",
-      "Action": [
-        "iam:CreateUser",
-        "iam:CreateLoginProfile",
-        "iam:CreateAccessKey"
-      ],
+      "Action": ["iam:CreateUser", "iam:CreateLoginProfile", "iam:CreateAccessKey"],
       "Resource": "*",
       "Condition": {
         "StringNotEquals": {
-          "aws:PrincipalOrgPaths": [
-            "o-org123/r-root/ou-infra/ou-identity/"
-          ]
+          "aws:PrincipalOrgPaths": ["o-org123/r-root/ou-infra/ou-identity/"]
         }
       }
     }
@@ -872,30 +844,30 @@ Write an AWS SCP that:
 ```
 
 This SCP:
+
 - Denies IAM user creation, login profiles, and access keys
 - Does NOT restrict IAM role creation (not in the Action list)
 - Exempts the Identity OU path (where the Identity account lives)
 
-</details>
+:::
 
 ### Exercise 3: Governance Maturity Assessment
 
 Rate your (hypothetical) organization on each governance dimension (1=None, 5=Fully Automated):
 
-| Dimension | 1 (None) | 2 (Ad-hoc) | 3 (Defined) | 4 (Managed) | 5 (Optimized) |
-|-----------|----------|-----------|------------|------------|---------------|
-| Account Structure | | | | | |
-| Identity & Access | | | | | |
-| Security Baselines | | | | | |
-| Cost Management | | | | | |
-| Compliance | | | | | |
-| Change Management | | | | | |
-| Data Governance | | | | | |
+| Dimension          | 1 (None) | 2 (Ad-hoc) | 3 (Defined) | 4 (Managed) | 5 (Optimized) |
+| ------------------ | -------- | ---------- | ----------- | ----------- | ------------- |
+| Account Structure  |          |            |             |             |               |
+| Identity & Access  |          |            |             |             |               |
+| Security Baselines |          |            |             |             |               |
+| Cost Management    |          |            |             |             |               |
+| Compliance         |          |            |             |             |               |
+| Change Management  |          |            |             |             |               |
+| Data Governance    |          |            |             |             |               |
 
 What's the first dimension you would improve? Why?
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 **Priority order for improvement:**
 
@@ -911,24 +883,24 @@ What's the first dimension you would improve? Why?
 
 **Key principle:** Don't try to reach Level 5 everywhere at once. Get critical dimensions to Level 3, then iterate.
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **Multi-Account Strategy** | Separate accounts for isolation, security, and cost tracking |
-| **Landing Zones** | Pre-built, secure foundations (Control Tower, ALZ, CFT) |
-| **Guardrails** | Preventive (block actions) + Detective (alert on violations) |
-| **Policy Engines** | SCPs, Azure Policy, GCP Org Policy enforce rules at scale |
-| **Cost Governance** | Tagging → Budgets → Alerts → Anomaly Detection → Optimization |
-| **Identity Governance** | Federated SSO, least privilege, JIT access, regular reviews |
-| **Data Governance** | Classification, residency, encryption, retention, lineage |
-| **Change Management** | IaC-only, code review, policy-as-code, approval gates |
-| **CCoE** | Cross-functional team driving cloud adoption and standards |
-| **Automation** | Auto-remediation, compliance dashboards, self-service platforms |
+| Concept                    | Summary                                                         |
+| -------------------------- | --------------------------------------------------------------- |
+| **Multi-Account Strategy** | Separate accounts for isolation, security, and cost tracking    |
+| **Landing Zones**          | Pre-built, secure foundations (Control Tower, ALZ, CFT)         |
+| **Guardrails**             | Preventive (block actions) + Detective (alert on violations)    |
+| **Policy Engines**         | SCPs, Azure Policy, GCP Org Policy enforce rules at scale       |
+| **Cost Governance**        | Tagging → Budgets → Alerts → Anomaly Detection → Optimization   |
+| **Identity Governance**    | Federated SSO, least privilege, JIT access, regular reviews     |
+| **Data Governance**        | Classification, residency, encryption, retention, lineage       |
+| **Change Management**      | IaC-only, code review, policy-as-code, approval gates           |
+| **CCoE**                   | Cross-functional team driving cloud adoption and standards      |
+| **Automation**             | Auto-remediation, compliance dashboards, self-service platforms |
 
 ---
 

@@ -390,8 +390,7 @@ This is the most readable and is sufficient for most purposes. When we say "desi
 
 Give the configuration sequence for the TM with $\delta(q_0, a) = (q_1, b, R)$ and $\delta(q_1, a) = (q_{accept}, a, L)$ on input $aa$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 - Start: $q_0 \, aa$
 - Step 1: $\delta(q_0, a) = (q_1, b, R)$ → $b \, q_1 \, a$
@@ -399,7 +398,7 @@ Give the configuration sequence for the TM with $\delta(q_0, a) = (q_1, b, R)$ a
 
 The machine accepts $aa$ in 2 steps.
 
-</details>
+:::
 
 ### Exercise 2
 
@@ -407,8 +406,7 @@ Is the following language decidable or only recognizable?
 
 $$L = \{w \in \{a,b\}^* \mid w \text{ contains an equal number of } a\text{'s and } b\text{'s}\}$$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 $L$ is **decidable**. Here's a decider:
 
@@ -417,14 +415,13 @@ $L$ is **decidable**. Here's a decider:
 
 This always halts (we process each symbol exactly once), so it's a decider.
 
-</details>
+:::
 
 ### Exercise 3
 
 Prove: if $L$ is decidable, then $\overline{L}$ (the complement) is also decidable.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $M$ be a decider for $L$. Construct $M'$ that:
 
@@ -436,14 +433,13 @@ Since $M$ is a decider, it halts on every input. Therefore $M'$ also halts on ev
 
 Note: This does NOT work for recognizers! If $M$ is only a recognizer (might loop), then step 2 above might never be reached (if $M$ loops, we can't flip the answer).
 
-</details>
+:::
 
 ### Exercise 4
 
 Prove: $L$ is decidable if and only if both $L$ and $\overline{L}$ are Turing-recognizable.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **($\Rightarrow$)** If $L$ is decidable, then $L$ is Turing-recognizable (every decider is a recognizer). And $\overline{L}$ is decidable (Exercise 3), hence also Turing-recognizable.
 
@@ -457,7 +453,7 @@ On input $w$:
 
 Since $w \in L \cup \overline{L} = \Sigma^*$, one of $M_1$ or $M_2$ must eventually accept. So this procedure always halts. ∎
 
-</details>
+:::
 
 ### Exercise 5
 
@@ -471,8 +467,7 @@ Give a complete configuration trace for the TM with:
 
 on input $ab$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 - Start: $q_0 \, ab$
 - Step 1: $\delta(q_0, a) = (q_1, b, R)$ → $b \, q_1 \, b$
@@ -483,20 +478,19 @@ The machine accepts $ab$ in 3 steps.
 
 Configuration sequence: $q_0 ab \;\vdash\; b q_1 b \;\vdash\; q_2 ba \;\vdash\; b \, q_{accept} \, a$
 
-</details>
+:::
 
 ### Exercise 6
 
 A TM $M$ has the property that on every input of length $n$, it halts within $2^n$ steps. Is $M$ necessarily a decider?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes! A decider is a TM that halts on every input. If $M$ halts within $2^n$ steps on every input of length $n$, then $M$ halts on **every** input (since every input has some finite length $n$). Therefore $M$ is a decider.
 
 Note: the bound $2^n$ could be replaced with any computable function $f(n)$ — what matters is that $M$ halts on all inputs, not how quickly it halts.
 
-</details>
+:::
 
 ---
 

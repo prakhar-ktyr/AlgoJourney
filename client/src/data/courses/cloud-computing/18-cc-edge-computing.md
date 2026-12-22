@@ -78,16 +78,16 @@ These three models form a **computing continuum**:
 
 ### Detailed Comparison
 
-| Feature | Edge Computing | Fog Computing | Cloud Computing |
-|---------|---------------|---------------|-----------------|
-| **Location** | At or very near the device | Between edge and cloud | Centralized data centers |
-| **Latency** | 1-10 ms | 10-50 ms | 50-200+ ms |
-| **Bandwidth** | Low (processes locally) | Moderate | High (all data sent) |
-| **Compute power** | Limited | Moderate | Virtually unlimited |
-| **Storage** | Small (GB-TB) | Moderate (TB) | Massive (PB-EB) |
-| **Reliability** | Works offline | Partial offline | Requires connectivity |
-| **Data processed** | Raw sensor data | Aggregated data | All data/analytics |
-| **Examples** | IoT gateway, phone | Regional server, router | AWS, Azure, GCP |
+| Feature            | Edge Computing             | Fog Computing           | Cloud Computing          |
+| ------------------ | -------------------------- | ----------------------- | ------------------------ |
+| **Location**       | At or very near the device | Between edge and cloud  | Centralized data centers |
+| **Latency**        | 1-10 ms                    | 10-50 ms                | 50-200+ ms               |
+| **Bandwidth**      | Low (processes locally)    | Moderate                | High (all data sent)     |
+| **Compute power**  | Limited                    | Moderate                | Virtually unlimited      |
+| **Storage**        | Small (GB-TB)              | Moderate (TB)           | Massive (PB-EB)          |
+| **Reliability**    | Works offline              | Partial offline         | Requires connectivity    |
+| **Data processed** | Raw sensor data            | Aggregated data         | All data/analytics       |
+| **Examples**       | IoT gateway, phone         | Regional server, router | AWS, Azure, GCP          |
 
 ### What Is Fog Computing?
 
@@ -212,13 +212,13 @@ With Edge Computing:
 
 ### AWS Edge Services
 
-| Service | What It Does | Use Case |
-|---------|-------------|----------|
-| **AWS Wavelength** | Compute at 5G network edge | Ultra-low latency mobile apps |
-| **AWS Outposts** | AWS hardware in your data center | On-premises AWS services |
-| **AWS Local Zones** | AWS infrastructure closer to users | Low-latency compute in metros |
-| **AWS IoT Greengrass** | Run Lambda functions on IoT devices | Smart device processing |
-| **AWS Snow Family** | Portable edge computing devices | Remote/disconnected locations |
+| Service                | What It Does                        | Use Case                      |
+| ---------------------- | ----------------------------------- | ----------------------------- |
+| **AWS Wavelength**     | Compute at 5G network edge          | Ultra-low latency mobile apps |
+| **AWS Outposts**       | AWS hardware in your data center    | On-premises AWS services      |
+| **AWS Local Zones**    | AWS infrastructure closer to users  | Low-latency compute in metros |
+| **AWS IoT Greengrass** | Run Lambda functions on IoT devices | Smart device processing       |
+| **AWS Snow Family**    | Portable edge computing devices     | Remote/disconnected locations |
 
 ```
 AWS Snow Family:
@@ -234,22 +234,22 @@ AWS Snow Family:
 
 ### Azure Edge Services
 
-| Service | What It Does | Use Case |
-|---------|-------------|----------|
-| **Azure Edge Zones** | Azure at network edge | Low-latency apps in metros |
-| **Azure Stack Edge** | AI-enabled edge appliance | On-premises ML inference |
-| **Azure Stack HCI** | Hyperconverged infrastructure | Edge virtualization |
-| **Azure IoT Edge** | Cloud workloads on IoT devices | Smart cameras, gateways |
-| **Azure Sphere** | Secured MCU platform | Secure IoT devices |
+| Service              | What It Does                   | Use Case                   |
+| -------------------- | ------------------------------ | -------------------------- |
+| **Azure Edge Zones** | Azure at network edge          | Low-latency apps in metros |
+| **Azure Stack Edge** | AI-enabled edge appliance      | On-premises ML inference   |
+| **Azure Stack HCI**  | Hyperconverged infrastructure  | Edge virtualization        |
+| **Azure IoT Edge**   | Cloud workloads on IoT devices | Smart cameras, gateways    |
+| **Azure Sphere**     | Secured MCU platform           | Secure IoT devices         |
 
 ### Google Cloud Edge Services
 
-| Service | What It Does | Use Case |
-|---------|-------------|----------|
-| **Google Distributed Cloud** | GCP at edge/on-prem | Sovereign cloud, edge AI |
-| **Anthos** | Multi-cloud K8s management | Run GKE anywhere |
-| **Edge TPU** | ML inference at edge | On-device AI |
-| **Media CDN** | Content delivery at edge | Video streaming |
+| Service                      | What It Does               | Use Case                 |
+| ---------------------------- | -------------------------- | ------------------------ |
+| **Google Distributed Cloud** | GCP at edge/on-prem        | Sovereign cloud, edge AI |
+| **Anthos**                   | Multi-cloud K8s management | Run GKE anywhere         |
+| **Edge TPU**                 | ML inference at edge       | On-device AI             |
+| **Media CDN**                | Content delivery at edge   | Video streaming          |
 
 ### Cloudflare Workers
 
@@ -263,30 +263,33 @@ export default {
 
     // Process at the edge (< 10ms latency)
     if (url.pathname === "/api/location") {
-      return new Response(JSON.stringify({
-        country: request.cf.country,
-        city: request.cf.city,
-        edge: request.cf.colo,  // Which edge location
-      }), {
-        headers: { "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({
+          country: request.cf.country,
+          city: request.cf.city,
+          edge: request.cf.colo, // Which edge location
+        }),
+        {
+          headers: { "Content-Type": "application/json" },
+        },
+      );
     }
 
     // Forward complex requests to origin
     return fetch(request);
-  }
+  },
 };
 ```
 
 **Other Edge Serverless Platforms:**
 
-| Platform | Edge Locations | Language Support |
-|----------|---------------|-----------------|
-| **Cloudflare Workers** | 300+ cities | JavaScript, Rust, C, C++ |
-| **Deno Deploy** | 35+ regions | JavaScript, TypeScript |
-| **Fastly Compute** | 90+ PoPs | Rust, JavaScript, Go |
-| **Vercel Edge Functions** | Global | JavaScript, TypeScript |
-| **Netlify Edge Functions** | Global | JavaScript, TypeScript |
+| Platform                   | Edge Locations | Language Support         |
+| -------------------------- | -------------- | ------------------------ |
+| **Cloudflare Workers**     | 300+ cities    | JavaScript, Rust, C, C++ |
+| **Deno Deploy**            | 35+ regions    | JavaScript, TypeScript   |
+| **Fastly Compute**         | 90+ PoPs       | Rust, JavaScript, Go     |
+| **Vercel Edge Functions**  | Global         | JavaScript, TypeScript   |
+| **Netlify Edge Functions** | Global         | JavaScript, TypeScript   |
 
 ---
 
@@ -387,12 +390,12 @@ class EdgeProcessor:
 
 ### 5G Edge Capabilities
 
-| Feature | 4G | 5G + Edge |
-|---------|-----|-----------|
-| Latency | 30-50 ms | 1-5 ms |
-| Bandwidth | 100 Mbps | 1-10 Gbps |
-| Device density | ~100K/km² | ~1M/km² |
-| Edge compute | Not integrated | Built-in (MEC) |
+| Feature        | 4G             | 5G + Edge      |
+| -------------- | -------------- | -------------- |
+| Latency        | 30-50 ms       | 1-5 ms         |
+| Bandwidth      | 100 Mbps       | 1-10 Gbps      |
+| Device density | ~100K/km²      | ~1M/km²        |
+| Edge compute   | Not integrated | Built-in (MEC) |
 
 ### Multi-access Edge Computing (MEC)
 
@@ -432,13 +435,13 @@ Phase 3 (2020s): Edge compute
 
 ### Modern CDN Capabilities
 
-| CDN Provider | Edge Compute | Key Feature |
-|-------------|-------------|-------------|
-| **Cloudflare** | Workers, R2, D1 | Full-stack at edge |
-| **Akamai** | EdgeWorkers | Enterprise edge compute |
-| **Fastly** | Compute@Edge | Wasm-based edge |
-| **AWS CloudFront** | Lambda@Edge | AWS integration |
-| **Azure CDN** | Edge Rules | Azure integration |
+| CDN Provider       | Edge Compute    | Key Feature             |
+| ------------------ | --------------- | ----------------------- |
+| **Cloudflare**     | Workers, R2, D1 | Full-stack at edge      |
+| **Akamai**         | EdgeWorkers     | Enterprise edge compute |
+| **Fastly**         | Compute@Edge    | Wasm-based edge         |
+| **AWS CloudFront** | Lambda@Edge     | AWS integration         |
+| **Azure CDN**      | Edge Rules      | Azure integration       |
 
 ### Example: Edge-Side Rendering
 
@@ -542,12 +545,12 @@ Cloud Gaming With Edge:
   Total latency: 10-30ms (feels instant)
 ```
 
-| Service | Edge Strategy |
-|---------|--------------|
-| **Xbox Cloud Gaming** | Azure edge data centers |
-| **NVIDIA GeForce NOW** | Edge PoPs worldwide |
-| **Google (Stadia, shut down)** | Google edge network |
-| **Amazon Luna** | AWS edge infrastructure |
+| Service                        | Edge Strategy           |
+| ------------------------------ | ----------------------- |
+| **Xbox Cloud Gaming**          | Azure edge data centers |
+| **NVIDIA GeForce NOW**         | Edge PoPs worldwide     |
+| **Google (Stadia, shut down)** | Google edge network     |
+| **Amazon Luna**                | AWS edge infrastructure |
 
 ### 5. Retail and Smart Stores
 
@@ -690,30 +693,30 @@ Multiple edge nodes communicate directly without going through the cloud:
 
 ## Edge Computing Challenges
 
-| Challenge | Description | Mitigation |
-|-----------|-------------|------------|
-| **Limited resources** | Edge devices have less CPU, RAM, storage | Optimize models, use edge-specific hardware |
-| **Physical security** | Edge devices may be in insecure locations | Hardware encryption, tamper detection |
-| **Management at scale** | Managing thousands of edge nodes | Kubernetes (K3s), fleet management tools |
-| **Software updates** | Updating remote devices safely | OTA updates, canary deployments, rollback |
-| **Data consistency** | Edge and cloud data may diverge | Eventual consistency, conflict resolution |
-| **Networking** | Intermittent connectivity | Offline-first design, store-and-forward |
-| **Heterogeneity** | Different hardware at different edges | Containers, hardware abstraction |
+| Challenge               | Description                               | Mitigation                                  |
+| ----------------------- | ----------------------------------------- | ------------------------------------------- |
+| **Limited resources**   | Edge devices have less CPU, RAM, storage  | Optimize models, use edge-specific hardware |
+| **Physical security**   | Edge devices may be in insecure locations | Hardware encryption, tamper detection       |
+| **Management at scale** | Managing thousands of edge nodes          | Kubernetes (K3s), fleet management tools    |
+| **Software updates**    | Updating remote devices safely            | OTA updates, canary deployments, rollback   |
+| **Data consistency**    | Edge and cloud data may diverge           | Eventual consistency, conflict resolution   |
+| **Networking**          | Intermittent connectivity                 | Offline-first design, store-and-forward     |
+| **Heterogeneity**       | Different hardware at different edges     | Containers, hardware abstraction            |
 
 ---
 
 ## Edge Computing Tools and Frameworks
 
-| Tool | Purpose | Best For |
-|------|---------|----------|
-| **K3s** | Lightweight Kubernetes | Edge container orchestration |
-| **KubeEdge** | K8s edge extension | IoT + Kubernetes |
-| **Azure IoT Edge** | Edge module deployment | Azure ecosystem |
-| **AWS IoT Greengrass** | Edge Lambda functions | AWS ecosystem |
-| **Eclipse ioFog** | Edge microservices | Open-source edge orchestration |
-| **OpenYurt** | Cloud-native edge platform | CNCF edge management |
-| **TensorFlow Lite** | Edge ML inference | On-device AI |
-| **ONNX Runtime** | Cross-platform ML | Portable ML models |
+| Tool                   | Purpose                    | Best For                       |
+| ---------------------- | -------------------------- | ------------------------------ |
+| **K3s**                | Lightweight Kubernetes     | Edge container orchestration   |
+| **KubeEdge**           | K8s edge extension         | IoT + Kubernetes               |
+| **Azure IoT Edge**     | Edge module deployment     | Azure ecosystem                |
+| **AWS IoT Greengrass** | Edge Lambda functions      | AWS ecosystem                  |
+| **Eclipse ioFog**      | Edge microservices         | Open-source edge orchestration |
+| **OpenYurt**           | Cloud-native edge platform | CNCF edge management           |
+| **TensorFlow Lite**    | Edge ML inference          | On-device AI                   |
+| **ONNX Runtime**       | Cross-platform ML          | Portable ML models             |
 
 ---
 
@@ -725,12 +728,15 @@ b) Monthly cost if edge processing reduces cloud-bound data to 1%
 c) Annual savings from edge computing
 
 **Exercise 2:** Design an edge computing architecture for a chain of 50 retail stores. Each store has 20 security cameras, POS systems, and inventory sensors. Decide:
+
 - What should be processed at the edge (in-store)?
 - What should be sent to a regional fog layer?
 - What should go to the cloud?
+
 Draw a diagram showing the data flow.
 
 **Exercise 3:** Write pseudo-code for an edge processing pipeline that:
+
 - Receives temperature readings every second from 100 sensors
 - Alerts immediately if any reading exceeds 95°C
 - Calculates 5-minute averages per sensor

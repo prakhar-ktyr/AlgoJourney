@@ -79,12 +79,12 @@ computer to themselves.
 
 **Key systems:**
 
-| System | Year | Significance |
-|--------|------|-------------|
-| **CTSS** (Compatible Time-Sharing System) | 1961 | First demonstrated time-sharing at MIT |
-| **Multics** | 1964 | Ambitious multi-user OS (inspired Unix) |
-| **Dartmouth Time-Sharing System** | 1964 | Made computing accessible to students |
-| **IBM CP-67** | 1968 | Early virtualization — ran virtual machines |
+| System                                    | Year | Significance                                |
+| ----------------------------------------- | ---- | ------------------------------------------- |
+| **CTSS** (Compatible Time-Sharing System) | 1961 | First demonstrated time-sharing at MIT      |
+| **Multics**                               | 1964 | Ambitious multi-user OS (inspired Unix)     |
+| **Dartmouth Time-Sharing System**         | 1964 | Made computing accessible to students       |
+| **IBM CP-67**                             | 1968 | Early virtualization — ran virtual machines |
 
 > **Why this matters:** Time-sharing introduced the core cloud concepts of **shared resources**, **multi-tenancy**, and **virtualization** — decades before the term "cloud" existed.
 
@@ -96,13 +96,13 @@ computer to themselves.
 
 The 1970s and 1980s brought computing to individuals:
 
-| Year | Milestone | Impact |
-|------|-----------|--------|
-| 1971 | Intel 4004 microprocessor | Made small computers possible |
-| 1975 | Altair 8800 | First personal computer kit |
-| 1976 | Apple I | Steve Wozniak's homebrew computer |
-| 1981 | IBM PC | Made PCs mainstream for business |
-| 1984 | Apple Macintosh | Brought GUI to the masses |
+| Year | Milestone                 | Impact                            |
+| ---- | ------------------------- | --------------------------------- |
+| 1971 | Intel 4004 microprocessor | Made small computers possible     |
+| 1975 | Altair 8800               | First personal computer kit       |
+| 1976 | Apple I                   | Steve Wozniak's homebrew computer |
+| 1981 | IBM PC                    | Made PCs mainstream for business  |
+| 1984 | Apple Macintosh           | Brought GUI to the masses         |
 
 ### Client-Server Architecture
 
@@ -129,6 +129,7 @@ Client-Server Architecture (1980s-1990s):
 ```
 
 Companies bought their own servers and put them in **server rooms** or **closets** in their offices. IT departments managed everything:
+
 - Buying hardware
 - Installing software
 - Managing backups
@@ -139,14 +140,14 @@ Companies bought their own servers and put them in **server rooms** or **closets
 
 Key networking developments that made cloud computing possible:
 
-| Year | Development | Why It Matters |
-|------|------------|----------------|
-| 1969 | ARPANET | First wide-area computer network |
-| 1974 | TCP/IP protocol | Universal language for networks |
-| 1983 | DNS | Human-readable addresses (google.com) |
-| 1989 | World Wide Web | Tim Berners-Lee invents the web |
-| 1993 | Mosaic browser | First graphical web browser |
-| 1995 | Commercial internet | ISPs bring internet to everyone |
+| Year | Development         | Why It Matters                        |
+| ---- | ------------------- | ------------------------------------- |
+| 1969 | ARPANET             | First wide-area computer network      |
+| 1974 | TCP/IP protocol     | Universal language for networks       |
+| 1983 | DNS                 | Human-readable addresses (google.com) |
+| 1989 | World Wide Web      | Tim Berners-Lee invents the web       |
+| 1993 | Mosaic browser      | First graphical web browser           |
+| 1995 | Commercial internet | ISPs bring internet to everyone       |
 
 ---
 
@@ -177,15 +178,18 @@ Web Evolution in the 1990s:
 As businesses moved online, they needed servers accessible via the internet:
 
 **Option 1: Host it yourself**
+
 - Buy servers, get a fast internet connection, manage everything
 - Expensive and complex for small businesses
 
 **Option 2: Web hosting providers**
+
 - Rent space on shared servers
 - Companies like Rackspace, GoDaddy offered hosting services
 - Early form of "renting" computing resources
 
 **Option 3: Colocation**
+
 - Put your own servers in someone else's data center
 - They provide power, cooling, and network connectivity
 
@@ -247,28 +251,30 @@ Amazon's "Aha!" Moment:
 
 ### The Key Milestones
 
-| Year | Event | Significance |
-|------|-------|-------------|
+| Year     | Event                          | Significance                                         |
+| -------- | ------------------------------ | ---------------------------------------------------- |
 | **2002** | Amazon Web Services (internal) | Amazon starts building internal cloud infrastructure |
-| **2004** | AWS SQS (Simple Queue Service) | First public AWS service |
-| **2006** | **AWS S3 launched (March)** | Simple Storage Service — cloud object storage |
-| **2006** | **AWS EC2 launched (August)** | Elastic Compute Cloud — rent virtual servers |
-| **2008** | Google App Engine | Google enters PaaS market |
-| **2008** | NASA Nebula / Rackspace | Open-source cloud efforts → later became OpenStack |
-| **2009** | Heroku | Developer-friendly PaaS |
-| **2010** | **Microsoft Azure** | Microsoft enters the cloud market |
-| **2010** | OpenStack | Open-source cloud platform |
-| **2010** | Rackspace Cloud | Major hosting company goes cloud |
+| **2004** | AWS SQS (Simple Queue Service) | First public AWS service                             |
+| **2006** | **AWS S3 launched (March)**    | Simple Storage Service — cloud object storage        |
+| **2006** | **AWS EC2 launched (August)**  | Elastic Compute Cloud — rent virtual servers         |
+| **2008** | Google App Engine              | Google enters PaaS market                            |
+| **2008** | NASA Nebula / Rackspace        | Open-source cloud efforts → later became OpenStack   |
+| **2009** | Heroku                         | Developer-friendly PaaS                              |
+| **2010** | **Microsoft Azure**            | Microsoft enters the cloud market                    |
+| **2010** | OpenStack                      | Open-source cloud platform                           |
+| **2010** | Rackspace Cloud                | Major hosting company goes cloud                     |
 
 ### AWS: The Game Changer
 
 When AWS launched S3 and EC2 in 2006, it was revolutionary:
 
 **Before AWS EC2:**
+
 - Want a server? Buy it ($5,000+), wait weeks for delivery, set it up in your data center
 - Need 100 servers for a project? That's a $500,000+ procurement process
 
 **After AWS EC2:**
+
 - Want a server? Launch one in 5 minutes for $0.10/hour
 - Need 100 servers? Launch them all at once, shut them down when you're done
 
@@ -337,15 +343,15 @@ Without Virtualization:              With Virtualization:
 
 ### Key Virtualization Milestones
 
-| Year | Development | Impact |
-|------|------------|--------|
-| 1960s | IBM CP-40, CP-67 | First virtual machines on mainframes |
-| 1998 | VMware founded | Brought virtualization to x86 PCs |
-| 1999 | VMware Workstation | Run multiple OSes on one PC |
-| 2001 | VMware ESX Server | Enterprise server virtualization |
-| 2003 | Xen hypervisor | Open-source virtualization (used by AWS) |
-| 2007 | KVM | Linux kernel-based virtualization |
-| 2008 | VirtualBox (Sun/Oracle) | Free desktop virtualization |
+| Year  | Development             | Impact                                   |
+| ----- | ----------------------- | ---------------------------------------- |
+| 1960s | IBM CP-40, CP-67        | First virtual machines on mainframes     |
+| 1998  | VMware founded          | Brought virtualization to x86 PCs        |
+| 1999  | VMware Workstation      | Run multiple OSes on one PC              |
+| 2001  | VMware ESX Server       | Enterprise server virtualization         |
+| 2003  | Xen hypervisor          | Open-source virtualization (used by AWS) |
+| 2007  | KVM                     | Linux kernel-based virtualization        |
+| 2008  | VirtualBox (Sun/Oracle) | Free desktop virtualization              |
 
 > **VMware** deserves special credit: by making virtualization practical for standard x86 servers, they laid the groundwork for every cloud provider that followed.
 
@@ -427,7 +433,7 @@ Servers      Machines                       Functions
 │Runtime │   │Runtime │    │  App    │      │  only  │
 │  App   │   │  App   │    └────────┘      └────────┘
 └────────┘   └────────┘
-                                           
+
 You manage    You manage   You manage      You manage
 everything    OS & up      app & libs      just code
 
@@ -438,26 +444,26 @@ everything    OS & up      app & libs      just code
 
 The cloud computing market has grown explosively:
 
-| Provider | Market Share (IaaS, 2024) | Key Strength |
-|----------|--------------------------|--------------|
-| **AWS** | ~31% | Broadest service catalog, first mover |
-| **Microsoft Azure** | ~25% | Enterprise integration, hybrid cloud |
-| **Google Cloud** | ~11% | Data analytics, AI/ML, Kubernetes |
-| **Alibaba Cloud** | ~4% | Dominant in Asia-Pacific |
-| **Oracle Cloud** | ~2% | Database and enterprise workloads |
-| Others | ~27% | IBM, Salesforce, DigitalOcean, etc. |
+| Provider            | Market Share (IaaS, 2024) | Key Strength                          |
+| ------------------- | ------------------------- | ------------------------------------- |
+| **AWS**             | ~31%                      | Broadest service catalog, first mover |
+| **Microsoft Azure** | ~25%                      | Enterprise integration, hybrid cloud  |
+| **Google Cloud**    | ~11%                      | Data analytics, AI/ML, Kubernetes     |
+| **Alibaba Cloud**   | ~4%                       | Dominant in Asia-Pacific              |
+| **Oracle Cloud**    | ~2%                       | Database and enterprise workloads     |
+| Others              | ~27%                      | IBM, Salesforce, DigitalOcean, etc.   |
 
 ### Key Trends Shaping Cloud Today
 
-| Trend | Description |
-|-------|-------------|
-| **AI/ML Services** | Cloud providers offer pre-built AI models and GPU clusters |
-| **Edge Computing** | Processing data closer to users (IoT, 5G) |
-| **Multi-Cloud** | Using multiple providers to avoid lock-in |
-| **FinOps** | Financial operations — optimizing cloud spending |
-| **Sustainability** | Green data centers, carbon-neutral commitments |
-| **Confidential Computing** | Encrypting data even while it's being processed |
-| **Platform Engineering** | Internal developer platforms built on cloud |
+| Trend                      | Description                                                |
+| -------------------------- | ---------------------------------------------------------- |
+| **AI/ML Services**         | Cloud providers offer pre-built AI models and GPU clusters |
+| **Edge Computing**         | Processing data closer to users (IoT, 5G)                  |
+| **Multi-Cloud**            | Using multiple providers to avoid lock-in                  |
+| **FinOps**                 | Financial operations — optimizing cloud spending           |
+| **Sustainability**         | Green data centers, carbon-neutral commitments             |
+| **Confidential Computing** | Encrypting data even while it's being processed            |
+| **Platform Engineering**   | Internal developer platforms built on cloud                |
 
 ---
 
@@ -465,16 +471,16 @@ The cloud computing market has grown explosively:
 
 Open-source software has been **essential** to cloud computing:
 
-| Open-Source Project | Role in Cloud |
-|-------|---------------|
-| **Linux** | Runs on the vast majority of cloud servers |
-| **Xen / KVM** | Hypervisors that power VM virtualization |
-| **Docker** | Made containers practical and popular |
-| **Kubernetes** | De facto standard for container orchestration |
-| **OpenStack** | Open-source private cloud platform |
-| **Terraform** | Infrastructure as Code across any cloud |
-| **Prometheus** | Cloud-native monitoring |
-| **Envoy** | Service mesh networking |
+| Open-Source Project | Role in Cloud                                 |
+| ------------------- | --------------------------------------------- |
+| **Linux**           | Runs on the vast majority of cloud servers    |
+| **Xen / KVM**       | Hypervisors that power VM virtualization      |
+| **Docker**          | Made containers practical and popular         |
+| **Kubernetes**      | De facto standard for container orchestration |
+| **OpenStack**       | Open-source private cloud platform            |
+| **Terraform**       | Infrastructure as Code across any cloud       |
+| **Prometheus**      | Cloud-native monitoring                       |
+| **Envoy**           | Service mesh networking                       |
 
 > **Key insight:** The biggest cloud companies are also some of the biggest contributors to open source. Cloud and open source have a **symbiotic relationship**.
 
@@ -485,6 +491,7 @@ Open-source software has been **essential** to cloud computing:
 ### Exercise 1: Build a Timeline
 
 Create your own timeline of cloud computing history, adding at least **3 events** not mentioned in this lesson. Research and include:
+
 - The launch date of at least one additional cloud service
 - A major cloud outage and what it taught the industry
 - A significant acquisition in the cloud space
@@ -493,32 +500,32 @@ Create your own timeline of cloud computing history, adding at least **3 events*
 
 Fill in this comparison table:
 
-| Feature | Mainframe Era | PC/Client-Server Era | Cloud Era |
-|---------|--------------|---------------------|-----------|
-| Who owns the hardware? | | | |
-| Where is it located? | | | |
-| How many users? | | | |
-| How do you access it? | | | |
-| How long to get new resources? | | | |
-| Cost model? | | | |
+| Feature                        | Mainframe Era | PC/Client-Server Era | Cloud Era |
+| ------------------------------ | ------------- | -------------------- | --------- |
+| Who owns the hardware?         |               |                      |           |
+| Where is it located?           |               |                      |           |
+| How many users?                |               |                      |           |
+| How do you access it?          |               |                      |           |
+| How long to get new resources? |               |                      |           |
+| Cost model?                    |               |                      |           |
 
-<details>
-<summary><strong>Click to see answers</strong></summary>
+:::details Click to see answers
 
-| Feature | Mainframe Era | PC/Client-Server Era | Cloud Era |
-|---------|--------------|---------------------|-----------|
-| Who owns the hardware? | Organization | Organization | Cloud provider |
-| Where is it located? | Computer room | Server room/closet | Provider's data centers |
-| How many users? | Many (via terminals) | Individual PCs + shared servers | Millions |
-| How do you access it? | Dumb terminals | LAN, desktop apps | Internet, browser, API |
-| How long to get new resources? | Weeks-months | Weeks | Minutes |
-| Cost model? | Buy/lease mainframe | Buy PCs + servers | Pay per use |
+| Feature                        | Mainframe Era        | PC/Client-Server Era            | Cloud Era               |
+| ------------------------------ | -------------------- | ------------------------------- | ----------------------- |
+| Who owns the hardware?         | Organization         | Organization                    | Cloud provider          |
+| Where is it located?           | Computer room        | Server room/closet              | Provider's data centers |
+| How many users?                | Many (via terminals) | Individual PCs + shared servers | Millions                |
+| How do you access it?          | Dumb terminals       | LAN, desktop apps               | Internet, browser, API  |
+| How long to get new resources? | Weeks-months         | Weeks                           | Minutes                 |
+| Cost model?                    | Buy/lease mainframe  | Buy PCs + servers               | Pay per use             |
 
-</details>
+:::
 
 ### Exercise 3: Research a Cloud Pioneer
 
 Choose one of these cloud pioneers and write a short paragraph about their contribution:
+
 - **John McCarthy** — Utility computing vision
 - **Marc Benioff** — Salesforce and SaaS
 - **Andy Jassy** — AWS leadership
@@ -531,32 +538,32 @@ Choose one of these cloud pioneers and write a short paragraph about their contr
 
 Here's a comprehensive timeline for reference:
 
-| Year | Event |
-|------|-------|
+| Year | Event                                         |
+| ---- | --------------------------------------------- |
 | 1961 | John McCarthy proposes computing as a utility |
-| 1964 | IBM System/360, Dartmouth time-sharing |
-| 1969 | ARPANET (precursor to internet) |
-| 1974 | TCP/IP protocol defined |
-| 1981 | IBM PC launched |
-| 1989 | World Wide Web invented |
-| 1995 | Commercial internet begins |
-| 1998 | VMware founded |
-| 1999 | Salesforce launched (SaaS pioneer) |
-| 2002 | AWS begins (internal platform) |
-| 2004 | AWS SQS — first public service |
-| 2006 | AWS S3 and EC2 — modern cloud begins |
-| 2008 | Google App Engine (PaaS) |
-| 2009 | Heroku — developer-friendly PaaS |
-| 2010 | Microsoft Azure general availability |
-| 2010 | OpenStack open-source cloud platform |
-| 2013 | Docker released — container revolution |
-| 2014 | Kubernetes released by Google |
-| 2014 | AWS Lambda — serverless computing |
-| 2015 | Cloud Native Computing Foundation (CNCF) |
-| 2017 | Cloud market exceeds $100 billion |
+| 1964 | IBM System/360, Dartmouth time-sharing        |
+| 1969 | ARPANET (precursor to internet)               |
+| 1974 | TCP/IP protocol defined                       |
+| 1981 | IBM PC launched                               |
+| 1989 | World Wide Web invented                       |
+| 1995 | Commercial internet begins                    |
+| 1998 | VMware founded                                |
+| 1999 | Salesforce launched (SaaS pioneer)            |
+| 2002 | AWS begins (internal platform)                |
+| 2004 | AWS SQS — first public service                |
+| 2006 | AWS S3 and EC2 — modern cloud begins          |
+| 2008 | Google App Engine (PaaS)                      |
+| 2009 | Heroku — developer-friendly PaaS              |
+| 2010 | Microsoft Azure general availability          |
+| 2010 | OpenStack open-source cloud platform          |
+| 2013 | Docker released — container revolution        |
+| 2014 | Kubernetes released by Google                 |
+| 2014 | AWS Lambda — serverless computing             |
+| 2015 | Cloud Native Computing Foundation (CNCF)      |
+| 2017 | Cloud market exceeds $100 billion             |
 | 2020 | COVID-19 accelerates cloud adoption massively |
-| 2023 | Generative AI drives new cloud workloads |
-| 2024 | Cloud market approaches $600 billion |
+| 2023 | Generative AI drives new cloud workloads      |
+| 2024 | Cloud market approaches $600 billion          |
 
 ---
 

@@ -466,8 +466,7 @@ For each language, identify the lowest level of the Chomsky hierarchy it belongs
 4. $\{a^{2^n} \mid n \geq 0\}$
 5. $\overline{A_{TM}}$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Regular** — DFA with 2 states, alternating between "even" and "odd"
 2. **Context-free (DCFL)** — PDA pushes $a$'s, pops on $b$'s
@@ -475,14 +474,13 @@ For each language, identify the lowest level of the Chomsky hierarchy it belongs
 4. **Context-sensitive** — LBA can halve repeatedly; not CFL (pumping)
 5. **NOT R.E.** — complement of $A_{TM}$; co-R.E. but not R.E.
 
-</details>
+:::
 
 ### Exercise 2
 
 Prove that the intersection of a CFL and a regular language is always a CFL.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $L_1$ be CFL (recognized by PDA $P$) and $L_2$ be regular (recognized by DFA $D$).
 
@@ -495,14 +493,13 @@ Construct a new PDA $P'$ that simulates both $P$ and $D$ simultaneously:
 
 $P'$ recognizes $L_1 \cap L_2$ and is a PDA, so $L_1 \cap L_2$ is context-free. ∎
 
-</details>
+:::
 
 ### Exercise 3
 
 Which closure properties distinguish CFL from regular languages?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The key differences:
 
@@ -511,14 +508,13 @@ The key differences:
 
 These are the two operations under which CFLs fail but regular languages succeed. This is precisely because DFAs are deterministic (easy to complement) while PDAs require nondeterminism.
 
-</details>
+:::
 
 ### Exercise 4
 
 Give an example of a decidable language that is NOT context-sensitive.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Consider $L = \{a^{2^{2^n}} \mid n \geq 0\}$ (lengths are tower-of-twos: $2, 4, 16, 256, \ldots$).
 
@@ -526,14 +522,13 @@ This is decidable (compute $2^{2^n}$ and check if input length matches some valu
 
 (A simpler answer: any decidable language requiring super-linear space.)
 
-</details>
+:::
 
 ### Exercise 5
 
 Why is $EQ_{CFG}$ undecidable but $EQ_{DFA}$ decidable?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **$EQ_{DFA}$ is decidable** because:
 
@@ -550,7 +545,7 @@ Why is $EQ_{CFG}$ undecidable but $EQ_{DFA}$ decidable?
 
 The lack of closure under complement is the fundamental reason.
 
-</details>
+:::
 
 ---
 

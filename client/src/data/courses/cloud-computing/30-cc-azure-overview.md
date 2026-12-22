@@ -14,22 +14,22 @@ Azure is Microsoft's cloud computing platform, offering **200+ services** spanni
 
 ### Cloud Market Share (Approximate, 2026)
 
-| Provider | Market Share |
-|----------|-------------|
-| AWS | ~31% |
-| **Microsoft Azure** | ~25% |
-| Google Cloud | ~11% |
-| Others | ~33% |
+| Provider            | Market Share |
+| ------------------- | ------------ |
+| AWS                 | ~31%         |
+| **Microsoft Azure** | ~25%         |
+| Google Cloud        | ~11%         |
+| Others              | ~33%         |
 
 ### Why Choose Azure?
 
-| Reason | Details |
-|--------|---------|
+| Reason                     | Details                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------- |
 | **Enterprise integration** | Deep integration with Microsoft 365, Active Directory, Windows Server, SQL Server |
-| **Hybrid cloud leader** | Azure Arc, Azure Stack let you run Azure services on-premises |
-| **Open source friendly** | Supports Linux, Kubernetes, PostgreSQL, MySQL, and many OSS tools |
-| **Compliance** | 100+ compliance certifications — more than any other cloud provider |
-| **Global reach** | 60+ regions worldwide — more than any other cloud provider |
+| **Hybrid cloud leader**    | Azure Arc, Azure Stack let you run Azure services on-premises                     |
+| **Open source friendly**   | Supports Linux, Kubernetes, PostgreSQL, MySQL, and many OSS tools                 |
+| **Compliance**             | 100+ compliance certifications — more than any other cloud provider               |
+| **Global reach**           | 60+ regions worldwide — more than any other cloud provider                        |
 
 ---
 
@@ -51,17 +51,18 @@ A **region** is a set of data centers deployed within a specific geographic area
 
 **Examples of Azure regions:**
 
-| Region Name | Location |
-|-------------|----------|
-| East US | Virginia, USA |
-| West Europe | Netherlands |
-| Southeast Asia | Singapore |
-| Japan East | Tokyo |
-| Brazil South | São Paulo |
-| Central India | Pune |
-| UK South | London |
+| Region Name    | Location      |
+| -------------- | ------------- |
+| East US        | Virginia, USA |
+| West Europe    | Netherlands   |
+| Southeast Asia | Singapore     |
+| Japan East     | Tokyo         |
+| Brazil South   | São Paulo     |
+| Central India  | Pune          |
+| UK South       | London        |
 
 > **How to choose a region:**
+>
 > 1. **Proximity** to your users (lower latency)
 > 2. **Service availability** — not all services are in all regions
 > 3. **Compliance** — data residency laws may require a specific region
@@ -87,14 +88,15 @@ Region: East US
 Each Azure region is **paired** with another region in the same geography (at least 300 miles apart) for disaster recovery:
 
 | Primary Region | Paired Region |
-|---------------|---------------|
-| East US | West US |
-| West Europe | North Europe |
-| Southeast Asia | East Asia |
-| Japan East | Japan West |
-| Central India | South India |
+| -------------- | ------------- |
+| East US        | West US       |
+| West Europe    | North Europe  |
+| Southeast Asia | East Asia     |
+| Japan East     | Japan West    |
+| Central India  | South India   |
 
 **Benefits of region pairs:**
+
 - During planned maintenance, only one region in a pair is updated at a time
 - In a widespread outage, one region in each pair is prioritized for recovery
 - Data stays within the same geography for compliance
@@ -103,12 +105,12 @@ Each Azure region is **paired** with another region in the same geography (at le
 
 A **geography** is a discrete market containing two or more regions. Geographies preserve data residency and compliance boundaries.
 
-| Geography | Regions (examples) |
-|-----------|-------------------|
-| United States | East US, West US, Central US, ... |
-| Europe | West Europe, North Europe, UK South, ... |
-| Asia Pacific | Southeast Asia, East Asia, Japan East, ... |
-| Middle East | UAE North, Qatar Central |
+| Geography     | Regions (examples)                         |
+| ------------- | ------------------------------------------ |
+| United States | East US, West US, Central US, ...          |
+| Europe        | West Europe, North Europe, UK South, ...   |
+| Asia Pacific  | Southeast Asia, East Asia, Japan East, ... |
+| Middle East   | UAE North, Qatar Central                   |
 
 ---
 
@@ -136,15 +138,16 @@ An Azure **account** is tied to an identity (email address). When you sign up, y
 
 A **subscription** is a billing and access boundary. One account can have multiple subscriptions.
 
-| Subscription Type | Description |
-|-------------------|-------------|
-| **Free Trial** | $200 credit, 30 days, limited to certain VM sizes |
-| **Pay-As-You-Go** | Standard billing; charged for what you use |
-| **Enterprise Agreement (EA)** | Volume licensing for large organizations |
-| **CSP (Cloud Solution Provider)** | Purchased through a Microsoft partner |
-| **Visual Studio / Dev Essentials** | Monthly credits for MSDN subscribers |
+| Subscription Type                  | Description                                       |
+| ---------------------------------- | ------------------------------------------------- |
+| **Free Trial**                     | $200 credit, 30 days, limited to certain VM sizes |
+| **Pay-As-You-Go**                  | Standard billing; charged for what you use        |
+| **Enterprise Agreement (EA)**      | Volume licensing for large organizations          |
+| **CSP (Cloud Solution Provider)**  | Purchased through a Microsoft partner             |
+| **Visual Studio / Dev Essentials** | Monthly credits for MSDN subscribers              |
 
 **Why use multiple subscriptions?**
+
 - **Billing separation** — dev, staging, prod have separate bills
 - **Access control** — different teams manage different subscriptions
 - **Quota management** — each subscription has resource limits
@@ -164,6 +167,7 @@ az resource list --resource-group rg-webapp-prod --output table
 ```
 
 **Best practices for resource groups:**
+
 - Group resources that share the **same lifecycle** (deploy and delete together)
 - Use a consistent naming convention: `rg-<project>-<environment>`
 - Apply **tags** for cost tracking and organization
@@ -186,6 +190,7 @@ User/App/Script
 ```
 
 **Benefits of ARM:**
+
 - **Declarative templates** — define infrastructure as code (ARM templates, Bicep)
 - **Consistent management** — all tools (Portal, CLI, SDKs) use the same API
 - **RBAC** — fine-grained role-based access control on any resource
@@ -200,14 +205,14 @@ User/App/Script
 
 Azure VMs are **IaaS** (Infrastructure as a Service) — you get full control over the OS.
 
-| VM Series | Optimized For | Example Sizes |
-|-----------|--------------|---------------|
-| **B-series** | Burstable, light workloads | B1s, B2s |
-| **D-series** | General purpose | D2s_v5, D4s_v5 |
-| **E-series** | Memory-intensive | E4s_v5, E16s_v5 |
-| **F-series** | Compute-intensive | F2s_v2, F8s_v2 |
-| **N-series** | GPU (AI/ML, graphics) | NC6s_v3, ND40rs_v2 |
-| **L-series** | Storage-intensive | L8s_v3, L32s_v3 |
+| VM Series    | Optimized For              | Example Sizes      |
+| ------------ | -------------------------- | ------------------ |
+| **B-series** | Burstable, light workloads | B1s, B2s           |
+| **D-series** | General purpose            | D2s_v5, D4s_v5     |
+| **E-series** | Memory-intensive           | E4s_v5, E16s_v5    |
+| **F-series** | Compute-intensive          | F2s_v2, F8s_v2     |
+| **N-series** | GPU (AI/ML, graphics)      | NC6s_v3, ND40rs_v2 |
+| **L-series** | Storage-intensive          | L8s_v3, L32s_v3    |
 
 ```bash
 # Create a Linux VM
@@ -229,13 +234,13 @@ az vm open-port --port 80 \
 
 App Service is a **PaaS** (Platform as a Service) for hosting web apps, REST APIs, and mobile backends — **no infrastructure management required**.
 
-| Feature | Details |
-|---------|---------|
-| Languages | .NET, Java, Node.js, Python, PHP, Ruby, Go |
-| Scaling | Manual, auto-scale based on metrics |
-| CI/CD | GitHub Actions, Azure DevOps, local Git |
-| SSL/TLS | Free managed certificates |
-| Custom domains | Map your own domain names |
+| Feature        | Details                                    |
+| -------------- | ------------------------------------------ |
+| Languages      | .NET, Java, Node.js, Python, PHP, Ruby, Go |
+| Scaling        | Manual, auto-scale based on metrics        |
+| CI/CD          | GitHub Actions, Azure DevOps, local Git    |
+| SSL/TLS        | Free managed certificates                  |
+| Custom domains | Map your own domain names                  |
 
 ```bash
 # Create an App Service plan and web app
@@ -262,12 +267,12 @@ az webapp deployment source config \
 
 Azure Functions is a **serverless** compute service. You write code; Azure handles the infrastructure.
 
-| Feature | Details |
-|---------|---------|
-| Trigger types | HTTP, Timer, Queue, Blob, Cosmos DB, Event Hub, ... |
-| Languages | C#, JavaScript, Python, Java, PowerShell, TypeScript |
-| Pricing | **Consumption plan** — pay only per execution (first 1M free/month) |
-| Cold start | Applies on Consumption plan; Premium plan avoids it |
+| Feature       | Details                                                             |
+| ------------- | ------------------------------------------------------------------- |
+| Trigger types | HTTP, Timer, Queue, Blob, Cosmos DB, Event Hub, ...                 |
+| Languages     | C#, JavaScript, Python, Java, PowerShell, TypeScript                |
+| Pricing       | **Consumption plan** — pay only per execution (first 1M free/month) |
+| Cold start    | Applies on Consumption plan; Premium plan avoids it                 |
 
 ```javascript
 // Example: HTTP-triggered Azure Function (Node.js)
@@ -281,12 +286,12 @@ module.exports = async function (context, req) {
 
 ### When to Use What?
 
-| Scenario | Service |
-|----------|---------|
-| Full OS control needed | Virtual Machines |
-| Web app, don't want to manage servers | App Service |
-| Event-driven, short-lived code | Azure Functions |
-| Containerized workloads | Azure Container Instances / AKS |
+| Scenario                              | Service                         |
+| ------------------------------------- | ------------------------------- |
+| Full OS control needed                | Virtual Machines                |
+| Web app, don't want to manage servers | App Service                     |
+| Event-driven, short-lived code        | Azure Functions                 |
+| Containerized workloads               | Azure Container Instances / AKS |
 
 ---
 
@@ -296,11 +301,11 @@ module.exports = async function (context, req) {
 
 Blob (Binary Large Object) Storage is Azure's **object storage** service — equivalent to AWS S3.
 
-| Tier | Access Pattern | Use Case |
-|------|---------------|----------|
-| **Hot** | Frequent | Active data, websites |
-| **Cool** | Infrequent (30+ days) | Short-term backups |
-| **Cold** | Rare (90+ days) | Compliance data |
+| Tier        | Access Pattern        | Use Case                      |
+| ----------- | --------------------- | ----------------------------- |
+| **Hot**     | Frequent              | Active data, websites         |
+| **Cool**    | Infrequent (30+ days) | Short-term backups            |
+| **Cold**    | Rare (90+ days)       | Compliance data               |
 | **Archive** | Very rare (180+ days) | Long-term regulatory archives |
 
 ```bash
@@ -328,12 +333,12 @@ az storage blob upload \
 
 Managed Disks are block storage for VMs — equivalent to AWS EBS.
 
-| Disk Type | Max IOPS | Use Case |
-|-----------|----------|----------|
-| **Standard HDD** | 500 | Dev/test, non-critical |
-| **Standard SSD** | 6,000 | Web servers, light workloads |
-| **Premium SSD** | 20,000 | Production databases |
-| **Ultra Disk** | 160,000 | SAP HANA, top-tier databases |
+| Disk Type        | Max IOPS | Use Case                     |
+| ---------------- | -------- | ---------------------------- |
+| **Standard HDD** | 500      | Dev/test, non-critical       |
+| **Standard SSD** | 6,000    | Web servers, light workloads |
+| **Premium SSD**  | 20,000   | Production databases         |
+| **Ultra Disk**   | 160,000  | SAP HANA, top-tier databases |
 
 ---
 
@@ -343,11 +348,11 @@ Managed Disks are block storage for VMs — equivalent to AWS EBS.
 
 A fully managed relational database engine based on SQL Server.
 
-| Feature | Details |
-|---------|---------|
-| Engine | SQL Server (latest stable) |
-| Scaling | Serverless auto-scale or provisioned |
-| HA | Built-in, 99.99% SLA |
+| Feature | Details                                          |
+| ------- | ------------------------------------------------ |
+| Engine  | SQL Server (latest stable)                       |
+| Scaling | Serverless auto-scale or provisioned             |
+| HA      | Built-in, 99.99% SLA                             |
 | Backups | Automated, point-in-time restore (up to 35 days) |
 
 ```bash
@@ -370,13 +375,13 @@ az sql db create \
 
 A globally distributed, multi-model NoSQL database with **single-digit millisecond** response times.
 
-| API | Data Model | Use Case |
-|-----|-----------|----------|
-| NoSQL (native) | Document (JSON) | Modern web/mobile apps |
-| MongoDB | Document (BSON) | Migrate MongoDB workloads |
-| Cassandra | Wide-column | IoT, time-series |
-| Gremlin | Graph | Social networks, recommendations |
-| Table | Key-value | Simple key-value lookups |
+| API            | Data Model      | Use Case                         |
+| -------------- | --------------- | -------------------------------- |
+| NoSQL (native) | Document (JSON) | Modern web/mobile apps           |
+| MongoDB        | Document (BSON) | Migrate MongoDB workloads        |
+| Cassandra      | Wide-column     | IoT, time-series                 |
+| Gremlin        | Graph           | Social networks, recommendations |
+| Table          | Key-value       | Simple key-value lookups         |
 
 ---
 
@@ -405,15 +410,15 @@ az network vnet create \
 
 Key networking components:
 
-| Component | Purpose |
-|-----------|---------|
-| **NSG (Network Security Group)** | Firewall rules for subnets/NICs |
-| **Azure Load Balancer** | Layer 4 (TCP/UDP) load balancing |
-| **Application Gateway** | Layer 7 (HTTP/HTTPS) load balancing + WAF |
-| **VPN Gateway** | Site-to-site VPN to on-premises |
-| **ExpressRoute** | Dedicated private connection to Azure |
-| **Azure DNS** | Host your DNS zones |
-| **Azure Front Door** | Global HTTP load balancer + CDN + WAF |
+| Component                        | Purpose                                   |
+| -------------------------------- | ----------------------------------------- |
+| **NSG (Network Security Group)** | Firewall rules for subnets/NICs           |
+| **Azure Load Balancer**          | Layer 4 (TCP/UDP) load balancing          |
+| **Application Gateway**          | Layer 7 (HTTP/HTTPS) load balancing + WAF |
+| **VPN Gateway**                  | Site-to-site VPN to on-premises           |
+| **ExpressRoute**                 | Dedicated private connection to Azure     |
+| **Azure DNS**                    | Host your DNS zones                       |
+| **Azure Front Door**             | Global HTTP load balancer + CDN + WAF     |
 
 ---
 
@@ -421,32 +426,32 @@ Key networking components:
 
 **Microsoft Entra ID** (formerly Azure Active Directory) is Azure's cloud identity and access management service.
 
-| Feature | Description |
-|---------|-------------|
-| **Single Sign-On (SSO)** | One identity for Azure, Microsoft 365, and thousands of SaaS apps |
-| **Multi-Factor Authentication (MFA)** | Extra security layer beyond passwords |
-| **Conditional Access** | Grant or deny access based on conditions (location, device, risk) |
-| **RBAC** | Assign granular roles to users, groups, or service principals |
-| **B2B/B2C** | External identity management for partners and customers |
+| Feature                               | Description                                                       |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| **Single Sign-On (SSO)**              | One identity for Azure, Microsoft 365, and thousands of SaaS apps |
+| **Multi-Factor Authentication (MFA)** | Extra security layer beyond passwords                             |
+| **Conditional Access**                | Grant or deny access based on conditions (location, device, risk) |
+| **RBAC**                              | Assign granular roles to users, groups, or service principals     |
+| **B2B/B2C**                           | External identity management for partners and customers           |
 
 ### RBAC (Role-Based Access Control)
 
 Azure RBAC controls who can do what on which resources.
 
-| Concept | Description |
-|---------|-------------|
-| **Security Principal** | Who (user, group, service principal, managed identity) |
-| **Role Definition** | What they can do (Owner, Contributor, Reader, custom) |
-| **Scope** | Where (management group, subscription, resource group, resource) |
+| Concept                | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| **Security Principal** | Who (user, group, service principal, managed identity)           |
+| **Role Definition**    | What they can do (Owner, Contributor, Reader, custom)            |
+| **Scope**              | Where (management group, subscription, resource group, resource) |
 
 **Built-in roles:**
 
-| Role | Permissions |
-|------|------------|
-| **Owner** | Full access + can assign roles to others |
-| **Contributor** | Full access, but cannot assign roles |
-| **Reader** | View-only access |
-| **User Access Administrator** | Manage user access (role assignments) |
+| Role                          | Permissions                              |
+| ----------------------------- | ---------------------------------------- |
+| **Owner**                     | Full access + can assign roles to others |
+| **Contributor**               | Full access, but cannot assign roles     |
+| **Reader**                    | View-only access                         |
+| **User Access Administrator** | Manage user access (role assignments)    |
 
 ```bash
 # Assign the Contributor role to a user on a resource group
@@ -560,6 +565,7 @@ az deployment group create \
 Use the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/) to estimate costs before deploying.
 
 **Steps:**
+
 1. Add services (VMs, databases, storage, etc.)
 2. Configure each service (size, region, redundancy)
 3. Review the monthly estimate
@@ -570,6 +576,7 @@ Use the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculato
 The [TCO Calculator](https://azure.microsoft.com/pricing/tco/calculator/) compares the cost of running workloads **on-premises vs. in Azure**.
 
 **It accounts for:**
+
 - Hardware costs (servers, storage, networking)
 - Software licensing
 - Electricity and cooling
@@ -580,32 +587,32 @@ The [TCO Calculator](https://azure.microsoft.com/pricing/tco/calculator/) compar
 
 Built-in tools for monitoring and controlling cloud spend:
 
-| Feature | Description |
-|---------|-------------|
-| **Cost Analysis** | Visualize spending by service, resource group, tag |
-| **Budgets** | Set spending limits with alerts |
-| **Advisor Recommendations** | Right-size VMs, eliminate idle resources |
-| **Reservations** | Save up to 72% with 1-year or 3-year commitments |
-| **Spot VMs** | Up to 90% discount for interruptible workloads |
+| Feature                     | Description                                        |
+| --------------------------- | -------------------------------------------------- |
+| **Cost Analysis**           | Visualize spending by service, resource group, tag |
+| **Budgets**                 | Set spending limits with alerts                    |
+| **Advisor Recommendations** | Right-size VMs, eliminate idle resources           |
+| **Reservations**            | Save up to 72% with 1-year or 3-year commitments   |
+| **Spot VMs**                | Up to 90% discount for interruptible workloads     |
 
 ---
 
 ## Azure vs AWS: Quick Comparison
 
-| Category | AWS | Azure |
-|----------|-----|-------|
-| Compute | EC2 | Virtual Machines |
-| Serverless | Lambda | Azure Functions |
-| PaaS Web Hosting | Elastic Beanstalk | App Service |
-| Object Storage | S3 | Blob Storage |
-| Block Storage | EBS | Managed Disks |
-| Relational DB | RDS | Azure SQL Database |
-| NoSQL | DynamoDB | Cosmos DB |
-| Virtual Network | VPC | VNet |
-| Identity | IAM | Entra ID (Azure AD) |
-| IaC | CloudFormation | ARM Templates / Bicep |
-| CLI | aws cli | az cli |
-| Kubernetes | EKS | AKS |
+| Category         | AWS               | Azure                 |
+| ---------------- | ----------------- | --------------------- |
+| Compute          | EC2               | Virtual Machines      |
+| Serverless       | Lambda            | Azure Functions       |
+| PaaS Web Hosting | Elastic Beanstalk | App Service           |
+| Object Storage   | S3                | Blob Storage          |
+| Block Storage    | EBS               | Managed Disks         |
+| Relational DB    | RDS               | Azure SQL Database    |
+| NoSQL            | DynamoDB          | Cosmos DB             |
+| Virtual Network  | VPC               | VNet                  |
+| Identity         | IAM               | Entra ID (Azure AD)   |
+| IaC              | CloudFormation    | ARM Templates / Bicep |
+| CLI              | aws cli           | az cli                |
+| Kubernetes       | EKS               | AKS                   |
 
 ---
 
@@ -615,20 +622,20 @@ Built-in tools for monitoring and controlling cloud spend:
 
 A European e-commerce company needs to deploy an application for customers in Germany. Data must stay within the EU due to GDPR. Which Azure region(s) would you recommend, and why?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Primary:** Germany West Central (Frankfurt)
 **Secondary (paired):** Germany North (Berlin)
 
 **Reasoning:**
+
 1. **Proximity** — Both regions are in Germany, providing low latency for German customers.
 2. **Compliance** — Data stays within the EU, satisfying GDPR requirements.
 3. **Disaster recovery** — Germany North is the paired region for Germany West Central, giving built-in DR capabilities.
 
 If Germany-specific regions are not required, **West Europe** (Netherlands) and **North Europe** (Ireland) are also popular EU choices with broad service availability.
 
-</details>
+:::
 
 ### Exercise 2: Service Matching
 
@@ -640,8 +647,7 @@ Match each requirement to the best Azure service:
 4. Execute a function every time a file is uploaded.
 5. Host a globally distributed NoSQL database with <10ms reads.
 
-<details>
-<summary>Solutions</summary>
+:::details Solutions
 
 1. **App Service** — PaaS for web apps with built-in Node.js support.
 2. **Blob Storage (Cool tier)** — cost-effective for infrequent access to large objects.
@@ -649,14 +655,13 @@ Match each requirement to the best Azure service:
 4. **Azure Functions** with a **Blob trigger** — runs code in response to new blobs.
 5. **Azure Cosmos DB** — globally distributed, multi-model NoSQL with guaranteed low latency.
 
-</details>
+:::
 
 ### Exercise 3: Organize Resources
 
 You are building a project with three environments: dev, staging, and production. Each environment has a web app, a database, and a storage account. How would you organize these resources using subscriptions and resource groups?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Option A — One subscription, multiple resource groups (simplest):**
 
@@ -686,28 +691,28 @@ Subscription: MyProject-Prod   → rg-myproject-prod
 
 Option B provides stronger billing separation and access control but adds management overhead. For small teams, Option A is usually sufficient.
 
-</details>
+:::
 
 ### Exercise 4: Cost Estimation
 
 Use the Azure Pricing Calculator concept to estimate the monthly cost of:
+
 - 1x Standard_B2s VM (2 vCPUs, 4 GB RAM) running Linux 24/7
 - 100 GB of Blob Storage (Hot tier)
 - 1x Azure SQL Database (Basic tier, 5 DTU)
 
-<details>
-<summary>Approximate Solution (East US, pay-as-you-go)</summary>
+:::details Approximate Solution (East US, pay-as-you-go)
 
-| Resource | Approximate Monthly Cost |
-|----------|------------------------|
-| B2s VM (Linux, 730 hours) | ~$30 |
-| Blob Storage (100 GB Hot) | ~$2 |
-| Azure SQL Basic (5 DTU) | ~$5 |
-| **Total** | **~$37/month** |
+| Resource                  | Approximate Monthly Cost |
+| ------------------------- | ------------------------ |
+| B2s VM (Linux, 730 hours) | ~$30                     |
+| Blob Storage (100 GB Hot) | ~$2                      |
+| Azure SQL Basic (5 DTU)   | ~$5                      |
+| **Total**                 | **~$37/month**           |
 
 > Actual prices vary by region and change over time. Always verify with the official pricing calculator.
 
-</details>
+:::
 
 ---
 

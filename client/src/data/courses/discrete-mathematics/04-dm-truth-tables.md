@@ -30,11 +30,11 @@ List all propositional variables (e.g., $p$, $q$, $r$).
 With $n$ variables, you need $2^n$ rows:
 
 | Variables | Rows |
-|-----------|------|
-| 1 | 2 |
-| 2 | 4 |
-| 3 | 8 |
-| 4 | 16 |
+| --------- | ---- |
+| 1         | 2    |
+| 2         | 4    |
+| 3         | 8    |
+| 4         | 16   |
 
 ### Step 3: Fill in Variable Columns
 
@@ -43,24 +43,24 @@ Use a systematic pattern — alternate T/F values, halving the block size for ea
 **For 2 variables ($p$, $q$):**
 
 | $p$ | $q$ |
-|-----|-----|
-| T | T |
-| T | F |
-| F | T |
-| F | F |
+| --- | --- |
+| T   | T   |
+| T   | F   |
+| F   | T   |
+| F   | F   |
 
 **For 3 variables ($p$, $q$, $r$):**
 
 | $p$ | $q$ | $r$ |
-|-----|-----|-----|
-| T | T | T |
-| T | T | F |
-| T | F | T |
-| T | F | F |
-| F | T | T |
-| F | T | F |
-| F | F | T |
-| F | F | F |
+| --- | --- | --- |
+| T   | T   | T   |
+| T   | T   | F   |
+| T   | F   | T   |
+| T   | F   | F   |
+| F   | T   | T   |
+| F   | T   | F   |
+| F   | F   | T   |
+| F   | F   | F   |
 
 > **Analogy:** Think of it like a binary counter. The rightmost variable flips every row, the next flips every 2 rows, the next every 4 rows, and so on.
 
@@ -75,20 +75,20 @@ Break the formula into sub-expressions and compute each column from the inside o
 ### Negation ($\neg p$)
 
 | $p$ | $\neg p$ |
-|-----|----------|
-| T | F |
-| F | T |
+| --- | -------- |
+| T   | F        |
+| F   | T        |
 
 ### Conjunction ($p \land q$) — AND
 
 Both must be true.
 
 | $p$ | $q$ | $p \land q$ |
-|-----|-----|-------------|
-| T | T | T |
-| T | F | F |
-| F | T | F |
-| F | F | F |
+| --- | --- | ----------- |
+| T   | T   | T           |
+| T   | F   | F           |
+| F   | T   | F           |
+| F   | F   | F           |
 
 > **Real-world:** "You need a ticket AND an ID to enter." Only get in if you have both.
 
@@ -97,11 +97,11 @@ Both must be true.
 At least one must be true.
 
 | $p$ | $q$ | $p \lor q$ |
-|-----|-----|------------|
-| T | T | T |
-| T | F | T |
-| F | T | T |
-| F | F | F |
+| --- | --- | ---------- |
+| T   | T   | T          |
+| T   | F   | T          |
+| F   | T   | T          |
+| F   | F   | F          |
 
 > **Real-world:** "You can pay with cash OR card." Either works (or both!).
 
@@ -110,11 +110,11 @@ At least one must be true.
 Exactly one must be true (not both).
 
 | $p$ | $q$ | $p \oplus q$ |
-|-----|-----|--------------|
-| T | T | F |
-| T | F | T |
-| F | T | T |
-| F | F | F |
+| --- | --- | ------------ |
+| T   | T   | F            |
+| T   | F   | T            |
+| F   | T   | T            |
+| F   | F   | F            |
 
 > **Real-world:** "You can have soup or salad" (at a restaurant — pick one, not both).
 
@@ -123,11 +123,11 @@ Exactly one must be true (not both).
 False only when the premise is true but the conclusion is false.
 
 | $p$ | $q$ | $p \to q$ |
-|-----|-----|-----------|
-| T | T | T |
-| T | F | F |
-| F | T | T |
-| F | F | T |
+| --- | --- | --------- |
+| T   | T   | T         |
+| T   | F   | F         |
+| F   | T   | T         |
+| F   | F   | T         |
 
 > **Real-world:** "If it rains, I'll bring an umbrella." The only way I break my promise is if it rains and I don't bring one. If it doesn't rain, my promise is trivially kept regardless.
 
@@ -136,11 +136,11 @@ False only when the premise is true but the conclusion is false.
 Both have the same truth value.
 
 | $p$ | $q$ | $p \leftrightarrow q$ |
-|-----|-----|----------------------|
-| T | T | T |
-| T | F | F |
-| F | T | F |
-| F | F | T |
+| --- | --- | --------------------- |
+| T   | T   | T                     |
+| T   | F   | F                     |
+| F   | T   | F                     |
+| F   | F   | T                     |
 
 > **Real-world:** "You pass if and only if you score above 60%." Pass ↔ above 60%. Fail ↔ at or below 60%.
 
@@ -160,11 +160,11 @@ $$\neg(p \lor q) \equiv \neg p \land \neg q$$
 **Verification of the first law:**
 
 | $p$ | $q$ | $p \land q$ | $\neg(p \land q)$ | $\neg p$ | $\neg q$ | $\neg p \lor \neg q$ |
-|-----|-----|-------------|-------------------|----------|----------|---------------------|
-| T | T | T | F | F | F | F |
-| T | F | F | T | F | T | T |
-| F | T | F | T | T | F | T |
-| F | F | F | T | T | T | T |
+| --- | --- | ----------- | ----------------- | -------- | -------- | -------------------- |
+| T   | T   | T           | F                 | F        | F        | F                    |
+| T   | F   | F           | T                 | F        | T        | T                    |
+| F   | T   | F           | T                 | T        | F        | T                    |
+| F   | F   | F           | T                 | T        | T        | T                    |
 
 Columns 4 and 7 are identical — equivalence proven! ✓
 
@@ -235,9 +235,9 @@ A proposition that is **always true** regardless of variable values.
 **Example:** $p \lor \neg p$ (Law of Excluded Middle)
 
 | $p$ | $\neg p$ | $p \lor \neg p$ |
-|-----|----------|-----------------|
-| T | F | T |
-| F | T | T |
+| --- | -------- | --------------- |
+| T   | F        | T               |
+| F   | T        | T               |
 
 Every row is T — it's a tautology!
 
@@ -248,9 +248,9 @@ A proposition that is **always false** regardless of variable values.
 **Example:** $p \land \neg p$
 
 | $p$ | $\neg p$ | $p \land \neg p$ |
-|-----|----------|-----------------|
-| T | F | F |
-| F | T | F |
+| --- | -------- | ---------------- |
+| T   | F        | F                |
+| F   | T        | F                |
 
 Every row is F — it's a contradiction!
 
@@ -273,11 +273,11 @@ To prove $A \equiv B$:
 **Example:** Prove $(p \to q) \equiv (\neg p \lor q)$
 
 | $p$ | $q$ | $p \to q$ | $\neg p$ | $\neg p \lor q$ |
-|-----|-----|-----------|----------|-----------------|
-| T | T | T | F | T |
-| T | F | F | F | F |
-| F | T | T | T | T |
-| F | F | T | T | T |
+| --- | --- | --------- | -------- | --------------- |
+| T   | T   | T         | F        | T               |
+| T   | F   | F         | F        | F               |
+| F   | T   | T         | T        | T               |
+| F   | F   | T         | T        | T               |
 
 Columns 3 and 5 match perfectly! This proves an implication is equivalent to "not p or q."
 
@@ -294,11 +294,11 @@ The contrapositive is **always equivalent** to the original implication.
 > **Example:** "If it rains, the ground is wet" ≡ "If the ground is NOT wet, it did NOT rain."
 
 | $p$ | $q$ | $p \to q$ | $\neg q$ | $\neg p$ | $\neg q \to \neg p$ |
-|-----|-----|-----------|----------|----------|---------------------|
-| T | T | T | F | F | T |
-| T | F | F | T | F | F |
-| F | T | T | F | T | T |
-| F | F | T | T | T | T |
+| --- | --- | --------- | -------- | -------- | ------------------- |
+| T   | T   | T         | F        | F        | T                   |
+| T   | F   | F         | T        | F        | F                   |
+| F   | T   | T         | F        | T        | T                   |
+| F   | F   | T         | T        | T        | T                   |
 
 Columns 3 and 6 match ✓
 
@@ -316,12 +316,12 @@ $$\text{Inverse of } (p \to q) \text{ is } (\neg p \to \neg q)$$
 
 The inverse is **NOT** equivalent to the original, but it IS equivalent to the converse.
 
-| Statement | Form | Equivalent to original? |
-|-----------|------|------------------------|
-| Original | $p \to q$ | — |
-| Contrapositive | $\neg q \to \neg p$ | Yes ✓ |
-| Converse | $q \to p$ | No ✗ |
-| Inverse | $\neg p \to \neg q$ | No ✗ |
+| Statement      | Form                | Equivalent to original? |
+| -------------- | ------------------- | ----------------------- |
+| Original       | $p \to q$           | —                       |
+| Contrapositive | $\neg q \to \neg p$ | Yes ✓                   |
+| Converse       | $q \to p$           | No ✗                    |
+| Inverse        | $\neg p \to \neg q$ | No ✗                    |
 
 ---
 
@@ -553,8 +553,7 @@ function printTruthTable(expression, vars, evaluate) {
   const rows = 1 << n; // 2^n rows
 
   // Print header
-  let header = vars.map(v => v.padStart(6)).join("") +
-               expression.padStart(12);
+  let header = vars.map((v) => v.padStart(6)).join("") + expression.padStart(12);
   console.log(header);
   console.log("-".repeat(header.length));
 
@@ -575,16 +574,13 @@ function printTruthTable(expression, vars, evaluate) {
 
 // Truth table for: p AND q
 console.log("=== p AND q ===");
-printTruthTable("p^q", ["p", "q"], v => v.p && v.q);
+printTruthTable("p^q", ["p", "q"], (v) => v.p && v.q);
 
 console.log();
 
 // Verify De Morgan's Law
 console.log("=== De Morgan: ~(p^q) vs (~p v ~q) ===");
-console.log(
-  "p".padStart(6) + "q".padStart(6) +
-  "~(p^q)".padStart(12) + "~pv~q".padStart(12)
-);
+console.log("p".padStart(6) + "q".padStart(6) + "~(p^q)".padStart(12) + "~pv~q".padStart(12));
 console.log("-".repeat(36));
 
 for (let i = 0; i < 4; i++) {
@@ -594,8 +590,11 @@ for (let i = 0; i < 4; i++) {
   const rhs = !p || !q;
   const check = lhs === rhs ? "  ✓" : "  ✗";
   console.log(
-    (p ? "T" : "F").padStart(6) + (q ? "T" : "F").padStart(6) +
-    (lhs ? "T" : "F").padStart(12) + (rhs ? "T" : "F").padStart(12) + check
+    (p ? "T" : "F").padStart(6) +
+      (q ? "T" : "F").padStart(6) +
+      (lhs ? "T" : "F").padStart(12) +
+      (rhs ? "T" : "F").padStart(12) +
+      check,
   );
 }
 ```
@@ -608,95 +607,91 @@ for (let i = 0; i < 4; i++) {
 
 Construct the truth table for $(p \lor q) \to (p \land q)$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | $p$ | $q$ | $p \lor q$ | $p \land q$ | $(p \lor q) \to (p \land q)$ |
-|-----|-----|------------|-------------|------------------------------|
-| T | T | T | T | T |
-| T | F | T | F | F |
-| F | T | T | F | F |
-| F | F | F | F | T |
+| --- | --- | ---------- | ----------- | ---------------------------- |
+| T   | T   | T          | T           | T                            |
+| T   | F   | T          | F           | F                            |
+| F   | T   | T          | F           | F                            |
+| F   | F   | F          | F           | T                            |
 
 This is a **contingency** — true when $p$ and $q$ have the same value, false otherwise. In fact, it's equivalent to $p \leftrightarrow q$!
 
-</details>
+:::
 
 ### Problem 2
 
 Use a truth table to verify: $p \to (q \to r) \equiv (p \land q) \to r$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | $p$ | $q$ | $r$ | $q \to r$ | $p \to (q \to r)$ | $p \land q$ | $(p \land q) \to r$ |
-|-----|-----|-----|-----------|-------------------|-------------|---------------------|
-| T | T | T | T | T | T | T |
-| T | T | F | F | F | T | F |
-| T | F | T | T | T | F | T |
-| T | F | F | T | T | F | T |
-| F | T | T | T | T | F | T |
-| F | T | F | F | T | F | T |
-| F | F | T | T | T | F | T |
-| F | F | F | T | T | F | T |
+| --- | --- | --- | --------- | ----------------- | ----------- | ------------------- |
+| T   | T   | T   | T         | T                 | T           | T                   |
+| T   | T   | F   | F         | F                 | T           | F                   |
+| T   | F   | T   | T         | T                 | F           | T                   |
+| T   | F   | F   | T         | T                 | F           | T                   |
+| F   | T   | T   | T         | T                 | F           | T                   |
+| F   | T   | F   | F         | T                 | F           | T                   |
+| F   | F   | T   | T         | T                 | F           | T                   |
+| F   | F   | F   | T         | T                 | F           | T                   |
 
 Columns 5 and 7 are identical — equivalence proven! ✓
 
 This is called **exportation** and is very useful in proofs.
 
-</details>
+:::
 
 ### Problem 3
 
 Determine whether $(p \oplus q) \oplus r \equiv p \oplus (q \oplus r)$ (is XOR associative?).
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | $p$ | $q$ | $r$ | $p \oplus q$ | $(p \oplus q) \oplus r$ | $q \oplus r$ | $p \oplus (q \oplus r)$ |
-|-----|-----|-----|--------------|------------------------|--------------|------------------------|
-| T | T | T | F | T | F | T |
-| T | T | F | F | F | T | F |
-| T | F | T | T | F | T | F |
-| T | F | F | T | T | F | T |
-| F | T | T | T | F | F | F |
-| F | T | F | T | T | T | T |
-| F | F | T | F | T | T | T |
-| F | F | F | F | F | F | F |
+| --- | --- | --- | ------------ | ----------------------- | ------------ | ----------------------- |
+| T   | T   | T   | F            | T                       | F            | T                       |
+| T   | T   | F   | F            | F                       | T            | F                       |
+| T   | F   | T   | T            | F                       | T            | F                       |
+| T   | F   | F   | T            | T                       | F            | T                       |
+| F   | T   | T   | T            | F                       | F            | F                       |
+| F   | T   | F   | T            | T                       | T            | T                       |
+| F   | F   | T   | F            | T                       | T            | T                       |
+| F   | F   | F   | F            | F                       | F            | F                       |
 
 Yes! Columns 5 and 7 match — **XOR is associative**. ✓
 
-</details>
+:::
 
 ### Problem 4
 
 Show that $\neg(p \to q) \equiv p \land \neg q$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | $p$ | $q$ | $p \to q$ | $\neg(p \to q)$ | $\neg q$ | $p \land \neg q$ |
-|-----|-----|-----------|-----------------|----------|-----------------|
-| T | T | T | F | F | F |
-| T | F | F | T | T | T |
-| F | T | T | F | F | F |
-| F | F | T | F | T | F |
+| --- | --- | --------- | --------------- | -------- | ---------------- |
+| T   | T   | T         | F               | F        | F                |
+| T   | F   | F         | T               | T        | T                |
+| F   | T   | T         | F               | F        | F                |
+| F   | F   | T         | F               | T        | F                |
 
 Columns 4 and 6 match ✓
 
 Intuition: The only way an implication fails is when the hypothesis is true but the conclusion is false — which is exactly $p \land \neg q$.
 
-</details>
+:::
 
 ### Problem 5
 
 Classify each as tautology, contradiction, or contingency:
+
 1. $(p \land q) \lor (\neg p \lor \neg q)$
 2. $(p \to q) \land (p \land \neg q)$
 3. $p \to (p \lor q)$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **1.** $(p \land q) \lor (\neg p \lor \neg q)$
 
@@ -710,23 +705,23 @@ $p \to q$ means $\neg p \lor q$. Combined with $p \land \neg q$: we need $(\neg 
 
 This says "if $p$ is true, then $p \lor q$ is true." Since $p$ being true guarantees $p \lor q$ is true, the implication always holds. **Tautology** ✓
 
-</details>
+:::
 
 ---
 
 ## Summary of Key Equivalences (Reference Card)
 
-| Name | Equivalence |
-|------|-------------|
-| De Morgan's | $\neg(p \land q) \equiv \neg p \lor \neg q$ |
-| De Morgan's | $\neg(p \lor q) \equiv \neg p \land \neg q$ |
-| Double Negation | $\neg(\neg p) \equiv p$ |
-| Implication | $p \to q \equiv \neg p \lor q$ |
-| Contrapositive | $p \to q \equiv \neg q \to \neg p$ |
-| Biconditional | $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$ |
-| Exportation | $p \to (q \to r) \equiv (p \land q) \to r$ |
-| Absorption | $p \lor (p \land q) \equiv p$ |
-| Distributive | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ |
+| Name            | Equivalence                                              |
+| --------------- | -------------------------------------------------------- |
+| De Morgan's     | $\neg(p \land q) \equiv \neg p \lor \neg q$              |
+| De Morgan's     | $\neg(p \lor q) \equiv \neg p \land \neg q$              |
+| Double Negation | $\neg(\neg p) \equiv p$                                  |
+| Implication     | $p \to q \equiv \neg p \lor q$                           |
+| Contrapositive  | $p \to q \equiv \neg q \to \neg p$                       |
+| Biconditional   | $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$   |
+| Exportation     | $p \to (q \to r) \equiv (p \land q) \to r$               |
+| Absorption      | $p \lor (p \land q) \equiv p$                            |
+| Distributive    | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ |
 
 ---
 

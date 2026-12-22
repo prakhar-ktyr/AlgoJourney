@@ -71,12 +71,12 @@ A single request to `https://api.example.com/api/users/42` is routed internally 
 
 Rate limiting protects your services from being overwhelmed by too many requests.
 
-| Strategy | Description | Use Case |
-|---|---|---|
-| **Fixed Window** | Allow N requests per fixed time window (e.g., 100/min) | Simple public APIs |
-| **Sliding Window** | Smooths out bursts by sliding the window continuously | General purpose |
-| **Token Bucket** | Tokens refill at a steady rate; each request costs a token | Bursty traffic |
-| **Leaky Bucket** | Requests queue and drain at a fixed rate | Steady throughput |
+| Strategy           | Description                                                | Use Case           |
+| ------------------ | ---------------------------------------------------------- | ------------------ |
+| **Fixed Window**   | Allow N requests per fixed time window (e.g., 100/min)     | Simple public APIs |
+| **Sliding Window** | Smooths out bursts by sliding the window continuously      | General purpose    |
+| **Token Bucket**   | Tokens refill at a steady rate; each request costs a token | Bursty traffic     |
+| **Leaky Bucket**   | Requests queue and drain at a fixed rate                   | Steady throughput  |
 
 **Example — Token Bucket in pseudocode:**
 
@@ -111,12 +111,12 @@ The gateway can validate credentials **before** traffic ever reaches your servic
 
 Common auth patterns handled at the gateway:
 
-| Pattern | How It Works |
-|---|---|
-| **API Key** | Client sends a key in a header; gateway validates it |
-| **OAuth 2.0 / JWT** | Gateway verifies the JWT signature and claims |
-| **mTLS** | Both client and server present certificates |
-| **Basic Auth** | Username/password encoded in the `Authorization` header |
+| Pattern             | How It Works                                            |
+| ------------------- | ------------------------------------------------------- |
+| **API Key**         | Client sends a key in a header; gateway validates it    |
+| **OAuth 2.0 / JWT** | Gateway verifies the JWT signature and claims           |
+| **mTLS**            | Both client and server present certificates             |
+| **Basic Auth**      | Username/password encoded in the `Authorization` header |
 
 ```
 Client ──▶ API Gateway (validate JWT) ──▶ Backend Service
@@ -164,8 +164,8 @@ The gateway can modify requests and responses on the fly:
 // Client receives ONE response:
 {
   "user": { "id": 42, "name": "Alice" },
-  "orders": [ { "id": 101, "total": 59.99 } ],
-  "recommendations": [ "Widget Pro", "Gadget Max" ]
+  "orders": [{ "id": 101, "total": 59.99 }],
+  "recommendations": ["Widget Pro", "Gadget Max"]
 }
 
 // But internally the gateway called THREE services:
@@ -180,11 +180,11 @@ The gateway can modify requests and responses on the fly:
 
 The gateway can cache responses for frequently requested, rarely changing data.
 
-| Header | Purpose |
-|---|---|
-| `Cache-Control: max-age=300` | Cache for 5 minutes |
-| `ETag` | Validate if the resource changed |
-| `Vary: Accept-Encoding` | Separate cache entries per encoding |
+| Header                       | Purpose                             |
+| ---------------------------- | ----------------------------------- |
+| `Cache-Control: max-age=300` | Cache for 5 minutes                 |
+| `ETag`                       | Validate if the resource changed    |
+| `Vary: Accept-Encoding`      | Separate cache entries per encoding |
 
 Caching at the gateway reduces latency **and** backend load.
 
@@ -192,14 +192,14 @@ Caching at the gateway reduces latency **and** backend load.
 
 ## Key API Gateway Products
 
-| Product | Provider | Highlights |
-|---|---|---|
-| **AWS API Gateway** | Amazon | Fully managed, REST & WebSocket, Lambda integration |
-| **Azure API Management** | Microsoft | Developer portal, policy engine, hybrid support |
-| **Kong** | Kong Inc. | Open-source core, plugin ecosystem, Kubernetes-native |
-| **Apigee** | Google | Analytics-heavy, monetisation features |
-| **Traefik** | Traefik Labs | Auto-discovery, Docker & K8s native, free tier |
-| **NGINX** | F5 | High performance, reverse proxy + gateway |
+| Product                  | Provider     | Highlights                                            |
+| ------------------------ | ------------ | ----------------------------------------------------- |
+| **AWS API Gateway**      | Amazon       | Fully managed, REST & WebSocket, Lambda integration   |
+| **Azure API Management** | Microsoft    | Developer portal, policy engine, hybrid support       |
+| **Kong**                 | Kong Inc.    | Open-source core, plugin ecosystem, Kubernetes-native |
+| **Apigee**               | Google       | Analytics-heavy, monetisation features                |
+| **Traefik**              | Traefik Labs | Auto-discovery, Docker & K8s native, free tier        |
+| **NGINX**                | F5           | High performance, reverse proxy + gateway             |
 
 ### AWS API Gateway — Quick Example
 
@@ -248,26 +248,26 @@ DELETE /api/v1/users/42       # Delete user
 
 ### Versioning Strategies
 
-| Strategy | Example | Pros | Cons |
-|---|---|---|---|
-| **URI path** | `/v1/users` | Simple, visible | Clutters URLs |
-| **Query param** | `/users?version=1` | Easy to add | Easy to forget |
-| **Header** | `Accept: application/vnd.api.v1+json` | Clean URLs | Harder to test |
+| Strategy        | Example                               | Pros            | Cons           |
+| --------------- | ------------------------------------- | --------------- | -------------- |
+| **URI path**    | `/v1/users`                           | Simple, visible | Clutters URLs  |
+| **Query param** | `/users?version=1`                    | Easy to add     | Easy to forget |
+| **Header**      | `Accept: application/vnd.api.v1+json` | Clean URLs      | Harder to test |
 
 The gateway handles version routing so backend services only need to implement the latest version.
 
 ### Status Codes at the Gateway
 
-| Code | Meaning | When the Gateway Returns It |
-|---|---|---|
-| `200` | OK | Successful request |
-| `400` | Bad Request | Malformed request body or params |
-| `401` | Unauthorized | Missing or invalid auth token |
-| `403` | Forbidden | Valid token but insufficient permissions |
-| `429` | Too Many Requests | Rate limit exceeded |
-| `502` | Bad Gateway | Backend service unreachable |
-| `503` | Service Unavailable | Backend overloaded / maintenance |
-| `504` | Gateway Timeout | Backend took too long |
+| Code  | Meaning             | When the Gateway Returns It              |
+| ----- | ------------------- | ---------------------------------------- |
+| `200` | OK                  | Successful request                       |
+| `400` | Bad Request         | Malformed request body or params         |
+| `401` | Unauthorized        | Missing or invalid auth token            |
+| `403` | Forbidden           | Valid token but insufficient permissions |
+| `429` | Too Many Requests   | Rate limit exceeded                      |
+| `502` | Bad Gateway         | Backend service unreachable              |
+| `503` | Service Unavailable | Backend overloaded / maintenance         |
+| `504` | Gateway Timeout     | Backend took too long                    |
 
 ---
 
@@ -332,13 +332,13 @@ The sidecar intercepts all network calls transparently. Your application code do
 
 ## Key Service Mesh Products
 
-| Product | Maintained By | Proxy | Highlights |
-|---|---|---|---|
-| **Istio** | Google, IBM, Lyft | Envoy | Feature-rich, most adopted |
-| **Linkerd** | Buoyant | linkerd2-proxy (Rust) | Lightweight, simple |
-| **Consul Connect** | HashiCorp | Built-in / Envoy | Works outside Kubernetes too |
-| **Cilium** | Isovalent (Cisco) | eBPF-based | No sidecar needed, kernel-level |
-| **AWS App Mesh** | Amazon | Envoy | Tight AWS integration |
+| Product            | Maintained By     | Proxy                 | Highlights                      |
+| ------------------ | ----------------- | --------------------- | ------------------------------- |
+| **Istio**          | Google, IBM, Lyft | Envoy                 | Feature-rich, most adopted      |
+| **Linkerd**        | Buoyant           | linkerd2-proxy (Rust) | Lightweight, simple             |
+| **Consul Connect** | HashiCorp         | Built-in / Envoy      | Works outside Kubernetes too    |
+| **Cilium**         | Isovalent (Cisco) | eBPF-based            | No sidecar needed, kernel-level |
+| **AWS App Mesh**   | Amazon            | Envoy                 | Tight AWS integration           |
 
 ---
 
@@ -374,7 +374,7 @@ metadata:
   namespace: istio-system
 spec:
   mtls:
-    mode: STRICT        # All traffic MUST be mTLS
+    mode: STRICT # All traffic MUST be mTLS
 ```
 
 ---
@@ -410,14 +410,14 @@ spec:
 
 ### Other Traffic Features
 
-| Feature | Description |
-|---|---|
-| **Retries** | Automatically retry failed requests (with backoff) |
-| **Timeouts** | Set max wait time for a response |
-| **Circuit Breaking** | Stop sending traffic to a failing service |
-| **Fault Injection** | Simulate failures for chaos testing |
-| **Mirroring** | Send a copy of live traffic to a test service |
-| **Header-based routing** | Route by header value (A/B testing) |
+| Feature                  | Description                                        |
+| ------------------------ | -------------------------------------------------- |
+| **Retries**              | Automatically retry failed requests (with backoff) |
+| **Timeouts**             | Set max wait time for a response                   |
+| **Circuit Breaking**     | Stop sending traffic to a failing service          |
+| **Fault Injection**      | Simulate failures for chaos testing                |
+| **Mirroring**            | Send a copy of live traffic to a test service      |
+| **Header-based routing** | Route by header value (A/B testing)                |
 
 ### Circuit Breaker Example
 
@@ -452,11 +452,11 @@ Because **all traffic** passes through sidecar proxies, the mesh can collect met
 
 ### The Three Pillars
 
-| Pillar | What It Gives You | Tools |
-|---|---|---|
-| **Metrics** | Request rate, error rate, latency (RED) | Prometheus, Grafana |
-| **Distributed Tracing** | End-to-end request path across services | Jaeger, Zipkin |
-| **Access Logs** | Detailed per-request records | Fluentd, ELK stack |
+| Pillar                  | What It Gives You                       | Tools               |
+| ----------------------- | --------------------------------------- | ------------------- |
+| **Metrics**             | Request rate, error rate, latency (RED) | Prometheus, Grafana |
+| **Distributed Tracing** | End-to-end request path across services | Jaeger, Zipkin      |
+| **Access Logs**         | Detailed per-request records            | Fluentd, ELK stack  |
 
 ### Example: Prometheus Metrics from Envoy
 
@@ -507,29 +507,29 @@ Tools like **Kiali** (for Istio) generate live service maps:
 
 ## API Gateway vs Service Mesh — Comparison
 
-| Aspect | API Gateway | Service Mesh |
-|---|---|---|
-| **Traffic direction** | North-South (client → service) | East-West (service → service) |
-| **Deployment** | Edge of the network | Inside the cluster |
-| **Main purpose** | External API management | Internal service communication |
-| **Auth** | Client authentication (JWT, API key) | Service identity (mTLS) |
-| **Rate limiting** | Per-client quotas | Per-service circuit breaking |
-| **Load balancing** | Across services | Across service instances |
-| **Observability** | API analytics | Distributed tracing |
-| **Code changes** | Minimal (configure routes) | None (sidecar proxy) |
-| **Examples** | Kong, AWS API GW, Apigee | Istio, Linkerd, Consul |
+| Aspect                | API Gateway                          | Service Mesh                   |
+| --------------------- | ------------------------------------ | ------------------------------ |
+| **Traffic direction** | North-South (client → service)       | East-West (service → service)  |
+| **Deployment**        | Edge of the network                  | Inside the cluster             |
+| **Main purpose**      | External API management              | Internal service communication |
+| **Auth**              | Client authentication (JWT, API key) | Service identity (mTLS)        |
+| **Rate limiting**     | Per-client quotas                    | Per-service circuit breaking   |
+| **Load balancing**    | Across services                      | Across service instances       |
+| **Observability**     | API analytics                        | Distributed tracing            |
+| **Code changes**      | Minimal (configure routes)           | None (sidecar proxy)           |
+| **Examples**          | Kong, AWS API GW, Apigee             | Istio, Linkerd, Consul         |
 
 ### When to Use What
 
-| Scenario | Use |
-|---|---|
-| Expose APIs to external consumers | API Gateway |
-| Secure internal microservice traffic | Service Mesh |
-| Rate-limit public API calls | API Gateway |
-| Canary deploy a new service version | Service Mesh |
-| Aggregate multiple service responses | API Gateway |
-| Trace requests across 20 internal services | Service Mesh |
-| Both external + complex internal traffic | **Both together** |
+| Scenario                                   | Use               |
+| ------------------------------------------ | ----------------- |
+| Expose APIs to external consumers          | API Gateway       |
+| Secure internal microservice traffic       | Service Mesh      |
+| Rate-limit public API calls                | API Gateway       |
+| Canary deploy a new service version        | Service Mesh      |
+| Aggregate multiple service responses       | API Gateway       |
+| Trace requests across 20 internal services | Service Mesh      |
+| Both external + complex internal traffic   | **Both together** |
 
 ### Using Both Together
 
@@ -568,8 +568,7 @@ You have three microservices: `user-service`, `order-service`, and `notification
 4. Requires JWT authentication on all routes
 5. Applies rate limiting of 100 requests/minute per API key
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```yaml
 gateway:
@@ -602,7 +601,7 @@ gateway:
       methods: [GET, POST]
 ```
 
-</details>
+:::
 
 ---
 
@@ -613,8 +612,7 @@ Write an Istio `PeerAuthentication` resource that:
 1. Enforces strict mTLS in the `production` namespace
 2. Allows permissive mTLS (accepts plain text too) in the `staging` namespace
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```yaml
 # production — strict mTLS
@@ -639,7 +637,7 @@ spec:
     mode: PERMISSIVE
 ```
 
-</details>
+:::
 
 ---
 
@@ -649,8 +647,7 @@ You want to roll out `v2` of `payment-service` to 5 % of traffic, keeping 95 % o
 
 Write the Istio `VirtualService` and `DestinationRule`.
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```yaml
 # VirtualService — traffic split
@@ -689,7 +686,7 @@ spec:
         version: v2
 ```
 
-</details>
+:::
 
 ---
 
@@ -697,26 +694,25 @@ spec:
 
 For each scenario, decide whether you need an **API Gateway**, a **Service Mesh**, or **both**:
 
-| # | Scenario | Your Answer |
-|---|---|---|
-| 1 | A mobile app needs to call your backend APIs with OAuth tokens | ? |
-| 2 | You need to trace a request that flows through 8 internal services | ? |
-| 3 | You want to rate-limit a third-party partner to 1 000 req/hour | ? |
-| 4 | You need to encrypt all traffic between internal services | ? |
-| 5 | You want to do a canary rollout and aggregate external API responses | ? |
+| #   | Scenario                                                             | Your Answer |
+| --- | -------------------------------------------------------------------- | ----------- |
+| 1   | A mobile app needs to call your backend APIs with OAuth tokens       | ?           |
+| 2   | You need to trace a request that flows through 8 internal services   | ?           |
+| 3   | You want to rate-limit a third-party partner to 1 000 req/hour       | ?           |
+| 4   | You need to encrypt all traffic between internal services            | ?           |
+| 5   | You want to do a canary rollout and aggregate external API responses | ?           |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| # | Answer |
-|---|---|
-| 1 | **API Gateway** — client authentication |
-| 2 | **Service Mesh** — distributed tracing |
-| 3 | **API Gateway** — per-client rate limiting |
-| 4 | **Service Mesh** — mTLS |
-| 5 | **Both** — gateway for aggregation, mesh for canary |
+| #   | Answer                                              |
+| --- | --------------------------------------------------- |
+| 1   | **API Gateway** — client authentication             |
+| 2   | **Service Mesh** — distributed tracing              |
+| 3   | **API Gateway** — per-client rate limiting          |
+| 4   | **Service Mesh** — mTLS                             |
+| 5   | **Both** — gateway for aggregation, mesh for canary |
 
-</details>
+:::
 
 ---
 

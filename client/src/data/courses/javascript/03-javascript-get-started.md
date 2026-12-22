@@ -24,7 +24,7 @@ You should see the message printed back. Congratulations — you just ran a Java
 The console is a full **REPL** (Read–Eval–Print Loop). You can type any expression and it will print the result:
 
 ```javascript
-2 + 2;            // 4
+2 + 2; // 4
 "abc".toUpperCase(); // "ABC"
 [1, 2, 3].length; // 3
 ```
@@ -66,7 +66,7 @@ The `defer` attribute tells the browser to download the file in parallel and exe
 
 Node.js lets you run `.js` files from the terminal, just like Python or Ruby.
 
-1. Go to <https://nodejs.org> and download the **LTS** version.
+1. Go to [nodejs.org](https://nodejs.org) and download the **LTS** version.
 2. Install it with the default options.
 3. Open a terminal and verify the install:
 
@@ -97,7 +97,7 @@ You should see both lines printed in the terminal.
 
 VS Code has the best JavaScript support of any free editor:
 
-1. Install **VS Code** from <https://code.visualstudio.com>.
+1. Install **VS Code** from [code.visualstudio.com](https://code.visualstudio.com).
 2. Open a folder, create `playground.js`, and write code.
 3. Press **F5**, choose **Node.js**, and the file runs in the integrated terminal.
 
@@ -121,12 +121,12 @@ Press **Ctrl + D** or type `.exit` to leave.
 
 ## Which one should I use while learning?
 
-| Use case                                | Best tool                |
-| --------------------------------------- | ------------------------ |
-| Trying a one-liner                      | Browser console          |
-| Testing a snippet repeatedly            | Node REPL                |
-| Following this course's examples        | A `.js` file run by Node |
-| Building anything with HTML or the DOM  | Browser + `<script>` tag |
-| Real projects                           | VS Code + Node + npm     |
+| Use case                               | Best tool                |
+| -------------------------------------- | ------------------------ |
+| Trying a one-liner                     | Browser console          |
+| Testing a snippet repeatedly           | Node REPL                |
+| Following this course's examples       | A `.js` file run by Node |
+| Building anything with HTML or the DOM | Browser + `<script>` tag |
+| Real projects                          | VS Code + Node + npm     |
 
 For the next several lessons we will mostly use the browser console and small `.js` files. Pick the workflow that feels easiest to you and let's continue.

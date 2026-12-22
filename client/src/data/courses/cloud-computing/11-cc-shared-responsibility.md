@@ -55,17 +55,17 @@ The amount you're responsible for changes depending on whether you use **IaaS**,
 
 ### Responsibility Matrix
 
-| Layer               | On-Premises | IaaS          | PaaS          | SaaS          |
-|---------------------|-------------|---------------|---------------|---------------|
-| **Physical Security** | You         | Provider      | Provider      | Provider      |
-| **Network Infra**     | You         | Provider      | Provider      | Provider      |
-| **Virtualization**    | You         | Provider      | Provider      | Provider      |
-| **Operating System**  | You         | **You**       | Provider      | Provider      |
-| **Runtime**           | You         | **You**       | Provider      | Provider      |
-| **Application**       | You         | **You**       | **You**       | Provider      |
-| **Data**              | You         | **You**       | **You**       | **You**       |
-| **Identity & Access** | You         | **You**       | **You**       | **You**       |
-| **Client Devices**    | You         | **You**       | **You**       | **You**       |
+| Layer                 | On-Premises | IaaS     | PaaS     | SaaS     |
+| --------------------- | ----------- | -------- | -------- | -------- |
+| **Physical Security** | You         | Provider | Provider | Provider |
+| **Network Infra**     | You         | Provider | Provider | Provider |
+| **Virtualization**    | You         | Provider | Provider | Provider |
+| **Operating System**  | You         | **You**  | Provider | Provider |
+| **Runtime**           | You         | **You**  | Provider | Provider |
+| **Application**       | You         | **You**  | **You**  | Provider |
+| **Data**              | You         | **You**  | **You**  | **You**  |
+| **Identity & Access** | You         | **You**  | **You**  | **You**  |
+| **Client Devices**    | You         | **You**  | **You**  | **You**  |
 
 > **Key Insight:** No matter which model you use, **data** and **identity/access management** are **always your responsibility**.
 
@@ -125,13 +125,13 @@ Provider is responsible for:
 AWS uses the phrase **"Security OF the cloud vs. Security IN the cloud"**:
 
 | AWS Responsibility (Security **OF** the Cloud) | Customer Responsibility (Security **IN** the Cloud) |
-|------------------------------------------------|-----------------------------------------------------|
-| Physical facilities and hardware                | Customer data                                        |
-| Global network infrastructure                   | Platform, applications, IAM                          |
-| Hypervisor and host OS                          | Operating system (for EC2)                           |
-| Managed service infrastructure                  | Network and firewall configuration                   |
-| Edge locations and regions                      | Client-side & server-side encryption                 |
-| Compliance of infrastructure                    | Network traffic protection                           |
+| ---------------------------------------------- | --------------------------------------------------- |
+| Physical facilities and hardware               | Customer data                                       |
+| Global network infrastructure                  | Platform, applications, IAM                         |
+| Hypervisor and host OS                         | Operating system (for EC2)                          |
+| Managed service infrastructure                 | Network and firewall configuration                  |
+| Edge locations and regions                     | Client-side & server-side encryption                |
+| Compliance of infrastructure                   | Network traffic protection                          |
 
 ### AWS Example: S3 Bucket
 
@@ -157,18 +157,18 @@ You must secure:
 
 Microsoft Azure defines responsibilities similarly:
 
-| Responsibility Area         | SaaS     | PaaS     | IaaS     | On-Prem  |
-|-----------------------------|----------|----------|----------|----------|
-| Information and data        | Customer | Customer | Customer | Customer |
-| Devices (mobile and PCs)    | Customer | Customer | Customer | Customer |
-| Accounts and identities     | Customer | Customer | Customer | Customer |
-| Identity and directory infra| Shared   | Shared   | Customer | Customer |
-| Applications                | Microsoft| Shared   | Customer | Customer |
-| Network controls            | Microsoft| Shared   | Customer | Customer |
-| Operating system            | Microsoft| Microsoft| Customer | Customer |
-| Physical hosts              | Microsoft| Microsoft| Microsoft| Customer |
-| Physical network            | Microsoft| Microsoft| Microsoft| Customer |
-| Physical datacenter         | Microsoft| Microsoft| Microsoft| Customer |
+| Responsibility Area          | SaaS      | PaaS      | IaaS      | On-Prem  |
+| ---------------------------- | --------- | --------- | --------- | -------- |
+| Information and data         | Customer  | Customer  | Customer  | Customer |
+| Devices (mobile and PCs)     | Customer  | Customer  | Customer  | Customer |
+| Accounts and identities      | Customer  | Customer  | Customer  | Customer |
+| Identity and directory infra | Shared    | Shared    | Customer  | Customer |
+| Applications                 | Microsoft | Shared    | Customer  | Customer |
+| Network controls             | Microsoft | Shared    | Customer  | Customer |
+| Operating system             | Microsoft | Microsoft | Customer  | Customer |
+| Physical hosts               | Microsoft | Microsoft | Microsoft | Customer |
+| Physical network             | Microsoft | Microsoft | Microsoft | Customer |
+| Physical datacenter          | Microsoft | Microsoft | Microsoft | Customer |
 
 > **Note:** Azure uses "Shared" for some cells, meaning both parties have responsibilities at that layer.
 
@@ -187,12 +187,12 @@ Google's approach:
   5. BeyondCorp for zero-trust access
 ```
 
-| GCP Service Type    | Google Manages                     | Customer Manages                |
-|---------------------|------------------------------------|---------------------------------|
-| Compute Engine (IaaS)| Hardware, network, hypervisor     | OS, apps, data, IAM             |
-| App Engine (PaaS)   | Hardware through runtime           | App code, data, IAM             |
-| Google Workspace (SaaS)| Full stack                      | Data, users, device policies    |
-| GKE (Containers)    | Control plane, node OS (auto-upgrade)| Workloads, pod security, IAM |
+| GCP Service Type        | Google Manages                        | Customer Manages             |
+| ----------------------- | ------------------------------------- | ---------------------------- |
+| Compute Engine (IaaS)   | Hardware, network, hypervisor         | OS, apps, data, IAM          |
+| App Engine (PaaS)       | Hardware through runtime              | App code, data, IAM          |
+| Google Workspace (SaaS) | Full stack                            | Data, users, device policies |
+| GKE (Containers)        | Control plane, node OS (auto-upgrade) | Workloads, pod security, IAM |
 
 ---
 
@@ -362,7 +362,7 @@ SecurityGroup:
       - IpProtocol: tcp
         FromPort: 22
         ToPort: 22
-        CidrIp: 203.0.113.0/24    # Your office CIDR
+        CidrIp: 203.0.113.0/24 # Your office CIDR
     # Deny all other inbound traffic (implicit)
 ```
 
@@ -447,10 +447,7 @@ Best practices:
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject"
-      ],
+      "Action": ["s3:GetObject", "s3:PutObject"],
       "Resource": "arn:aws:s3:::my-app-bucket/uploads/*",
       "Condition": {
         "IpAddress": {
@@ -521,16 +518,16 @@ MONITORING & COMPLIANCE
 
 ## Summary
 
-| Concept | Description |
-|---------|-------------|
-| **Shared Responsibility** | Security duties split between cloud provider and customer |
-| **Provider Responsibility** | Physical security, network infra, hypervisor |
-| **Customer Responsibility** | Data, identity, access management (always) |
-| **IaaS** | Customer manages OS through data |
-| **PaaS** | Customer manages application and data |
-| **SaaS** | Customer manages data and user access |
-| **Common Mistake** | Assuming the provider handles everything |
-| **Best Practice** | Apply least privilege, encrypt data, monitor continuously |
+| Concept                     | Description                                               |
+| --------------------------- | --------------------------------------------------------- |
+| **Shared Responsibility**   | Security duties split between cloud provider and customer |
+| **Provider Responsibility** | Physical security, network infra, hypervisor              |
+| **Customer Responsibility** | Data, identity, access management (always)                |
+| **IaaS**                    | Customer manages OS through data                          |
+| **PaaS**                    | Customer manages application and data                     |
+| **SaaS**                    | Customer manages data and user access                     |
+| **Common Mistake**          | Assuming the provider handles everything                  |
+| **Best Practice**           | Apply least privilege, encrypt data, monitor continuously |
 
 ---
 
@@ -551,8 +548,7 @@ For each task below, determine who is responsible — **Provider**, **Customer**
 8. Maintaining the global fiber network between regions
 ```
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 ```
 1. Provider — physical hardware management
@@ -565,7 +561,7 @@ For each task below, determine who is responsible — **Provider**, **Customer**
 8. Provider — global infrastructure
 ```
 
-</details>
+:::
 
 **Exercise 2: Incident Analysis**
 
@@ -585,8 +581,7 @@ Questions:
   3. Is AWS at fault? Why or why not?
 ```
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 ```
 1. Failures:
@@ -607,7 +602,7 @@ Questions:
      Security Groups) — the customer must use them
 ```
 
-</details>
+:::
 
 **Exercise 3: Design a Security Plan**
 

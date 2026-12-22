@@ -22,14 +22,14 @@ An HA system minimizes **downtime** — the period when the system is unavailabl
 
 Availability is expressed as a **percentage of uptime** over a given period (usually a year).
 
-| Availability | Common Name | Downtime per Year | Downtime per Month | Downtime per Week |
-|---|---|---|---|---|
-| 99% | "Two nines" | 3.65 days | 7.31 hours | 1.68 hours |
-| 99.9% | "Three nines" | 8.77 hours | 43.83 minutes | 10.08 minutes |
-| 99.95% | "Three and a half nines" | 4.38 hours | 21.92 minutes | 5.04 minutes |
-| 99.99% | "Four nines" | 52.60 minutes | 4.38 minutes | 1.01 minutes |
-| 99.999% | "Five nines" | 5.26 minutes | 26.30 seconds | 6.05 seconds |
-| 99.9999% | "Six nines" | 31.56 seconds | 2.63 seconds | 0.60 seconds |
+| Availability | Common Name              | Downtime per Year | Downtime per Month | Downtime per Week |
+| ------------ | ------------------------ | ----------------- | ------------------ | ----------------- |
+| 99%          | "Two nines"              | 3.65 days         | 7.31 hours         | 1.68 hours        |
+| 99.9%        | "Three nines"            | 8.77 hours        | 43.83 minutes      | 10.08 minutes     |
+| 99.95%       | "Three and a half nines" | 4.38 hours        | 21.92 minutes      | 5.04 minutes      |
+| 99.99%       | "Four nines"             | 52.60 minutes     | 4.38 minutes       | 1.01 minutes      |
+| 99.999%      | "Five nines"             | 5.26 minutes      | 26.30 seconds      | 6.05 seconds      |
+| 99.9999%     | "Six nines"              | 31.56 seconds     | 2.63 seconds       | 0.60 seconds      |
 
 > **Key Point:** Each additional "nine" is **10x harder** and **10x more expensive** to achieve than the previous one.
 
@@ -62,23 +62,23 @@ An **SLA** is a formal contract between a service provider and a customer that d
 
 ### What an SLA Includes
 
-| Component | Description | Example |
-|---|---|---|
-| **Uptime guarantee** | Minimum availability percentage | 99.99% monthly uptime |
-| **Response time** | Maximum time to respond to requests | API latency < 200ms (p99) |
-| **Support response** | Time to acknowledge incidents | Critical: 15 minutes |
-| **Penalties** | Credits or refunds for violations | 10% credit per 0.1% below SLA |
-| **Exclusions** | What is NOT covered | Scheduled maintenance windows |
+| Component            | Description                         | Example                       |
+| -------------------- | ----------------------------------- | ----------------------------- |
+| **Uptime guarantee** | Minimum availability percentage     | 99.99% monthly uptime         |
+| **Response time**    | Maximum time to respond to requests | API latency < 200ms (p99)     |
+| **Support response** | Time to acknowledge incidents       | Critical: 15 minutes          |
+| **Penalties**        | Credits or refunds for violations   | 10% credit per 0.1% below SLA |
+| **Exclusions**       | What is NOT covered                 | Scheduled maintenance windows |
 
 ### Real-World Cloud SLAs
 
-| Service | SLA | What Happens If Breached |
-|---|---|---|
-| AWS EC2 (single instance) | 99.5% | Service credits |
-| AWS EC2 (Multi-AZ) | 99.99% | Service credits |
-| AWS S3 | 99.9% | Service credits |
-| Azure VMs (Availability Zones) | 99.99% | Service credits |
-| Google Cloud Compute (multi-zone) | 99.99% | Financial credits |
+| Service                           | SLA    | What Happens If Breached |
+| --------------------------------- | ------ | ------------------------ |
+| AWS EC2 (single instance)         | 99.5%  | Service credits          |
+| AWS EC2 (Multi-AZ)                | 99.99% | Service credits          |
+| AWS S3                            | 99.9%  | Service credits          |
+| Azure VMs (Availability Zones)    | 99.99% | Service credits          |
+| Google Cloud Compute (multi-zone) | 99.99% | Financial credits        |
 
 > **Warning:** Cloud provider SLAs typically offer **service credits**, not cash refunds. A 10% credit on your cloud bill does NOT compensate for the revenue you lost during an outage.
 
@@ -88,13 +88,13 @@ An **SLA** is a formal contract between a service provider and a customer that d
 
 These terms are related but **not the same**.
 
-| Aspect | High Availability | Fault Tolerance |
-|---|---|---|
-| **Goal** | Minimize downtime | Zero downtime, even during failures |
-| **Approach** | Quick recovery from failure | Continue operating despite failure |
-| **Downtime allowed** | Small amount (seconds to minutes) | None |
-| **Cost** | Moderate | High |
-| **Example** | A web server with auto-restart | An airplane with redundant engines |
+| Aspect               | High Availability                 | Fault Tolerance                     |
+| -------------------- | --------------------------------- | ----------------------------------- |
+| **Goal**             | Minimize downtime                 | Zero downtime, even during failures |
+| **Approach**         | Quick recovery from failure       | Continue operating despite failure  |
+| **Downtime allowed** | Small amount (seconds to minutes) | None                                |
+| **Cost**             | Moderate                          | High                                |
+| **Example**          | A web server with auto-restart    | An airplane with redundant engines  |
 
 ### Analogy
 
@@ -124,11 +124,13 @@ Both (or all) instances are **actively serving traffic** at the same time.
 ```
 
 **Pros:**
+
 - Better resource utilization (both servers handle requests)
 - Higher throughput
 - Seamless failover (traffic shifts to remaining servers)
 
 **Cons:**
+
 - More complex to manage (state synchronization)
 - Both servers must handle the full dataset
 - Potential data consistency challenges
@@ -156,11 +158,13 @@ One instance serves traffic; the other **stands by** and takes over only if the 
 ```
 
 **Pros:**
+
 - Simpler to manage
 - No data synchronization conflicts
 - Passive server can be a lower-cost instance
 
 **Cons:**
+
 - Wasted resources (passive server is idle)
 - Failover is not instant (switchover takes time)
 - Lower throughput (only one server handles requests)
@@ -176,11 +180,11 @@ Normal load requires 3 servers → Deploy 4 servers (3+1)
 ```
 
 | Pattern | Servers for Load | Spare Servers | Total |
-|---|---|---|---|
-| N+1 | 3 | 1 | 4 |
-| N+2 | 3 | 2 | 5 |
-| 2N | 3 | 3 | 6 |
-| 2N+1 | 3 | 4 | 7 |
+| ------- | ---------------- | ------------- | ----- |
+| N+1     | 3                | 1             | 4     |
+| N+2     | 3                | 2             | 5     |
+| 2N      | 3                | 3             | 6     |
+| 2N+1    | 3                | 4             | 7     |
 
 > **Rule of Thumb:** N+1 is the most common and cost-effective approach. Use 2N for mission-critical systems where you need to survive multiple simultaneous failures.
 
@@ -232,14 +236,14 @@ Multi-AZ Deployment (RESILIENT):
 
 ### Multi-AZ Services on AWS
 
-| Service | Multi-AZ Behavior |
-|---|---|
-| **ELB** | Automatically distributes across AZs |
+| Service          | Multi-AZ Behavior                                             |
+| ---------------- | ------------------------------------------------------------- |
+| **ELB**          | Automatically distributes across AZs                          |
 | **RDS Multi-AZ** | Synchronous standby replica in another AZ; automatic failover |
-| **Aurora** | Storage spans 3 AZs with 6 copies of data |
-| **S3** | Data automatically stored across ≥ 3 AZs |
-| **DynamoDB** | Data replicated across 3 AZs by default |
-| **EFS** | File system spans all AZs in a region |
+| **Aurora**       | Storage spans 3 AZs with 6 copies of data                     |
+| **S3**           | Data automatically stored across ≥ 3 AZs                      |
+| **DynamoDB**     | Data replicated across 3 AZs by default                       |
+| **EFS**          | File system spans all AZs in a region                         |
 
 ---
 
@@ -284,12 +288,13 @@ Both regions serve traffic simultaneously. A global load balancer (e.g., Route 5
 
 ### Recovery Objectives
 
-| Term | Full Name | Meaning | Question It Answers |
-|---|---|---|---|
-| **RTO** | Recovery Time Objective | Max acceptable downtime | "How fast must we recover?" |
+| Term    | Full Name                | Meaning                  | Question It Answers          |
+| ------- | ------------------------ | ------------------------ | ---------------------------- |
+| **RTO** | Recovery Time Objective  | Max acceptable downtime  | "How fast must we recover?"  |
 | **RPO** | Recovery Point Objective | Max acceptable data loss | "How much data can we lose?" |
 
 **Example:** RTO = 1 hour, RPO = 15 minutes means:
+
 - You must be back online within 1 hour of failure.
 - You can afford to lose at most the last 15 minutes of data.
 
@@ -347,12 +352,12 @@ Health checks are the **nervous system** of an HA architecture. They detect fail
 
 ### Types of Health Checks
 
-| Type | What It Checks | Example |
-|---|---|---|
-| **TCP** | Can we connect to the port? | Port 443 open |
-| **HTTP** | Does the app return 200 OK? | GET /health → 200 |
+| Type            | What It Checks                | Example                                   |
+| --------------- | ----------------------------- | ----------------------------------------- |
+| **TCP**         | Can we connect to the port?   | Port 443 open                             |
+| **HTTP**        | Does the app return 200 OK?   | GET /health → 200                         |
 | **Deep health** | Are all dependencies healthy? | DB connected, cache available, disk < 90% |
-| **Custom** | Application-specific logic | Can process a test transaction |
+| **Custom**      | Application-specific logic    | Can process a test transaction            |
 
 ### Health Check Endpoint Example
 
@@ -447,14 +452,14 @@ AWS FIS is a managed service for running chaos experiments.
 
 **Experiments you can run:**
 
-| Experiment | What It Does | Tests |
-|---|---|---|
-| Terminate instances | Kills EC2 instances | Auto Scaling, failover |
-| Throttle API | Adds latency to API calls | Timeout handling |
-| Network disruption | Blocks traffic between AZs | Multi-AZ resilience |
-| CPU stress | Spikes CPU to 100% | Auto Scaling policies |
-| Disk stress | Fills disk space | Monitoring and alerts |
-| AZ power interruption | Simulates AZ outage | Multi-AZ architecture |
+| Experiment            | What It Does               | Tests                  |
+| --------------------- | -------------------------- | ---------------------- |
+| Terminate instances   | Kills EC2 instances        | Auto Scaling, failover |
+| Throttle API          | Adds latency to API calls  | Timeout handling       |
+| Network disruption    | Blocks traffic between AZs | Multi-AZ resilience    |
+| CPU stress            | Spikes CPU to 100%         | Auto Scaling policies  |
+| Disk stress           | Fills disk space           | Monitoring and alerts  |
+| AZ power interruption | Simulates AZ outage        | Multi-AZ architecture  |
 
 ### Running a Chaos Experiment
 
@@ -492,13 +497,13 @@ The cloud-native mindset assumes that **everything can and will fail**. Design a
 
 ### Design Principles
 
-| Principle | Description | Implementation |
-|---|---|---|
-| **Assume failure** | Any component can fail at any time | Redundancy, retries, circuit breakers |
-| **Fail gracefully** | Degrade, don't crash | Show cached data when DB is down |
-| **Fail fast** | Detect and respond quickly | Health checks, circuit breakers |
-| **Blast radius** | Limit the impact of failure | Microservices, bulkheads, cell architecture |
-| **Automate recovery** | Remove humans from the recovery path | Auto Scaling, self-healing |
+| Principle             | Description                          | Implementation                              |
+| --------------------- | ------------------------------------ | ------------------------------------------- |
+| **Assume failure**    | Any component can fail at any time   | Redundancy, retries, circuit breakers       |
+| **Fail gracefully**   | Degrade, don't crash                 | Show cached data when DB is down            |
+| **Fail fast**         | Detect and respond quickly           | Health checks, circuit breakers             |
+| **Blast radius**      | Limit the impact of failure          | Microservices, bulkheads, cell architecture |
+| **Automate recovery** | Remove humans from the recovery path | Auto Scaling, self-healing                  |
 
 ### Circuit Breaker Pattern
 
@@ -611,13 +616,13 @@ Internet → LB┤           ├── App Server → DB
              └── Web B ──┘
 ```
 
-| Component | Availability |
-|---|---|
-| Load Balancer | 99.99% |
-| Web A | 99.9% |
-| Web B | 99.9% |
-| App Server | 99.9% |
-| Database (Multi-AZ) | 99.99% |
+| Component           | Availability |
+| ------------------- | ------------ |
+| Load Balancer       | 99.99%       |
+| Web A               | 99.9%        |
+| Web B               | 99.9%        |
+| App Server          | 99.9%        |
+| Database (Multi-AZ) | 99.99%       |
 
 ```
 Web tier (parallel): 1 - (0.001 × 0.001) = 99.9999%
@@ -635,17 +640,18 @@ To improve this, you would add redundancy to the **App Server** (the weakest lin
 ### Exercise 1: Calculate Availability
 
 Your system was down for the following durations in a 30-day month:
+
 - Incident 1: 45 minutes
 - Incident 2: 2 hours 15 minutes
 - Incident 3: 30 minutes
 
 **Questions:**
+
 1. What is the total downtime in minutes?
 2. What is the availability percentage?
 3. Does it meet a 99.9% SLA?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 1. Total downtime = 45 + 135 + 30 = 210 minutes
@@ -659,7 +665,7 @@ Your system was down for the following durations in a 30-day month:
    You exceeded it by 166.8 minutes.
 ```
 
-</details>
+:::
 
 ### Exercise 2: Design for High Availability
 
@@ -671,8 +677,7 @@ You are building an e-commerce site that must achieve **99.99% availability**. C
 
 List at least 5 changes you would make.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. Deploy web servers across **multiple AZs** (at least 2)
 2. Enable **RDS Multi-AZ** for automatic database failover
@@ -685,7 +690,7 @@ List at least 5 changes you would make.
 9. Deploy a **CDN** (CloudFront) to reduce load on origin servers
 10. Run **chaos experiments** to verify the setup works
 
-</details>
+:::
 
 ### Exercise 3: Parallel Availability Calculation
 
@@ -693,8 +698,7 @@ You have a system with 3 web servers in parallel, each with 99% availability, co
 
 Calculate the overall system availability.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Web tier (3 in parallel):
@@ -708,24 +712,24 @@ The database is now the bottleneck. To improve further,
 add a standby database (Multi-AZ) to raise DB availability.
 ```
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---|---|
-| **High Availability** | Minimize downtime; measured in "nines" of uptime |
-| **Fault Tolerance** | Continue operating despite failures (zero downtime) |
-| **SLAs** | Formal agreements defining uptime guarantees and penalties |
-| **Redundancy** | Active-Active, Active-Passive, N+1 — duplicate components |
-| **Multi-AZ** | Deploy across Availability Zones for data center resilience |
-| **Multi-Region** | Deploy across regions for regional disaster recovery |
-| **RTO / RPO** | Recovery Time Objective / Recovery Point Objective |
-| **Health Checks** | Monitor component health; enable self-healing |
-| **Chaos Engineering** | Intentionally inject failures to test resilience |
-| **Series vs. Parallel** | Series decreases availability; parallel increases it |
+| Concept                 | Summary                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| **High Availability**   | Minimize downtime; measured in "nines" of uptime            |
+| **Fault Tolerance**     | Continue operating despite failures (zero downtime)         |
+| **SLAs**                | Formal agreements defining uptime guarantees and penalties  |
+| **Redundancy**          | Active-Active, Active-Passive, N+1 — duplicate components   |
+| **Multi-AZ**            | Deploy across Availability Zones for data center resilience |
+| **Multi-Region**        | Deploy across regions for regional disaster recovery        |
+| **RTO / RPO**           | Recovery Time Objective / Recovery Point Objective          |
+| **Health Checks**       | Monitor component health; enable self-healing               |
+| **Chaos Engineering**   | Intentionally inject failures to test resilience            |
+| **Series vs. Parallel** | Series decreases availability; parallel increases it        |
 
 > **Golden Rule:** "Everything fails, all the time." — Werner Vogels, CTO of Amazon. Design your systems to embrace this reality.
 

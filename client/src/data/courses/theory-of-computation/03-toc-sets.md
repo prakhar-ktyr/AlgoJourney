@@ -13,6 +13,7 @@ Sets are the most fundamental objects in mathematics — and therefore in Theory
 A **set** is an unordered collection of distinct objects, called **elements** or **members**.
 
 Key properties:
+
 - **No duplicates:** Each element appears at most once
 - **No order:** $\{1, 2, 3\} = \{3, 1, 2\}$
 - **Well-defined membership:** For any object $x$ and set $A$, either $x$ is in $A$ or it is not — there is no ambiguity
@@ -55,15 +56,15 @@ Read "$\{x \mid P(x)\}$" as "the set of all $x$ such that $P(x)$ is true."
 
 Mathematics uses standard symbols for frequently-occurring sets:
 
-| Symbol | Set | Elements |
-|--------|-----|----------|
-| $\mathbb{N}$ | Natural numbers | $\{0, 1, 2, 3, \ldots\}$ |
-| $\mathbb{Z}$ | Integers | $\{\ldots, -2, -1, 0, 1, 2, \ldots\}$ |
-| $\mathbb{Z}^+$ | Positive integers | $\{1, 2, 3, \ldots\}$ |
-| $\mathbb{Q}$ | Rational numbers | $\{p/q \mid p, q \in \mathbb{Z}, q \neq 0\}$ |
-| $\mathbb{R}$ | Real numbers | All points on the number line |
-| $\mathbb{C}$ | Complex numbers | $\{a + bi \mid a, b \in \mathbb{R}\}$ |
-| $\emptyset$ or $\{\}$ | Empty set | No elements |
+| Symbol                | Set               | Elements                                     |
+| --------------------- | ----------------- | -------------------------------------------- |
+| $\mathbb{N}$          | Natural numbers   | $\{0, 1, 2, 3, \ldots\}$                     |
+| $\mathbb{Z}$          | Integers          | $\{\ldots, -2, -1, 0, 1, 2, \ldots\}$        |
+| $\mathbb{Z}^+$        | Positive integers | $\{1, 2, 3, \ldots\}$                        |
+| $\mathbb{Q}$          | Rational numbers  | $\{p/q \mid p, q \in \mathbb{Z}, q \neq 0\}$ |
+| $\mathbb{R}$          | Real numbers      | All points on the number line                |
+| $\mathbb{C}$          | Complex numbers   | $\{a + bi \mid a, b \in \mathbb{R}\}$        |
+| $\emptyset$ or $\{\}$ | Empty set         | No elements                                  |
 
 **Note:** Some authors define $\mathbb{N} = \{1, 2, 3, \ldots\}$ (excluding 0). In this course, we include 0 in $\mathbb{N}$.
 
@@ -91,6 +92,7 @@ $A \subseteq B$ means every element of $A$ is also in $B$:
 $$A \subseteq B \iff \forall x (x \in A \Rightarrow x \in B)$$
 
 **Examples:**
+
 - $\{1, 2\} \subseteq \{1, 2, 3\}$ ✓
 - $\{1, 2, 3\} \subseteq \{1, 2, 3\}$ ✓ (a set is always a subset of itself)
 - $\emptyset \subseteq A$ for every set $A$ (the empty set is a subset of everything)
@@ -103,6 +105,7 @@ $A \subset B$ means $A \subseteq B$ but $A \neq B$ (there's at least one element
 $$A \subset B \iff A \subseteq B \land A \neq B$$
 
 **Examples:**
+
 - $\{1, 2\} \subset \{1, 2, 3\}$ ✓
 - $\{1, 2, 3\} \subset \{1, 2, 3\}$ ✗ (not proper — they're equal)
 - $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$
@@ -118,6 +121,7 @@ $$A = B \iff (A \subseteq B) \land (B \subseteq A)$$
 This gives us the standard technique for proving two sets are equal: show that each is a subset of the other.
 
 **Examples:**
+
 - $\{1, 2, 3\} = \{3, 1, 2\}$ (order doesn't matter)
 - $\{1, 1, 2, 2, 3\} = \{1, 2, 3\}$ (duplicates don't matter)
 - $\{x \in \mathbb{Z} \mid x^2 = 1\} = \{-1, 1\}$
@@ -133,6 +137,7 @@ The **union** of $A$ and $B$ is the set of elements in $A$ **or** $B$ (or both):
 $$A \cup B = \{x \mid x \in A \text{ or } x \in B\}$$
 
 **Examples:**
+
 - $\{1, 2, 3\} \cup \{3, 4, 5\} = \{1, 2, 3, 4, 5\}$
 - $\{a, b\} \cup \emptyset = \{a, b\}$
 - $\mathbb{Z}^+ \cup \{0\} \cup \mathbb{Z}^- = \mathbb{Z}$
@@ -146,6 +151,7 @@ The **intersection** of $A$ and $B$ is the set of elements in **both** $A$ and $
 $$A \cap B = \{x \mid x \in A \text{ and } x \in B\}$$
 
 **Examples:**
+
 - $\{1, 2, 3\} \cap \{3, 4, 5\} = \{3\}$
 - $\{1, 2\} \cap \{3, 4\} = \emptyset$ (disjoint sets)
 - $\mathbb{Z} \cap \mathbb{Q} = \mathbb{Z}$ (every integer is rational)
@@ -161,9 +167,10 @@ The **difference** $A - B$ (also written $A \setminus B$) is the set of elements
 $$A - B = \{x \mid x \in A \text{ and } x \notin B\}$$
 
 **Examples:**
+
 - $\{1, 2, 3, 4\} - \{3, 4, 5\} = \{1, 2\}$
 - $\{1, 2, 3\} - \emptyset = \{1, 2, 3\}$
-- $\mathbb{R} - \mathbb{Q} = $ the set of irrational numbers
+- $\mathbb{R} - \mathbb{Q} =$ the set of irrational numbers
 
 **Note:** Set difference is NOT commutative: $A - B \neq B - A$ in general.
 
@@ -188,6 +195,7 @@ The **symmetric difference** of $A$ and $B$ is the set of elements in exactly on
 $$A \oplus B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)$$
 
 **Examples:**
+
 - $\{1, 2, 3\} \oplus \{3, 4, 5\} = \{1, 2, 4, 5\}$
 - $A \oplus A = \emptyset$ (a set has no difference with itself)
 - $A \oplus \emptyset = A$
@@ -267,6 +275,7 @@ $$\overline{A \cup B} = \bar{A} \cap \bar{B}$$
 $$\overline{A \cap B} = \bar{A} \cup \bar{B}$$
 
 In words:
+
 - The complement of a union is the intersection of complements
 - The complement of an intersection is the union of complements
 
@@ -291,6 +300,7 @@ $$|\mathcal{P}(A)| = 2^n$$
 **Why?** For each element, you have two choices: include it or don't. With $n$ elements, that gives $2^n$ possible subsets.
 
 **Examples:**
+
 - $|\mathcal{P}(\emptyset)| = 2^0 = 1$ (only subset is $\emptyset$ itself)
 - $|\mathcal{P}(\{a\})| = 2^1 = 2$ (subsets: $\emptyset, \{a\}$)
 - $|\mathcal{P}(\{a,b,c\})| = 2^3 = 8$
@@ -347,6 +357,7 @@ This distinction is crucial for computability theory.
 A set is **countably infinite** if its elements can be put in a one-to-one correspondence with $\mathbb{N}$ (i.e., you can list them: first element, second element, third element, ...).
 
 **Examples of countable sets:**
+
 - $\mathbb{N} = \{0, 1, 2, 3, \ldots\}$ (trivially countable)
 - $\mathbb{Z}$ (list as: $0, 1, -1, 2, -2, 3, -3, \ldots$)
 - $\mathbb{Q}$ (proven countable by Cantor's famous diagonal argument on the grid)
@@ -358,6 +369,7 @@ A set is **countably infinite** if its elements can be put in a one-to-one corre
 A set is **uncountable** if it is infinite and NOT countable — its elements cannot be listed in a sequence, no matter how clever you are.
 
 **Examples of uncountable sets:**
+
 - $\mathbb{R}$ (the real numbers)
 - Any interval $[a, b]$ where $a < b$
 - $\mathcal{P}(\mathbb{N})$ (the power set of natural numbers)
@@ -367,6 +379,7 @@ A set is **uncountable** if it is infinite and NOT countable — its elements ca
 ### Why This Matters
 
 Here's the key insight for computability:
+
 - The set of all programs is **countable** (there are only countably many programs)
 - The set of all languages (problems) is **uncountable** (there are uncountably many problems)
 

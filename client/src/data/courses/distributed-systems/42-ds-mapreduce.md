@@ -12,12 +12,12 @@ MapReduce is a programming model for processing large datasets in parallel acros
 
 Processing terabytes or petabytes of data on a single machine is impractical. Distributed processing introduces several challenges:
 
-| Challenge | Description |
-|-----------|-------------|
-| Parallelization | How to split work across thousands of machines |
-| Data distribution | How to move data to where computation happens |
-| Fault tolerance | How to handle machine failures gracefully |
-| Load balancing | How to ensure all machines do equal work |
+| Challenge         | Description                                    |
+| ----------------- | ---------------------------------------------- |
+| Parallelization   | How to split work across thousands of machines |
+| Data distribution | How to move data to where computation happens  |
+| Fault tolerance   | How to handle machine failures gracefully      |
+| Load balancing    | How to ensure all machines do equal work       |
 | Programming model | How to make distributed programming accessible |
 
 Before MapReduce, writing distributed data processing programs required expertise in networking, fault tolerance, and concurrency — even for simple tasks like counting words.
@@ -65,12 +65,12 @@ The reducer aggregates, summarizes, or combines values for each unique key.
 
 Jeff Dean and Sanjay Ghemawat published "MapReduce: Simplified Data Processing on Large Clusters" in 2004. Key contributions:
 
-| Aspect | Detail |
-|--------|--------|
+| Aspect     | Detail                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------- |
 | Motivation | Hundreds of computations at Google were conceptually simple but required complex distributed code |
-| Insight | Most computations could be expressed as map and reduce operations |
-| Scale | Thousands of machines processing petabytes daily |
-| Impact | Enabled non-distributed-systems experts to use clusters effectively |
+| Insight    | Most computations could be expressed as map and reduce operations                                 |
+| Scale      | Thousands of machines processing petabytes daily                                                  |
+| Impact     | Enabled non-distributed-systems experts to use clusters effectively                               |
 
 The paper described Google's internal implementation running on commodity hardware with the Google File System (GFS) for storage.
 
@@ -99,11 +99,13 @@ def map(document_id, document_text):
 ```
 
 **Mapper 1 output:**
+
 ```
 ("the", 1), ("cat", 1), ("sat", 1), ("on", 1), ("the", 1), ("mat", 1)
 ```
 
 **Mapper 2 output:**
+
 ```
 ("the", 1), ("dog", 1), ("sat", 1), ("on", 1), ("the", 1), ("log", 1)
 ```
@@ -133,6 +135,7 @@ def reduce(word, counts):
 ```
 
 **Final output:**
+
 ```
 ("cat", 1), ("dog", 1), ("log", 1), ("mat", 1),
 ("on", 2), ("sat", 2), ("the", 4)
@@ -174,10 +177,10 @@ def combine(word, local_counts):
     emit(word, sum(local_counts))
 ```
 
-| Without Combiner | With Combiner |
-|-----------------|---------------|
+| Without Combiner                                 | With Combiner                            |
+| ------------------------------------------------ | ---------------------------------------- |
 | Mapper emits: ("the", 1), ("the", 1), ("the", 1) | Mapper emits after combining: ("the", 3) |
-| 3 records transferred over network | 1 record transferred over network |
+| 3 records transferred over network               | 1 record transferred over network        |
 
 Combiners reduce network traffic significantly but are only applicable when the reduce function is commutative and associative.
 
@@ -215,11 +218,11 @@ MapReduce achieves fault tolerance through simple but effective mechanisms:
 
 ### Task Re-execution
 
-| Failure Type | Recovery Strategy |
-|-------------|-------------------|
-| Mapper fails | Re-run the map task on another node (input is on distributed storage) |
-| Reducer fails | Re-run the reduce task (mapper outputs are still on disk) |
-| Mapper completes but node dies before shuffle | Re-run mapper (local output is lost) |
+| Failure Type                                  | Recovery Strategy                                                     |
+| --------------------------------------------- | --------------------------------------------------------------------- |
+| Mapper fails                                  | Re-run the map task on another node (input is on distributed storage) |
+| Reducer fails                                 | Re-run the reduce task (mapper outputs are still on disk)             |
+| Mapper completes but node dies before shuffle | Re-run mapper (local output is lost)                                  |
 
 Key insight: map and reduce functions are **deterministic** and **side-effect free**, making re-execution safe.
 
@@ -271,12 +274,12 @@ Apache Hadoop is the open-source implementation of MapReduce, built on HDFS (Had
 
 Hadoop 2.x introduced YARN to separate resource management from job scheduling:
 
-| Component | Role |
-|-----------|------|
-| ResourceManager | Global resource allocation across the cluster |
-| NodeManager | Per-node agent managing containers |
+| Component         | Role                                                     |
+| ----------------- | -------------------------------------------------------- |
+| ResourceManager   | Global resource allocation across the cluster            |
+| NodeManager       | Per-node agent managing containers                       |
 | ApplicationMaster | Per-job coordinator (requests resources, monitors tasks) |
-| Container | Allocated resources (CPU, memory) for a task |
+| Container         | Allocated resources (CPU, memory) for a task             |
 
 ### Resource Management
 
@@ -370,27 +373,27 @@ Machine learning algorithms often require 10–100+ iterations, making MapReduce
 
 ### Other Limitations
 
-| Limitation | Impact |
-|-----------|--------|
-| High latency | Not suitable for real-time or interactive queries |
-| Rigid two-phase model | Complex pipelines require chaining multiple jobs |
-| No in-memory caching | Cannot reuse intermediate data across iterations |
-| Batch-only | Cannot process streaming data |
-| Verbose API | Simple operations require substantial boilerplate |
+| Limitation            | Impact                                            |
+| --------------------- | ------------------------------------------------- |
+| High latency          | Not suitable for real-time or interactive queries |
+| Rigid two-phase model | Complex pipelines require chaining multiple jobs  |
+| No in-memory caching  | Cannot reuse intermediate data across iterations  |
+| Batch-only            | Cannot process streaming data                     |
+| Verbose API           | Simple operations require substantial boilerplate |
 
 ---
 
 ## MapReduce vs Modern Alternatives
 
-| Feature | MapReduce | Apache Spark | Apache Flink |
-|---------|-----------|--------------|--------------|
-| Processing model | Batch only | Batch + interactive | Stream + batch |
-| Data storage | Disk between stages | In-memory (RDDs) | In-memory (state) |
-| Iterative algorithms | Very slow | Fast (caching) | Fast (iteration) |
-| Latency | High (minutes) | Low (seconds) | Very low (ms) |
-| Fault tolerance | Task re-execution | RDD lineage | Checkpointing |
-| Ease of use | Verbose Java API | Concise (Scala/Python) | SQL + DataStream API |
-| Maturity | Very mature | Mature | Mature |
+| Feature              | MapReduce           | Apache Spark           | Apache Flink         |
+| -------------------- | ------------------- | ---------------------- | -------------------- |
+| Processing model     | Batch only          | Batch + interactive    | Stream + batch       |
+| Data storage         | Disk between stages | In-memory (RDDs)       | In-memory (state)    |
+| Iterative algorithms | Very slow           | Fast (caching)         | Fast (iteration)     |
+| Latency              | High (minutes)      | Low (seconds)          | Very low (ms)        |
+| Fault tolerance      | Task re-execution   | RDD lineage            | Checkpointing        |
+| Ease of use          | Verbose Java API    | Concise (Scala/Python) | SQL + DataStream API |
+| Maturity             | Very mature         | Mature                 | Mature               |
 
 ### Why Spark Replaced MapReduce for Most Use Cases
 
@@ -409,13 +412,13 @@ Spark is typically 10–100x faster than MapReduce for iterative workloads.
 
 Despite its limitations, MapReduce remains useful in specific scenarios:
 
-| Scenario | Why MapReduce Works |
-|----------|-------------------|
-| Very large single-pass ETL jobs | Disk-based approach handles data larger than cluster RAM |
-| Extremely large clusters (10,000+ nodes) | Battle-tested stability at massive scale |
-| Existing Hadoop infrastructure | Migration cost may not justify switching |
-| Simple aggregation tasks | Overhead of newer frameworks may be unnecessary |
-| Regulatory/compliance requirements | Proven, auditable processing model |
+| Scenario                                 | Why MapReduce Works                                      |
+| ---------------------------------------- | -------------------------------------------------------- |
+| Very large single-pass ETL jobs          | Disk-based approach handles data larger than cluster RAM |
+| Extremely large clusters (10,000+ nodes) | Battle-tested stability at massive scale                 |
+| Existing Hadoop infrastructure           | Migration cost may not justify switching                 |
+| Simple aggregation tasks                 | Overhead of newer frameworks may be unnecessary          |
+| Regulatory/compliance requirements       | Proven, auditable processing model                       |
 
 ### The MapReduce Mental Model Lives On
 
@@ -435,8 +438,7 @@ Understanding MapReduce is foundational for working with any distributed data pr
 
 Design the map and reduce functions for computing the average temperature per city from weather station readings. Input format: `(station_id, city, temperature, timestamp)`.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 def map(station_id, record):
@@ -459,58 +461,56 @@ def reduce(city, pairs):
 
 Note: You cannot simply average the averages — you must track sums and counts.
 
-</details>
+:::
 
 **Exercise 2: Identify the Bottleneck**
 
 A MapReduce job processing web server logs takes 2 hours. 95% of mappers finish in 10 minutes, but 5% take 90 minutes. The reduce phase takes only 5 minutes. What is the likely cause and solution?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The likely cause is **data skew in input splits** — some log files are much larger than others, or certain mappers are on slow nodes (stragglers).
 
 Solutions:
+
 1. Enable **speculative execution** to launch backup tasks for slow mappers
 2. Ensure input splits are **uniformly sized** (rebalance input files)
 3. Check for **hot nodes** with hardware issues
 4. Increase the number of mappers (smaller splits per mapper)
 
-</details>
+:::
 
 **Exercise 3: Combiner Applicability**
 
 For each operation, state whether a combiner can be used:
 
-| Operation | Combiner? |
-|-----------|-----------|
-| Sum | ? |
-| Average | ? |
-| Maximum | ? |
-| Median | ? |
-| Count distinct | ? |
+| Operation      | Combiner? |
+| -------------- | --------- |
+| Sum            | ?         |
+| Average        | ?         |
+| Maximum        | ?         |
+| Median         | ?         |
+| Count distinct | ?         |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Operation | Combiner? | Reason |
-|-----------|-----------|--------|
-| Sum | Yes | Associative and commutative |
-| Average | No | Average of averages ≠ global average |
-| Maximum | Yes | Max of maxes = global max |
-| Median | No | Cannot compute global median from local medians |
-| Count distinct | No | Union of local sets needed, not simple aggregation |
+| Operation      | Combiner? | Reason                                             |
+| -------------- | --------- | -------------------------------------------------- |
+| Sum            | Yes       | Associative and commutative                        |
+| Average        | No        | Average of averages ≠ global average               |
+| Maximum        | Yes       | Max of maxes = global max                          |
+| Median         | No        | Cannot compute global median from local medians    |
+| Count distinct | No        | Union of local sets needed, not simple aggregation |
 
 For average, use the sum+count trick from Exercise 1 to make it combiner-friendly.
 
-</details>
+:::
 
 **Exercise 4: Fault Tolerance Scenario**
 
 A cluster runs a MapReduce job with 1000 mappers and 50 reducers. After all mappers complete but during the shuffle phase, 3 nodes that ran mappers crash (losing their local output). What happens?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. The master detects the failed nodes via missed heartbeats
 2. The map tasks that ran on those 3 nodes are marked as **needing re-execution**
@@ -522,7 +522,7 @@ A cluster runs a MapReduce job with 1000 mappers and 50 reducers. After all mapp
 
 The job continues without restarting from scratch — only the affected map tasks are re-run.
 
-</details>
+:::
 
 ---
 

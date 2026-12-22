@@ -16,13 +16,13 @@ A **private cloud** is a cloud computing environment dedicated exclusively to on
 
 ### Key Characteristics
 
-| Characteristic | Description |
-|---|---|
-| **Single tenancy** | All resources belong to one organization |
-| **Self-service** | Users can provision resources on demand via a portal or API |
-| **Elasticity** | Resources can be scaled up or down within the private infrastructure |
-| **Automation** | Infrastructure is managed through software, not manual processes |
-| **Metered usage** | Internal departments can be charged based on consumption |
+| Characteristic     | Description                                                          |
+| ------------------ | -------------------------------------------------------------------- |
+| **Single tenancy** | All resources belong to one organization                             |
+| **Self-service**   | Users can provision resources on demand via a portal or API          |
+| **Elasticity**     | Resources can be scaled up or down within the private infrastructure |
+| **Automation**     | Infrastructure is managed through software, not manual processes     |
+| **Metered usage**  | Internal departments can be charged based on consumption             |
 
 ---
 
@@ -55,11 +55,13 @@ The organization owns and operates all hardware and software in its own data cen
 ```
 
 **Pros:**
+
 - Maximum control over hardware and data
 - No dependency on third-party hosting
 - Can meet strict data residency requirements
 
 **Cons:**
+
 - High upfront capital expenditure (CapEx)
 - Requires skilled staff to build and maintain
 - Hardware procurement takes weeks or months
@@ -69,26 +71,28 @@ The organization owns and operates all hardware and software in its own data cen
 A third-party provider hosts dedicated hardware for you in their data center, but the infrastructure is used exclusively by your organization.
 
 **Pros:**
+
 - Reduced CapEx — the provider owns the hardware
 - Provider handles physical security and facility management
 - Faster deployment compared to building your own data center
 
 **Cons:**
+
 - Less physical control over hardware
 - Ongoing hosting fees
 - Data leaves your premises (may be an issue for some regulations)
 
 ### Comparison Table
 
-| Factor | On-Premises | Hosted |
-|---|---|---|
-| **Hardware ownership** | You own it | Provider owns it |
-| **Location** | Your data center | Provider's data center |
-| **Capital cost** | High | Low to moderate |
-| **Operational cost** | Moderate (staff, power, cooling) | Moderate (hosting fees) |
-| **Setup time** | Weeks to months | Days to weeks |
-| **Physical access** | Full | Limited or none |
-| **Compliance control** | Maximum | Depends on provider |
+| Factor                 | On-Premises                      | Hosted                  |
+| ---------------------- | -------------------------------- | ----------------------- |
+| **Hardware ownership** | You own it                       | Provider owns it        |
+| **Location**           | Your data center                 | Provider's data center  |
+| **Capital cost**       | High                             | Low to moderate         |
+| **Operational cost**   | Moderate (staff, power, cooling) | Moderate (hosting fees) |
+| **Setup time**         | Weeks to months                  | Days to weeks           |
+| **Physical access**    | Full                             | Limited or none         |
+| **Compliance control** | Maximum                          | Depends on provider     |
 
 ---
 
@@ -103,25 +107,25 @@ OpenStack is an **open-source** cloud platform that provides Infrastructure as a
 ```yaml
 # Example: Launching a VM with OpenStack CLI
 openstack server create \
-  --flavor m1.medium \
-  --image ubuntu-22.04 \
-  --network internal-net \
-  --security-group default \
-  --key-name my-keypair \
-  my-private-vm
+--flavor m1.medium \
+--image ubuntu-22.04 \
+--network internal-net \
+--security-group default \
+--key-name my-keypair \
+my-private-vm
 ```
 
 **Core OpenStack Components:**
 
-| Component | Service | Purpose |
-|---|---|---|
-| **Nova** | Compute | Manages virtual machines |
-| **Neutron** | Networking | Provides network connectivity |
-| **Cinder** | Block Storage | Manages persistent storage volumes |
-| **Swift** | Object Storage | Stores unstructured data (files, images) |
-| **Keystone** | Identity | Authentication and authorization |
-| **Glance** | Image | Manages VM images |
-| **Horizon** | Dashboard | Web-based self-service portal |
+| Component    | Service        | Purpose                                  |
+| ------------ | -------------- | ---------------------------------------- |
+| **Nova**     | Compute        | Manages virtual machines                 |
+| **Neutron**  | Networking     | Provides network connectivity            |
+| **Cinder**   | Block Storage  | Manages persistent storage volumes       |
+| **Swift**    | Object Storage | Stores unstructured data (files, images) |
+| **Keystone** | Identity       | Authentication and authorization         |
+| **Glance**   | Image          | Manages VM images                        |
+| **Horizon**  | Dashboard      | Web-based self-service portal            |
 
 **Best for:** Organizations that want full control and customization, have Linux expertise, and want to avoid vendor lock-in.
 
@@ -147,11 +151,11 @@ VMware Private Cloud Stack
 
 Azure Stack brings Azure services into your own data center.
 
-| Product | Description |
-|---|---|
-| **Azure Stack Hub** | Run Azure services (VMs, App Service, etc.) fully disconnected from the public cloud |
-| **Azure Stack HCI** | Hyper-converged infrastructure running Azure-managed VMs and containers |
-| **Azure Stack Edge** | Edge computing appliance for AI and IoT workloads |
+| Product              | Description                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| **Azure Stack Hub**  | Run Azure services (VMs, App Service, etc.) fully disconnected from the public cloud |
+| **Azure Stack HCI**  | Hyper-converged infrastructure running Azure-managed VMs and containers              |
+| **Azure Stack Edge** | Edge computing appliance for AI and IoT workloads                                    |
 
 ```powershell
 # Example: Creating a VM on Azure Stack Hub (same Azure CLI!)
@@ -191,14 +195,14 @@ AWS Outposts delivers AWS infrastructure and services to your on-premises data c
 
 ### Technology Comparison
 
-| Feature | OpenStack | VMware | Azure Stack | AWS Outposts |
-|---|---|---|---|---|
-| **License** | Open source | Commercial | Commercial | Commercial |
-| **Cost** | Low (software) | High | High | High |
-| **Complexity** | High | Medium | Medium | Low |
-| **Ecosystem** | Large community | Enterprise | Azure-integrated | AWS-integrated |
-| **Support** | Community + vendors | VMware | Microsoft | AWS |
-| **Disconnected operation** | Yes | Yes | Yes (Hub) | Limited |
+| Feature                    | OpenStack           | VMware     | Azure Stack      | AWS Outposts   |
+| -------------------------- | ------------------- | ---------- | ---------------- | -------------- |
+| **License**                | Open source         | Commercial | Commercial       | Commercial     |
+| **Cost**                   | Low (software)      | High       | High             | High           |
+| **Complexity**             | High                | Medium     | Medium           | Low            |
+| **Ecosystem**              | Large community     | Enterprise | Azure-integrated | AWS-integrated |
+| **Support**                | Community + vendors | VMware     | Microsoft        | AWS            |
+| **Disconnected operation** | Yes                 | Yes        | Yes (Hub)        | Limited        |
 
 ---
 
@@ -212,24 +216,24 @@ You need physical servers, storage, and networking equipment.
 
 **Typical Hardware Requirements:**
 
-| Component | Minimum for Lab | Production |
-|---|---|---|
-| **Compute nodes** | 3 servers | 10–100+ servers |
-| **RAM per node** | 64 GB | 256–512 GB |
-| **CPU per node** | 2 × 8-core | 2 × 32-core |
-| **Storage** | Local SSDs | SAN/NAS or SDS |
-| **Network** | 10 GbE | 25–100 GbE + redundancy |
+| Component         | Minimum for Lab | Production              |
+| ----------------- | --------------- | ----------------------- |
+| **Compute nodes** | 3 servers       | 10–100+ servers         |
+| **RAM per node**  | 64 GB           | 256–512 GB              |
+| **CPU per node**  | 2 × 8-core      | 2 × 32-core             |
+| **Storage**       | Local SSDs      | SAN/NAS or SDS          |
+| **Network**       | 10 GbE          | 25–100 GbE + redundancy |
 
 ### Step 2: Choose a Hypervisor
 
 The hypervisor is the software layer that creates and runs virtual machines.
 
-| Hypervisor | Type | License |
-|---|---|---|
-| **VMware ESXi** | Type 1 (bare-metal) | Commercial |
-| **KVM** | Type 1 (Linux kernel) | Open source |
-| **Microsoft Hyper-V** | Type 1 (bare-metal) | Commercial |
-| **Xen / Citrix** | Type 1 (bare-metal) | Open source / Commercial |
+| Hypervisor            | Type                  | License                  |
+| --------------------- | --------------------- | ------------------------ |
+| **VMware ESXi**       | Type 1 (bare-metal)   | Commercial               |
+| **KVM**               | Type 1 (Linux kernel) | Open source              |
+| **Microsoft Hyper-V** | Type 1 (bare-metal)   | Commercial               |
+| **Xen / Citrix**      | Type 1 (bare-metal)   | Open source / Commercial |
 
 ### Step 3: Cloud Orchestration
 
@@ -238,20 +242,20 @@ The orchestration layer automates provisioning, scaling, and lifecycle managemen
 ```yaml
 # Example: Terraform configuration for private cloud VM
 resource "openstack_compute_instance_v2" "web_server" {
-  name            = "web-server-01"
-  image_name      = "ubuntu-22.04"
-  flavor_name     = "m1.medium"
-  key_pair        = "my-keypair"
-  security_groups = ["web-sg"]
+name            = "web-server-01"
+image_name      = "ubuntu-22.04"
+flavor_name     = "m1.medium"
+key_pair        = "my-keypair"
+security_groups = ["web-sg"]
 
-  network {
-    name = "internal-network"
-  }
+network {
+name = "internal-network"
+}
 
-  metadata = {
-    environment = "production"
-    team        = "platform"
-  }
+metadata = {
+environment = "production"
+team        = "platform"
+}
 }
 ```
 
@@ -260,6 +264,7 @@ resource "openstack_compute_instance_v2" "web_server" {
 A self-service portal lets users provision resources without filing tickets.
 
 **Essential portal features:**
+
 - Service catalog (pre-approved VM sizes, templates)
 - Request and approval workflows
 - Usage dashboards and cost tracking
@@ -296,12 +301,12 @@ print(f"Server {server.name} created with ID: {server.id}")
 
 Industries with strict compliance requirements often choose private cloud:
 
-| Industry | Regulation | Why Private Cloud? |
-|---|---|---|
-| **Healthcare** | HIPAA | Patient data must stay within controlled environments |
-| **Finance** | PCI DSS, SOX | Financial data requires auditability and isolation |
-| **Government** | FedRAMP, ITAR | Classified data cannot leave sovereign infrastructure |
-| **Defense** | NIST 800-171 | Air-gapped environments required for sensitive workloads |
+| Industry       | Regulation    | Why Private Cloud?                                       |
+| -------------- | ------------- | -------------------------------------------------------- |
+| **Healthcare** | HIPAA         | Patient data must stay within controlled environments    |
+| **Finance**    | PCI DSS, SOX  | Financial data requires auditability and isolation       |
+| **Government** | FedRAMP, ITAR | Classified data cannot leave sovereign infrastructure    |
+| **Defense**    | NIST 800-171  | Air-gapped environments required for sensitive workloads |
 
 ### 2. Data Sovereignty
 
@@ -341,16 +346,16 @@ Public Cloud
 
 ### Sample 3-Year Cost Comparison (100 VMs)
 
-| Cost Category | Private Cloud | Public Cloud (AWS) |
-|---|---|---|
-| **Hardware** | $500,000 | $0 |
-| **Software licenses** | $150,000 | Included |
-| **Data center (power, cooling)** | $180,000 | Included |
-| **Staff (2 FTEs)** | $600,000 | $0 (managed) |
-| **Cloud compute costs** | $0 | $1,200,000 |
-| **Network egress** | $0 | $50,000 |
-| **Total (3 years)** | **$1,430,000** | **$1,250,000** |
-| **Cost per VM/month** | **$397** | **$347** |
+| Cost Category                    | Private Cloud  | Public Cloud (AWS) |
+| -------------------------------- | -------------- | ------------------ |
+| **Hardware**                     | $500,000       | $0                 |
+| **Software licenses**            | $150,000       | Included           |
+| **Data center (power, cooling)** | $180,000       | Included           |
+| **Staff (2 FTEs)**               | $600,000       | $0 (managed)       |
+| **Cloud compute costs**          | $0             | $1,200,000         |
+| **Network egress**               | $0             | $50,000            |
+| **Total (3 years)**              | **$1,430,000** | **$1,250,000**     |
+| **Cost per VM/month**            | **$397**       | **$347**           |
 
 > **Note:** These are illustrative numbers. Actual costs vary widely based on workload, region, and negotiated discounts. At higher scale (500+ VMs), private cloud often becomes cheaper.
 
@@ -369,31 +374,31 @@ Private cloud tends to be more cost-effective when:
 
 Running a private cloud requires skilled personnel:
 
-| Role | Count (Small) | Count (Large) | Responsibilities |
-|---|---|---|---|
-| **Cloud Architect** | 1 | 2–3 | Design, capacity planning |
-| **Systems Administrator** | 1–2 | 5–10 | Day-to-day operations |
-| **Network Engineer** | 1 | 2–4 | Network design and troubleshooting |
-| **Storage Administrator** | 0–1 | 1–3 | SAN/NAS/SDS management |
-| **Security Engineer** | 1 | 2–4 | Compliance, patching, firewalls |
-| **DevOps / Automation** | 1 | 3–5 | CI/CD, IaC, monitoring |
+| Role                      | Count (Small) | Count (Large) | Responsibilities                   |
+| ------------------------- | ------------- | ------------- | ---------------------------------- |
+| **Cloud Architect**       | 1             | 2–3           | Design, capacity planning          |
+| **Systems Administrator** | 1–2           | 5–10          | Day-to-day operations              |
+| **Network Engineer**      | 1             | 2–4           | Network design and troubleshooting |
+| **Storage Administrator** | 0–1           | 1–3           | SAN/NAS/SDS management             |
+| **Security Engineer**     | 1             | 2–4           | Compliance, patching, firewalls    |
+| **DevOps / Automation**   | 1             | 3–5           | CI/CD, IaC, monitoring             |
 
 ---
 
 ## Private Cloud vs Public Cloud
 
-| Factor | Private Cloud | Public Cloud |
-|---|---|---|
-| **Cost model** | CapEx + OpEx | OpEx only |
-| **Scalability** | Limited by hardware | Virtually unlimited |
-| **Control** | Full | Shared responsibility |
-| **Security** | You manage everything | Provider manages infrastructure |
-| **Compliance** | Easier for strict regulations | Depends on provider certifications |
-| **Setup time** | Weeks to months | Minutes |
-| **Innovation pace** | Slower (you build features) | Faster (provider adds services) |
-| **Maintenance** | Your responsibility | Provider's responsibility |
-| **Multi-tenancy** | None (single tenant) | Shared infrastructure |
-| **Vendor lock-in** | Possible (VMware, etc.) | Possible (AWS, Azure, etc.) |
+| Factor              | Private Cloud                 | Public Cloud                       |
+| ------------------- | ----------------------------- | ---------------------------------- |
+| **Cost model**      | CapEx + OpEx                  | OpEx only                          |
+| **Scalability**     | Limited by hardware           | Virtually unlimited                |
+| **Control**         | Full                          | Shared responsibility              |
+| **Security**        | You manage everything         | Provider manages infrastructure    |
+| **Compliance**      | Easier for strict regulations | Depends on provider certifications |
+| **Setup time**      | Weeks to months               | Minutes                            |
+| **Innovation pace** | Slower (you build features)   | Faster (provider adds services)    |
+| **Maintenance**     | Your responsibility           | Provider's responsibility          |
+| **Multi-tenancy**   | None (single tenant)          | Shared infrastructure              |
+| **Vendor lock-in**  | Possible (VMware, etc.)       | Possible (AWS, Azure, etc.)        |
 
 ---
 
@@ -408,24 +413,23 @@ For each scenario, decide whether an **on-premises private cloud** or a **hosted
 3. A defense contractor working on classified projects
 4. A retail company that wants private cloud but has no IT facilities team
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **On-premises** — HIPAA regulations and data residency requirements make on-premises the safer choice
 2. **Hosted** — The startup avoids CapEx and data center management while still getting dedicated resources
 3. **On-premises** — Classified projects typically require air-gapped environments under direct organizational control
 4. **Hosted** — Without a facilities team, the hosted model offloads physical infrastructure management
 
-</details>
+:::
 
 ### Exercise 2: Technology Selection
 
 A mid-size bank (500 employees, 200 VMs) is building a private cloud. They currently run Windows Server and have a Microsoft Enterprise Agreement. Which private cloud platform would you recommend and why?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Azure Stack HCI** is the best fit because:
+
 - Tight integration with existing Microsoft licenses and Active Directory
 - Consistent management experience with Azure portal
 - Native support for Windows Server VMs and Hyper-V
@@ -435,7 +439,7 @@ A mid-size bank (500 employees, 200 VMs) is building a private cloud. They curre
 
 OpenStack would be a poor fit (Linux-focused, steep learning curve). VMware is viable but adds another vendor relationship and license cost on top of Microsoft.
 
-</details>
+:::
 
 ### Exercise 3: Cost Calculation
 
@@ -444,20 +448,21 @@ Your company runs 150 VMs, each using 4 vCPUs and 16 GB RAM, 24/7. Calculate the
 1. AWS (use `m5.xlarge` at $0.192/hour on-demand)
 2. A private cloud (assume $1,500,000 total cost over 3 years for hardware, staff, and operations)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **AWS:**
+
 - Cost per VM per month: $0.192 × 24 hours × 30 days = **$138.24**
 - 150 VMs: 150 × $138.24 = **$20,736/month**
 
 **Private Cloud:**
+
 - Monthly cost: $1,500,000 ÷ 36 months = **$41,667/month**
 - Cost per VM: $41,667 ÷ 150 = **$277.78/month**
 
 **Result:** At 150 VMs on-demand, AWS is actually cheaper ($20,736 vs $41,667). However, with 3-year Reserved Instances (up to 60% discount), AWS would cost ~$8,294/month, still cheaper. The private cloud becomes competitive at higher VM counts or when you factor in data egress costs and compliance requirements.
 
-</details>
+:::
 
 ---
 

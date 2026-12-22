@@ -27,11 +27,11 @@ Assumption: "Nodes can lie and send false data"
 
 A system model has three components:
 
-| Component | Question | Options |
-|-----------|----------|---------|
-| **Network model** | How do messages behave? | Reliable, fair-loss, arbitrary |
-| **Node failure model** | How can nodes fail? | Crash-stop, crash-recovery, Byzantine |
-| **Timing model** | What timing guarantees exist? | Synchronous, asynchronous, partially synchronous |
+| Component              | Question                      | Options                                          |
+| ---------------------- | ----------------------------- | ------------------------------------------------ |
+| **Network model**      | How do messages behave?       | Reliable, fair-loss, arbitrary                   |
+| **Node failure model** | How can nodes fail?           | Crash-stop, crash-recovery, Byzantine            |
+| **Timing model**       | What timing guarantees exist? | Synchronous, asynchronous, partially synchronous |
 
 ---
 
@@ -59,11 +59,13 @@ If no response within Δ, the receiver has CRASHED.
 ```
 
 **Advantages**:
+
 - Failure detection is simple — if no response within $\Delta$, the node is dead
 - Algorithms are easier to design and reason about
 - Total ordering of events is straightforward
 
 **Disadvantages**:
+
 - **Unrealistic** for most real networks (especially the internet)
 - Must set $\Delta$ conservatively (very large) to avoid false positives
 - Performance suffers because you wait for the worst case
@@ -92,11 +94,13 @@ Cannot distinguish:
 ```
 
 **Advantages**:
+
 - Most **realistic** model for the internet and cloud
 - Algorithms proven correct in this model work in any real system
 - No false failure detections (because you never declare failure based on timing)
 
 **Disadvantages**:
+
 - **Very hard** to build algorithms — many problems are impossible (see FLP result below)
 - Cannot detect failures (is the node slow or dead?)
 - Cannot use timeouts for correctness (only for performance)
@@ -125,24 +129,26 @@ After GST:  messages arrive within Δ
 **Key insight**: We don't know **when** GST occurs, but we assume it **eventually** happens.
 
 **Advantages**:
+
 - Realistic for most real systems (network delays are usually bounded, but not always)
 - Algorithms can be designed to be **safe** during async periods and make **progress** during sync periods
 - Most practical consensus algorithms (Paxos, Raft, PBFT) use this model
 
 **Disadvantages**:
+
 - More complex than pure synchronous
 - Must handle arbitrary delays before GST
 
 ### Comparison
 
-| Property | Synchronous | Asynchronous | Partially Synchronous |
-|----------|------------|-------------|---------------------|
-| Message delay bound | Known ($\Delta$) | None | Eventually ($\Delta$ after GST) |
-| Failure detection | Perfect | Impossible | Eventually perfect |
-| Algorithm design | Easiest | Hardest | Moderate |
-| Realism | Low | High | High |
-| Consensus | Solvable | Impossible (FLP) | Solvable |
-| Used in practice | Rarely | Model only | Most real systems |
+| Property            | Synchronous      | Asynchronous     | Partially Synchronous           |
+| ------------------- | ---------------- | ---------------- | ------------------------------- |
+| Message delay bound | Known ($\Delta$) | None             | Eventually ($\Delta$ after GST) |
+| Failure detection   | Perfect          | Impossible       | Eventually perfect              |
+| Algorithm design    | Easiest          | Hardest          | Moderate                        |
+| Realism             | Low              | High             | High                            |
+| Consensus           | Solvable         | Impossible (FLP) | Solvable                        |
+| Used in practice    | Rarely           | Model only       | Most real systems               |
 
 ---
 
@@ -334,15 +340,15 @@ Node B tells different nodes different things!
 
 ### Comparison
 
-| Property | Crash-Stop | Crash-Recovery | Byzantine |
-|----------|-----------|----------------|-----------|
-| Can crash? | Yes (permanent) | Yes (temporary) | Yes |
-| Can restart? | No | Yes | Yes |
-| Can send wrong data? | No | No | **Yes** |
-| Can be inconsistent? | No | No | **Yes** |
-| Difficulty to handle | Low | Medium | **Very High** |
-| Tolerance threshold | $f < n/2$ | $f < n/2$ | $f < n/3$ |
-| Real-world example | Simple sensors | Databases, servers | Blockchain nodes |
+| Property             | Crash-Stop      | Crash-Recovery     | Byzantine        |
+| -------------------- | --------------- | ------------------ | ---------------- |
+| Can crash?           | Yes (permanent) | Yes (temporary)    | Yes              |
+| Can restart?         | No              | Yes                | Yes              |
+| Can send wrong data? | No              | No                 | **Yes**          |
+| Can be inconsistent? | No              | No                 | **Yes**          |
+| Difficulty to handle | Low             | Medium             | **Very High**    |
+| Tolerance threshold  | $f < n/2$       | $f < n/2$          | $f < n/3$        |
+| Real-world example   | Simple sensors  | Databases, servers | Blockchain nodes |
 
 ### Fault Tolerance Thresholds
 
@@ -355,12 +361,12 @@ $$\text{Crash tolerance: } n \geq 2f + 1$$
 $$\text{Byzantine tolerance: } n \geq 3f + 1$$
 
 | Faults to tolerate ($f$) | Nodes needed (crash) | Nodes needed (Byzantine) |
-|--------------------------|---------------------|-------------------------|
-| 1 | 3 | 4 |
-| 2 | 5 | 7 |
-| 3 | 7 | 10 |
-| 5 | 11 | 16 |
-| 10 | 21 | 31 |
+| ------------------------ | -------------------- | ------------------------ |
+| 1                        | 3                    | 4                        |
+| 2                        | 5                    | 7                        |
+| 3                        | 7                    | 10                       |
+| 5                        | 11                   | 16                       |
+| 10                       | 21                   | 31                       |
 
 ---
 
@@ -374,12 +380,12 @@ Every correctness property of a distributed system falls into one of two categor
 
 A safety property states that some **bad thing never occurs**. If violated, there is a specific point in time when the violation happened.
 
-| Example | Safety Property |
-|---------|----------------|
+| Example          | Safety Property                                |
+| ---------------- | ---------------------------------------------- |
 | Mutual exclusion | At most one process holds the lock at any time |
-| Consistency | A read always returns the most recent write |
-| No overdraft | Bank account balance never goes negative |
-| Agreement | All correct nodes decide the same value |
+| Consistency      | A read always returns the most recent write    |
+| No overdraft     | Bank account balance never goes negative       |
+| Agreement        | All correct nodes decide the same value        |
 
 **Formal definition**: A property is **safe** if every finite prefix of an execution that violates it is itself a violation. In other words, once safety is violated, it can never be "un-violated."
 
@@ -397,11 +403,11 @@ Node B:       lock ← VIOLATION! Two nodes hold the lock at t2
 
 A liveness property states that some **good thing eventually occurs**. No matter how bad the current state is, there's still hope — the good thing might happen in the future.
 
-| Example | Liveness Property |
-|---------|------------------|
-| Termination | Every correct node eventually decides a value |
-| Progress | Every request eventually receives a response |
-| Eventual delivery | Every sent message is eventually delivered |
+| Example            | Liveness Property                                  |
+| ------------------ | -------------------------------------------------- |
+| Termination        | Every correct node eventually decides a value      |
+| Progress           | Every request eventually receives a response       |
+| Eventual delivery  | Every sent message is eventually delivered         |
 | Starvation freedom | Every waiting process eventually gets the resource |
 
 **Formal definition**: Every finite execution can be extended to satisfy the property. You can never "permanently violate" a liveness property in finite time.
@@ -452,12 +458,12 @@ This is known as the **FLP impossibility result**.
 
 ### What It Means
 
-| Term | Meaning |
-|------|---------|
-| Deterministic | No randomness allowed |
-| Asynchronous | No timing bounds |
-| Consensus | All correct nodes agree on a value |
-| Single crash | Just ONE node might fail |
+| Term          | Meaning                            |
+| ------------- | ---------------------------------- |
+| Deterministic | No randomness allowed              |
+| Asynchronous  | No timing bounds                   |
+| Consensus     | All correct nodes agree on a value |
+| Single crash  | Just ONE node might fail           |
 
 Even in the simplest failure scenario (one crash, no Byzantine behavior), consensus is **impossible** in a purely asynchronous system!
 
@@ -483,12 +489,12 @@ If the algorithm makes a decision without waiting for B, it might violate **agre
 
 FLP seems devastating, but real systems solve consensus all the time! The trick is that FLP assumes a **pure asynchronous model**. Real systems escape by:
 
-| Escape Hatch | How It Helps |
-|-------------|-------------|
-| **Partial synchrony** | Assume messages are eventually timely (after GST) |
-| **Randomization** | Use coin flips to break symmetry (probabilistic consensus) |
-| **Failure detectors** | Use timeouts (unreliable failure detection) |
-| **Weaker guarantees** | Settle for probabilistic correctness |
+| Escape Hatch          | How It Helps                                               |
+| --------------------- | ---------------------------------------------------------- |
+| **Partial synchrony** | Assume messages are eventually timely (after GST)          |
+| **Randomization**     | Use coin flips to break symmetry (probabilistic consensus) |
+| **Failure detectors** | Use timeouts (unreliable failure detection)                |
+| **Weaker guarantees** | Settle for probabilistic correctness                       |
 
 **Paxos and Raft** work in the partially synchronous model — they guarantee **safety** always but may sacrifice **liveness** during asynchronous periods. Once the network stabilizes, they make progress.
 
@@ -617,12 +623,12 @@ With 4 generals and 1 traitor — it IS solvable (each loyal general has 2 other
 
 ### Real-World Applications
 
-| Application | Byzantine Threat |
-|-------------|-----------------|
-| Blockchain (Bitcoin, Ethereum) | Malicious nodes trying to double-spend |
-| Aircraft control systems | Hardware faults producing arbitrary output |
-| Military communication | Compromised communication channels |
-| Distributed databases (BFT) | Compromised or buggy replicas |
+| Application                    | Byzantine Threat                           |
+| ------------------------------ | ------------------------------------------ |
+| Blockchain (Bitcoin, Ethereum) | Malicious nodes trying to double-spend     |
+| Aircraft control systems       | Hardware faults producing arbitrary output |
+| Military communication         | Compromised communication channels         |
+| Distributed databases (BFT)    | Compromised or buggy replicas              |
 
 ---
 
@@ -659,27 +665,27 @@ What network guarantees exist?
 
   TCP connections?
     └── Model as reliable links
-  
+
   UDP / unreliable connections?
     └── Model as fair-loss links, add retries
-  
+
   Adversarial network?
     └── Model as arbitrary links, add authentication
 ```
 
 ### Common Model Choices in Practice
 
-| System | Failure Model | Timing Model | Network Model |
-|--------|--------------|-------------|---------------|
-| ZooKeeper | Crash-recovery | Partial sync | Reliable (TCP) |
-| etcd (Raft) | Crash-recovery | Partial sync | Reliable (TCP) |
-| Bitcoin | Byzantine | Synchronous* | Fair-loss |
-| PBFT | Byzantine | Partial sync | Reliable |
-| Google Spanner | Crash-recovery | Partial sync** | Reliable |
-| Cassandra | Crash-recovery | Asynchronous | Fair-loss |
+| System         | Failure Model  | Timing Model     | Network Model  |
+| -------------- | -------------- | ---------------- | -------------- |
+| ZooKeeper      | Crash-recovery | Partial sync     | Reliable (TCP) |
+| etcd (Raft)    | Crash-recovery | Partial sync     | Reliable (TCP) |
+| Bitcoin        | Byzantine      | Synchronous\*    | Fair-loss      |
+| PBFT           | Byzantine      | Partial sync     | Reliable       |
+| Google Spanner | Crash-recovery | Partial sync\*\* | Reliable       |
+| Cassandra      | Crash-recovery | Asynchronous     | Fair-loss      |
 
-*Bitcoin assumes synchrony for safety (bounded network delay for confirmations)
-**Spanner uses TrueTime to bound clock uncertainty
+\*Bitcoin assumes synchrony for safety (bounded network delay for confirmations)
+\*\*Spanner uses TrueTime to bound clock uncertainty
 
 ---
 
@@ -742,26 +748,25 @@ Here's a comprehensive diagram of how all the concepts relate:
 
 For each real-world system, identify the most appropriate system model:
 
-| System | Failure Model? | Timing Model? | Network Model? |
-|--------|---------------|---------------|----------------|
-| A corporate database cluster on a LAN | ? | ? | ? |
-| Bitcoin blockchain | ? | ? | ? |
-| A microservice on AWS | ? | ? | ? |
-| A military communication system | ? | ? | ? |
-| An IoT sensor network | ? | ? | ? |
+| System                                | Failure Model? | Timing Model? | Network Model? |
+| ------------------------------------- | -------------- | ------------- | -------------- |
+| A corporate database cluster on a LAN | ?              | ?             | ?              |
+| Bitcoin blockchain                    | ?              | ?             | ?              |
+| A microservice on AWS                 | ?              | ?             | ?              |
+| A military communication system       | ?              | ?             | ?              |
+| An IoT sensor network                 | ?              | ?             | ?              |
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
-| System | Failure Model | Timing Model | Network Model |
-|--------|--------------|-------------|---------------|
-| Corporate DB cluster | Crash-recovery | Partially synchronous | Reliable (TCP on LAN) |
-| Bitcoin blockchain | Byzantine | Synchronous (bounded delay assumption) | Fair-loss |
-| Microservice on AWS | Crash-recovery | Partially synchronous | Reliable (TCP) |
-| Military comms | Byzantine | Partially synchronous | Arbitrary |
-| IoT sensor network | Crash-recovery | Asynchronous | Fair-loss |
+| System               | Failure Model  | Timing Model                           | Network Model         |
+| -------------------- | -------------- | -------------------------------------- | --------------------- |
+| Corporate DB cluster | Crash-recovery | Partially synchronous                  | Reliable (TCP on LAN) |
+| Bitcoin blockchain   | Byzantine      | Synchronous (bounded delay assumption) | Fair-loss             |
+| Microservice on AWS  | Crash-recovery | Partially synchronous                  | Reliable (TCP)        |
+| Military comms       | Byzantine      | Partially synchronous                  | Arbitrary             |
+| IoT sensor network   | Crash-recovery | Asynchronous                           | Fair-loss             |
 
-</details>
+:::
 
 ### Exercise 2: Safety or Liveness?
 
@@ -774,8 +779,7 @@ Classify each property as **safety** or **liveness**:
 5. "Once a value is decided, it cannot be changed"
 6. "Every message is eventually delivered"
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. **Safety** — "nothing bad" (no concurrent lock holding)
 2. **Liveness** — "something good eventually happens" (response)
@@ -784,14 +788,13 @@ Classify each property as **safety** or **liveness**:
 5. **Safety** — "nothing bad" (no decision change)
 6. **Liveness** — "something good eventually happens" (delivery)
 
-</details>
+:::
 
 ### Exercise 3: Byzantine Generals Calculation
 
 A blockchain network wants to tolerate up to 100 Byzantine nodes. How many total nodes does the network need?
 
-<details>
-<summary>Click to see answer</summary>
+:::details Click to see answer
 
 Using the formula $n \geq 3f + 1$:
 
@@ -801,7 +804,7 @@ The network needs **at least 301 nodes** to tolerate 100 Byzantine faults.
 
 Verification: With 301 nodes and 100 traitors, there are 201 loyal nodes. A 2/3 majority of 301 is 201 (which is $> 200.67$), so the loyal nodes can outvote the traitors.
 
-</details>
+:::
 
 ### Exercise 4: Thought Experiment
 
@@ -816,8 +819,7 @@ Client ◄── (response lost) ──◄ Lock Service: "Lock granted"
 2. What happens if the client retries the request?
 3. How would you design the system to handle this?
 
-<details>
-<summary>Click to see answer</summary>
+:::details Click to see answer
 
 1. **Yes**, the lock service granted the lock — the client just doesn't know it. This is the Two Generals Problem in action!
 
@@ -830,7 +832,7 @@ Client ◄── (response lost) ──◄ Lock Service: "Lock granted"
    - **Fencing tokens**: Each lock grant includes a monotonically increasing token. Even if a stale client thinks it has the lock, the newer token wins
    - **Client IDs**: Associate locks with client IDs so retries can be recognized
 
-</details>
+:::
 
 ---
 

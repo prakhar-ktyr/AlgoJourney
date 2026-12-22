@@ -32,14 +32,14 @@ Without Virtualization:           With Virtualization:
 
 **Key benefits of virtualization:**
 
-| Benefit | Description |
-|---------|-------------|
-| **Server Consolidation** | Run multiple workloads on fewer physical servers |
-| **Cost Reduction** | Less hardware, power, cooling, and space needed |
-| **Isolation** | Each VM is independent — one crashing won't affect others |
-| **Portability** | VMs can be moved between physical hosts |
-| **Fast Provisioning** | Create a new server in minutes instead of weeks |
-| **Disaster Recovery** | Easier backup, snapshot, and restore |
+| Benefit                  | Description                                               |
+| ------------------------ | --------------------------------------------------------- |
+| **Server Consolidation** | Run multiple workloads on fewer physical servers          |
+| **Cost Reduction**       | Less hardware, power, cooling, and space needed           |
+| **Isolation**            | Each VM is independent — one crashing won't affect others |
+| **Portability**          | VMs can be moved between physical hosts                   |
+| **Fast Provisioning**    | Create a new server in minutes instead of weeks           |
+| **Disaster Recovery**    | Easier backup, snapshot, and restore                      |
 
 ---
 
@@ -93,14 +93,14 @@ Server Virtualization:         OS-Level (Containers):
      └─────────────┘         └────────────────────────┘
 ```
 
-| Aspect | VMs | Containers |
-|--------|-----|------------|
-| **Size** | Gigabytes | Megabytes |
-| **Startup** | Minutes | Seconds |
-| **Isolation** | Strong (separate OS) | Process-level (shared kernel) |
-| **Overhead** | Higher (full OS per VM) | Lower (shared OS kernel) |
-| **Portability** | Hardware-dependent | Highly portable |
-| **Density** | ~10-20 per host | ~100-1000 per host |
+| Aspect          | VMs                     | Containers                    |
+| --------------- | ----------------------- | ----------------------------- |
+| **Size**        | Gigabytes               | Megabytes                     |
+| **Startup**     | Minutes                 | Seconds                       |
+| **Isolation**   | Strong (separate OS)    | Process-level (shared kernel) |
+| **Overhead**    | Higher (full OS per VM) | Lower (shared OS kernel)      |
+| **Portability** | Hardware-dependent      | Highly portable               |
+| **Density**     | ~10-20 per host         | ~100-1000 per host            |
 
 ---
 
@@ -149,13 +149,13 @@ Physical Storage:              Virtualized Storage:
 
 **Examples:**
 
-| Technology | Description |
-|-----------|-------------|
-| **Amazon EBS** | Block storage volumes for EC2 instances |
-| **Amazon S3** | Object storage (virtually unlimited) |
-| **VMware vSAN** | Software-defined storage across server disks |
-| **Ceph** | Open-source distributed storage system |
-| **Storage Spaces Direct** | Microsoft's software-defined storage |
+| Technology                | Description                                  |
+| ------------------------- | -------------------------------------------- |
+| **Amazon EBS**            | Block storage volumes for EC2 instances      |
+| **Amazon S3**             | Object storage (virtually unlimited)         |
+| **VMware vSAN**           | Software-defined storage across server disks |
+| **Ceph**                  | Open-source distributed storage system       |
+| **Storage Spaces Direct** | Microsoft's software-defined storage         |
 
 ---
 
@@ -213,12 +213,12 @@ Runs **directly on the physical hardware** — no host operating system needed.
               └───────────┘
 ```
 
-| Hypervisor | Vendor | Key Features |
-|-----------|--------|-------------|
-| **VMware ESXi** | VMware | Industry standard, enterprise features, vSphere ecosystem |
-| **Microsoft Hyper-V** | Microsoft | Built into Windows Server, Azure integration |
-| **KVM** | Linux/Red Hat | Open-source, built into Linux kernel, basis for many clouds |
-| **Xen** | Linux Foundation | Powers AWS EC2 (older instances), Citrix Hypervisor |
+| Hypervisor            | Vendor           | Key Features                                                |
+| --------------------- | ---------------- | ----------------------------------------------------------- |
+| **VMware ESXi**       | VMware           | Industry standard, enterprise features, vSphere ecosystem   |
+| **Microsoft Hyper-V** | Microsoft        | Built into Windows Server, Azure integration                |
+| **KVM**               | Linux/Red Hat    | Open-source, built into Linux kernel, basis for many clouds |
+| **Xen**               | Linux Foundation | Powers AWS EC2 (older instances), Citrix Hypervisor         |
 
 **Characteristics:**
 
@@ -253,13 +253,13 @@ Runs **on top of a host operating system**, like any other application.
       └───────────┘
 ```
 
-| Hypervisor | Platform | Key Features |
-|-----------|----------|-------------|
-| **Oracle VirtualBox** | Cross-platform | Free, open-source, great for learning |
-| **VMware Workstation** | Windows/Linux | Professional features, snapshots |
-| **VMware Fusion** | macOS | Run Windows/Linux on Mac |
-| **Parallels Desktop** | macOS | Optimized for Mac, excellent integration |
-| **QEMU** | Cross-platform | Open-source, CPU emulation support |
+| Hypervisor             | Platform       | Key Features                             |
+| ---------------------- | -------------- | ---------------------------------------- |
+| **Oracle VirtualBox**  | Cross-platform | Free, open-source, great for learning    |
+| **VMware Workstation** | Windows/Linux  | Professional features, snapshots         |
+| **VMware Fusion**      | macOS          | Run Windows/Linux on Mac                 |
+| **Parallels Desktop**  | macOS          | Optimized for Mac, excellent integration |
+| **QEMU**               | Cross-platform | Open-source, CPU emulation support       |
 
 **Characteristics:**
 
@@ -272,15 +272,15 @@ Runs **on top of a host operating system**, like any other application.
 
 ### Type 1 vs Type 2 Comparison
 
-| Feature | Type 1 (Bare-Metal) | Type 2 (Hosted) |
-|---------|-------------------|-----------------|
-| **Performance** | Near-native | Moderate overhead |
-| **Security** | Higher (smaller attack surface) | Lower (host OS vulnerabilities) |
-| **Use case** | Production, data centers | Development, testing |
-| **Management** | Remote management tools | Desktop GUI |
-| **Examples** | ESXi, KVM, Hyper-V | VirtualBox, VMware Workstation |
-| **Cost** | Often commercial licenses | Free options available |
-| **Setup** | Dedicated server required | Any desktop/laptop |
+| Feature         | Type 1 (Bare-Metal)             | Type 2 (Hosted)                 |
+| --------------- | ------------------------------- | ------------------------------- |
+| **Performance** | Near-native                     | Moderate overhead               |
+| **Security**    | Higher (smaller attack surface) | Lower (host OS vulnerabilities) |
+| **Use case**    | Production, data centers        | Development, testing            |
+| **Management**  | Remote management tools         | Desktop GUI                     |
+| **Examples**    | ESXi, KVM, Hyper-V              | VirtualBox, VMware Workstation  |
+| **Cost**        | Often commercial licenses       | Free options available          |
+| **Setup**       | Dedicated server required       | Any desktop/laptop              |
 
 ---
 
@@ -306,11 +306,11 @@ Hypervisor Scheduling:     │      │      │      │
 
 **Techniques:**
 
-| Technique | Description |
-|-----------|-------------|
-| **Full Virtualization** | Guest OS runs unmodified; hypervisor translates all instructions |
+| Technique               | Description                                                           |
+| ----------------------- | --------------------------------------------------------------------- |
+| **Full Virtualization** | Guest OS runs unmodified; hypervisor translates all instructions      |
 | **Para-Virtualization** | Guest OS is modified to communicate with hypervisor directly (faster) |
-| **Hardware-Assisted** | CPU has built-in support (Intel VT-x, AMD-V); best performance |
+| **Hardware-Assisted**   | CPU has built-in support (Intel VT-x, AMD-V); best performance        |
 
 ```bash
 # Check if your CPU supports hardware virtualization (Linux)
@@ -378,10 +378,10 @@ Virtualizing access to disks, network cards, and other I/O devices.
 
 **I/O virtualization methods:**
 
-| Method | Performance | Compatibility |
-|--------|-------------|--------------|
-| **Emulated** | Slow — software emulates hardware | Works with any guest OS |
-| **Paravirtual (virtio)** | Fast — guest uses optimized drivers | Requires virtio drivers |
+| Method                   | Performance                          | Compatibility           |
+| ------------------------ | ------------------------------------ | ----------------------- |
+| **Emulated**             | Slow — software emulates hardware    | Works with any guest OS |
+| **Paravirtual (virtio)** | Fast — guest uses optimized drivers  | Requires virtio drivers |
 | **Passthrough (SR-IOV)** | Near-native — direct hardware access | Limited sharing ability |
 
 ```bash
@@ -451,11 +451,11 @@ VBoxManage snapshot "WebServer" restore "before-update"
 
 **Snapshots** capture the entire state of a VM at a point in time:
 
-| Snapshot Type | What It Captures |
-|--------------|-----------------|
-| **Disk snapshot** | State of all virtual disks |
-| **Memory snapshot** | Contents of RAM (running state) |
-| **Full snapshot** | Disk + memory + VM configuration |
+| Snapshot Type       | What It Captures                 |
+| ------------------- | -------------------------------- |
+| **Disk snapshot**   | State of all virtual disks       |
+| **Memory snapshot** | Contents of RAM (running state)  |
+| **Full snapshot**   | Disk + memory + VM configuration |
 
 ---
 
@@ -528,18 +528,18 @@ Virtual Machines:                   Containers:
  (3 × 2 GB guest OS)            (shared kernel)
 ```
 
-| Feature | Virtual Machines | Containers |
-|---------|-----------------|------------|
-| **Isolation Level** | Hardware-level (strong) | Process-level (moderate) |
-| **Boot Time** | Minutes | Seconds |
-| **Image Size** | Gigabytes | Megabytes |
-| **Resource Overhead** | High (full OS per VM) | Low (shared kernel) |
-| **Density** | 10-20 per host | 100-1000+ per host |
-| **OS Support** | Any OS (Linux, Windows, etc.) | Same as host kernel |
-| **Security Isolation** | Stronger | Weaker (kernel shared) |
-| **Portability** | Good (with hypervisor) | Excellent (any container runtime) |
-| **Use Case** | Different OS, strong isolation | Microservices, CI/CD |
-| **Management** | vSphere, Hyper-V Manager | Kubernetes, Docker Swarm |
+| Feature                | Virtual Machines               | Containers                        |
+| ---------------------- | ------------------------------ | --------------------------------- |
+| **Isolation Level**    | Hardware-level (strong)        | Process-level (moderate)          |
+| **Boot Time**          | Minutes                        | Seconds                           |
+| **Image Size**         | Gigabytes                      | Megabytes                         |
+| **Resource Overhead**  | High (full OS per VM)          | Low (shared kernel)               |
+| **Density**            | 10-20 per host                 | 100-1000+ per host                |
+| **OS Support**         | Any OS (Linux, Windows, etc.)  | Same as host kernel               |
+| **Security Isolation** | Stronger                       | Weaker (kernel shared)            |
+| **Portability**        | Good (with hypervisor)         | Excellent (any container runtime) |
+| **Use Case**           | Different OS, strong isolation | Microservices, CI/CD              |
+| **Management**         | vSphere, Hyper-V Manager       | Kubernetes, Docker Swarm          |
 
 **When to use VMs:**
 
@@ -577,13 +577,13 @@ Virtualization introduces overhead. Understanding where helps you optimize.
 
 ### Overhead Sources and Mitigation
 
-| Source | Overhead | Mitigation |
-|--------|----------|------------|
-| **CPU** | 2-5% with hardware assist | Enable VT-x/AMD-V, use paravirtualization |
-| **Memory** | Hypervisor page table overhead | Use large pages (2 MB / 1 GB), TPS |
-| **Disk I/O** | Translation layer latency | Use virtio drivers, SSD backing, SR-IOV |
-| **Network I/O** | Virtual switch processing | SR-IOV passthrough, DPDK |
-| **Context switching** | VM exit/entry costs | Reduce VM exits, use posted interrupts |
+| Source                | Overhead                       | Mitigation                                |
+| --------------------- | ------------------------------ | ----------------------------------------- |
+| **CPU**               | 2-5% with hardware assist      | Enable VT-x/AMD-V, use paravirtualization |
+| **Memory**            | Hypervisor page table overhead | Use large pages (2 MB / 1 GB), TPS        |
+| **Disk I/O**          | Translation layer latency      | Use virtio drivers, SSD backing, SR-IOV   |
+| **Network I/O**       | Virtual switch processing      | SR-IOV passthrough, DPDK                  |
+| **Context switching** | VM exit/entry costs            | Reduce VM exits, use posted interrupts    |
 
 ### Performance Comparison
 
@@ -657,11 +657,11 @@ echo "options kvm_intel nested=1" | sudo tee /etc/modprobe.d/kvm.conf
 
 **Cloud provider support:**
 
-| Provider | Nested Virtualization |
-|----------|----------------------|
-| **AWS** | Supported on metal instances (.metal) |
-| **Azure** | Supported on Dv3/Ev3 and newer |
-| **GCP** | Supported on all machine types |
+| Provider  | Nested Virtualization                 |
+| --------- | ------------------------------------- |
+| **AWS**   | Supported on metal instances (.metal) |
+| **Azure** | Supported on Dv3/Ev3 and newer        |
+| **GCP**   | Supported on all machine types        |
 
 ---
 
@@ -671,12 +671,12 @@ Modern workloads like AI/ML, video rendering, and scientific computing require G
 
 ### GPU Virtualization Methods
 
-| Method | Description | Performance | Sharing |
-|--------|-------------|-------------|---------|
-| **GPU Passthrough** | Entire GPU dedicated to one VM | Near-native | No sharing |
-| **vGPU (Virtual GPU)** | GPU partitioned into virtual units | 90-95% | Multiple VMs |
-| **API Remoting** | Intercept GPU API calls, execute remotely | Variable | Multiple VMs |
-| **SR-IOV for GPU** | Hardware-based GPU partitioning | Near-native | Multiple VMs |
+| Method                 | Description                               | Performance | Sharing      |
+| ---------------------- | ----------------------------------------- | ----------- | ------------ |
+| **GPU Passthrough**    | Entire GPU dedicated to one VM            | Near-native | No sharing   |
+| **vGPU (Virtual GPU)** | GPU partitioned into virtual units        | 90-95%      | Multiple VMs |
+| **API Remoting**       | Intercept GPU API calls, execute remotely | Variable    | Multiple VMs |
+| **SR-IOV for GPU**     | Hardware-based GPU partitioning           | Near-native | Multiple VMs |
 
 ```
 GPU Passthrough:          vGPU (Partitioned):
@@ -694,11 +694,11 @@ GPU Passthrough:          vGPU (Partitioned):
 
 **NVIDIA GPU virtualization products:**
 
-| Product | Use Case |
-|---------|----------|
-| **NVIDIA vGPU** | Virtual desktops with GPU acceleration |
+| Product             | Use Case                                      |
+| ------------------- | --------------------------------------------- |
+| **NVIDIA vGPU**     | Virtual desktops with GPU acceleration        |
 | **NVIDIA A100 MIG** | Partition a single GPU into up to 7 instances |
-| **NVIDIA GRID** | Graphics-intensive virtual workstations |
+| **NVIDIA GRID**     | Graphics-intensive virtual workstations       |
 
 ```bash
 # Check GPU availability in a VM
@@ -777,30 +777,29 @@ ssh -p 2222 user@localhost
 
 Classify each hypervisor as Type 1 (bare-metal) or Type 2 (hosted):
 
-| Hypervisor | Type 1 or Type 2? |
-|-----------|-------------------|
-| VMware ESXi | ? |
-| Oracle VirtualBox | ? |
-| KVM | ? |
-| VMware Workstation | ? |
-| Microsoft Hyper-V | ? |
-| Parallels Desktop | ? |
-| Xen | ? |
+| Hypervisor         | Type 1 or Type 2? |
+| ------------------ | ----------------- |
+| VMware ESXi        | ?                 |
+| Oracle VirtualBox  | ?                 |
+| KVM                | ?                 |
+| VMware Workstation | ?                 |
+| Microsoft Hyper-V  | ?                 |
+| Parallels Desktop  | ?                 |
+| Xen                | ?                 |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| Hypervisor | Type |
-|-----------|------|
-| VMware ESXi | **Type 1** — Bare-metal, runs directly on hardware |
-| Oracle VirtualBox | **Type 2** — Runs on a host OS |
-| KVM | **Type 1** — Built into the Linux kernel (though Linux runs, KVM turns it into a hypervisor) |
-| VMware Workstation | **Type 2** — Runs as an application on Windows/Linux |
-| Microsoft Hyper-V | **Type 1** — Bare-metal (installs beneath the Windows partition) |
-| Parallels Desktop | **Type 2** — Runs on macOS |
-| Xen | **Type 1** — Bare-metal, the host OS runs as Dom0 |
+| Hypervisor         | Type                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| VMware ESXi        | **Type 1** — Bare-metal, runs directly on hardware                                           |
+| Oracle VirtualBox  | **Type 2** — Runs on a host OS                                                               |
+| KVM                | **Type 1** — Built into the Linux kernel (though Linux runs, KVM turns it into a hypervisor) |
+| VMware Workstation | **Type 2** — Runs as an application on Windows/Linux                                         |
+| Microsoft Hyper-V  | **Type 1** — Bare-metal (installs beneath the Windows partition)                             |
+| Parallels Desktop  | **Type 2** — Runs on macOS                                                                   |
+| Xen                | **Type 1** — Bare-metal, the host OS runs as Dom0                                            |
 
-</details>
+:::
 
 ---
 
@@ -814,8 +813,7 @@ For each scenario, decide whether you would use a **VM** or a **Container**:
 4. Running CI/CD build and test pipelines
 5. Hosting a legacy Oracle database that requires a specific RHEL version
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **VM** — Containers require the same OS kernel; you need a Windows VM
 2. **Container** — Lightweight, fast to start, easy to scale horizontally
@@ -823,7 +821,7 @@ For each scenario, decide whether you would use a **VM** or a **Container**:
 4. **Container** — Fast startup, disposable, consistent environments
 5. **VM** — Specific OS requirement, legacy application compatibility
 
-</details>
+:::
 
 ---
 
@@ -831,28 +829,28 @@ For each scenario, decide whether you would use a **VM** or a **Container**:
 
 A physical server has **64 GB of RAM**. You want to run the following VMs:
 
-| VM | OS Overhead | Application Memory | Total |
-|----|------------|-------------------|-------|
-| Web Server 1 | 1 GB | 3 GB | 4 GB |
-| Web Server 2 | 1 GB | 3 GB | 4 GB |
-| App Server | 2 GB | 6 GB | 8 GB |
-| Database | 2 GB | 14 GB | 16 GB |
-| Monitoring | 1 GB | 1 GB | 2 GB |
+| VM           | OS Overhead | Application Memory | Total |
+| ------------ | ----------- | ------------------ | ----- |
+| Web Server 1 | 1 GB        | 3 GB               | 4 GB  |
+| Web Server 2 | 1 GB        | 3 GB               | 4 GB  |
+| App Server   | 2 GB        | 6 GB               | 8 GB  |
+| Database     | 2 GB        | 14 GB              | 16 GB |
+| Monitoring   | 1 GB        | 1 GB               | 2 GB  |
 
 Calculate:
+
 1. Total memory required for all VMs
 2. Memory remaining for the hypervisor and overhead
 3. Can you add another 8 GB app server? What feature might help?
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. Total VM memory: 4 + 4 + 8 + 16 + 2 = **34 GB**
 2. Remaining: 64 - 34 = **30 GB** (hypervisor typically needs 2-4 GB, leaving ~26-28 GB)
 3. Yes, you have 30 GB remaining, so an 8 GB VM easily fits (22 GB still free).
    If you were running low on memory, **memory overcommitment** and **ballooning** could help by reclaiming idle memory from VMs that allocated but aren't actively using it.
 
-</details>
+:::
 
 ---
 
@@ -860,48 +858,47 @@ Calculate:
 
 Match each technology to its virtualization type:
 
-| Technology | Options |
-|-----------|---------|
-| A. Docker | Hardware, OS-Level, Network, Storage, Desktop |
-| B. VMware ESXi | Hardware, OS-Level, Network, Storage, Desktop |
-| C. Amazon EBS | Hardware, OS-Level, Network, Storage, Desktop |
+| Technology             | Options                                       |
+| ---------------------- | --------------------------------------------- |
+| A. Docker              | Hardware, OS-Level, Network, Storage, Desktop |
+| B. VMware ESXi         | Hardware, OS-Level, Network, Storage, Desktop |
+| C. Amazon EBS          | Hardware, OS-Level, Network, Storage, Desktop |
 | D. Citrix Virtual Apps | Hardware, OS-Level, Network, Storage, Desktop |
-| E. VPC | Hardware, OS-Level, Network, Storage, Desktop |
+| E. VPC                 | Hardware, OS-Level, Network, Storage, Desktop |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| Technology | Type |
-|-----------|------|
-| A. Docker | **OS-Level Virtualization** (containers share host kernel) |
-| B. VMware ESXi | **Hardware/Server Virtualization** (bare-metal hypervisor) |
-| C. Amazon EBS | **Storage Virtualization** (virtual block storage) |
-| D. Citrix Virtual Apps | **Desktop Virtualization** (VDI solution) |
-| E. VPC | **Network Virtualization** (virtual private cloud network) |
+| Technology             | Type                                                       |
+| ---------------------- | ---------------------------------------------------------- |
+| A. Docker              | **OS-Level Virtualization** (containers share host kernel) |
+| B. VMware ESXi         | **Hardware/Server Virtualization** (bare-metal hypervisor) |
+| C. Amazon EBS          | **Storage Virtualization** (virtual block storage)         |
+| D. Citrix Virtual Apps | **Desktop Virtualization** (VDI solution)                  |
+| E. VPC                 | **Network Virtualization** (virtual private cloud network) |
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **Virtualization** | Creating virtual versions of physical resources |
-| **Server Virtualization** | Multiple VMs on one physical server |
-| **OS-Level (Containers)** | Lightweight isolation sharing the host kernel |
-| **Network Virtualization** | Virtual networks (VLANs, VPCs, SDN) |
-| **Storage Virtualization** | Pooling storage into logical units |
-| **Desktop Virtualization** | Centralized desktops delivered remotely |
-| **Type 1 Hypervisor** | Bare-metal — runs on hardware (ESXi, KVM, Hyper-V) |
-| **Type 2 Hypervisor** | Hosted — runs on an OS (VirtualBox, VMware Workstation) |
-| **CPU Virtualization** | Hardware-assisted (VT-x/AMD-V) for best performance |
-| **Memory Virtualization** | Overcommitment, ballooning, page sharing |
-| **I/O Virtualization** | Emulated → paravirtual (virtio) → passthrough (SR-IOV) |
-| **Live Migration** | Move running VMs between hosts with near-zero downtime |
-| **VMs vs Containers** | VMs = strong isolation; Containers = lightweight and fast |
-| **Nested Virtualization** | Running a hypervisor inside a VM |
-| **GPU Virtualization** | Passthrough, vGPU, or MIG for GPU workloads |
+| Concept                    | Summary                                                   |
+| -------------------------- | --------------------------------------------------------- |
+| **Virtualization**         | Creating virtual versions of physical resources           |
+| **Server Virtualization**  | Multiple VMs on one physical server                       |
+| **OS-Level (Containers)**  | Lightweight isolation sharing the host kernel             |
+| **Network Virtualization** | Virtual networks (VLANs, VPCs, SDN)                       |
+| **Storage Virtualization** | Pooling storage into logical units                        |
+| **Desktop Virtualization** | Centralized desktops delivered remotely                   |
+| **Type 1 Hypervisor**      | Bare-metal — runs on hardware (ESXi, KVM, Hyper-V)        |
+| **Type 2 Hypervisor**      | Hosted — runs on an OS (VirtualBox, VMware Workstation)   |
+| **CPU Virtualization**     | Hardware-assisted (VT-x/AMD-V) for best performance       |
+| **Memory Virtualization**  | Overcommitment, ballooning, page sharing                  |
+| **I/O Virtualization**     | Emulated → paravirtual (virtio) → passthrough (SR-IOV)    |
+| **Live Migration**         | Move running VMs between hosts with near-zero downtime    |
+| **VMs vs Containers**      | VMs = strong isolation; Containers = lightweight and fast |
+| **Nested Virtualization**  | Running a hypervisor inside a VM                          |
+| **GPU Virtualization**     | Passthrough, vGPU, or MIG for GPU workloads               |
 
 ---
 

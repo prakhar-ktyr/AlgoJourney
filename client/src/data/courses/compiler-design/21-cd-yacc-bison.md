@@ -12,10 +12,10 @@ Writing a parser by hand (recursive descent, table-driven LR) is educational but
 
 A parser generator reads a **context-free grammar** (with embedded actions) and produces source code for a parser — typically a C file containing tables and a driver.
 
-| Tool | Full Name | Output |
-|------|-----------|--------|
-| Yacc | Yet Another Compiler-Compiler | C parser |
-| Bison | GNU Bison (Yacc-compatible) | C/C++ parser |
+| Tool  | Full Name                             | Output                 |
+| ----- | ------------------------------------- | ---------------------- |
+| Yacc  | Yet Another Compiler-Compiler         | C parser               |
+| Bison | GNU Bison (Yacc-compatible)           | C/C++ parser           |
 | ANTLR | ANother Tool for Language Recognition | Java/Python/C++ parser |
 
 Yacc was created at Bell Labs in the 1970s. Bison is the free (GNU) replacement and is **fully compatible** with Yacc input files.
@@ -88,12 +88,12 @@ int main(void) {
 
 ### Section Breakdown
 
-| Section | Purpose |
-|---------|---------|
-| `%{ ... %}` | Verbatim C code copied to output |
-| Declarations | Token names, types, precedence |
-| Rules (`%%`...`%%`) | Grammar productions + semantic actions |
-| User code | Auxiliary functions (main, error handler) |
+| Section             | Purpose                                   |
+| ------------------- | ----------------------------------------- |
+| `%{ ... %}`         | Verbatim C code copied to output          |
+| Declarations        | Token names, types, precedence            |
+| Rules (`%%`...`%%`) | Grammar productions + semantic actions    |
+| User code           | Auxiliary functions (main, error handler) |
 
 ---
 
@@ -390,7 +390,7 @@ This causes a shift/reduce conflict. Bison's default (shift) gives the correct "
 
 ### ANTLR 4
 
-- Generates **LL(*)** parsers (top-down, unlimited lookahead).
+- Generates **LL(\*)** parsers (top-down, unlimited lookahead).
 - Targets Java, Python, C++, JavaScript, Go, and more.
 - Uses `.g4` grammar files.
 - Automatic AST construction.
@@ -414,25 +414,25 @@ expr: expr ('*'|'/') expr # MulDiv
 
 ### Other Tools
 
-| Tool | Algorithm | Languages |
-|------|-----------|-----------|
-| PLY | LALR(1) | Python |
-| Lark | Earley / LALR | Python |
-| tree-sitter | GLR | C (with bindings) |
-| Menhir | LR(1) | OCaml |
-| Happy | LALR(1) | Haskell |
+| Tool        | Algorithm     | Languages         |
+| ----------- | ------------- | ----------------- |
+| PLY         | LALR(1)       | Python            |
+| Lark        | Earley / LALR | Python            |
+| tree-sitter | GLR           | C (with bindings) |
+| Menhir      | LR(1)         | OCaml             |
+| Happy       | LALR(1)       | Haskell           |
 
 ---
 
 ## Yacc/Bison vs Hand-Written Parsers
 
-| Aspect | Yacc/Bison | Recursive Descent |
-|--------|-----------|-------------------|
+| Aspect          | Yacc/Bison                 | Recursive Descent   |
+| --------------- | -------------------------- | ------------------- |
 | Grammar changes | Edit `.y` file, regenerate | Rewrite parser code |
-| Error messages | Generic (but customisable) | Easy to customise |
-| Performance | Table-driven, fast | Inline code, fast |
-| Grammar class | LALR(1) | LL(k) / ad hoc |
-| Maintenance | Grammar is documentation | Code is the grammar |
+| Error messages  | Generic (but customisable) | Easy to customise   |
+| Performance     | Table-driven, fast         | Inline code, fast   |
+| Grammar class   | LALR(1)                    | LL(k) / ad hoc      |
+| Maintenance     | Grammar is documentation   | Code is the grammar |
 
 Many production compilers (GCC, Ruby, PostgreSQL) started with Yacc/Bison and some later switched to hand-written parsers for better error recovery.
 
@@ -477,12 +477,12 @@ list: item ',' list | item ;
 ### Exercise 1: Boolean Expression Parser
 
 Write a Bison grammar for boolean expressions with:
+
 - Operators: `AND`, `OR`, `NOT`
 - Precedence: `NOT` > `AND` > `OR`
 - Parentheses for grouping
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 %token TRUE FALSE
@@ -505,16 +505,16 @@ expr:
     ;
 ```
 
-</details>
+:::
 
 ### Exercise 2: Adding Exponentiation
 
 Extend the calculator grammar to support `^` (power) that is:
+
 - Right-associative: `2^3^4` = $2^{(3^4)}$
 - Higher precedence than `*` and `/`
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 %left '+' '-'
@@ -534,19 +534,19 @@ expr:
     ;
 ```
 
-</details>
+:::
 
 ### Exercise 3: Multi-Statement Language
 
 Write a Bison grammar for a mini-language:
+
 ```
 x = 5;
 y = x + 3;
 print y;
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 %token IDENTIFIER NUMBER PRINT ASSIGN SEMI
@@ -576,7 +576,7 @@ expr:
     ;
 ```
 
-</details>
+:::
 
 ### Exercise 4: Conflict Analysis
 
@@ -590,30 +590,30 @@ stmt:
     ;
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Conflict**: Shift/reduce conflict on `ELSE` token.
 
 When the parser has seen `IF expr THEN stmt` and the lookahead is `ELSE`:
+
 - **Reduce** interprets it as a complete if-then statement.
 - **Shift** continues to parse the else clause.
 
 **Bison's resolution**: Default is to **shift**, which associates `ELSE` with the nearest `IF` — the standard "dangling else" resolution used by most languages.
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Yacc/Bison | LALR(1) parser generators from grammar files |
-| File structure | Declarations, rules (with actions), user code |
+| Concept           | Key Point                                     |
+| ----------------- | --------------------------------------------- |
+| Yacc/Bison        | LALR(1) parser generators from grammar files  |
+| File structure    | Declarations, rules (with actions), user code |
 | `%left`, `%right` | Resolve shift/reduce conflicts via precedence |
-| Integration | Flex provides tokens, Bison provides parser |
-| `$$`, `$1`... | Semantic value of LHS and RHS symbols |
-| ANTLR | Modern alternative — LL(*), multi-language |
+| Integration       | Flex provides tokens, Bison provides parser   |
+| `$$`, `$1`...     | Semantic value of LHS and RHS symbols         |
+| ANTLR             | Modern alternative — LL(\*), multi-language   |
 
 Parser generators transform grammar design into working parsers in minutes rather than days. Master the grammar specification and let the tool handle the tedious table construction.

@@ -115,6 +115,7 @@ This is why proving a problem NP-complete is so powerful — it provides strong 
 $$\phi = (x_1 \lor \neg x_2) \land (x_2 \lor x_3) \land (\neg x_1 \lor \neg x_3)$$
 
 Try $x_1 = T, x_2 = T, x_3 = F$:
+
 - $(T \lor \neg T) = (T \lor F) = T$ ✓
 - $(T \lor F) = T$ ✓
 - $(\neg T \lor \neg F) = (F \lor T) = T$ ✓
@@ -138,6 +139,7 @@ To show SAT $\in$ NP, we need a polynomial-time verifier.
 **Certificate:** A truth assignment $\sigma: \{x_1, \ldots, x_n\} \to \{T, F\}$
 
 **Verifier:**
+
 1. Substitute $\sigma$ into $\phi$
 2. Evaluate the formula (this takes $O(|\phi|)$ time)
 3. Accept if the result is TRUE
@@ -389,14 +391,14 @@ The Cook-Levin Theorem opened a floodgate:
 
 ## Summary
 
-| Concept | Definition |
-|---------|-----------|
+| Concept      | Definition                                |
+| ------------ | ----------------------------------------- |
 | $A \leq_P B$ | Polynomial-time reduction from $A$ to $B$ |
-| NP-hard | At least as hard as everything in NP |
-| NP-complete | In NP AND NP-hard |
-| SAT | Is a Boolean formula satisfiable? |
-| Cook-Levin | SAT is NP-complete |
-| 3SAT | SAT restricted to 3-CNF; also NP-complete |
+| NP-hard      | At least as hard as everything in NP      |
+| NP-complete  | In NP AND NP-hard                         |
+| SAT          | Is a Boolean formula satisfiable?         |
+| Cook-Levin   | SAT is NP-complete                        |
+| 3SAT         | SAT restricted to 3-CNF; also NP-complete |
 
 ---
 
@@ -415,40 +417,39 @@ The Cook-Levin Theorem opened a floodgate:
 
 Explain why showing $\text{SAT} \leq_P B$ proves $B$ is NP-hard, but showing $B \leq_P \text{SAT}$ does NOT.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 $\text{SAT} \leq_P B$ means "if you can solve $B$, you can solve SAT." Since SAT is NP-complete (everything in NP reduces to it), everything in NP also reduces to $B$ (by composing reductions). So $B$ is NP-hard.
 
 $B \leq_P \text{SAT}$ only means "$B$ is no harder than SAT" — it tells us $B \in NP$ (at most), not that $B$ is hard.
-</details>
+
+:::
 
 ### Exercise 2: Formula Size
 
 In the Cook-Levin proof, if the NTM runs in time $n^3$, what is the size of the resulting formula $\phi$ in terms of $n$?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The tableau has $n^3$ rows and $n^3$ columns, giving $n^6$ cells. Each cell has $O(1)$ variables (constant alphabet size). The formula components each have $O(n^6)$ clauses of constant size. So $|\phi| = O(n^6)$.
-</details>
+
+:::
 
 ### Exercise 3: 2SAT
 
 Is 2SAT (SAT restricted to 2 literals per clause) NP-complete?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 No! 2SAT is in P. It can be solved in polynomial time using implication graphs and strongly connected components. This shows that the "3" in 3SAT is critical — reducing from 3 to 2 literals per clause makes the problem tractable.
-</details>
+
+:::
 
 ### Exercise 4: Composing Reductions
 
 Prove that polynomial-time reducibility is **transitive**: if $A \leq_P B$ and $B \leq_P C$, then $A \leq_P C$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $f$ reduce $A$ to $B$ in time $p(n)$, and $g$ reduce $B$ to $C$ in time $q(n)$.
 
@@ -458,39 +459,40 @@ Define $h(w) = g(f(w))$.
 - Time: Computing $f(w)$ takes $p(n)$ time, giving $|f(w)| \leq p(n)$. Computing $g(f(w))$ takes $q(p(n))$ time. Total: $p(n) + q(p(n))$, which is polynomial.
 
 Therefore $A \leq_P C$ via the reduction $h$. ∎
-</details>
+
+:::
 
 ### Exercise 5: Window Method
 
 In the Cook-Levin proof, why do we use $2 \times 3$ windows instead of just checking each cell individually?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 A single cell's value at time $t+1$ depends on the contents of that cell and its neighbors at time $t$ (because the head might move to or from an adjacent cell). A $2 \times 3$ window captures exactly the local information needed to determine if a transition is legal: the cell, its left neighbor, and its right neighbor at two consecutive time steps. Checking cells individually couldn't capture the relationship between adjacent cells and successive time steps.
-</details>
+
+:::
 
 ### Exercise 6: Padding Argument
 
 Show that if $A$ is NP-complete and $A \leq_P B$ and $B \in NP$, then $B$ is NP-complete.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 We need to show $B$ is NP-hard. Let $L$ be any language in NP. Since $A$ is NP-complete, $L \leq_P A$. We also have $A \leq_P B$. By transitivity of $\leq_P$ (Exercise 4), $L \leq_P B$. Since $L$ was arbitrary, $B$ is NP-hard. Combined with $B \in NP$, $B$ is NP-complete. ∎
-</details>
+
+:::
 
 ### Exercise 7: Polynomial-Time Mapping
 
 In the Cook-Levin proof, explain why the reduction function $f$ (that maps $(N, w)$ to a formula $\phi$) runs in polynomial time, even though $N$ might have exponentially many computation paths.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The reduction doesn't enumerate computation paths! It constructs a formula that **encodes the possibility** of a valid accepting computation. The formula's variables represent the tableau (configuration at each time step and cell position), and the clauses encode local constraints (valid start, legal transitions, acceptance).
 
 The tableau has $O(n^{2k})$ cells, each generating $O(1)$ variables and $O(1)$ clauses. The total construction time is $O(n^{2k})$ — polynomial in $n$. The NTM's nondeterminism is captured by the existential nature of satisfying assignments, not by explicitly exploring branches.
-</details>
+
+:::
 
 ---
 

@@ -22,12 +22,12 @@ Without proper logging, you're flying blind. You won't know:
 
 ### The Cost of Not Logging
 
-| Scenario | Without Logging | With Logging |
-|----------|----------------|--------------|
-| Security breach | "We have no idea what happened" | "Attacker accessed S3 bucket via compromised IAM key at 2:43 AM" |
-| Compliance audit | "We can't prove who accessed the data" | "Here's a complete access trail for the last 12 months" |
-| Performance issue | "The app is slow, no idea why" | "Database queries spiked 10x at 3 PM due to a missing index" |
-| Cost anomaly | "Why is the bill so high?" | "Someone launched 50 GPU instances in us-west-2 on Tuesday" |
+| Scenario          | Without Logging                        | With Logging                                                     |
+| ----------------- | -------------------------------------- | ---------------------------------------------------------------- |
+| Security breach   | "We have no idea what happened"        | "Attacker accessed S3 bucket via compromised IAM key at 2:43 AM" |
+| Compliance audit  | "We can't prove who accessed the data" | "Here's a complete access trail for the last 12 months"          |
+| Performance issue | "The app is slow, no idea why"         | "Database queries spiked 10x at 3 PM due to a missing index"     |
+| Cost anomaly      | "Why is the bill so high?"             | "Someone launched 50 GPU instances in us-west-2 on Tuesday"      |
 
 ### Three Pillars of Observability
 
@@ -56,13 +56,13 @@ Every major cloud provider offers an audit service that automatically records **
 
 ### Comparison of Audit Services
 
-| Feature | AWS CloudTrail | Azure Activity Log | GCP Cloud Audit Logs |
-|---------|---------------|-------------------|---------------------|
-| **What it logs** | All AWS API calls | Resource management operations | Admin, Data Access, System Events |
-| **Enabled by default** | Management events (90 days) | Yes (90 days) | Admin Activity only |
-| **Retention** | 90 days (free), S3 for longer | 90 days, Log Analytics for longer | 400 days (Admin), 30 days (Data) |
-| **Cost** | Free for management events | Free for 90 days | Free for Admin Activity |
-| **Multi-region** | Optional (recommended) | Per subscription | Per project |
+| Feature                | AWS CloudTrail                | Azure Activity Log                | GCP Cloud Audit Logs              |
+| ---------------------- | ----------------------------- | --------------------------------- | --------------------------------- |
+| **What it logs**       | All AWS API calls             | Resource management operations    | Admin, Data Access, System Events |
+| **Enabled by default** | Management events (90 days)   | Yes (90 days)                     | Admin Activity only               |
+| **Retention**          | 90 days (free), S3 for longer | 90 days, Log Analytics for longer | 400 days (Admin), 30 days (Data)  |
+| **Cost**               | Free for management events    | Free for 90 days                  | Free for Admin Activity           |
+| **Multi-region**       | Optional (recommended)        | Per subscription                  | Per project                       |
 
 ---
 
@@ -98,6 +98,7 @@ Every major cloud provider offers an audit service that automatically records **
 ```
 
 **Reading this event**:
+
 - **Who**: User `alice` (IAM User)
 - **What**: Tried to delete S3 bucket `production-data-backup`
 - **When**: May 4, 2026 at 2:30 PM UTC
@@ -196,23 +197,23 @@ Not all logs are created equal. Understanding the different types helps you deci
 
 ### Management Events vs. Data Events
 
-| Type | What It Captures | Examples | Default |
-|------|-----------------|---------|---------|
-| **Management Events** | Control plane operations | Create/delete resources, IAM changes, VPC modifications | Enabled (free) |
-| **Data Events** | Data plane operations | S3 object reads/writes, Lambda invocations, DynamoDB queries | Disabled (costs money) |
-| **Network Logs** | Network traffic metadata | VPC Flow Logs, NSG Flow Logs | Disabled (costs money) |
-| **Application Logs** | Your application output | HTTP requests, errors, business events | You configure |
+| Type                  | What It Captures         | Examples                                                     | Default                |
+| --------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------- |
+| **Management Events** | Control plane operations | Create/delete resources, IAM changes, VPC modifications      | Enabled (free)         |
+| **Data Events**       | Data plane operations    | S3 object reads/writes, Lambda invocations, DynamoDB queries | Disabled (costs money) |
+| **Network Logs**      | Network traffic metadata | VPC Flow Logs, NSG Flow Logs                                 | Disabled (costs money) |
+| **Application Logs**  | Your application output  | HTTP requests, errors, business events                       | You configure          |
 
 ### When to Enable Data Events
 
 Data events generate **high volume** and cost more, so enable them selectively:
 
-| Enable Data Events When | Example |
-|--------------------------|---------|
-| Compliance requires it | PCI-DSS: log all access to cardholder data |
-| Sensitive data is stored | HIPAA: log all access to PHI |
-| Investigating a breach | Temporarily enable to trace data access |
-| Auditing specific resources | Track who accessed a specific S3 bucket |
+| Enable Data Events When     | Example                                    |
+| --------------------------- | ------------------------------------------ |
+| Compliance requires it      | PCI-DSS: log all access to cardholder data |
+| Sensitive data is stored    | HIPAA: log all access to PHI               |
+| Investigating a breach      | Temporarily enable to trace data access    |
+| Auditing specific resources | Track who accessed a specific S3 bucket    |
 
 ```
 Volume comparison:
@@ -229,13 +230,13 @@ In any real cloud environment, logs come from **dozens of sources**. Centralized
 
 ### Why Centralize?
 
-| Problem | Solution |
-|---------|----------|
+| Problem                                | Solution                         |
+| -------------------------------------- | -------------------------------- |
 | Logs scattered across accounts/regions | Single logging account/workspace |
-| Hard to correlate events | Unified search across all logs |
-| Inconsistent retention | Standard retention policies |
-| Tamper risk | Immutable log storage |
-| Compliance evidence | Single audit point |
+| Hard to correlate events               | Unified search across all logs   |
+| Inconsistent retention                 | Standard retention policies      |
+| Tamper risk                            | Immutable log storage            |
+| Compliance evidence                    | Single audit point               |
 
 ### Centralized Logging Architecture
 
@@ -271,11 +272,11 @@ In any real cloud environment, logs come from **dozens of sources**. Centralized
 
 ### Centralized Logging Services
 
-| Provider | Ingestion Service | Storage | Analysis |
-|----------|------------------|---------|----------|
-| **AWS** | CloudWatch Logs | S3 (long-term) | CloudWatch Insights, Athena |
-| **Azure** | Azure Monitor | Log Analytics Workspace | KQL queries |
-| **GCP** | Cloud Logging | Cloud Storage (long-term) | Log Explorer, BigQuery |
+| Provider  | Ingestion Service | Storage                   | Analysis                    |
+| --------- | ----------------- | ------------------------- | --------------------------- |
+| **AWS**   | CloudWatch Logs   | S3 (long-term)            | CloudWatch Insights, Athena |
+| **Azure** | Azure Monitor     | Log Analytics Workspace   | KQL queries                 |
+| **GCP**   | Cloud Logging     | Cloud Storage (long-term) | Log Explorer, BigQuery      |
 
 ### AWS CloudWatch Logs Example
 
@@ -337,13 +338,13 @@ Raw logs are useless unless you can **search**, **filter**, and **analyze** them
 
 ### Log Analysis Services
 
-| Provider | Service | Best For |
-|----------|---------|----------|
-| **AWS** | CloudWatch Logs Insights | Real-time queries on recent logs |
-| **AWS** | Amazon Athena | SQL queries on S3-stored logs (cost-effective for large volumes) |
-| **Azure** | Log Analytics (KQL) | Powerful query language, integrated with Azure Monitor |
-| **GCP** | Log Explorer | Real-time log browsing and filtering |
-| **GCP** | BigQuery | SQL analysis on exported logs |
+| Provider  | Service                  | Best For                                                         |
+| --------- | ------------------------ | ---------------------------------------------------------------- |
+| **AWS**   | CloudWatch Logs Insights | Real-time queries on recent logs                                 |
+| **AWS**   | Amazon Athena            | SQL queries on S3-stored logs (cost-effective for large volumes) |
+| **Azure** | Log Analytics (KQL)      | Powerful query language, integrated with Azure Monitor           |
+| **GCP**   | Log Explorer             | Real-time log browsing and filtering                             |
+| **GCP**   | BigQuery                 | SQL analysis on exported logs                                    |
 
 ### CloudWatch Logs Insights Queries
 
@@ -396,12 +397,12 @@ LIMIT 100;
 
 ### Cost Comparison for Log Analysis
 
-| Approach | Best For | Cost Model |
-|----------|----------|------------|
-| **CloudWatch Insights** | Recent logs (< 30 days) | Per query (data scanned) |
-| **Athena on S3** | Historical logs (months/years) | Per query ($5/TB scanned) |
-| **OpenSearch** | Full-text search, dashboards | Instance hours + storage |
-| **BigQuery** | Large-scale analytics | Per query ($5/TB processed) |
+| Approach                | Best For                       | Cost Model                  |
+| ----------------------- | ------------------------------ | --------------------------- |
+| **CloudWatch Insights** | Recent logs (< 30 days)        | Per query (data scanned)    |
+| **Athena on S3**        | Historical logs (months/years) | Per query ($5/TB scanned)   |
+| **OpenSearch**          | Full-text search, dashboards   | Instance hours + storage    |
+| **BigQuery**            | Large-scale analytics          | Per query ($5/TB processed) |
 
 > **Tip**: Store logs in S3/Cloud Storage in **Parquet format** and **partition by date**. This can reduce Athena/BigQuery costs by 90%+ because less data is scanned.
 
@@ -413,14 +414,14 @@ A **Security Information and Event Management (SIEM)** system aggregates logs fr
 
 ### Popular SIEM Solutions
 
-| SIEM | Provider | Strengths |
-|------|----------|-----------|
-| **Amazon Security Lake** | AWS | OCSF format, integrates with AWS services |
-| **Microsoft Sentinel** | Azure | Native Azure integration, AI-powered detection |
-| **Chronicle** | Google | Petabyte-scale, fixed-cost pricing |
-| **Splunk** | Independent | Mature, powerful search, extensive integrations |
-| **Elastic SIEM** | Independent | Open source option, flexible deployment |
-| **Datadog Security** | Independent | Combined observability + security |
+| SIEM                     | Provider    | Strengths                                       |
+| ------------------------ | ----------- | ----------------------------------------------- |
+| **Amazon Security Lake** | AWS         | OCSF format, integrates with AWS services       |
+| **Microsoft Sentinel**   | Azure       | Native Azure integration, AI-powered detection  |
+| **Chronicle**            | Google      | Petabyte-scale, fixed-cost pricing              |
+| **Splunk**               | Independent | Mature, powerful search, extensive integrations |
+| **Elastic SIEM**         | Independent | Open source option, flexible deployment         |
+| **Datadog Security**     | Independent | Combined observability + security               |
 
 ### SIEM Architecture
 
@@ -497,14 +498,14 @@ How long should you keep your logs? The answer depends on **compliance requireme
 
 ### Retention Requirements by Regulation
 
-| Regulation | Minimum Retention | What to Retain |
-|------------|------------------|----------------|
+| Regulation  | Minimum Retention                       | What to Retain                |
+| ----------- | --------------------------------------- | ----------------------------- |
 | **PCI-DSS** | 1 year (3 months immediately available) | All access to cardholder data |
-| **HIPAA** | 6 years | All access to PHI |
-| **SOX** | 7 years | Financial system audit trails |
-| **GDPR** | As short as possible | Must justify retention period |
-| **FedRAMP** | 1 year | All security-relevant events |
-| **SOC 2** | 1 year (typical) | All security events |
+| **HIPAA**   | 6 years                                 | All access to PHI             |
+| **SOX**     | 7 years                                 | Financial system audit trails |
+| **GDPR**    | As short as possible                    | Must justify retention period |
+| **FedRAMP** | 1 year                                  | All security-relevant events  |
+| **SOC 2**   | 1 year (typical)                        | All security events           |
 
 ### Cost-Effective Retention Strategy
 
@@ -564,6 +565,7 @@ Delete (after retention period)
 ```
 
 This policy:
+
 - **0-30 days**: Standard storage (fast access)
 - **30-90 days**: Infrequent Access (cheaper, slightly slower)
 - **90-365 days**: Glacier (cheap, hours to retrieve)
@@ -578,15 +580,15 @@ Different compliance frameworks have specific logging requirements. Here's a pra
 
 ### PCI-DSS Logging Requirements (Requirement 10)
 
-| Sub-Requirement | What to Log |
-|-----------------|-------------|
-| 10.2.1 | All individual user access to cardholder data |
-| 10.2.2 | All actions by any individual with root/admin privileges |
-| 10.2.3 | Access to all audit trails |
-| 10.2.4 | Invalid logical access attempts |
-| 10.2.5 | Use of identification and authentication mechanisms |
-| 10.2.6 | Initialization, stopping, or pausing of audit logs |
-| 10.2.7 | Creation and deletion of system-level objects |
+| Sub-Requirement | What to Log                                              |
+| --------------- | -------------------------------------------------------- |
+| 10.2.1          | All individual user access to cardholder data            |
+| 10.2.2          | All actions by any individual with root/admin privileges |
+| 10.2.3          | Access to all audit trails                               |
+| 10.2.4          | Invalid logical access attempts                          |
+| 10.2.5          | Use of identification and authentication mechanisms      |
+| 10.2.6          | Initialization, stopping, or pausing of audit logs       |
+| 10.2.7          | Creation and deletion of system-level objects            |
 
 ### HIPAA Logging Checklist
 
@@ -669,16 +671,16 @@ Logs are only useful if someone is **watching**. Automated alerts ensure critica
 
 ### Critical Events to Alert On
 
-| Event | Severity | Action |
-|-------|----------|--------|
-| Root account login | 🔴 Critical | Page security team immediately |
-| IAM policy changes | 🟠 High | Notify security team |
-| Security group opened to 0.0.0.0/0 | 🟠 High | Notify + auto-remediate |
-| CloudTrail disabled | 🔴 Critical | Page security + auto-enable |
-| S3 bucket made public | 🔴 Critical | Auto-remediate + notify |
-| Console login without MFA | 🟠 High | Notify + require MFA |
-| Failed login attempts (>10) | 🟡 Medium | Log + investigate |
-| Unusual API calls from new IP | 🟡 Medium | Investigate |
+| Event                              | Severity    | Action                         |
+| ---------------------------------- | ----------- | ------------------------------ |
+| Root account login                 | 🔴 Critical | Page security team immediately |
+| IAM policy changes                 | 🟠 High     | Notify security team           |
+| Security group opened to 0.0.0.0/0 | 🟠 High     | Notify + auto-remediate        |
+| CloudTrail disabled                | 🔴 Critical | Page security + auto-enable    |
+| S3 bucket made public              | 🔴 Critical | Auto-remediate + notify        |
+| Console login without MFA          | 🟠 High     | Notify + require MFA           |
+| Failed login attempts (>10)        | 🟡 Medium   | Log + investigate              |
+| Unusual API calls from new IP      | 🟡 Medium   | Investigate                    |
 
 ### CloudWatch Alert for Root Account Login
 
@@ -774,25 +776,25 @@ Logging generates real costs. Understanding the pricing model helps you log what
 
 ### Cost Breakdown
 
-| Component | AWS Pricing (approx.) | Azure Pricing (approx.) |
-|-----------|----------------------|------------------------|
-| **Log ingestion** | $0.50/GB (CloudWatch) | $2.76/GB (Log Analytics) |
-| **Log storage** | $0.03/GB/month (CW) | $0.12/GB/month (LA) |
-| **Log queries** | $0.005/GB scanned | Included in ingestion |
-| **S3 storage** | $0.023/GB/month | $0.018/GB/month (Blob) |
-| **S3 Glacier** | $0.004/GB/month | $0.002/GB/month (Archive) |
-| **Athena queries** | $5.00/TB scanned | N/A |
+| Component          | AWS Pricing (approx.) | Azure Pricing (approx.)   |
+| ------------------ | --------------------- | ------------------------- |
+| **Log ingestion**  | $0.50/GB (CloudWatch) | $2.76/GB (Log Analytics)  |
+| **Log storage**    | $0.03/GB/month (CW)   | $0.12/GB/month (LA)       |
+| **Log queries**    | $0.005/GB scanned     | Included in ingestion     |
+| **S3 storage**     | $0.023/GB/month       | $0.018/GB/month (Blob)    |
+| **S3 Glacier**     | $0.004/GB/month       | $0.002/GB/month (Archive) |
+| **Athena queries** | $5.00/TB scanned      | N/A                       |
 
 ### Cost Optimization Strategies
 
-| Strategy | Savings | How |
-|----------|---------|-----|
-| **Filter before ingesting** | 40-60% | Only send relevant logs to expensive services |
-| **Use tiered storage** | 50-80% | Move old logs to Glacier/Archive |
-| **Partition logs by date** | 80-90% | Athena/BigQuery scan less data |
-| **Use Parquet format** | 60-80% | Columnar format reduces scan size |
-| **Set retention policies** | Ongoing | Auto-delete logs past retention period |
-| **Sample high-volume logs** | 50-90% | Log 10% of data events, 100% of management events |
+| Strategy                    | Savings | How                                               |
+| --------------------------- | ------- | ------------------------------------------------- |
+| **Filter before ingesting** | 40-60%  | Only send relevant logs to expensive services     |
+| **Use tiered storage**      | 50-80%  | Move old logs to Glacier/Archive                  |
+| **Partition logs by date**  | 80-90%  | Athena/BigQuery scan less data                    |
+| **Use Parquet format**      | 60-80%  | Columnar format reduces scan size                 |
+| **Set retention policies**  | Ongoing | Auto-delete logs past retention period            |
+| **Sample high-volume logs** | 50-90%  | Log 10% of data events, 100% of management events |
 
 ### Example: Reducing CloudWatch Costs
 
@@ -843,14 +845,16 @@ Analyze this CloudTrail event and answer the questions below:
   "requestParameters": {
     "groupId": "sg-0abc123def456",
     "ipPermissions": {
-      "items": [{
-        "ipProtocol": "tcp",
-        "fromPort": 22,
-        "toPort": 22,
-        "ipRanges": {
-          "items": [{ "cidrIp": "0.0.0.0/0" }]
+      "items": [
+        {
+          "ipProtocol": "tcp",
+          "fromPort": 22,
+          "toPort": 22,
+          "ipRanges": {
+            "items": [{ "cidrIp": "0.0.0.0/0" }]
+          }
         }
-      }]
+      ]
     }
   }
 }
@@ -861,27 +865,27 @@ Analyze this CloudTrail event and answer the questions below:
 3. Is this a security concern? Why?
 4. What alert should fire?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Who**: User `bob` using the `DeveloperRole` (assumed role) from IP `198.51.100.25`
 2. **What**: Opened SSH (port 22) on security group `sg-0abc123def456` to the **entire internet** (0.0.0.0/0)
 3. **Security concern**: **YES — CRITICAL**. SSH should never be open to 0.0.0.0/0. This allows anyone on the internet to attempt SSH connections. This happened at 3:15 AM, which is unusual.
 4. **Alert**: "Security group modified to allow unrestricted access" — High severity, notify security team, and ideally auto-remediate by removing the rule.
-</details>
+
+:::
 
 ### Exercise 2: Design a Log Retention Policy
 
 Your company must comply with both PCI-DSS and HIPAA. Design a log retention policy that satisfies both.
 
 Specify:
+
 - What types of logs to keep
 - How long to keep each type
 - What storage tier to use at each stage
 - When to delete
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Log Type              Hot (0-90d)    Warm (90d-1y)    Cold (1-7y)    Delete
@@ -899,16 +903,17 @@ Health Check Logs     —              —                —              Don't
 **Why 7 years?** SOX requires 7, HIPAA requires 6, PCI-DSS requires 1. Using the **longest requirement** ensures you cover all regulations.
 
 **Object Lock**: Enable S3 Object Lock in COMPLIANCE mode on the log bucket to prevent deletion.
-</details>
+
+:::
 
 ### Exercise 3: Build an Alert
 
 Write a CloudWatch Logs Insights query to detect potential data exfiltration:
+
 - Find users who have downloaded more than 100 objects from S3 in the last hour
 - Show the user, number of downloads, and source IP
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```sql
 fields @timestamp, userIdentity.userName, sourceIPAddress, eventName
@@ -922,27 +927,29 @@ fields @timestamp, userIdentity.userName, sourceIPAddress, eventName
 ```
 
 To create an alert, wrap this in a CloudWatch metric filter:
+
 1. Create a metric filter for S3 GetObject events
 2. Set a threshold alarm for >100 events per user per hour
 3. Send alert to SNS topic → PagerDuty / Slack / email
-</details>
+
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Remember |
-|---------|----------|
-| **CloudTrail / Activity Log / Audit Logs** | Record every API call — your primary audit trail |
-| **Management vs. Data Events** | Management = free by default; Data = high volume, extra cost |
-| **Centralized Logging** | Aggregate all logs into one account/workspace |
-| **Log Analysis** | Athena for S3 logs, CloudWatch Insights for real-time |
-| **SIEM** | Correlates events from all sources, detects threats |
-| **Retention Policies** | Match the longest compliance requirement (up to 7 years) |
-| **Tiered Storage** | Hot → Warm → Cold → Delete to manage costs |
-| **Alerting** | Automate responses to critical security events |
-| **Cost Management** | Filter, partition, and use Parquet to reduce costs by 70%+ |
-| **Immutability** | Use Object Lock to prevent log tampering |
+| Concept                                    | Remember                                                     |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| **CloudTrail / Activity Log / Audit Logs** | Record every API call — your primary audit trail             |
+| **Management vs. Data Events**             | Management = free by default; Data = high volume, extra cost |
+| **Centralized Logging**                    | Aggregate all logs into one account/workspace                |
+| **Log Analysis**                           | Athena for S3 logs, CloudWatch Insights for real-time        |
+| **SIEM**                                   | Correlates events from all sources, detects threats          |
+| **Retention Policies**                     | Match the longest compliance requirement (up to 7 years)     |
+| **Tiered Storage**                         | Hot → Warm → Cold → Delete to manage costs                   |
+| **Alerting**                               | Automate responses to critical security events               |
+| **Cost Management**                        | Filter, partition, and use Parquet to reduce costs by 70%+   |
+| **Immutability**                           | Use Object Lock to prevent log tampering                     |
 
 ---
 

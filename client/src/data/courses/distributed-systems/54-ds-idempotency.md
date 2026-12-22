@@ -12,12 +12,12 @@ Idempotency is one of the most important concepts in distributed systems. An ope
 
 In distributed systems, failures are inevitable. Networks drop packets, services crash mid-request, and clients retry operations. Without idempotency, retries can cause unintended side effects.
 
-| Problem | Without Idempotency | With Idempotency |
-|---------|---------------------|------------------|
-| Network timeout | Payment charged twice | Payment charged once |
-| Client retry | Duplicate order created | Same order returned |
-| Message replay | Counter incremented multiple times | Counter set to correct value |
-| Crash recovery | Partial state corruption | Consistent final state |
+| Problem         | Without Idempotency                | With Idempotency             |
+| --------------- | ---------------------------------- | ---------------------------- |
+| Network timeout | Payment charged twice              | Payment charged once         |
+| Client retry    | Duplicate order created            | Same order returned          |
+| Message replay  | Counter incremented multiple times | Counter set to correct value |
+| Crash recovery  | Partial state corruption           | Consistent final state       |
 
 ### Real-World Consequences
 
@@ -76,15 +76,15 @@ UPDATE accounts SET balance = balance + 100  // Grows with each call
 
 The HTTP specification defines idempotency for standard methods:
 
-| Method | Idempotent | Safe | Description |
-|--------|-----------|------|-------------|
-| GET | Yes | Yes | Retrieve a resource |
-| HEAD | Yes | Yes | Retrieve headers only |
-| OPTIONS | Yes | Yes | Retrieve allowed methods |
-| PUT | Yes | No | Replace a resource entirely |
-| DELETE | Yes | No | Remove a resource |
-| POST | **No** | No | Create a resource or trigger action |
-| PATCH | **No** | No | Partial update (depends on implementation) |
+| Method  | Idempotent | Safe | Description                                |
+| ------- | ---------- | ---- | ------------------------------------------ |
+| GET     | Yes        | Yes  | Retrieve a resource                        |
+| HEAD    | Yes        | Yes  | Retrieve headers only                      |
+| OPTIONS | Yes        | Yes  | Retrieve allowed methods                   |
+| PUT     | Yes        | No   | Replace a resource entirely                |
+| DELETE  | Yes        | No   | Remove a resource                          |
+| POST    | **No**     | No   | Create a resource or trigger action        |
+| PATCH   | **No**     | No   | Partial update (depends on implementation) |
 
 ### Why PUT is Idempotent but POST is Not
 
@@ -247,7 +247,7 @@ async function handlePayment(req, res) {
   // Step 1: Check for existing result
   const existing = await db.query(
     "SELECT response_code, response_body FROM idempotency_keys WHERE key = $1 AND user_id = $2",
-    [idempotencyKey, req.userId]
+    [idempotencyKey, req.userId],
   );
 
   if (existing.rows.length > 0) {
@@ -266,7 +266,7 @@ async function handlePayment(req, res) {
   try {
     await db.query(
       "INSERT INTO idempotency_keys (key, user_id, request_path, request_body) VALUES ($1, $2, $3, $4)",
-      [idempotencyKey, req.userId, req.path, req.body]
+      [idempotencyKey, req.userId, req.path, req.body],
     );
   } catch (error) {
     if (error.code === "23505") {
@@ -283,7 +283,7 @@ async function handlePayment(req, res) {
     // Step 4: Store the result
     await db.query(
       "UPDATE idempotency_keys SET response_code = $1, response_body = $2 WHERE key = $3",
-      [201, result, idempotencyKey]
+      [201, result, idempotencyKey],
     );
 
     return res.status(201).json(result);
@@ -334,7 +334,7 @@ class ExactlyOnceProcessor {
     // Check if already processed
     const processed = await this.db.query(
       "SELECT result FROM processed_messages WHERE message_id = $1",
-      [messageId]
+      [messageId],
     );
 
     if (processed.rows.length > 0) {
@@ -349,7 +349,7 @@ class ExactlyOnceProcessor {
       // Double-check with row lock
       const locked = await client.query(
         "SELECT message_id FROM processed_messages WHERE message_id = $1 FOR UPDATE",
-        [messageId]
+        [messageId],
       );
 
       if (locked.rows.length > 0) {
@@ -363,7 +363,7 @@ class ExactlyOnceProcessor {
       // Mark as processed
       await client.query(
         "INSERT INTO processed_messages (message_id, result, processed_at) VALUES ($1, $2, NOW())",
-        [messageId, JSON.stringify(result)]
+        [messageId, JSON.stringify(result)],
       );
 
       await client.query("COMMIT");
@@ -423,14 +423,16 @@ await db.collection("payments").updateOne(
       processedAt: new Date(),
     },
   },
-  { upsert: true }
+  { upsert: true },
 );
 
 // Conditional write — only transition once
-await db.collection("orders").updateOne(
-  { orderId: "ord_456", status: "pending" },
-  { $set: { status: "confirmed", confirmedAt: new Date() } }
-);
+await db
+  .collection("orders")
+  .updateOne(
+    { orderId: "ord_456", status: "pending" },
+    { $set: { status: "confirmed", confirmedAt: new Date() } },
+  );
 ```
 
 ---
@@ -452,7 +454,7 @@ class IdempotentConsumer {
     // Use offset as natural idempotency key
     const alreadyProcessed = await this.db.query(
       "SELECT 1 FROM consumed_offsets WHERE offset_key = $1",
-      [offsetKey]
+      [offsetKey],
     );
 
     if (alreadyProcessed.rows.length > 0) {
@@ -465,10 +467,9 @@ class IdempotentConsumer {
       await this.processBusinessLogic(message.value, tx);
 
       // Record consumption
-      await tx.query(
-        "INSERT INTO consumed_offsets (offset_key, processed_at) VALUES ($1, NOW())",
-        [offsetKey]
-      );
+      await tx.query("INSERT INTO consumed_offsets (offset_key, processed_at) VALUES ($1, NOW())", [
+        offsetKey,
+      ]);
     });
   }
 }
@@ -489,9 +490,9 @@ async function consumeWithDedup(channel, queue, handler) {
     const isDuplicate = await redis.set(
       `dedup:${messageId}`,
       "1",
-      "NX",  // Only set if not exists
-      "EX",  // Expire
-      86400  // 24 hours
+      "NX", // Only set if not exists
+      "EX", // Expire
+      86400, // 24 hours
     );
 
     if (!isDuplicate) {
@@ -524,20 +525,20 @@ Stripe popularized the idempotency key pattern for payment APIs. Their approach 
 // Client sends idempotency key with request
 const charge = await stripe.charges.create(
   { amount: 2000, currency: "usd", source: "tok_visa" },
-  { idempotencyKey: "order-42-charge-attempt" }
+  { idempotencyKey: "order-42-charge-attempt" },
 );
 ```
 
 ### Stripe's Rules
 
-| Rule | Description |
-|------|-------------|
-| Key scope | Tied to API key (per-merchant isolation) |
-| Key lifetime | 24 hours, then expired |
-| Request matching | Key + request body must match |
-| Conflict handling | 409 if same key, different body |
-| In-progress | Returns 409 if original still processing |
-| Error results | NOT cached (allows retry with same key) |
+| Rule              | Description                              |
+| ----------------- | ---------------------------------------- |
+| Key scope         | Tied to API key (per-merchant isolation) |
+| Key lifetime      | 24 hours, then expired                   |
+| Request matching  | Key + request body must match            |
+| Conflict handling | 409 if same key, different body          |
+| In-progress       | Returns 409 if original still processing |
+| Error results     | NOT cached (allows retry with same key)  |
 
 ### Implementing Stripe-Style Idempotency
 
@@ -557,7 +558,7 @@ class StripeStyleIdempotency {
       JSON.stringify({ status: "processing", requestHash }),
       "NX",
       "EX",
-      this.TTL
+      this.TTL,
     );
 
     if (!lockResult) {
@@ -585,7 +586,7 @@ class StripeStyleIdempotency {
         JSON.stringify({ status: "complete", requestHash, result }),
         "XX",
         "EX",
-        this.TTL
+        this.TTL,
       );
 
       return result;
@@ -604,25 +605,25 @@ class StripeStyleIdempotency {
 
 ### Patterns (Do This)
 
-| Pattern | Example |
-|---------|---------|
-| Use absolute values | `SET balance = 500` instead of `balance += 100` |
-| Client-generated IDs | Client creates UUID before request |
-| Conditional updates | `UPDATE ... WHERE status = 'pending'` |
-| Upserts | `INSERT ... ON CONFLICT DO UPDATE` |
-| Token-based dedup | Store and check idempotency tokens |
-| Natural keys | Use business IDs as dedup keys |
+| Pattern              | Example                                         |
+| -------------------- | ----------------------------------------------- |
+| Use absolute values  | `SET balance = 500` instead of `balance += 100` |
+| Client-generated IDs | Client creates UUID before request              |
+| Conditional updates  | `UPDATE ... WHERE status = 'pending'`           |
+| Upserts              | `INSERT ... ON CONFLICT DO UPDATE`              |
+| Token-based dedup    | Store and check idempotency tokens              |
+| Natural keys         | Use business IDs as dedup keys                  |
 
 ### Anti-Patterns (Avoid This)
 
-| Anti-Pattern | Problem | Fix |
-|--------------|---------|-----|
-| Server-generated dedup keys | Client can't retry safely | Client generates key before first attempt |
-| Caching error responses | Client can never succeed | Only cache successful results |
-| No key expiration | Storage grows forever | Expire keys after 24-48 hours |
-| Global keys without user scope | Key collision across users | Scope keys to user/merchant |
-| Relative operations without dedup | `balance += 100` doubles on retry | Use absolute values or dedup table |
-| Idempotency at wrong layer | Applied too late in the pipeline | Apply at the entry point (API gateway) |
+| Anti-Pattern                      | Problem                           | Fix                                       |
+| --------------------------------- | --------------------------------- | ----------------------------------------- |
+| Server-generated dedup keys       | Client can't retry safely         | Client generates key before first attempt |
+| Caching error responses           | Client can never succeed          | Only cache successful results             |
+| No key expiration                 | Storage grows forever             | Expire keys after 24-48 hours             |
+| Global keys without user scope    | Key collision across users        | Scope keys to user/merchant               |
+| Relative operations without dedup | `balance += 100` doubles on retry | Use absolute values or dedup table        |
+| Idempotency at wrong layer        | Applied too late in the pipeline  | Apply at the entry point (API gateway)    |
 
 ### Decision Flowchart
 
@@ -659,8 +660,7 @@ Classify each operation as idempotent or non-idempotent:
 8. INSERT INTO logs (message) VALUES ('event occurred')
 ```
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 1. **Idempotent** — deleting again is a no-op
 2. **Non-idempotent** — creates new user each time
@@ -671,7 +671,7 @@ Classify each operation as idempotent or non-idempotent:
 7. **Non-idempotent** — relative increment
 8. **Non-idempotent** — appends new row each time
 
-</details>
+:::
 
 ### Exercise 2: Implement Idempotent Payment
 
@@ -693,8 +693,7 @@ app.post("/api/payments", async (req, res) => {
 });
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```javascript
 app.post("/api/payments", async (req, res) => {
@@ -719,7 +718,9 @@ app.post("/api/payments", async (req, res) => {
   const acquired = await redis.set(
     `payment:${req.userId}:${idempotencyKey}`,
     JSON.stringify({ status: "processing" }),
-    "NX", "EX", 86400
+    "NX",
+    "EX",
+    86400,
   );
 
   if (!acquired) {
@@ -732,7 +733,9 @@ app.post("/api/payments", async (req, res) => {
     await redis.set(
       `payment:${req.userId}:${idempotencyKey}`,
       JSON.stringify({ status: "done", code: 201, body: payment }),
-      "XX", "EX", 86400
+      "XX",
+      "EX",
+      86400,
     );
 
     return res.status(201).json(payment);
@@ -743,7 +746,7 @@ app.post("/api/payments", async (req, res) => {
 });
 ```
 
-</details>
+:::
 
 ### Exercise 3: Message Deduplication
 
@@ -758,8 +761,7 @@ async function processOnce(db, message) {
 }
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```javascript
 async function processOnce(db, message) {
@@ -773,7 +775,7 @@ async function processOnce(db, message) {
        VALUES ($1, NOW())
        ON CONFLICT (message_id) DO NOTHING
        RETURNING message_id`,
-      [message.id]
+      [message.id],
     );
 
     if (inserted.rows.length === 0) {
@@ -781,7 +783,7 @@ async function processOnce(db, message) {
       await client.query("ROLLBACK");
       const existing = await db.query(
         "SELECT result FROM processed_messages WHERE message_id = $1",
-        [message.id]
+        [message.id],
       );
       return JSON.parse(existing.rows[0].result);
     }
@@ -792,7 +794,7 @@ async function processOnce(db, message) {
     // Store result
     await client.query(
       "UPDATE processed_messages SET result = $1, completed_at = NOW() WHERE message_id = $2",
-      [JSON.stringify(result), message.id]
+      [JSON.stringify(result), message.id],
     );
 
     await client.query("COMMIT");
@@ -806,22 +808,22 @@ async function processOnce(db, message) {
 }
 ```
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Idempotency | Same operation, same result — no matter how many times |
-| HTTP methods | GET, PUT, DELETE are idempotent; POST is not |
-| Idempotency keys | Client-generated UUID sent with each request |
-| Dedup table | Server stores key → result mapping |
-| Exactly-once | Achieved via at-least-once + idempotent processing |
-| Database tricks | Upserts, conditional writes, optimistic locking |
-| Stripe pattern | 24h TTL, user-scoped, error responses not cached |
-| Golden rule | At-least-once delivery + idempotent handler = effectively-once |
+| Concept          | Key Point                                                      |
+| ---------------- | -------------------------------------------------------------- |
+| Idempotency      | Same operation, same result — no matter how many times         |
+| HTTP methods     | GET, PUT, DELETE are idempotent; POST is not                   |
+| Idempotency keys | Client-generated UUID sent with each request                   |
+| Dedup table      | Server stores key → result mapping                             |
+| Exactly-once     | Achieved via at-least-once + idempotent processing             |
+| Database tricks  | Upserts, conditional writes, optimistic locking                |
+| Stripe pattern   | 24h TTL, user-scoped, error responses not cached               |
+| Golden rule      | At-least-once delivery + idempotent handler = effectively-once |
 
 ---
 

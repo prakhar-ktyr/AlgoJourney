@@ -42,7 +42,7 @@ client/src/
 
 ### Data Flow Patterns
 
-- **Content auto-discovery**: `courses.js` and `problemResources.js` use Vite's `import.meta.glob` to auto-discover `.md` files. New content files are picked up automatically — never import them manually. The folder structure must match the expected pattern. Every sheet problem has a notes file (empty until written), and tests fail when the sheet and the files don't match or a note contains text the page would never show. Tests also fail when a table row in a lesson or note doesn't have as many cells as its header.
+- **Content auto-discovery**: `courses.js` and `problemResources.js` use Vite's `import.meta.glob` to auto-discover `.md` files. New content files are picked up automatically — never import them manually. The folder structure must match the expected pattern. Every sheet problem has a notes file (empty until written), and tests fail when the sheet and the files don't match or a note contains text the page would never show. Tests also fail when a lesson or note contains Markdown its page can't show: an HTML tag, an incomplete `:::details` block, or a table row with more or fewer cells than the header.
 - **Client–server enum mirroring**: `data/topics.js` defines `TUTORIAL_CATEGORIES` and `ALL_TOPICS` on the client; `models/Tutorial.js` and `models/DSAQuestion.js` define matching enums on the server. These must stay in sync when modified.
 - **State management**: React Context for shared UI state (`ReaderModeContext`). No Redux or Zustand. Keep it this way unless a clear need emerges.
 - **Persistence via localStorage**: Used for DSA progress (`dsa-progress`), language preference (`preferred-language`), and reader mode settings (`reader-mode-prefs`). Follow this pattern for new user preferences.

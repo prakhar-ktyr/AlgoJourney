@@ -12,12 +12,12 @@ Strong consistency (linearizability) is the strongest single-object consistency 
 
 In a distributed system, data is replicated across multiple nodes. Strong consistency ensures that **all nodes see the same data at the same time** — every read returns the most recent write, regardless of which replica serves the request.
 
-| Property | Description |
-|----------|-------------|
-| Freshness | Every read sees the latest write |
-| Total order | All operations appear in a single global order |
-| Real-time | The order respects real-time precedence |
-| Single-copy illusion | System appears as one node to clients |
+| Property             | Description                                    |
+| -------------------- | ---------------------------------------------- |
+| Freshness            | Every read sees the latest write               |
+| Total order          | All operations appear in a single global order |
+| Real-time            | The order respects real-time precedence        |
+| Single-copy illusion | System appears as one node to clients          |
 
 Strong consistency eliminates anomalies like stale reads, lost updates, and conflicting views of data across clients.
 
@@ -77,13 +77,13 @@ Linearizability makes a replicated object indistinguishable from a non-replicate
 
 Both models impose a total order on operations, but they differ in how that order relates to real time.
 
-| Property | Sequential Consistency | Linearizability |
-|----------|----------------------|-----------------|
-| Total order exists | Yes | Yes |
-| Respects per-process order | Yes | Yes |
-| Respects real-time order | **No** | **Yes** |
-| Composable | No | Yes |
-| Strength | Weaker | Stronger |
+| Property                   | Sequential Consistency | Linearizability |
+| -------------------------- | ---------------------- | --------------- |
+| Total order exists         | Yes                    | Yes             |
+| Respects per-process order | Yes                    | Yes             |
+| Respects real-time order   | **No**                 | **Yes**         |
+| Composable                 | No                     | Yes             |
+| Strength                   | Weaker                 | Stronger        |
 
 ### Example: The Difference
 
@@ -168,11 +168,11 @@ Use a consensus protocol to replicate a log of operations. Every write is commit
 
 For **linearizable reads** in Raft:
 
-| Method | How It Works | Trade-off |
-|--------|-------------|-----------|
-| Read through log | Treat reads as log entries | High latency |
-| ReadIndex | Leader confirms leadership, then reads | Lower latency |
-| Lease-based reads | Leader uses time-based lease | Depends on clock accuracy |
+| Method            | How It Works                           | Trade-off                 |
+| ----------------- | -------------------------------------- | ------------------------- |
+| Read through log  | Treat reads as log entries             | High latency              |
+| ReadIndex         | Leader confirms leadership, then reads | Lower latency             |
+| Lease-based reads | Leader uses time-based lease           | Depends on clock accuracy |
 
 #### Paxos-Based Approach
 
@@ -218,9 +218,7 @@ async function quorumRead(key, replicas, R) {
   const responses = await queryReplicas(replicas, key, R);
 
   // Find the response with the highest version
-  const latest = responses.reduce((max, resp) =>
-    resp.version > max.version ? resp : max
-  );
+  const latest = responses.reduce((max, resp) => (resp.version > max.version ? resp : max));
 
   // Read-repair: propagate latest to stale replicas
   for (const resp of responses) {
@@ -241,11 +239,11 @@ async function quorumRead(key, replicas, R) {
 
 Linearizability requires coordination, which adds latency:
 
-| Operation | Without Coordination | With Linearizability |
-|-----------|---------------------|---------------------|
-| Write | Local write (~1ms) | Consensus round (~5-50ms) |
-| Read | Local read (~0.1ms) | Leader read or quorum (~2-20ms) |
-| Cross-datacenter | N/A | Consensus across DCs (~100-300ms) |
+| Operation        | Without Coordination | With Linearizability              |
+| ---------------- | -------------------- | --------------------------------- |
+| Write            | Local write (~1ms)   | Consensus round (~5-50ms)         |
+| Read             | Local read (~0.1ms)  | Leader read or quorum (~2-20ms)   |
+| Cross-datacenter | N/A                  | Consensus across DCs (~100-300ms) |
 
 The minimum latency for a linearizable operation across two datacenters separated by distance $d$ is bounded by:
 
@@ -278,10 +276,10 @@ Normal operation:      Partition:
 
 PACELC extends CAP: even when there is **no partition**, there is a trade-off between **latency** and **consistency**:
 
-| Scenario | Trade-off |
-|----------|-----------|
+| Scenario      | Trade-off                   |
+| ------------- | --------------------------- |
 | Partition (P) | Availability vs Consistency |
-| Else (E) | Latency vs Consistency |
+| Else (E)      | Latency vs Consistency      |
 
 Systems like DynamoDB choose availability and low latency (PA/EL), while systems like ZooKeeper choose consistency (PC/EC).
 
@@ -323,26 +321,26 @@ linearizability requires read() = 1.
 
 ### Notable Jepsen Findings
 
-| System | Issue Found |
-|--------|-------------|
-| MongoDB | Stale reads from secondaries violated linearizability |
-| Redis Cluster | Data loss during failover |
-| etcd | Lease-based reads could read stale data |
-| CockroachDB | Serializable anomaly under clock skew |
-| PostgreSQL | Serializable isolation wasn't always serializable |
+| System        | Issue Found                                           |
+| ------------- | ----------------------------------------------------- |
+| MongoDB       | Stale reads from secondaries violated linearizability |
+| Redis Cluster | Data loss during failover                             |
+| etcd          | Lease-based reads could read stale data               |
+| CockroachDB   | Serializable anomaly under clock skew                 |
+| PostgreSQL    | Serializable isolation wasn't always serializable     |
 
 ---
 
 ## Systems with Strong Consistency
 
-| System | Mechanism | Scope |
-|--------|-----------|-------|
-| **ZooKeeper** | ZAB protocol (leader-based) | Single object (znode) |
-| **etcd** | Raft consensus | Key-value operations |
-| **Google Spanner** | Paxos + TrueTime | Global transactions |
-| **CockroachDB** | Raft + hybrid-logical clocks | Serializable transactions |
-| **FoundationDB** | OCC + Paxos | Serializable transactions |
-| **TiKV** | Raft consensus | Key-value operations |
+| System             | Mechanism                    | Scope                     |
+| ------------------ | ---------------------------- | ------------------------- |
+| **ZooKeeper**      | ZAB protocol (leader-based)  | Single object (znode)     |
+| **etcd**           | Raft consensus               | Key-value operations      |
+| **Google Spanner** | Paxos + TrueTime             | Global transactions       |
+| **CockroachDB**    | Raft + hybrid-logical clocks | Serializable transactions |
+| **FoundationDB**   | OCC + Paxos                  | Serializable transactions |
+| **TiKV**           | Raft consensus               | Key-value operations      |
 
 ### Google Spanner: Global Linearizability
 
@@ -377,7 +375,7 @@ async function acquireLock(etcdClient, lockKey, owner, ttl) {
   const txn = etcdClient.transaction();
   // Only acquire if key doesn't exist (CAS)
   const result = await txn
-    .if(lockKey, 'Create', '==', 0)  // key doesn't exist
+    .if(lockKey, "Create", "==", 0) // key doesn't exist
     .then(put(lockKey, owner, { lease: ttl }))
     .else(get(lockKey))
     .commit();
@@ -415,12 +413,12 @@ Without linearizability:
 
 Distributed systems rely on configuration (membership, feature flags) that must be consistent:
 
-| Application | Consequence of Inconsistency |
-|-------------|------------------------------|
-| Service discovery | Requests routed to dead nodes |
-| Feature flags | Different behavior for same user |
-| Schema changes | Data corruption |
-| Access control | Security violations |
+| Application       | Consequence of Inconsistency     |
+| ----------------- | -------------------------------- |
+| Service discovery | Requests routed to dead nodes    |
+| Feature flags     | Different behavior for same user |
+| Schema changes    | Data corruption                  |
+| Access control    | Security violations              |
 
 ---
 
@@ -475,13 +473,13 @@ $$\text{read}_i \text{ returns version } v \implies \forall j > i: \text{read}_j
 
 ### Comparison of Session Guarantees
 
-| Guarantee | Ensures | Does NOT Ensure |
-|-----------|---------|-----------------|
-| Read-your-writes | See own writes | See others' writes |
-| Monotonic reads | No "going back in time" | See latest value |
-| Monotonic writes | Own writes ordered | Global ordering |
-| Writes-follow-reads | Causal ordering | Real-time ordering |
-| **Linearizability** | All of the above + real-time | — (strongest) |
+| Guarantee           | Ensures                      | Does NOT Ensure    |
+| ------------------- | ---------------------------- | ------------------ |
+| Read-your-writes    | See own writes               | See others' writes |
+| Monotonic reads     | No "going back in time"      | See latest value   |
+| Monotonic writes    | Own writes ordered           | Global ordering    |
+| Writes-follow-reads | Causal ordering              | Real-time ordering |
+| **Linearizability** | All of the above + real-time | — (strongest)      |
 
 ---
 
@@ -497,46 +495,46 @@ Client B:          |── write(x=2) ──|
 Client C:                               |── read(x) → 1 ──|
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 This history is **NOT linearizable**.
 
 Since `write(x=2)` completes before `read(x)` starts, linearizability requires `read(x)` to return 2 (or a later value). Returning 1 violates real-time ordering because it reflects a state that was superseded before the read began.
 
-</details>
+:::
 
 ### Exercise 2: Quorum Arithmetic
 
 A system has $N = 7$ replicas. What are the minimum values of $W$ and $R$ to guarantee linearizable reads (assuming proper implementation)?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 We need $W + R > N$, so $W + R > 7$.
 
 Common configurations:
+
 - $W = 4, R = 4$ (balanced)
 - $W = 5, R = 3$ (write-heavy optimization)
 - $W = 3, R = 5$ (read-heavy optimization)
 
 Any combination where $W + R \geq 8$ ensures quorum intersection. Note: quorum intersection is necessary but not sufficient — you also need proper conflict resolution and read-repair.
 
-</details>
+:::
 
 ### Exercise 3: Design Decision
 
 You are building a distributed counter that tracks ad impressions. The counter is incremented millions of times per second across 5 datacenters. Do you need linearizability? What consistency model would you choose?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Linearizability is NOT needed** for this use case because:
+
 - Approximate counts are acceptable for ad impressions
 - The write rate makes consensus per-increment prohibitively expensive
 - No operation depends on reading the exact current value
 
 **Recommended approach**: Eventual consistency with CRDTs (G-Counter):
+
 - Each datacenter maintains a local counter
 - Counters merge using max per-node values
 - Global count = sum of all node counters
@@ -544,7 +542,7 @@ You are building a distributed counter that tracks ad impressions. The counter i
 
 Trade-off: counts may lag by seconds, but total is eventually accurate.
 
-</details>
+:::
 
 ### Exercise 4: Jepsen History Analysis
 
@@ -559,8 +557,7 @@ Process 2: ok read() → 1
 
 Is this history linearizable? Find a valid linearization or prove it is not.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 This history **IS linearizable**. A valid linearization:
 
@@ -570,21 +567,21 @@ This history **IS linearizable**. A valid linearization:
 
 This works because Process 1's read overlaps with Process 0's write — it is allowed to linearize before the write. Process 2's read starts after the write completes, so it must see 1 (which it does).
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Strong consistency | System behaves as single copy |
-| Linearizability | Real-time ordering of operations |
-| Sequential consistency | Total order without real-time constraint |
-| Implementation | Single node, consensus, or quorums |
-| CAP trade-off | Cannot have linearizability + availability during partition |
-| Testing | Jepsen verifies linearizability under faults |
-| Session guarantees | Weaker but cheaper alternatives |
+| Concept                | Key Point                                                   |
+| ---------------------- | ----------------------------------------------------------- |
+| Strong consistency     | System behaves as single copy                               |
+| Linearizability        | Real-time ordering of operations                            |
+| Sequential consistency | Total order without real-time constraint                    |
+| Implementation         | Single node, consensus, or quorums                          |
+| CAP trade-off          | Cannot have linearizability + availability during partition |
+| Testing                | Jepsen verifies linearizability under faults                |
+| Session guarantees     | Weaker but cheaper alternatives                             |
 
 Strong consistency is the gold standard for correctness but comes at the cost of performance and availability. Use it when **correctness is non-negotiable** (locks, financial data, unique constraints) and prefer weaker models when **approximate or eventual answers suffice** (analytics, caches, social feeds).
 
@@ -595,4 +592,4 @@ Strong consistency is the gold standard for correctness but comes at the cost of
 - Herlihy & Wing, "Linearizability: A Correctness Condition for Concurrent Objects" (1990)
 - Jepsen analyses: [jepsen.io/analyses](https://jepsen.io/analyses)
 - Corbett et al., "Spanner: Google's Globally-Distributed Database" (2012)
-- Kleppmann, *Designing Data-Intensive Applications*, Chapter 9
+- Kleppmann, _Designing Data-Intensive Applications_, Chapter 9

@@ -12,11 +12,11 @@ The CAP theorem is one of the most fundamental results in distributed systems th
 
 The CAP theorem states that a distributed data store can provide at most **two out of three** guarantees simultaneously:
 
-| Property | Definition |
-|----------|-----------|
-| **Consistency (C)** | Every read receives the most recent write or an error |
-| **Availability (A)** | Every request receives a non-error response (without guarantee it contains the most recent write) |
-| **Partition Tolerance (P)** | The system continues to operate despite arbitrary message loss or failure of part of the network |
+| Property                    | Definition                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Consistency (C)**         | Every read receives the most recent write or an error                                             |
+| **Availability (A)**        | Every request receives a non-error response (without guarantee it contains the most recent write) |
+| **Partition Tolerance (P)** | The system continues to operate despite arbitrary message loss or failure of part of the network  |
 
 ---
 
@@ -32,7 +32,7 @@ This was initially presented as a rule of thumb for practitioners designing larg
 
 ### Gilbert-Lynch Proof (2002)
 
-Seth Gilbert and Nancy Lynch of MIT formally proved the conjecture in their paper *"Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"*.
+Seth Gilbert and Nancy Lynch of MIT formally proved the conjecture in their paper _"Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"_.
 
 The proof demonstrates that in an asynchronous network model:
 
@@ -102,12 +102,12 @@ CP systems prioritize consistency over availability during network partitions. W
 
 ### Characteristics
 
-| Aspect | Behaviour |
-|--------|-----------|
-| During partition | Some nodes refuse reads/writes |
-| After partition heals | Full service resumes immediately |
-| Consistency model | Strong (linearizable or sequential) |
-| Typical use case | Financial systems, coordination services |
+| Aspect                | Behaviour                                |
+| --------------------- | ---------------------------------------- |
+| During partition      | Some nodes refuse reads/writes           |
+| After partition heals | Full service resumes immediately         |
+| Consistency model     | Strong (linearizable or sequential)      |
+| Typical use case      | Financial systems, coordination services |
 
 ### Examples of CP Systems
 
@@ -162,7 +162,7 @@ HBase relies on a single RegionServer owning each region. If that server is part
 // CP behaviour with majority write concern
 db.collection.insertOne(
   { item: "critical_record", value: 42 },
-  { writeConcern: { w: "majority", wtimeout: 5000 } }
+  { writeConcern: { w: "majority", wtimeout: 5000 } },
 );
 // Fails if majority of replica set is unreachable
 ```
@@ -175,12 +175,12 @@ AP systems prioritize availability over consistency during partitions. Every nod
 
 ### Characteristics
 
-| Aspect | Behaviour |
-|--------|-----------|
-| During partition | All nodes continue serving requests |
+| Aspect                | Behaviour                                   |
+| --------------------- | ------------------------------------------- |
+| During partition      | All nodes continue serving requests         |
 | After partition heals | Conflict resolution / reconciliation needed |
-| Consistency model | Eventual consistency |
-| Typical use case | Shopping carts, social media feeds, DNS |
+| Consistency model     | Eventual consistency                        |
+| Typical use case      | Shopping carts, social media feeds, DNS     |
 
 ### Examples of AP Systems
 
@@ -290,18 +290,18 @@ Where $N$ is the number of replicas and $T_{\text{replication}}$ is the round-tr
 
 ### PACELC Classification of Real Systems
 
-| System | P+A/P+C | E+L/E+C | Classification |
-|--------|---------|---------|----------------|
-| Cassandra | PA | EL | PA/EL |
-| DynamoDB | PA | EL | PA/EL |
-| CouchDB | PA | EL | PA/EL |
-| MongoDB | PC | EC | PC/EC |
-| ZooKeeper | PC | EC | PC/EC |
-| HBase | PC | EC | PC/EC |
-| PNUTS (Yahoo) | PC | EL | PC/EL |
-| Cosmos DB | PA/PC | EL/EC | Configurable |
-| CockroachDB | PC | EC | PC/EC |
-| Spanner | PC | EC | PC/EC (with TrueTime) |
+| System        | P+A/P+C | E+L/E+C | Classification        |
+| ------------- | ------- | ------- | --------------------- |
+| Cassandra     | PA      | EL      | PA/EL                 |
+| DynamoDB      | PA      | EL      | PA/EL                 |
+| CouchDB       | PA      | EL      | PA/EL                 |
+| MongoDB       | PC      | EC      | PC/EC                 |
+| ZooKeeper     | PC      | EC      | PC/EC                 |
+| HBase         | PC      | EC      | PC/EC                 |
+| PNUTS (Yahoo) | PC      | EL      | PC/EL                 |
+| Cosmos DB     | PA/PC   | EL/EC   | Configurable          |
+| CockroachDB   | PC      | EC      | PC/EC                 |
+| Spanner       | PC      | EC      | PC/EC (with TrueTime) |
 
 ### PC/EL: An Interesting Trade-off
 
@@ -332,19 +332,19 @@ Reality:
 
 Network partitions are more common than many assume:
 
-| Study | Finding |
-|-------|---------|
+| Study                     | Finding                                          |
+| ------------------------- | ------------------------------------------------ |
 | Bailis & Kingsbury (2014) | Partitions in cloud environments occur regularly |
-| Google (Spanner paper) | Cross-datacenter links experience outages |
-| Aphyr/Jepsen testing | Many databases fail under partition conditions |
+| Google (Spanner paper)    | Cross-datacenter links experience outages        |
+| Aphyr/Jepsen testing      | Many databases fail under partition conditions   |
 
 ### Misconception 3: "C in CAP = C in ACID"
 
-| CAP Consistency | ACID Consistency |
-|-----------------|------------------|
+| CAP Consistency                                                | ACID Consistency                                           |
+| -------------------------------------------------------------- | ---------------------------------------------------------- |
 | Linearizability (all nodes see the same data at the same time) | Database invariants hold (constraints, triggers, cascades) |
-| About replication agreement | About data integrity rules |
-| Distributed systems concept | Single-node database concept |
+| About replication agreement                                    | About data integrity rules                                 |
+| Distributed systems concept                                    | Single-node database concept                               |
 
 ### Misconception 4: "Binary Choice"
 
@@ -383,11 +383,11 @@ $$
 
 ### Harvest vs. Yield Trade-offs
 
-| Strategy | Harvest | Yield | Example |
-|----------|---------|-------|---------|
-| Full consistency | 100% | Reduced during partitions | CP system |
-| Full availability | Potentially < 100% | ~100% | AP system |
-| Graceful degradation | Partial | High | Search with fewer shards |
+| Strategy             | Harvest            | Yield                     | Example                  |
+| -------------------- | ------------------ | ------------------------- | ------------------------ |
+| Full consistency     | 100%               | Reduced during partitions | CP system                |
+| Full availability    | Potentially < 100% | ~100%                     | AP system                |
+| Graceful degradation | Partial            | High                      | Search with fewer shards |
 
 ### Practical Application
 
@@ -485,14 +485,14 @@ $$
 
 ## Summary Table
 
-| Concept | Key Insight |
-|---------|------------|
-| CAP Theorem | During partitions, choose consistency or availability |
-| CP Systems | Reject requests during partitions to maintain correctness |
-| AP Systems | Serve potentially stale data to remain available |
-| PACELC | Extends CAP to normal operation: latency vs. consistency |
-| Harvest & Yield | Quantifies partial availability and degradation |
-| Tunable Consistency | Most real systems allow per-operation trade-offs |
+| Concept             | Key Insight                                               |
+| ------------------- | --------------------------------------------------------- |
+| CAP Theorem         | During partitions, choose consistency or availability     |
+| CP Systems          | Reject requests during partitions to maintain correctness |
+| AP Systems          | Serve potentially stale data to remain available          |
+| PACELC              | Extends CAP to normal operation: latency vs. consistency  |
+| Harvest & Yield     | Quantifies partial availability and degradation           |
+| Tunable Consistency | Most real systems allow per-operation trade-offs          |
 
 ---
 
@@ -508,8 +508,7 @@ For each scenario, determine if the system should be CP or AP:
 4. A content delivery network (CDN)
 5. A medical records system
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **CP** — Incorrect trades can cause financial loss; better to reject than execute wrong
 2. **AP** — Showing 1,042 vs 1,043 likes briefly is acceptable
@@ -517,7 +516,7 @@ For each scenario, determine if the system should be CP or AP:
 4. **AP** — Serving slightly stale content is better than being unavailable
 5. **CP** — Patient safety requires accurate, consistent data
 
-</details>
+:::
 
 ### Exercise 2: PACELC Classification
 
@@ -527,14 +526,13 @@ Given the following system behaviours, classify each as PA/EL, PA/EC, PC/EL, or 
 2. During partition: minority side stops accepting writes. Normal operation: all reads go through the leader.
 3. During partition: minority side stops accepting writes. Normal operation: reads served from any replica without leader involvement.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **PA/EL** — Available during partition + low-latency reads normally (e.g., Cassandra)
 2. **PC/EC** — Consistent during partition + consistent normally (e.g., ZooKeeper)
 3. **PC/EL** — Consistent during partition + low-latency normally (e.g., PNUTS)
 
-</details>
+:::
 
 ### Exercise 3: Quorum Calculation
 
@@ -542,44 +540,43 @@ A system has $N = 5$ replicas. Calculate the minimum values of $R$ (read replica
 
 Find three valid $(R, W)$ combinations and discuss their trade-offs.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The constraint is $R + W > 5$, so $R + W \geq 6$.
 
-| R | W | Read Latency | Write Latency | Fault Tolerance |
-|---|---|-------------|--------------|-----------------|
-| 3 | 3 | Medium | Medium | Tolerates 2 failures for both |
-| 2 | 4 | Low | High | Tolerates 3 read failures, 1 write failure |
-| 5 | 1 | High | Low | Tolerates 0 read failures, 4 write failures |
+| R   | W   | Read Latency | Write Latency | Fault Tolerance                             |
+| --- | --- | ------------ | ------------- | ------------------------------------------- |
+| 3   | 3   | Medium       | Medium        | Tolerates 2 failures for both               |
+| 2   | 4   | Low          | High          | Tolerates 3 read failures, 1 write failure  |
+| 5   | 1   | High         | Low           | Tolerates 0 read failures, 4 write failures |
 
 - $(3, 3)$: Balanced — good general-purpose choice
 - $(2, 4)$: Read-optimised — good for read-heavy workloads
 - $(5, 1)$: Write-optimised — rarely used (reads require all replicas)
 
-</details>
+:::
 
 ### Exercise 4: Design Challenge
 
 Design the consistency strategy for a ride-sharing app that has:
+
 - Driver location updates (high frequency, geo-distributed)
 - Payment processing (financial transactions)
 - Ride matching (time-sensitive, regional)
 
 Specify CP vs AP for each component and justify your choice.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Component | Choice | Justification |
-|-----------|--------|---------------|
-| Driver location | **AP** (PA/EL) | High frequency updates; showing a driver 2 seconds behind is acceptable; availability is critical for UX |
-| Payment processing | **CP** (PC/EC) | Financial correctness is paramount; better to delay a charge than double-charge or lose revenue |
-| Ride matching | **AP with bounded staleness** | Must respond quickly; a slightly outdated driver list is acceptable; can validate match with a consistent read before confirming |
+| Component          | Choice                        | Justification                                                                                                                    |
+| ------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Driver location    | **AP** (PA/EL)                | High frequency updates; showing a driver 2 seconds behind is acceptable; availability is critical for UX                         |
+| Payment processing | **CP** (PC/EC)                | Financial correctness is paramount; better to delay a charge than double-charge or lose revenue                                  |
+| Ride matching      | **AP with bounded staleness** | Must respond quickly; a slightly outdated driver list is acceptable; can validate match with a consistent read before confirming |
 
 This demonstrates that real systems are **not** uniformly CP or AP — different components within the same application make different trade-offs.
 
-</details>
+:::
 
 ---
 

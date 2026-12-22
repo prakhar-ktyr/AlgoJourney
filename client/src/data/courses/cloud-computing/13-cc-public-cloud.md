@@ -85,14 +85,14 @@ The hypervisor enforces isolation.
 
 ### Isolation Layers
 
-| Layer              | Isolation Mechanism                        |
-|--------------------|--------------------------------------------|
-| **Compute**        | Hypervisor, dedicated vCPU/RAM allocation  |
-| **Storage**        | Encrypted volumes, separate logical disks  |
-| **Network**        | Virtual Private Clouds (VPCs), VLANs       |
-| **Data**           | Encryption at rest, separate encryption keys|
-| **Identity**       | Separate IAM tenants/accounts              |
-| **Billing**        | Separate billing accounts and metering     |
+| Layer        | Isolation Mechanism                          |
+| ------------ | -------------------------------------------- |
+| **Compute**  | Hypervisor, dedicated vCPU/RAM allocation    |
+| **Storage**  | Encrypted volumes, separate logical disks    |
+| **Network**  | Virtual Private Clouds (VPCs), VLANs         |
+| **Data**     | Encryption at rest, separate encryption keys |
+| **Identity** | Separate IAM tenants/accounts                |
+| **Billing**  | Separate billing accounts and metering       |
 
 ### Multi-Tenancy Concerns and Mitigations
 
@@ -120,15 +120,15 @@ Concern: "Can government subpoenas access my data?"
 
 ### Market Share Overview (2025)
 
-| Provider                   | Market Share | Annual Revenue | Strengths                          |
-|----------------------------|-------------|----------------|------------------------------------|
-| **Amazon Web Services (AWS)** | ~31%      | ~$100B+        | Broadest service catalog           |
-| **Microsoft Azure**         | ~25%       | ~$80B+         | Enterprise/hybrid integration      |
-| **Google Cloud Platform (GCP)** | ~11%   | ~$40B+         | Data/AI/ML, Kubernetes             |
-| **Alibaba Cloud**           | ~4%        | ~$15B+         | Dominant in China/Asia-Pacific     |
-| **Oracle Cloud (OCI)**      | ~3%        | ~$8B+          | Database workloads, enterprise     |
-| **IBM Cloud**               | ~2%        | ~$6B+          | Hybrid cloud, mainframe migration  |
-| Others (DigitalOcean, Linode/Akamai, etc.) | ~24% | Varies | Niche, developer-friendly   |
+| Provider                                   | Market Share | Annual Revenue | Strengths                         |
+| ------------------------------------------ | ------------ | -------------- | --------------------------------- |
+| **Amazon Web Services (AWS)**              | ~31%         | ~$100B+        | Broadest service catalog          |
+| **Microsoft Azure**                        | ~25%         | ~$80B+         | Enterprise/hybrid integration     |
+| **Google Cloud Platform (GCP)**            | ~11%         | ~$40B+         | Data/AI/ML, Kubernetes            |
+| **Alibaba Cloud**                          | ~4%          | ~$15B+         | Dominant in China/Asia-Pacific    |
+| **Oracle Cloud (OCI)**                     | ~3%          | ~$8B+          | Database workloads, enterprise    |
+| **IBM Cloud**                              | ~2%          | ~$6B+          | Hybrid cloud, mainframe migration |
+| Others (DigitalOcean, Linode/Akamai, etc.) | ~24%         | Varies         | Niche, developer-friendly         |
 
 ### AWS (Amazon Web Services)
 
@@ -218,14 +218,14 @@ Best for:
 
 ### Other Notable Providers
 
-| Provider         | Best For                              | Notable Feature                    |
-|------------------|---------------------------------------|------------------------------------|
-| **DigitalOcean** | Developers, small businesses          | Simplicity, flat pricing           |
-| **Linode (Akamai)** | Developers, edge computing         | Developer-friendly, CDN backbone   |
-| **Vultr**        | Developers needing global VMs         | Bare metal, GPU instances          |
-| **Hetzner**      | European-based, budget-conscious      | Low-cost, strong EU presence       |
-| **OVHcloud**     | European data sovereignty             | EU-owned, GDPR focus               |
-| **Oracle Cloud** | Enterprise databases, Oracle workloads| Always Free tier, competitive VMs  |
+| Provider            | Best For                               | Notable Feature                   |
+| ------------------- | -------------------------------------- | --------------------------------- |
+| **DigitalOcean**    | Developers, small businesses           | Simplicity, flat pricing          |
+| **Linode (Akamai)** | Developers, edge computing             | Developer-friendly, CDN backbone  |
+| **Vultr**           | Developers needing global VMs          | Bare metal, GPU instances         |
+| **Hetzner**         | European-based, budget-conscious       | Low-cost, strong EU presence      |
+| **OVHcloud**        | European data sovereignty              | EU-owned, GDPR focus              |
+| **Oracle Cloud**    | Enterprise databases, Oracle workloads | Always Free tier, competitive VMs |
 
 ---
 
@@ -249,13 +249,13 @@ Example: AWS Regions
 
 **How to choose a region:**
 
-| Factor               | Consideration                                    |
-|----------------------|--------------------------------------------------|
-| **Latency**          | Pick the region closest to your users            |
-| **Compliance**       | Some regulations require data in specific regions|
-| **Service availability** | Not all services are in all regions          |
-| **Cost**             | Pricing varies by region (up to 20% difference)  |
-| **Disaster recovery**| Use a second region for failover                 |
+| Factor                   | Consideration                                     |
+| ------------------------ | ------------------------------------------------- |
+| **Latency**              | Pick the region closest to your users             |
+| **Compliance**           | Some regulations require data in specific regions |
+| **Service availability** | Not all services are in all regions               |
+| **Cost**                 | Pricing varies by region (up to 20% difference)   |
+| **Disaster recovery**    | Use a second region for failover                  |
 
 ### Availability Zones (AZs)
 
@@ -319,11 +319,11 @@ Content Delivery Flow:
   Origin Server              ← Generate response
 ```
 
-| Provider   | Edge Locations | CDN Service     |
-|------------|---------------|-----------------|
-| **AWS**    | 600+          | CloudFront      |
-| **Azure**  | 190+          | Azure CDN       |
-| **GCP**    | 200+          | Cloud CDN       |
+| Provider  | Edge Locations | CDN Service |
+| --------- | -------------- | ----------- |
+| **AWS**   | 600+           | CloudFront  |
+| **Azure** | 190+           | Azure CDN   |
+| **GCP**   | 200+           | Cloud CDN   |
 
 ---
 
@@ -331,12 +331,12 @@ Content Delivery Flow:
 
 ### Pricing Models
 
-| Model                  | Description                               | Savings  | Best For                    |
-|------------------------|-------------------------------------------|----------|-----------------------------|
-| **On-Demand**          | Pay by the hour/second, no commitment     | 0%       | Variable, unpredictable work|
-| **Reserved/Committed** | 1-3 year commitment for lower rates       | 30-72%   | Steady-state workloads      |
-| **Spot/Preemptible**   | Bid on spare capacity, can be interrupted  | 60-90%   | Batch jobs, fault-tolerant  |
-| **Free Tier**          | Limited resources at no cost              | 100%     | Learning, prototyping       |
+| Model                  | Description                               | Savings | Best For                     |
+| ---------------------- | ----------------------------------------- | ------- | ---------------------------- |
+| **On-Demand**          | Pay by the hour/second, no commitment     | 0%      | Variable, unpredictable work |
+| **Reserved/Committed** | 1-3 year commitment for lower rates       | 30-72%  | Steady-state workloads       |
+| **Spot/Preemptible**   | Bid on spare capacity, can be interrupted | 60-90%  | Batch jobs, fault-tolerant   |
+| **Free Tier**          | Limited resources at no cost              | 100%    | Learning, prototyping        |
 
 ### Cost Comparison Example
 
@@ -406,15 +406,15 @@ Common surprises on your cloud bill:
 
 ### Built-in Security Features
 
-| Feature                  | AWS                  | Azure                | GCP                    |
-|--------------------------|----------------------|----------------------|------------------------|
-| **Identity & Access**    | IAM                  | Entra ID             | Cloud IAM              |
-| **Encryption at Rest**   | KMS, SSE             | Azure Key Vault      | Cloud KMS              |
-| **Encryption in Transit**| TLS/SSL, ACM         | App Gateway, TLS     | Managed SSL            |
-| **DDoS Protection**      | Shield               | DDoS Protection      | Cloud Armor            |
-| **Firewall**             | Security Groups, WAF | NSG, Azure Firewall  | Cloud Firewall, WAF    |
-| **Threat Detection**     | GuardDuty            | Sentinel             | Security Command Center|
-| **Secrets Management**   | Secrets Manager      | Key Vault            | Secret Manager         |
+| Feature                   | AWS                  | Azure               | GCP                     |
+| ------------------------- | -------------------- | ------------------- | ----------------------- |
+| **Identity & Access**     | IAM                  | Entra ID            | Cloud IAM               |
+| **Encryption at Rest**    | KMS, SSE             | Azure Key Vault     | Cloud KMS               |
+| **Encryption in Transit** | TLS/SSL, ACM         | App Gateway, TLS    | Managed SSL             |
+| **DDoS Protection**       | Shield               | DDoS Protection     | Cloud Armor             |
+| **Firewall**              | Security Groups, WAF | NSG, Azure Firewall | Cloud Firewall, WAF     |
+| **Threat Detection**      | GuardDuty            | Sentinel            | Security Command Center |
+| **Secrets Management**    | Secrets Manager      | Key Vault           | Secret Manager          |
 
 ### Security Best Practices
 
@@ -458,18 +458,18 @@ Major public cloud providers maintain extensive compliance certifications:
 
 ### Common Certifications
 
-| Certification | What It Covers                          | Who Needs It                    |
-|---------------|------------------------------------------|---------------------------------|
-| **SOC 2 Type II** | Security, availability, confidentiality | Most businesses              |
-| **ISO 27001** | Information security management system   | International businesses        |
-| **ISO 27017** | Cloud-specific security controls         | Cloud-first organizations       |
-| **ISO 27018** | Protection of personal data in cloud     | Organizations handling PII      |
-| **HIPAA**     | Protected health information             | Healthcare organizations (US)   |
-| **PCI DSS**   | Payment card data security               | Anyone processing payments      |
-| **FedRAMP**   | US federal government security           | US government contractors       |
-| **GDPR**      | EU data protection regulation            | Organizations serving EU users  |
-| **SOX**       | Financial reporting integrity            | Publicly traded companies       |
-| **CSA STAR**  | Cloud-specific security assurance        | Security-conscious organizations|
+| Certification     | What It Covers                          | Who Needs It                     |
+| ----------------- | --------------------------------------- | -------------------------------- |
+| **SOC 2 Type II** | Security, availability, confidentiality | Most businesses                  |
+| **ISO 27001**     | Information security management system  | International businesses         |
+| **ISO 27017**     | Cloud-specific security controls        | Cloud-first organizations        |
+| **ISO 27018**     | Protection of personal data in cloud    | Organizations handling PII       |
+| **HIPAA**         | Protected health information            | Healthcare organizations (US)    |
+| **PCI DSS**       | Payment card data security              | Anyone processing payments       |
+| **FedRAMP**       | US federal government security          | US government contractors        |
+| **GDPR**          | EU data protection regulation           | Organizations serving EU users   |
+| **SOX**           | Financial reporting integrity           | Publicly traded companies        |
+| **CSA STAR**      | Cloud-specific security assurance       | Security-conscious organizations |
 
 ### Provider Certification Comparison
 
@@ -510,29 +510,29 @@ GCP Compliance Programs:    90+
 
 ### Advantages
 
-| Advantage               | Description                                              |
-|--------------------------|----------------------------------------------------------|
-| **No CapEx**             | No upfront hardware investment                           |
-| **Elastic Scaling**      | Scale up or down in minutes, not months                  |
-| **Global Reach**         | Deploy worldwide without building data centers           |
-| **Innovation Speed**     | Access to latest technologies (AI, IoT, blockchain)      |
-| **Reliability**          | Built-in redundancy across availability zones            |
-| **Security Investment**  | Providers spend billions on security annually            |
-| **Managed Services**     | Offload undifferentiated heavy lifting                   |
-| **Pay-as-You-Go**        | Pay only for what you consume                            |
+| Advantage               | Description                                         |
+| ----------------------- | --------------------------------------------------- |
+| **No CapEx**            | No upfront hardware investment                      |
+| **Elastic Scaling**     | Scale up or down in minutes, not months             |
+| **Global Reach**        | Deploy worldwide without building data centers      |
+| **Innovation Speed**    | Access to latest technologies (AI, IoT, blockchain) |
+| **Reliability**         | Built-in redundancy across availability zones       |
+| **Security Investment** | Providers spend billions on security annually       |
+| **Managed Services**    | Offload undifferentiated heavy lifting              |
+| **Pay-as-You-Go**       | Pay only for what you consume                       |
 
 ### Disadvantages
 
-| Disadvantage             | Description                                              |
-|--------------------------|----------------------------------------------------------|
-| **Vendor Lock-in**       | Migration between providers is complex and costly        |
-| **Data Transfer Costs**  | Egress charges can be significant at scale               |
-| **Limited Control**      | Less control vs. on-premises infrastructure              |
-| **Compliance Complexity**| Shared responsibility adds compliance burden             |
-| **Internet Dependency**  | Requires reliable internet connectivity                  |
-| **Cost Unpredictability**| Bills can spike unexpectedly without guardrails          |
-| **Multi-Tenancy Risks**  | Potential for noisy neighbor issues                      |
-| **Latency**              | Added network hops vs. local deployment                  |
+| Disadvantage              | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| **Vendor Lock-in**        | Migration between providers is complex and costly |
+| **Data Transfer Costs**   | Egress charges can be significant at scale        |
+| **Limited Control**       | Less control vs. on-premises infrastructure       |
+| **Compliance Complexity** | Shared responsibility adds compliance burden      |
+| **Internet Dependency**   | Requires reliable internet connectivity           |
+| **Cost Unpredictability** | Bills can spike unexpectedly without guardrails   |
+| **Multi-Tenancy Risks**   | Potential for noisy neighbor issues               |
+| **Latency**               | Added network hops vs. local deployment           |
 
 ---
 
@@ -666,31 +666,31 @@ Answer these questions:
 
 ## Public Cloud vs. Other Deployment Models
 
-| Feature                | Public Cloud     | Private Cloud     | Hybrid Cloud      | Multi-Cloud       |
-|------------------------|------------------|-------------------|--------------------|-------------------|
-| **Ownership**          | Provider         | You/dedicated     | Mix                | Multiple providers|
-| **Cost Model**         | OpEx             | CapEx + OpEx      | Both               | OpEx              |
-| **Scaling**            | Instant, elastic | Limited by hardware| Burst to public   | Distributed       |
-| **Control**            | Limited          | Full              | Balanced           | Complex           |
-| **Security**           | Shared           | You own it        | Mixed              | Complex           |
-| **Compliance**         | Shared           | Full control      | Flexible           | Complex           |
-| **Best For**           | Most workloads   | Highly regulated  | Legacy + modern    | Avoid lock-in     |
+| Feature        | Public Cloud     | Private Cloud       | Hybrid Cloud    | Multi-Cloud        |
+| -------------- | ---------------- | ------------------- | --------------- | ------------------ |
+| **Ownership**  | Provider         | You/dedicated       | Mix             | Multiple providers |
+| **Cost Model** | OpEx             | CapEx + OpEx        | Both            | OpEx               |
+| **Scaling**    | Instant, elastic | Limited by hardware | Burst to public | Distributed        |
+| **Control**    | Limited          | Full                | Balanced        | Complex            |
+| **Security**   | Shared           | You own it          | Mixed           | Complex            |
+| **Compliance** | Shared           | Full control        | Flexible        | Complex            |
+| **Best For**   | Most workloads   | Highly regulated    | Legacy + modern | Avoid lock-in      |
 
 ---
 
 ## Summary
 
-| Concept | Description |
-|---------|-------------|
-| **Public Cloud** | Third-party-owned shared infrastructure over the internet |
-| **Multi-Tenancy** | Multiple customers share physical resources securely |
-| **Top 3 Providers** | AWS (~31%), Azure (~25%), GCP (~11%) |
-| **Regions** | Geographic areas with one or more data centers |
-| **Availability Zones** | Independent facilities within a region for redundancy |
-| **Edge Locations** | CDN nodes close to users for low latency |
-| **Pricing Models** | On-Demand, Reserved, Spot/Preemptible, Free Tier |
-| **Key Certifications** | SOC 2, ISO 27001, HIPAA, PCI DSS, FedRAMP, GDPR |
-| **When Not to Use** | Ultra-low latency, air-gapped, 100% utilized, massive data |
+| Concept                | Description                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| **Public Cloud**       | Third-party-owned shared infrastructure over the internet  |
+| **Multi-Tenancy**      | Multiple customers share physical resources securely       |
+| **Top 3 Providers**    | AWS (~31%), Azure (~25%), GCP (~11%)                       |
+| **Regions**            | Geographic areas with one or more data centers             |
+| **Availability Zones** | Independent facilities within a region for redundancy      |
+| **Edge Locations**     | CDN nodes close to users for low latency                   |
+| **Pricing Models**     | On-Demand, Reserved, Spot/Preemptible, Free Tier           |
+| **Key Certifications** | SOC 2, ISO 27001, HIPAA, PCI DSS, FedRAMP, GDPR            |
+| **When Not to Use**    | Ultra-low latency, air-gapped, 100% utilized, massive data |
 
 ---
 
@@ -717,8 +717,7 @@ For each provider, consider:
   5. Estimated monthly cost breakdown
 ```
 
-<details>
-<summary>Click to see a sample answer</summary>
+:::details Click to see a sample answer
 
 ```
 Recommended: GCP (based on K8s + ML strengths)
@@ -743,7 +742,7 @@ Recommended: GCP (based on K8s + ML strengths)
   services, Azure for enterprise integrations.
 ```
 
-</details>
+:::
 
 **Exercise 2: Region Selection**
 
@@ -765,8 +764,7 @@ Requirements:
 Select primary and DR regions for each geographic area.
 ```
 
-<details>
-<summary>Click to see a sample answer</summary>
+:::details Click to see a sample answer
 
 ```
 AWS Region Selection:
@@ -788,7 +786,7 @@ AWS Region Selection:
     DR:       us-east-1 — closest alternative
 ```
 
-</details>
+:::
 
 **Exercise 3: Cost Optimization**
 
@@ -811,8 +809,7 @@ Total:                    $26,654
 Identify at least 5 optimizations and estimate savings.
 ```
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 ```
 Optimization                          Est. Savings
@@ -843,7 +840,7 @@ Total potential savings:               ~$16,400/month (62%)
 Optimized monthly bill:                ~$10,254/month
 ```
 
-</details>
+:::
 
 ---
 

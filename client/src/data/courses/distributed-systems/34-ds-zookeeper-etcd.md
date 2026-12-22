@@ -12,13 +12,13 @@ Coordination services solve one of the hardest problems in distributed systems: 
 
 Distributed systems face fundamental challenges when nodes must cooperate:
 
-| Problem | Description | Without Coordination |
-|---------|-------------|---------------------|
-| Leader Election | Choosing one node to act as primary | Split-brain, multiple leaders |
-| Configuration | Sharing settings across nodes | Inconsistent configs, stale data |
-| Service Discovery | Finding which nodes are alive | Stale endpoints, failed connections |
-| Distributed Locks | Mutual exclusion across machines | Race conditions, data corruption |
-| Barrier Sync | Waiting for all nodes before proceeding | Partial execution, deadlocks |
+| Problem           | Description                             | Without Coordination                |
+| ----------------- | --------------------------------------- | ----------------------------------- |
+| Leader Election   | Choosing one node to act as primary     | Split-brain, multiple leaders       |
+| Configuration     | Sharing settings across nodes           | Inconsistent configs, stale data    |
+| Service Discovery | Finding which nodes are alive           | Stale endpoints, failed connections |
+| Distributed Locks | Mutual exclusion across machines        | Race conditions, data corruption    |
+| Barrier Sync      | Waiting for all nodes before proceeding | Partial execution, deadlocks        |
 
 Building these primitives from scratch is error-prone. Coordination services provide **linearizable**, **highly available** primitives that applications build upon.
 
@@ -95,6 +95,7 @@ create -e /app1/members/node-001 "host=192.168.1.10:8080"
 ```
 
 **Key properties:**
+
 - Cannot have children
 - Tied to the session that created them
 - Perfect for representing liveness (heartbeats)
@@ -137,11 +138,11 @@ ls -w /app1/members
 
 ### Watch Events
 
-| Event Type | Trigger |
-|-----------|---------|
-| NodeCreated | A watched znode is created |
-| NodeDeleted | A watched znode is deleted |
-| NodeDataChanged | Data of a watched znode changes |
+| Event Type          | Trigger                            |
+| ------------------- | ---------------------------------- |
+| NodeCreated         | A watched znode is created         |
+| NodeDeleted         | A watched znode is deleted         |
+| NodeDataChanged     | Data of a watched znode changes    |
 | NodeChildrenChanged | Children of a watched znode change |
 
 ### Watch Guarantees
@@ -166,13 +167,13 @@ Client ──── Session (timeout=30s) ────► ZooKeeper Ensemble
 
 **Session states:**
 
-| State | Description |
-|-------|-------------|
-| CONNECTING | Client attempting to connect |
-| CONNECTED | Active session, operations allowed |
-| RECONNECTING | Lost connection, trying to reconnect |
-| RECONNECTED | Session restored after reconnection |
-| EXPIRED | Session timed out, all ephemeral nodes deleted |
+| State        | Description                                    |
+| ------------ | ---------------------------------------------- |
+| CONNECTING   | Client attempting to connect                   |
+| CONNECTED    | Active session, operations allowed             |
+| RECONNECTING | Lost connection, trying to reconnect           |
+| RECONNECTED  | Session restored after reconnection            |
+| EXPIRED      | Session timed out, all ephemeral nodes deleted |
 
 ---
 
@@ -283,15 +284,18 @@ ZooKeeper runs as a **replicated state machine** across an odd number of servers
 ZAB ensures all servers agree on the order of updates:
 
 **Phase 1: Leader Election**
+
 - Servers exchange votes (epoch, zxid, server-id)
 - Server with highest (epoch, zxid) wins
 - Requires a quorum (majority)
 
 **Phase 2: Discovery/Synchronization**
+
 - New leader collects latest state from followers
 - Ensures all followers have the same committed history
 
 **Phase 3: Broadcast**
+
 - Leader assigns a unique zxid to each write
 - Proposes write to all followers
 - Waits for quorum of ACKs
@@ -312,10 +316,10 @@ Client          Leader          Follower1       Follower2
 ### Quorum Requirements
 
 | Ensemble Size | Quorum | Tolerated Failures |
-|:---:|:---:|:---:|
-| 3 | 2 | 1 |
-| 5 | 3 | 2 |
-| 7 | 4 | 3 |
+| :-----------: | :----: | :----------------: |
+|       3       |   2    |         1          |
+|       5       |   3    |         2          |
+|       7       |   4    |         3          |
 
 ---
 
@@ -499,14 +503,14 @@ Kubernetes uses etcd as its **single source of truth** for all cluster state.
 
 ### What Kubernetes Stores in etcd
 
-| Key Pattern | Data |
-|-------------|------|
-| `/registry/pods/{ns}/{name}` | Pod specifications and status |
-| `/registry/services/{ns}/{name}` | Service definitions |
-| `/registry/deployments/{ns}/{name}` | Deployment configs |
-| `/registry/secrets/{ns}/{name}` | Encrypted secrets |
-| `/registry/configmaps/{ns}/{name}` | ConfigMaps |
-| `/registry/leases/{ns}/{name}` | Leader election leases |
+| Key Pattern                         | Data                          |
+| ----------------------------------- | ----------------------------- |
+| `/registry/pods/{ns}/{name}`        | Pod specifications and status |
+| `/registry/services/{ns}/{name}`    | Service definitions           |
+| `/registry/deployments/{ns}/{name}` | Deployment configs            |
+| `/registry/secrets/{ns}/{name}`     | Encrypted secrets             |
+| `/registry/configmaps/{ns}/{name}`  | ConfigMaps                    |
+| `/registry/leases/{ns}/{name}`      | Leader election leases        |
 
 ### Why etcd for Kubernetes?
 
@@ -519,30 +523,30 @@ Kubernetes uses etcd as its **single source of truth** for all cluster state.
 
 ## Comparison: ZooKeeper vs etcd vs Consul
 
-| Feature | ZooKeeper | etcd | Consul |
-|---------|-----------|------|--------|
-| **Consensus** | ZAB | Raft | Raft |
-| **Data Model** | Hierarchical (znodes) | Flat key-value | Key-value + service catalog |
-| **Watch** | One-time triggers | Persistent streams | Long-polling / streaming |
-| **TTL/Expiry** | Ephemeral nodes (session) | Leases | Session-based TTL |
-| **Transactions** | Multi-op | Txn (if/then/else) | Check-and-set |
-| **Max Data/Key** | 1 MB per znode | ~1.5 MB per key | 512 KB per value |
-| **Language** | Java | Go | Go |
-| **Protocol** | Custom TCP | gRPC + HTTP/JSON | HTTP + gRPC |
-| **Auth** | ACLs (SASL/Digest) | RBAC + TLS certs | ACL tokens + TLS |
-| **Typical Use** | Hadoop, Kafka, HBase | Kubernetes, CoreDNS | Service mesh, Nomad |
-| **Linearizable Reads** | Sync reads only | Default (serializable also available) | Consistent mode |
-| **Multi-DC** | Not built-in | Not built-in | Native WAN federation |
+| Feature                | ZooKeeper                 | etcd                                  | Consul                      |
+| ---------------------- | ------------------------- | ------------------------------------- | --------------------------- |
+| **Consensus**          | ZAB                       | Raft                                  | Raft                        |
+| **Data Model**         | Hierarchical (znodes)     | Flat key-value                        | Key-value + service catalog |
+| **Watch**              | One-time triggers         | Persistent streams                    | Long-polling / streaming    |
+| **TTL/Expiry**         | Ephemeral nodes (session) | Leases                                | Session-based TTL           |
+| **Transactions**       | Multi-op                  | Txn (if/then/else)                    | Check-and-set               |
+| **Max Data/Key**       | 1 MB per znode            | ~1.5 MB per key                       | 512 KB per value            |
+| **Language**           | Java                      | Go                                    | Go                          |
+| **Protocol**           | Custom TCP                | gRPC + HTTP/JSON                      | HTTP + gRPC                 |
+| **Auth**               | ACLs (SASL/Digest)        | RBAC + TLS certs                      | ACL tokens + TLS            |
+| **Typical Use**        | Hadoop, Kafka, HBase      | Kubernetes, CoreDNS                   | Service mesh, Nomad         |
+| **Linearizable Reads** | Sync reads only           | Default (serializable also available) | Consistent mode             |
+| **Multi-DC**           | Not built-in              | Not built-in                          | Native WAN federation       |
 
 ### Performance Characteristics
 
-| Metric | ZooKeeper | etcd |
-|--------|-----------|------|
-| Write latency | 2-10 ms | 2-15 ms |
-| Read latency (local) | <1 ms | <1 ms |
-| Throughput (reads) | ~100K ops/s | ~30K ops/s |
-| Throughput (writes) | ~20K ops/s | ~15K ops/s |
-| Recommended ensemble | 3-7 nodes | 3-5 nodes |
+| Metric               | ZooKeeper   | etcd       |
+| -------------------- | ----------- | ---------- |
+| Write latency        | 2-10 ms     | 2-15 ms    |
+| Read latency (local) | <1 ms       | <1 ms      |
+| Throughput (reads)   | ~100K ops/s | ~30K ops/s |
+| Throughput (writes)  | ~20K ops/s  | ~15K ops/s |
+| Recommended ensemble | 3-7 nodes   | 3-5 nodes  |
 
 ---
 
@@ -566,11 +570,11 @@ Kubernetes uses etcd as its **single source of truth** for all cluster state.
 
 ### Choosing Between Them
 
-| Choose... | When... |
-|-----------|---------|
-| **ZooKeeper** | Existing Hadoop/Kafka ecosystem; need high read throughput |
-| **etcd** | Kubernetes environment; prefer gRPC; need persistent watches |
-| **Consul** | Need built-in service mesh; multi-datacenter; health checking |
+| Choose...     | When...                                                       |
+| ------------- | ------------------------------------------------------------- |
+| **ZooKeeper** | Existing Hadoop/Kafka ecosystem; need high read throughput    |
+| **etcd**      | Kubernetes environment; prefer gRPC; need persistent watches  |
+| **Consul**    | Need built-in service mesh; multi-datacenter; health checking |
 
 ---
 
@@ -644,14 +648,14 @@ etcdctl put /config/app/max_connections "200"
 ## Exercise 1: Design a Distributed Lock
 
 Given an etcd cluster, design a distributed lock that:
+
 1. Has a TTL (auto-releases if holder crashes)
 2. Supports lock contention (queuing)
 3. Is fair (first-come, first-served)
 
 **Hint:** Combine leases, sequential keys (prefix-based), and watches.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```bash
 # Step 1: Create a lease
@@ -673,19 +677,19 @@ etcdctl lease keep-alive $LEASE
 etcdctl del /locks/mylock/<your-key>
 ```
 
-</details>
+:::
 
 ---
 
 ## Exercise 2: Implement Group Membership
 
 Design a group membership system using ZooKeeper where:
+
 - Nodes announce themselves when joining
 - All members are notified when membership changes
 - A crashed node is automatically removed
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 1. Create a persistent parent: create /groups/my-service ""
@@ -707,7 +711,7 @@ Design a group membership system using ZooKeeper where:
    - Members update their view of the group
 ```
 
-</details>
+:::
 
 ---
 
@@ -720,8 +724,7 @@ For each scenario, choose the best coordination service and explain why:
 3. You need multi-datacenter service discovery with health checks
 4. You have a read-heavy workload with 100K reads/second
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **ZooKeeper** — Kafka was built on ZooKeeper (though newer versions use KRaft). Existing integration is battle-tested.
 
@@ -731,23 +734,23 @@ For each scenario, choose the best coordination service and explain why:
 
 4. **ZooKeeper** — Optimized for read-heavy workloads. Followers serve reads locally without contacting the leader, achieving higher read throughput than etcd.
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Takeaway |
-|---------|-------------|
-| Coordination services | Provide consistent distributed primitives (locks, election, config) |
-| ZooKeeper znodes | Hierarchical; persistent, ephemeral, sequential variants |
-| ZooKeeper watches | One-time triggers; must re-register after firing |
-| ZAB protocol | Leader-based; quorum writes; ordered broadcasts |
-| etcd key-value | Flat namespace; MVCC with revision history |
-| etcd watches | Persistent streams; can replay from any revision |
-| etcd leases | TTL-based expiration; equivalent to ephemeral nodes |
-| etcd transactions | Atomic if/then/else; enables lock-free algorithms |
-| Kubernetes + etcd | All cluster state stored in etcd; watch API drives controllers |
-| Choosing | ZooKeeper for Hadoop ecosystem; etcd for K8s; Consul for service mesh |
+| Concept               | Key Takeaway                                                          |
+| --------------------- | --------------------------------------------------------------------- |
+| Coordination services | Provide consistent distributed primitives (locks, election, config)   |
+| ZooKeeper znodes      | Hierarchical; persistent, ephemeral, sequential variants              |
+| ZooKeeper watches     | One-time triggers; must re-register after firing                      |
+| ZAB protocol          | Leader-based; quorum writes; ordered broadcasts                       |
+| etcd key-value        | Flat namespace; MVCC with revision history                            |
+| etcd watches          | Persistent streams; can replay from any revision                      |
+| etcd leases           | TTL-based expiration; equivalent to ephemeral nodes                   |
+| etcd transactions     | Atomic if/then/else; enables lock-free algorithms                     |
+| Kubernetes + etcd     | All cluster state stored in etcd; watch API drives controllers        |
+| Choosing              | ZooKeeper for Hadoop ecosystem; etcd for K8s; Consul for service mesh |
 
 ---

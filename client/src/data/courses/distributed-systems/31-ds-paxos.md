@@ -22,13 +22,13 @@ Without consensus, distributed systems cannot provide strong consistency guarant
 
 ## History and Context
 
-| Year | Event |
-|------|-------|
-| 1989 | Lamport writes "The Part-Time Parliament" |
-| 1998 | Paper finally published in ACM TOCS |
-| 2001 | Lamport publishes "Paxos Made Simple" |
+| Year | Event                                             |
+| ---- | ------------------------------------------------- |
+| 1989 | Lamport writes "The Part-Time Parliament"         |
+| 1998 | Paper finally published in ACM TOCS               |
+| 2001 | Lamport publishes "Paxos Made Simple"             |
 | 2006 | Google publishes Chubby lock service (uses Paxos) |
-| 2007 | Google publishes Paxos Made Live |
+| 2007 | Google publishes Paxos Made Live                  |
 | 2014 | Raft published as an "understandable" alternative |
 
 Lamport originally described Paxos using an analogy of a fictional Greek parliament on the island of Paxos, which contributed to its reputation for being difficult to understand.
@@ -39,11 +39,11 @@ Lamport originally described Paxos using an analogy of a fictional Greek parliam
 
 Paxos defines three roles that nodes can play:
 
-| Role | Responsibility |
-|------|---------------|
+| Role         | Responsibility                                    |
+| ------------ | ------------------------------------------------- |
 | **Proposer** | Proposes values to be chosen; drives the protocol |
-| **Acceptor** | Votes on proposals; stores accepted values |
-| **Learner** | Learns the chosen value once consensus is reached |
+| **Acceptor** | Votes on proposals; stores accepted values        |
+| **Learner**  | Learns the chosen value once consensus is reached |
 
 In practice, a single physical node often plays all three roles simultaneously.
 
@@ -198,13 +198,13 @@ This last scenario demonstrates the critical safety mechanism: Phase 1 **discove
 
 Paxos guarantees three safety properties:
 
-| Property | Guarantee |
-|----------|-----------|
-| **Validity** | Only a proposed value can be chosen |
-| **Agreement** | At most one value is chosen |
-| **Termination** | If a majority of nodes are alive, a value is eventually chosen* |
+| Property        | Guarantee                                                        |
+| --------------- | ---------------------------------------------------------------- |
+| **Validity**    | Only a proposed value can be chosen                              |
+| **Agreement**   | At most one value is chosen                                      |
+| **Termination** | If a majority of nodes are alive, a value is eventually chosen\* |
 
-*Termination requires additional mechanisms (leader election) — see "Liveness" below.
+\*Termination requires additional mechanisms (leader election) — see "Liveness" below.
 
 ### Proof Sketch of Agreement
 
@@ -265,11 +265,11 @@ In steady state, Multi-Paxos requires only **one round trip** per consensus deci
 
 ### Message Complexity
 
-| Protocol | Messages per Decision (Steady State) |
-|----------|--------------------------------------|
-| Basic Paxos | $4n$ (2 phases × $2n$ messages) |
-| Multi-Paxos (with leader) | $2n$ (Phase 2 only) |
-| Raft | $2n$ (AppendEntries + response) |
+| Protocol                  | Messages per Decision (Steady State) |
+| ------------------------- | ------------------------------------ |
+| Basic Paxos               | $4n$ (2 phases × $2n$ messages)      |
+| Multi-Paxos (with leader) | $2n$ (Phase 2 only)                  |
+| Raft                      | $2n$ (AppendEntries + response)      |
 
 Where $n$ is the number of acceptors in the quorum.
 
@@ -305,22 +305,22 @@ They reported that the implementation took **years** and required solving proble
 
 Chubby is a distributed lock service built on Paxos:
 
-| Aspect | Detail |
-|--------|--------|
-| Purpose | Coarse-grained locking, leader election |
-| Consensus | Multi-Paxos for replicated log |
-| Replicas | Typically 5 (tolerates 2 failures) |
-| Used by | GFS, Bigtable, MapReduce |
+| Aspect    | Detail                                  |
+| --------- | --------------------------------------- |
+| Purpose   | Coarse-grained locking, leader election |
+| Consensus | Multi-Paxos for replicated log          |
+| Replicas  | Typically 5 (tolerates 2 failures)      |
+| Used by   | GFS, Bigtable, MapReduce                |
 
 ### Other Implementations
 
-| System | Usage of Paxos |
-|--------|---------------|
-| Apache ZooKeeper | ZAB protocol (Paxos variant) |
-| Google Spanner | Multi-Paxos for replication |
-| Microsoft Azure Storage | Paxos for metadata replication |
-| Amazon DynamoDB | Paxos for leader election |
-| Apple FoundationDB | Multi-Paxos for transaction log |
+| System                  | Usage of Paxos                  |
+| ----------------------- | ------------------------------- |
+| Apache ZooKeeper        | ZAB protocol (Paxos variant)    |
+| Google Spanner          | Multi-Paxos for replication     |
+| Microsoft Azure Storage | Paxos for metadata replication  |
+| Amazon DynamoDB         | Paxos for leader election       |
+| Apple FoundationDB      | Multi-Paxos for transaction log |
 
 ---
 
@@ -334,11 +334,11 @@ Reduces latency when there's no conflict:
 - Requires larger quorums: $\lfloor \frac{2n}{3} \rfloor + 1$ instead of $\lfloor \frac{n}{2} \rfloor + 1$
 - Falls back to Classic Paxos on conflict
 
-| Metric | Classic Paxos | Fast Paxos (no conflict) |
-|--------|--------------|--------------------------|
-| Message delays | 4 | 3 |
-| Quorum size ($n=5$) | 3 | 4 |
-| Fault tolerance | 2 failures | 1 failure (for fast path) |
+| Metric              | Classic Paxos | Fast Paxos (no conflict)  |
+| ------------------- | ------------- | ------------------------- |
+| Message delays      | 4             | 3                         |
+| Quorum size ($n=5$) | 3             | 4                         |
+| Fault tolerance     | 2 failures    | 1 failure (for fast path) |
 
 ### Cheap Paxos (Lamport, 2004)
 
@@ -363,30 +363,30 @@ Phase 1 quorum and Phase 2 quorum don't need to both be majorities—they just n
 
 ## Common Misconceptions
 
-| Misconception | Reality |
-|---------------|---------|
-| "Paxos requires a leader" | Basic Paxos is leaderless; Multi-Paxos uses a leader for efficiency |
-| "Paxos is a single algorithm" | It's a family of protocols (Basic, Multi, Fast, Cheap, etc.) |
-| "Paxos guarantees liveness" | Only safety is guaranteed; liveness requires a leader |
+| Misconception                               | Reality                                                                 |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| "Paxos requires a leader"                   | Basic Paxos is leaderless; Multi-Paxos uses a leader for efficiency     |
+| "Paxos is a single algorithm"               | It's a family of protocols (Basic, Multi, Fast, Cheap, etc.)            |
+| "Paxos guarantees liveness"                 | Only safety is guaranteed; liveness requires a leader                   |
 | "A value is chosen when the proposer knows" | A value is chosen when a quorum accepts, even if no one has learned yet |
-| "Paxos is Byzantine fault tolerant" | Classic Paxos handles only crash failures, not malicious nodes |
-| "Each Paxos round must use all acceptors" | Only a quorum (majority) is needed |
+| "Paxos is Byzantine fault tolerant"         | Classic Paxos handles only crash failures, not malicious nodes          |
+| "Each Paxos round must use all acceptors"   | Only a quorum (majority) is needed                                      |
 
 ---
 
 ## Comparison: Paxos vs. Raft
 
-| Aspect | Paxos | Raft |
-|--------|-------|------|
-| Published | 1998 | 2014 |
-| Primary goal | Correctness proof | Understandability |
-| Leader requirement | Optional (Multi-Paxos uses one) | Mandatory |
-| Log structure | May have holes | No holes (contiguous) |
-| Membership changes | Complex / underspecified | Joint consensus protocol |
-| Understandability | Notoriously difficult | Designed for clarity |
-| Proven correctness | Yes (TLA+ spec) | Yes (TLA+ spec) |
-| Performance | Equivalent in steady state | Equivalent in steady state |
-| Leader election | Not specified | Randomized timeout |
+| Aspect             | Paxos                           | Raft                       |
+| ------------------ | ------------------------------- | -------------------------- |
+| Published          | 1998                            | 2014                       |
+| Primary goal       | Correctness proof               | Understandability          |
+| Leader requirement | Optional (Multi-Paxos uses one) | Mandatory                  |
+| Log structure      | May have holes                  | No holes (contiguous)      |
+| Membership changes | Complex / underspecified        | Joint consensus protocol   |
+| Understandability  | Notoriously difficult           | Designed for clarity       |
+| Proven correctness | Yes (TLA+ spec)                 | Yes (TLA+ spec)            |
+| Performance        | Equivalent in steady state      | Equivalent in steady state |
+| Leader election    | Not specified                   | Randomized timeout         |
 
 ### Structural Differences
 
@@ -501,10 +501,10 @@ A Paxos acceptor transitions through these states:
 
 For correctness, acceptors must persist their state to stable storage **before** sending any response:
 
-| State | Must Persist |
-|-------|-------------|
-| `promised_n` | Before sending Promise |
-| `accepted_n` | Before sending Accepted |
+| State            | Must Persist            |
+| ---------------- | ----------------------- |
+| `promised_n`     | Before sending Promise  |
+| `accepted_n`     | Before sending Accepted |
 | `accepted_value` | Before sending Accepted |
 
 If an acceptor crashes and recovers, it must restore its last persistent state. Forgetting a promise could violate safety.
@@ -522,8 +522,7 @@ Given 5 acceptors (A–E) and proposal $n=3$ with value "commit":
 3. Which acceptors respond with a Promise?
 4. Does the proposer get a quorum?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 - A responds: $3 > 1$ ✓
 - B responds: $3 > 2$ ✓
@@ -531,7 +530,7 @@ Given 5 acceptors (A–E) and proposal $n=3$ with value "commit":
 
 The proposer gets 2 promises. A quorum of 5 requires 3. **No quorum** — the proposer must retry with a higher proposal number (e.g., $n=5$).
 
-</details>
+:::
 
 ### Exercise 2: Value Selection
 
@@ -543,14 +542,13 @@ Proposer P2 sends `Prepare(5)` and receives:
 
 What value must P2 propose in Phase 2?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 P2 must propose **"Y"** — the value associated with the highest accepted proposal number ($n=3$ > $n=2$).
 
 Even if P2 originally wanted to propose "Z", it is **obligated** to propose "Y" to preserve safety.
 
-</details>
+:::
 
 ### Exercise 3: Is the Value Chosen?
 
@@ -562,19 +560,17 @@ Even if P2 originally wanted to propose "Z", it is **obligated** to propose "Y" 
 
 Is "alpha" chosen? Why or why not?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Yes**, "alpha" is chosen. A quorum is $\lfloor 3/2 \rfloor + 1 = 2$. Since A and B (a majority) have accepted $(1, "alpha")$, the value is chosen — even though C is unaware and no learner has been notified yet.
 
-</details>
+:::
 
 ### Exercise 4: Livelock Scenario
 
 Design a sequence of messages where two proposers prevent each other from completing, demonstrating livelock. Use proposal numbers and specify which acceptors respond.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 With acceptors A, B, C:
 
@@ -587,7 +583,7 @@ With acceptors A, B, C:
 
 **Fix**: Introduce randomized backoff or elect a single leader.
 
-</details>
+:::
 
 ---
 

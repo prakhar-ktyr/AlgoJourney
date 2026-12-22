@@ -17,11 +17,11 @@ In a key-value store:
 
 ### Basic Operations
 
-| Operation | Description | Example |
-|-----------|-------------|---------|
-| `PUT(key, value)` | Insert or update a value | `PUT("user:42", "{name: 'Alice'}")` |
-| `GET(key)` | Retrieve a value by key | `GET("user:42")` → `"{name: 'Alice'}"` |
-| `DELETE(key)` | Remove a key-value pair | `DELETE("user:42")` |
+| Operation         | Description              | Example                                |
+| ----------------- | ------------------------ | -------------------------------------- |
+| `PUT(key, value)` | Insert or update a value | `PUT("user:42", "{name: 'Alice'}")`    |
+| `GET(key)`        | Retrieve a value by key  | `GET("user:42")` → `"{name: 'Alice'}"` |
+| `DELETE(key)`     | Remove a key-value pair  | `DELETE("user:42")`                    |
 
 ```
 ┌─────────────────────────────────┐
@@ -46,11 +46,11 @@ Building a distributed key-value store requires addressing several fundamental c
 
 How do we distribute data across multiple nodes?
 
-| Strategy | Approach | Trade-off |
-|----------|----------|-----------|
-| Range partitioning | Keys split by ranges (A-M, N-Z) | Simple but prone to hotspots |
-| Hash partitioning | Hash(key) % N determines node | Even distribution, but range queries are hard |
-| Consistent hashing | Keys and nodes mapped on a ring | Minimal redistribution on node changes |
+| Strategy           | Approach                        | Trade-off                                     |
+| ------------------ | ------------------------------- | --------------------------------------------- |
+| Range partitioning | Keys split by ranges (A-M, N-Z) | Simple but prone to hotspots                  |
+| Hash partitioning  | Hash(key) % N determines node   | Even distribution, but range queries are hard |
+| Consistent hashing | Keys and nodes mapped on a ring | Minimal redistribution on node changes        |
 
 ### 2. Replication
 
@@ -174,22 +174,22 @@ class VectorClock:
 
 Dynamo uses quorum parameters **N**, **R**, **W**:
 
-| Parameter | Meaning |
-|-----------|---------|
-| N | Number of replicas for each key |
-| R | Minimum replicas that must respond to a read |
-| W | Minimum replicas that must acknowledge a write |
+| Parameter | Meaning                                        |
+| --------- | ---------------------------------------------- |
+| N         | Number of replicas for each key                |
+| R         | Minimum replicas that must respond to a read   |
+| W         | Minimum replicas that must acknowledge a write |
 
 **Rule**: As long as `R + W > N`, you get strong consistency.
 
 Common configurations:
 
-| Config | N | R | W | Trade-off |
-|--------|---|---|---|-----------|
-| Strong consistency | 3 | 2 | 2 | Consistent but less available |
-| Fast reads | 3 | 1 | 3 | Quick reads, slow writes |
-| Fast writes | 3 | 3 | 1 | Quick writes, slow reads |
-| Eventual consistency | 3 | 1 | 1 | Fast but may read stale data |
+| Config               | N   | R   | W   | Trade-off                     |
+| -------------------- | --- | --- | --- | ----------------------------- |
+| Strong consistency   | 3   | 2   | 2   | Consistent but less available |
+| Fast reads           | 3   | 1   | 3   | Quick reads, slow writes      |
+| Fast writes          | 3   | 3   | 1   | Quick writes, slow reads      |
+| Eventual consistency | 3   | 1   | 1   | Fast but may read stale data  |
 
 **Sloppy quorum**: When preferred nodes are unavailable, writes go to any healthy node (with a "hint" to forward later). This prioritizes availability over strict consistency.
 
@@ -248,14 +248,14 @@ INCR page_views:home
 
 Redis supports far more than simple strings:
 
-| Structure | Commands | Use Case |
-|-----------|----------|----------|
-| Strings | `SET`, `GET`, `INCR` | Caching, counters |
-| Lists | `LPUSH`, `RPUSH`, `LRANGE` | Message queues, activity feeds |
-| Sets | `SADD`, `SMEMBERS`, `SINTER` | Tags, unique visitors |
-| Sorted Sets | `ZADD`, `ZRANGE`, `ZRANK` | Leaderboards, priority queues |
-| Hashes | `HSET`, `HGET`, `HGETALL` | Object storage, user profiles |
-| Streams | `XADD`, `XREAD`, `XGROUP` | Event sourcing, log processing |
+| Structure   | Commands                     | Use Case                       |
+| ----------- | ---------------------------- | ------------------------------ |
+| Strings     | `SET`, `GET`, `INCR`         | Caching, counters              |
+| Lists       | `LPUSH`, `RPUSH`, `LRANGE`   | Message queues, activity feeds |
+| Sets        | `SADD`, `SMEMBERS`, `SINTER` | Tags, unique visitors          |
+| Sorted Sets | `ZADD`, `ZRANGE`, `ZRANK`    | Leaderboards, priority queues  |
+| Hashes      | `HSET`, `HGET`, `HGETALL`    | Object storage, user profiles  |
+| Streams     | `XADD`, `XREAD`, `XGROUP`    | Event sourcing, log processing |
 
 ```bash
 # Sorted set for a leaderboard
@@ -272,12 +272,12 @@ ZREVRANGE leaderboard 0 2 WITHSCORES
 
 ### Persistence Options
 
-| Mode | Description | Trade-off |
-|------|-------------|-----------|
-| **RDB** (Snapshotting) | Periodic full snapshots to disk | Fast recovery, potential data loss between snapshots |
-| **AOF** (Append-Only File) | Logs every write operation | Durable but larger files, slower recovery |
-| **RDB + AOF** | Both combined | Best durability with fast recovery |
-| **No persistence** | Pure in-memory | Maximum performance, data lost on restart |
+| Mode                       | Description                     | Trade-off                                            |
+| -------------------------- | ------------------------------- | ---------------------------------------------------- |
+| **RDB** (Snapshotting)     | Periodic full snapshots to disk | Fast recovery, potential data loss between snapshots |
+| **AOF** (Append-Only File) | Logs every write operation      | Durable but larger files, slower recovery            |
+| **RDB + AOF**              | Both combined                   | Best durability with fast recovery                   |
+| **No persistence**         | Pure in-memory                  | Maximum performance, data lost on restart            |
 
 ```conf
 # redis.conf - RDB configuration
@@ -337,16 +337,16 @@ def get_user(user_id):
 
 ### Redis vs Memcached
 
-| Feature | Redis | Memcached |
-|---------|-------|-----------|
-| Data structures | Rich (strings, lists, sets, etc.) | Strings only |
-| Persistence | RDB, AOF | None |
-| Replication | Built-in | None (client-side) |
-| Threading | Single-threaded (+ I/O threads) | Multi-threaded |
-| Memory efficiency | Higher overhead per key | Very efficient |
-| Clustering | Redis Cluster | Client-side consistent hashing |
-| Pub/Sub | Yes | No |
-| Lua scripting | Yes | No |
+| Feature           | Redis                             | Memcached                      |
+| ----------------- | --------------------------------- | ------------------------------ |
+| Data structures   | Rich (strings, lists, sets, etc.) | Strings only                   |
+| Persistence       | RDB, AOF                          | None                           |
+| Replication       | Built-in                          | None (client-side)             |
+| Threading         | Single-threaded (+ I/O threads)   | Multi-threaded                 |
+| Memory efficiency | Higher overhead per key           | Very efficient                 |
+| Clustering        | Redis Cluster                     | Client-side consistent hashing |
+| Pub/Sub           | Yes                               | No                             |
+| Lua scripting     | Yes                               | No                             |
 
 ---
 
@@ -377,12 +377,12 @@ GET /buckets/users/keys/alice
 
 Instead of vector clocks with application-level resolution, Riak 2.0+ supports CRDTs:
 
-| CRDT Type | Description | Use Case |
-|-----------|-------------|----------|
-| Counter | Increment/decrement safely | Page views, likes |
-| Set | Add/remove elements | Tags, followers |
-| Map | Nested structure with typed fields | User profiles |
-| Flag | Boolean with enable/disable | Feature flags |
+| CRDT Type | Description                        | Use Case          |
+| --------- | ---------------------------------- | ----------------- |
+| Counter   | Increment/decrement safely         | Page views, likes |
+| Set       | Add/remove elements                | Tags, followers   |
+| Map       | Nested structure with typed fields | User profiles     |
+| Flag      | Boolean with enable/disable        | Feature flags     |
 
 ---
 
@@ -405,30 +405,28 @@ Primary Key options:
 
 ### Capacity and Consistency
 
-| Mode | Description |
-|------|-------------|
-| On-demand | Pay per request, auto-scales |
+| Mode        | Description                            |
+| ----------- | -------------------------------------- |
+| On-demand   | Pay per request, auto-scales           |
 | Provisioned | Pre-allocate read/write capacity units |
 
-| Read Consistency | Behavior |
-|-----------------|----------|
+| Read Consistency      | Behavior                                 |
+| --------------------- | ---------------------------------------- |
 | Eventually consistent | May return stale data (default, cheaper) |
-| Strongly consistent | Always returns latest write (2x cost) |
+| Strongly consistent   | Always returns latest write (2x cost)    |
 
 ### Global Secondary Indexes (GSI)
 
 ```json
 {
   "TableName": "Orders",
-  "KeySchema": [
-    {"AttributeName": "order_id", "KeyType": "HASH"}
-  ],
+  "KeySchema": [{ "AttributeName": "order_id", "KeyType": "HASH" }],
   "GlobalSecondaryIndexes": [
     {
       "IndexName": "CustomerIndex",
       "KeySchema": [
-        {"AttributeName": "customer_id", "KeyType": "HASH"},
-        {"AttributeName": "order_date", "KeyType": "RANGE"}
+        { "AttributeName": "customer_id", "KeyType": "HASH" },
+        { "AttributeName": "order_date", "KeyType": "RANGE" }
       ]
     }
   ]
@@ -439,17 +437,17 @@ Primary Key options:
 
 ## Comparison Table
 
-| Feature | Redis | Memcached | Riak | DynamoDB |
-|---------|-------|-----------|------|----------|
-| **Type** | In-memory + optional persistence | Pure cache | Disk-based + memory | Managed cloud |
-| **Data model** | Rich structures | Strings only | Key-value + CRDTs | Key-value + document |
-| **Consistency** | Strong (single node) | N/A | Tunable (N,R,W) | Tunable (eventual/strong) |
-| **Replication** | Leader-follower | None | Leaderless | Managed multi-AZ |
-| **Partitioning** | Hash slots (16384) | Client-side | Consistent hashing | Managed partitioning |
-| **Max value size** | 512 MB | 1 MB | Unlimited | 400 KB |
-| **Best for** | Caching, real-time | Simple caching | High availability | Serverless, managed |
-| **Availability** | High (with Sentinel/Cluster) | Medium | Very high | Very high (SLA 99.999%) |
-| **Operational cost** | Self-managed or cloud | Self-managed | Self-managed | Fully managed |
+| Feature              | Redis                            | Memcached      | Riak                | DynamoDB                  |
+| -------------------- | -------------------------------- | -------------- | ------------------- | ------------------------- |
+| **Type**             | In-memory + optional persistence | Pure cache     | Disk-based + memory | Managed cloud             |
+| **Data model**       | Rich structures                  | Strings only   | Key-value + CRDTs   | Key-value + document      |
+| **Consistency**      | Strong (single node)             | N/A            | Tunable (N,R,W)     | Tunable (eventual/strong) |
+| **Replication**      | Leader-follower                  | None           | Leaderless          | Managed multi-AZ          |
+| **Partitioning**     | Hash slots (16384)               | Client-side    | Consistent hashing  | Managed partitioning      |
+| **Max value size**   | 512 MB                           | 1 MB           | Unlimited           | 400 KB                    |
+| **Best for**         | Caching, real-time               | Simple caching | High availability   | Serverless, managed       |
+| **Availability**     | High (with Sentinel/Cluster)     | Medium         | Very high           | Very high (SLA 99.999%)   |
+| **Operational cost** | Self-managed or cloud            | Self-managed   | Self-managed        | Fully managed             |
 
 ---
 
@@ -534,25 +532,25 @@ def is_rate_limited(user_id, max_requests=100, window=60):
 
 ### KV Stores Shine When:
 
-| Scenario | Why KV Works |
-|----------|--------------|
-| Simple lookups by ID | O(1) access pattern |
-| High throughput needed | Minimal overhead per operation |
-| Flexible schema | Values are opaque — no migrations |
-| Horizontal scaling | Easy to partition by key |
-| Caching layer | Fast reads, TTL support |
-| Session management | Simple get/set with expiration |
+| Scenario               | Why KV Works                      |
+| ---------------------- | --------------------------------- |
+| Simple lookups by ID   | O(1) access pattern               |
+| High throughput needed | Minimal overhead per operation    |
+| Flexible schema        | Values are opaque — no migrations |
+| Horizontal scaling     | Easy to partition by key          |
+| Caching layer          | Fast reads, TTL support           |
+| Session management     | Simple get/set with expiration    |
 
 ### Use Relational Instead When:
 
-| Scenario | Why Relational Wins |
-|----------|-------------------|
-| Complex queries (joins, aggregations) | SQL is purpose-built for this |
-| Relationships between entities | Foreign keys, referential integrity |
-| ACID transactions across records | Multi-key atomicity is hard in KV |
-| Ad-hoc querying | KV only supports primary key lookup |
-| Data with strong schema requirements | Relational enforces structure |
-| Reporting and analytics | SQL aggregations and window functions |
+| Scenario                              | Why Relational Wins                   |
+| ------------------------------------- | ------------------------------------- |
+| Complex queries (joins, aggregations) | SQL is purpose-built for this         |
+| Relationships between entities        | Foreign keys, referential integrity   |
+| ACID transactions across records      | Multi-key atomicity is hard in KV     |
+| Ad-hoc querying                       | KV only supports primary key lookup   |
+| Data with strong schema requirements  | Relational enforces structure         |
+| Reporting and analytics               | SQL aggregations and window functions |
 
 ---
 
@@ -561,13 +559,13 @@ def is_rate_limited(user_id, max_requests=100, window=60):
 ### Exercise 1: Design a URL Shortener
 
 Design a KV store-based URL shortener. Consider:
+
 - What is the key? What is the value?
 - How do you generate short URLs?
 - What consistency level do you need?
 - How do you handle expiration?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 import hashlib
@@ -598,14 +596,13 @@ def resolve(short_code):
 
 **Consistency**: Eventual consistency is fine — a newly shortened URL being unavailable for a few milliseconds is acceptable.
 
-</details>
+:::
 
 ### Exercise 2: Implement a Distributed Counter
 
 Build a counter that works across multiple nodes without coordination:
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 # Using a CRDT G-Counter (Grow-only Counter)
@@ -631,30 +628,29 @@ class GCounter:
 # After merge: {A: 5, B: 3} → value = 8
 ```
 
-</details>
+:::
 
 ### Exercise 3: Quorum Calculator
 
 Given N=5 replicas, determine valid R and W combinations:
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 For strong consistency: R + W > N (i.e., R + W > 5)
 
-| R | W | R+W | Consistent? | Notes |
-|---|---|-----|-------------|-------|
-| 1 | 5 | 6 | Yes | Fastest reads, all nodes must write |
-| 2 | 4 | 6 | Yes | Fast reads, most nodes write |
-| 3 | 3 | 6 | Yes | Balanced read/write |
-| 4 | 2 | 6 | Yes | Slow reads, fast writes |
-| 5 | 1 | 6 | Yes | All nodes read, single-node write |
-| 1 | 1 | 2 | No | Eventual consistency only |
-| 2 | 2 | 4 | No | Not strongly consistent |
+| R   | W   | R+W | Consistent? | Notes                               |
+| --- | --- | --- | ----------- | ----------------------------------- |
+| 1   | 5   | 6   | Yes         | Fastest reads, all nodes must write |
+| 2   | 4   | 6   | Yes         | Fast reads, most nodes write        |
+| 3   | 3   | 6   | Yes         | Balanced read/write                 |
+| 4   | 2   | 6   | Yes         | Slow reads, fast writes             |
+| 5   | 1   | 6   | Yes         | All nodes read, single-node write   |
+| 1   | 1   | 2   | No          | Eventual consistency only           |
+| 2   | 2   | 4   | No          | Not strongly consistent             |
 
 **Fault tolerance**: With N=5, you can tolerate `N - W` write failures and `N - R` read failures.
 
-</details>
+:::
 
 ---
 

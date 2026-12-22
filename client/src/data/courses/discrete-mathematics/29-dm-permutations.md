@@ -240,14 +240,14 @@ $$
 ### Small Values
 
 | $n$ | $D_n$ | $n!$ | Probability $D_n/n!$ |
-|-----|--------|------|----------------------|
-| 0   | 1      | 1    | 1.000                |
-| 1   | 0      | 1    | 0.000                |
-| 2   | 1      | 2    | 0.500                |
-| 3   | 2      | 6    | 0.333                |
-| 4   | 9      | 24   | 0.375                |
-| 5   | 44     | 120  | 0.367                |
-| 6   | 265    | 720  | 0.368                |
+| --- | ----- | ---- | -------------------- |
+| 0   | 1     | 1    | 1.000                |
+| 1   | 0     | 1    | 0.000                |
+| 2   | 1     | 2    | 0.500                |
+| 3   | 2     | 6    | 0.333                |
+| 4   | 9     | 24   | 0.375                |
+| 5   | 44    | 120  | 0.367                |
+| 6   | 265   | 720  | 0.368                |
 
 As $n \to \infty$, the probability of a random permutation being a derangement approaches $1/e \approx 0.3679$.
 
@@ -416,8 +416,14 @@ function perm(n, r) {
 function derangement(n) {
   if (n === 0) return 1n;
   if (n === 1) return 0n;
-  let d0 = 1n, d1 = 0n, cur;
-  for (let i = 2; i <= n; i++) { cur = BigInt(i-1)*(d1+d0); d0 = d1; d1 = cur; }
+  let d0 = 1n,
+    d1 = 0n,
+    cur;
+  for (let i = 2; i <= n; i++) {
+    cur = BigInt(i - 1) * (d1 + d0);
+    d0 = d1;
+    d1 = cur;
+  }
   return d1;
 }
 function multisetPerm(n, groups) {
@@ -429,7 +435,7 @@ function multisetPerm(n, groups) {
 console.log(`P(10,3) = ${perm(10, 3)}`);
 console.log(`Circular(6) = ${factorial(5)}`);
 for (let i = 0; i <= 6; i++) console.log(`D(${i}) = ${derangement(i)}`);
-console.log(`MISSISSIPPI = ${multisetPerm(11, [1,4,4,2])}`);
+console.log(`MISSISSIPPI = ${multisetPerm(11, [1, 4, 4, 2])}`);
 ```
 
 ### Output
@@ -458,8 +464,7 @@ MISSISSIPPI = 34650
 5. A class of 20 students writes an exam. If no two students get the same score, in how many ways can the top 5 be ranked?
 6. Compute $D_6$ (derangements of 6 objects).
 
-<details>
-<summary><strong>Solutions</strong></summary>
+:::details Solutions
 
 1. $7! = 5{,}040$
 2. $P(12, 4) = 12 \times 11 \times 10 \times 9 = 11{,}880$
@@ -468,7 +473,7 @@ MISSISSIPPI = 34650
 5. $P(20, 5) = 20 \times 19 \times 18 \times 17 \times 16 = 1{,}860{,}480$
 6. $D_6 = 5(D_5 + D_4) = 5(44 + 9) = 5 \times 53 = 265$
 
-</details>
+:::
 
 ---
 

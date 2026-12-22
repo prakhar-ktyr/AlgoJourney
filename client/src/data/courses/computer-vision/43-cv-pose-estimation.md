@@ -38,15 +38,15 @@ The output is a set of $(x, y)$ coordinates (and optionally confidence scores) f
 
 ## Applications
 
-| Application | How Pose Estimation Helps |
-|------------|--------------------------|
-| Sports Analysis | Track athlete movements, measure form |
-| Fitness Apps | Count reps, check exercise posture |
-| Gesture Recognition | Interpret sign language, hand signals |
-| AR/VR | Drive virtual avatars from body motion |
-| Animation | Motion capture for games and film |
-| Healthcare | Physical therapy progress tracking |
-| Surveillance | Activity recognition, fall detection |
+| Application         | How Pose Estimation Helps              |
+| ------------------- | -------------------------------------- |
+| Sports Analysis     | Track athlete movements, measure form  |
+| Fitness Apps        | Count reps, check exercise posture     |
+| Gesture Recognition | Interpret sign language, hand signals  |
+| AR/VR               | Drive virtual avatars from body motion |
+| Animation           | Motion capture for games and film      |
+| Healthcare          | Physical therapy progress tracking     |
+| Surveillance        | Activity recognition, fall detection   |
 
 ---
 
@@ -436,6 +436,7 @@ For real-time pose estimation, use `static_image_mode=False` and process each vi
 Extending from 2D to 3D: estimate $(x, y, z)$ for each joint.
 
 **Approaches:**
+
 1. **Lifting 2D to 3D:** Detect 2D keypoints, then predict depth with a fully-connected network
 2. **Direct 3D prediction:** Predict 3D coordinates from the image directly
 3. **Multi-view:** Use multiple camera views for triangulation
@@ -450,7 +451,7 @@ MediaPipe already provides approximate 3D coordinates (the `z` value relative to
 
 A keypoint is "correct" if it falls within a threshold distance:
 
-$$PCK@\alpha = \frac{\text{# keypoints within } \alpha \cdot d}{N_{total}}$$
+$$PCK@\alpha = \frac{\text{\# keypoints within } \alpha \cdot d}{N_{total}}$$
 
 Where $d$ is a reference distance (e.g., head size or torso length).
 
@@ -461,6 +462,7 @@ COCO's metric, analogous to IoU for detection:
 $$OKS = \frac{\sum_i \exp(-d_i^2 / 2s^2 k_i^2) \cdot \delta(v_i > 0)}{\sum_i \delta(v_i > 0)}$$
 
 Where:
+
 - $d_i$ = Euclidean distance between predicted and GT keypoint $i$
 - $s$ = object scale (square root of segment area)
 - $k_i$ = per-keypoint constant (accounts for annotation noise)

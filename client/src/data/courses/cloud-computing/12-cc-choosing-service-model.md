@@ -27,12 +27,12 @@ Before diving into the decision framework, let's summarize what each model offer
 └──────────────────────────────────────────────────────┘
 ```
 
-| Model        | You Manage                        | Provider Manages              | Example                        |
-|--------------|-----------------------------------|-------------------------------|--------------------------------|
-| **IaaS**     | OS, runtime, app, data            | Hardware, networking, VMs     | AWS EC2, Azure VMs, GCE        |
-| **PaaS**     | App code, data                    | OS, runtime, middleware       | Heroku, Azure App Service      |
-| **Serverless**| Function code, data              | Everything else               | AWS Lambda, Azure Functions    |
-| **SaaS**     | Configuration, data               | The entire application        | Gmail, Salesforce, Slack       |
+| Model          | You Manage             | Provider Manages          | Example                     |
+| -------------- | ---------------------- | ------------------------- | --------------------------- |
+| **IaaS**       | OS, runtime, app, data | Hardware, networking, VMs | AWS EC2, Azure VMs, GCE     |
+| **PaaS**       | App code, data         | OS, runtime, middleware   | Heroku, Azure App Service   |
+| **Serverless** | Function code, data    | Everything else           | AWS Lambda, Azure Functions |
+| **SaaS**       | Configuration, data    | The entire application    | Gmail, Salesforce, Slack    |
 
 ---
 
@@ -44,13 +44,13 @@ Choosing a service model comes down to evaluating **six key factors**:
 
 How much control do you need over the underlying infrastructure?
 
-| Requirement                                     | Recommended Model |
-|-------------------------------------------------|-------------------|
-| Custom OS kernel, specific drivers               | **IaaS**          |
-| Custom runtime versions or configurations        | **IaaS / PaaS**   |
-| Standard web app with common runtime             | **PaaS**          |
-| Event-driven microservices                       | **Serverless**    |
-| Standard business tool (email, CRM)              | **SaaS**          |
+| Requirement                               | Recommended Model |
+| ----------------------------------------- | ----------------- |
+| Custom OS kernel, specific drivers        | **IaaS**          |
+| Custom runtime versions or configurations | **IaaS / PaaS**   |
+| Standard web app with common runtime      | **PaaS**          |
+| Event-driven microservices                | **Serverless**    |
+| Standard business tool (email, CRM)       | **SaaS**          |
 
 ```
 Example Questions to Ask:
@@ -72,12 +72,12 @@ Example Questions to Ask:
 
 What skills does your team have? How large is your operations team?
 
-| Team Profile                                    | Recommended Model |
-|-------------------------------------------------|-------------------|
-| Large DevOps team, sysadmin expertise            | **IaaS**          |
-| Developers with some DevOps knowledge            | **PaaS**          |
-| Small dev team, no dedicated ops                 | **Serverless**    |
-| Non-technical team, business users               | **SaaS**          |
+| Team Profile                          | Recommended Model |
+| ------------------------------------- | ----------------- |
+| Large DevOps team, sysadmin expertise | **IaaS**          |
+| Developers with some DevOps knowledge | **PaaS**          |
+| Small dev team, no dedicated ops      | **Serverless**    |
+| Non-technical team, business users    | **SaaS**          |
 
 ```
 Skill Requirements by Model:
@@ -111,12 +111,12 @@ Skill Requirements by Model:
 
 How quickly do you need to launch?
 
-| Timeline                    | Recommended Model |
-|-----------------------------|-------------------|
-| Months (complex setup OK)   | **IaaS**          |
-| Weeks (focus on code)        | **PaaS**          |
-| Days (functions + events)    | **Serverless**    |
-| Hours (configure and go)     | **SaaS**          |
+| Timeline                  | Recommended Model |
+| ------------------------- | ----------------- |
+| Months (complex setup OK) | **IaaS**          |
+| Weeks (focus on code)     | **PaaS**          |
+| Days (functions + events) | **Serverless**    |
+| Hours (configure and go)  | **SaaS**          |
 
 ```
 Deployment Speed Comparison:
@@ -156,12 +156,12 @@ Deployment Speed Comparison:
 
 What's your budget, and how predictable does spending need to be?
 
-| Budget Characteristic              | Recommended Model |
-|------------------------------------|-------------------|
-| Predictable monthly spend needed    | **IaaS** (reserved) or **SaaS** |
-| Pay only for what you use           | **Serverless**    |
-| Moderate, predictable scaling       | **PaaS**          |
-| Minimize upfront investment         | **SaaS** or **Serverless** |
+| Budget Characteristic            | Recommended Model               |
+| -------------------------------- | ------------------------------- |
+| Predictable monthly spend needed | **IaaS** (reserved) or **SaaS** |
+| Pay only for what you use        | **Serverless**                  |
+| Moderate, predictable scaling    | **PaaS**                        |
+| Minimize upfront investment      | **SaaS** or **Serverless**      |
 
 ```
 Cost Structure by Model:
@@ -199,13 +199,13 @@ Cost Structure by Model:
 
 What regulatory frameworks must your application comply with?
 
-| Compliance Need                            | Recommended Model     |
-|--------------------------------------------|-----------------------|
-| Full audit trail of infrastructure          | **IaaS**              |
-| Data residency requirements                 | **IaaS** or **PaaS** (with region control) |
-| Industry-specific certifications            | **SaaS** (if certified) |
-| Custom encryption and key management        | **IaaS**              |
-| Standard compliance (SOC 2, ISO)            | Any model             |
+| Compliance Need                      | Recommended Model                          |
+| ------------------------------------ | ------------------------------------------ |
+| Full audit trail of infrastructure   | **IaaS**                                   |
+| Data residency requirements          | **IaaS** or **PaaS** (with region control) |
+| Industry-specific certifications     | **SaaS** (if certified)                    |
+| Custom encryption and key management | **IaaS**                                   |
+| Standard compliance (SOC 2, ISO)     | Any model                                  |
 
 ```
 Compliance Considerations:
@@ -232,13 +232,13 @@ Compliance Considerations:
 
 How does your workload scale?
 
-| Scaling Pattern                          | Recommended Model |
-|------------------------------------------|-------------------|
-| Predictable, steady growth               | **IaaS** or **PaaS** |
-| Spiky, unpredictable traffic             | **Serverless**    |
-| Massive scale with fine-grained control  | **IaaS**          |
-| Auto-scaling with minimal config         | **PaaS**          |
-| Scale to zero when idle                  | **Serverless**    |
+| Scaling Pattern                         | Recommended Model    |
+| --------------------------------------- | -------------------- |
+| Predictable, steady growth              | **IaaS** or **PaaS** |
+| Spiky, unpredictable traffic            | **Serverless**       |
+| Massive scale with fine-grained control | **IaaS**             |
+| Auto-scaling with minimal config        | **PaaS**             |
+| Scale to zero when idle                 | **Serverless**       |
 
 ---
 
@@ -443,14 +443,14 @@ Serverless → PaaS/IaaS
 
 ### Migration Decision Matrix
 
-| From → To    | Effort | Risk   | Common Reason                          |
-|--------------|--------|--------|----------------------------------------|
-| SaaS → PaaS  | High   | Medium | Outgrew SaaS capabilities              |
-| PaaS → IaaS  | Medium | Medium | Need infrastructure control            |
-| IaaS → PaaS  | Medium | Low    | Reduce ops overhead                    |
-| IaaS → Serverless | High | High | Want event-driven auto-scaling     |
-| Serverless → PaaS | Medium | Low | Hit execution limits              |
-| Monolith → Microservices | High | High | Scalability & team autonomy  |
+| From → To                | Effort | Risk   | Common Reason                  |
+| ------------------------ | ------ | ------ | ------------------------------ |
+| SaaS → PaaS              | High   | Medium | Outgrew SaaS capabilities      |
+| PaaS → IaaS              | Medium | Medium | Need infrastructure control    |
+| IaaS → PaaS              | Medium | Low    | Reduce ops overhead            |
+| IaaS → Serverless        | High   | High   | Want event-driven auto-scaling |
+| Serverless → PaaS        | Medium | Low    | Hit execution limits           |
+| Monolith → Microservices | High   | High   | Scalability & team autonomy    |
 
 ### Gradual Migration Strategy
 
@@ -587,47 +587,47 @@ Phase 4: Optimize
 
 ## Industry-Specific Recommendations
 
-| Industry          | Primary Model    | Reason                                          |
-|-------------------|------------------|-------------------------------------------------|
-| **Startups**      | PaaS + Serverless| Fast iteration, low ops overhead                |
-| **Enterprise**    | IaaS + PaaS mix  | Control where needed, managed where possible    |
-| **Healthcare**    | IaaS or PaaS     | Compliance control, data residency              |
-| **Finance**       | IaaS             | Low latency, regulatory requirements            |
-| **Media/Gaming**  | PaaS + Serverless| Spiky traffic, CDN-heavy workloads              |
-| **Government**    | IaaS (GovCloud)  | Strict compliance, air-gapped environments      |
-| **Education**     | SaaS + PaaS      | Limited IT staff, standard needs                |
-| **Retail**        | PaaS + Serverless| Seasonal traffic spikes, event-driven           |
+| Industry         | Primary Model     | Reason                                       |
+| ---------------- | ----------------- | -------------------------------------------- |
+| **Startups**     | PaaS + Serverless | Fast iteration, low ops overhead             |
+| **Enterprise**   | IaaS + PaaS mix   | Control where needed, managed where possible |
+| **Healthcare**   | IaaS or PaaS      | Compliance control, data residency           |
+| **Finance**      | IaaS              | Low latency, regulatory requirements         |
+| **Media/Gaming** | PaaS + Serverless | Spiky traffic, CDN-heavy workloads           |
+| **Government**   | IaaS (GovCloud)   | Strict compliance, air-gapped environments   |
+| **Education**    | SaaS + PaaS       | Limited IT staff, standard needs             |
+| **Retail**       | PaaS + Serverless | Seasonal traffic spikes, event-driven        |
 
 ---
 
 ## Comparison Summary Table
 
-| Criteria              | IaaS           | PaaS           | Serverless      | SaaS           |
-|-----------------------|----------------|----------------|-----------------|----------------|
-| **Control**           | Maximum        | Moderate       | Minimal         | None           |
-| **Flexibility**       | Highest        | High           | Medium          | Lowest         |
-| **Ops Overhead**      | Highest        | Low            | Minimal         | None           |
-| **Time-to-Market**    | Slowest        | Fast           | Fastest (small) | Immediate      |
-| **Scaling**           | Manual/Auto    | Auto           | Auto (to zero)  | Provider       |
-| **Cost (small)**      | Higher         | Moderate       | Lowest          | Per user       |
-| **Cost (large)**      | Lowest/unit    | Moderate       | Can be high     | Highest/unit   |
-| **Vendor Lock-in**    | Lowest         | Medium         | Highest         | Highest        |
-| **Compliance Control**| Full           | Partial        | Limited         | Depends        |
-| **Skills Required**   | DevOps heavy   | Dev focused    | Dev focused     | Business/IT    |
+| Criteria               | IaaS         | PaaS        | Serverless      | SaaS         |
+| ---------------------- | ------------ | ----------- | --------------- | ------------ |
+| **Control**            | Maximum      | Moderate    | Minimal         | None         |
+| **Flexibility**        | Highest      | High        | Medium          | Lowest       |
+| **Ops Overhead**       | Highest      | Low         | Minimal         | None         |
+| **Time-to-Market**     | Slowest      | Fast        | Fastest (small) | Immediate    |
+| **Scaling**            | Manual/Auto  | Auto        | Auto (to zero)  | Provider     |
+| **Cost (small)**       | Higher       | Moderate    | Lowest          | Per user     |
+| **Cost (large)**       | Lowest/unit  | Moderate    | Can be high     | Highest/unit |
+| **Vendor Lock-in**     | Lowest       | Medium      | Highest         | Highest      |
+| **Compliance Control** | Full         | Partial     | Limited         | Depends      |
+| **Skills Required**    | DevOps heavy | Dev focused | Dev focused     | Business/IT  |
 
 ---
 
 ## Summary
 
-| Concept | Recommendation |
-|---------|----------------|
-| **Start high** | Begin with the highest abstraction that meets your needs |
-| **Control** | Only move to IaaS when PaaS/Serverless limits you |
-| **Skills** | Match the model to your team's capabilities |
-| **Cost** | Include labor and operational costs, not just compute |
-| **Migration** | Plan for gradual migration, not big-bang switches |
-| **Anti-patterns** | Avoid "IaaS everything" and "Serverless everything" |
-| **Compliance** | Let regulatory requirements guide your model choice |
+| Concept           | Recommendation                                           |
+| ----------------- | -------------------------------------------------------- |
+| **Start high**    | Begin with the highest abstraction that meets your needs |
+| **Control**       | Only move to IaaS when PaaS/Serverless limits you        |
+| **Skills**        | Match the model to your team's capabilities              |
+| **Cost**          | Include labor and operational costs, not just compute    |
+| **Migration**     | Plan for gradual migration, not big-bang switches        |
+| **Anti-patterns** | Avoid "IaaS everything" and "Serverless everything"      |
+| **Compliance**    | Let regulatory requirements guide your model choice      |
 
 ---
 
@@ -653,8 +653,7 @@ For each scenario, recommend a service model and justify your choice:
    for different client campaigns.
 ```
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 ```
 1. SaaS (Google Workspace or Microsoft 365)
@@ -674,7 +673,7 @@ For each scenario, recommend a service model and justify your choice:
    → No developers, need fast turnaround, visual builder
 ```
 
-</details>
+:::
 
 **Exercise 2: TCO Calculation**
 

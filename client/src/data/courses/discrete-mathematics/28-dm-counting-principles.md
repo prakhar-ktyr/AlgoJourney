@@ -105,6 +105,7 @@ Many real-world problems require **both** rules together.
 ### Example: Passwords (Letters or Digits)
 
 A password is either:
+
 - 4 letters (uppercase only): $26^4 = 456{,}976$ options, OR
 - 6 digits: $10^6 = 1{,}000{,}000$ options
 
@@ -456,8 +457,7 @@ No repeated characters: 136325893334400
 4. How many integers from 1 to 1000 are divisible by 3 or 7 but not both?
 5. How many 4-character strings (A–Z, 0–9) start with a letter and end with a digit?
 
-<details>
-<summary><strong>Solutions</strong></summary>
+:::details Solutions
 
 1. $2^{10} = 1024$
 2. First digit: 9 choices (1–9), second: 9 (0–9 minus first), third: 8 → $9 \times 9 \times 8 = 648$
@@ -465,7 +465,7 @@ No repeated characters: 136325893334400
 4. Div by 3: 333, Div by 7: 142, Div by 21: 47. By 3 or 7: $333 + 142 - 47 = 428$. By both: 47. Answer: $428 - 47 = 381$
 5. First: 26 letters, middle two: 36 each, last: 10 digits → $26 \times 36 \times 36 \times 10 = 336{,}960$
 
-</details>
+:::
 
 ---
 

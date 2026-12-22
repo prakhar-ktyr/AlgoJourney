@@ -29,16 +29,16 @@ Think of containers like **shipping containers** in global trade. No matter what
 
 Understanding the difference between containers and VMs is fundamental:
 
-| Feature | Containers | Virtual Machines |
-|---|---|---|
-| **Size** | Megabytes (lightweight) | Gigabytes (heavy) |
-| **Startup time** | Seconds | Minutes |
-| **OS** | Shares host kernel | Full guest OS |
-| **Isolation** | Process-level | Hardware-level |
-| **Performance** | Near-native | Overhead from hypervisor |
-| **Density** | Hundreds per host | Tens per host |
-| **Portability** | Highly portable | Less portable |
-| **Resource usage** | Minimal | Significant |
+| Feature            | Containers              | Virtual Machines         |
+| ------------------ | ----------------------- | ------------------------ |
+| **Size**           | Megabytes (lightweight) | Gigabytes (heavy)        |
+| **Startup time**   | Seconds                 | Minutes                  |
+| **OS**             | Shares host kernel      | Full guest OS            |
+| **Isolation**      | Process-level           | Hardware-level           |
+| **Performance**    | Near-native             | Overhead from hypervisor |
+| **Density**        | Hundreds per host       | Tens per host            |
+| **Portability**    | Highly portable         | Less portable            |
+| **Resource usage** | Minimal                 | Significant              |
 
 ### Architecture Comparison
 
@@ -67,14 +67,14 @@ Understanding the difference between containers and VMs is fundamental:
 
 ### When to Use Each
 
-| Use Case | Best Choice |
-|---|---|
-| Running multiple apps efficiently | Containers |
-| Strong security isolation required | VMs |
-| Rapid scaling and deployment | Containers |
-| Running different OS (Linux on Windows) | VMs |
-| Microservices architecture | Containers |
-| Legacy application isolation | VMs |
+| Use Case                                | Best Choice |
+| --------------------------------------- | ----------- |
+| Running multiple apps efficiently       | Containers  |
+| Strong security isolation required      | VMs         |
+| Rapid scaling and deployment            | Containers  |
+| Running different OS (Linux on Windows) | VMs         |
+| Microservices architecture              | Containers  |
+| Legacy application isolation            | VMs         |
 
 ---
 
@@ -144,20 +144,20 @@ CMD ["node", "server.js"]
 
 ### Common Dockerfile Instructions
 
-| Instruction | Purpose | Example |
-|---|---|---|
-| `FROM` | Set base image | `FROM python:3.12-slim` |
-| `WORKDIR` | Set working directory | `WORKDIR /app` |
-| `COPY` | Copy files into image | `COPY . .` |
-| `ADD` | Copy files (supports URLs, tar extraction) | `ADD app.tar.gz /app` |
-| `RUN` | Execute command during build | `RUN apt-get update` |
-| `CMD` | Default command when container starts | `CMD ["python", "app.py"]` |
-| `ENTRYPOINT` | Configure container as executable | `ENTRYPOINT ["python"]` |
-| `ENV` | Set environment variable | `ENV NODE_ENV=production` |
-| `EXPOSE` | Document which port the container listens on | `EXPOSE 8080` |
-| `VOLUME` | Create mount point for external storage | `VOLUME ["/data"]` |
-| `ARG` | Define build-time variable | `ARG VERSION=1.0` |
-| `LABEL` | Add metadata to image | `LABEL maintainer="you"` |
+| Instruction  | Purpose                                      | Example                    |
+| ------------ | -------------------------------------------- | -------------------------- |
+| `FROM`       | Set base image                               | `FROM python:3.12-slim`    |
+| `WORKDIR`    | Set working directory                        | `WORKDIR /app`             |
+| `COPY`       | Copy files into image                        | `COPY . .`                 |
+| `ADD`        | Copy files (supports URLs, tar extraction)   | `ADD app.tar.gz /app`      |
+| `RUN`        | Execute command during build                 | `RUN apt-get update`       |
+| `CMD`        | Default command when container starts        | `CMD ["python", "app.py"]` |
+| `ENTRYPOINT` | Configure container as executable            | `ENTRYPOINT ["python"]`    |
+| `ENV`        | Set environment variable                     | `ENV NODE_ENV=production`  |
+| `EXPOSE`     | Document which port the container listens on | `EXPOSE 8080`              |
+| `VOLUME`     | Create mount point for external storage      | `VOLUME ["/data"]`         |
+| `ARG`        | Define build-time variable                   | `ARG VERSION=1.0`          |
+| `LABEL`      | Add metadata to image                        | `LABEL maintainer="you"`   |
 
 ### Docker Hub
 
@@ -174,14 +174,14 @@ docker push username/myapp:v1.0
 
 Popular official images on Docker Hub:
 
-| Image | Description | Pull Command |
-|---|---|---|
-| `nginx` | Web server / reverse proxy | `docker pull nginx` |
-| `node` | Node.js runtime | `docker pull node:20` |
-| `python` | Python runtime | `docker pull python:3.12` |
-| `postgres` | PostgreSQL database | `docker pull postgres:16` |
-| `redis` | In-memory data store | `docker pull redis:7` |
-| `mongo` | MongoDB database | `docker pull mongo:7` |
+| Image      | Description                | Pull Command              |
+| ---------- | -------------------------- | ------------------------- |
+| `nginx`    | Web server / reverse proxy | `docker pull nginx`       |
+| `node`     | Node.js runtime            | `docker pull node:20`     |
+| `python`   | Python runtime             | `docker pull python:3.12` |
+| `postgres` | PostgreSQL database        | `docker pull postgres:16` |
+| `redis`    | In-memory data store       | `docker pull redis:7`     |
+| `mongo`    | MongoDB database           | `docker pull mongo:7`     |
 
 ---
 
@@ -227,11 +227,13 @@ const http = require("http");
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify({
-    message: "Hello from Docker!",
-    timestamp: new Date().toISOString(),
-    hostname: require("os").hostname()
-  }));
+  res.end(
+    JSON.stringify({
+      message: "Hello from Docker!",
+      timestamp: new Date().toISOString(),
+      hostname: require("os").hostname(),
+    }),
+  );
 });
 
 server.listen(3000, () => {
@@ -304,19 +306,19 @@ docker rmi my-node-app:v1
 
 ### Essential Docker Commands
 
-| Command | Description |
-|---|---|
-| `docker build -t name .` | Build image from Dockerfile |
-| `docker run -d -p 80:80 image` | Run container in background |
-| `docker ps` | List running containers |
-| `docker ps -a` | List all containers |
-| `docker logs <container>` | View container logs |
-| `docker exec -it <container> sh` | Open shell in container |
-| `docker stop <container>` | Stop a container |
-| `docker rm <container>` | Remove a container |
-| `docker images` | List images |
-| `docker rmi <image>` | Remove an image |
-| `docker system prune` | Clean up unused resources |
+| Command                          | Description                 |
+| -------------------------------- | --------------------------- |
+| `docker build -t name .`         | Build image from Dockerfile |
+| `docker run -d -p 80:80 image`   | Run container in background |
+| `docker ps`                      | List running containers     |
+| `docker ps -a`                   | List all containers         |
+| `docker logs <container>`        | View container logs         |
+| `docker exec -it <container> sh` | Open shell in container     |
+| `docker stop <container>`        | Stop a container            |
+| `docker rm <container>`          | Remove a container          |
+| `docker images`                  | List images                 |
+| `docker rmi <image>`             | Remove an image             |
+| `docker system prune`            | Clean up unused resources   |
 
 ---
 
@@ -393,12 +395,12 @@ Docker creates isolated networks for containers to communicate.
 
 ### Network Types
 
-| Network Driver | Description | Use Case |
-|---|---|---|
-| `bridge` | Default; isolated network on host | Single-host container communication |
-| `host` | Shares host's network stack | Performance-critical applications |
-| `none` | No networking | Security-sensitive containers |
-| `overlay` | Multi-host networking | Docker Swarm / distributed apps |
+| Network Driver | Description                       | Use Case                            |
+| -------------- | --------------------------------- | ----------------------------------- |
+| `bridge`       | Default; isolated network on host | Single-host container communication |
+| `host`         | Shares host's network stack       | Performance-critical applications   |
+| `none`         | No networking                     | Security-sensitive containers       |
+| `overlay`      | Multi-host networking             | Docker Swarm / distributed apps     |
 
 ### Working with Networks
 
@@ -428,11 +430,11 @@ Containers are **ephemeral** — data is lost when a container is removed. **Vol
 
 ### Volume Types
 
-| Type | Syntax | Use Case |
-|---|---|---|
-| **Named volume** | `-v mydata:/app/data` | Databases, persistent state |
-| **Bind mount** | `-v ./local:/app/data` | Development (live code reload) |
-| **tmpfs mount** | `--tmpfs /app/temp` | Temporary data, secrets |
+| Type             | Syntax                 | Use Case                       |
+| ---------------- | ---------------------- | ------------------------------ |
+| **Named volume** | `-v mydata:/app/data`  | Databases, persistent state    |
+| **Bind mount**   | `-v ./local:/app/data` | Development (live code reload) |
+| **tmpfs mount**  | `--tmpfs /app/temp`    | Temporary data, secrets        |
 
 ### Volume Commands
 
@@ -483,13 +485,13 @@ CMD ["node", "dist/server.js"]
 
 ### 2. Image Size Optimization
 
-| Technique | Impact |
-|---|---|
-| Use `-alpine` or `-slim` base images | 5x-10x smaller |
-| Multi-stage builds | Remove build tools from final image |
-| Combine `RUN` commands | Fewer layers |
-| Use `.dockerignore` | Exclude unnecessary files |
-| Clean up in the same `RUN` layer | Remove temp files before layer commits |
+| Technique                            | Impact                                 |
+| ------------------------------------ | -------------------------------------- |
+| Use `-alpine` or `-slim` base images | 5x-10x smaller                         |
+| Multi-stage builds                   | Remove build tools from final image    |
+| Combine `RUN` commands               | Fewer layers                           |
+| Use `.dockerignore`                  | Exclude unnecessary files              |
+| Clean up in the same `RUN` layer     | Remove temp files before layer commits |
 
 Example `.dockerignore`:
 
@@ -540,13 +542,13 @@ CMD ["node", "server.js"]
 
 Besides Docker Hub, major cloud providers offer managed container registries:
 
-| Registry | Provider | Key Features |
-|---|---|---|
-| **ECR** (Elastic Container Registry) | AWS | Integrated with ECS/EKS, lifecycle policies |
-| **ACR** (Azure Container Registry) | Azure | Geo-replication, integrated with AKS |
-| **GCR** / **Artifact Registry** | Google Cloud | Integrated with GKE, vulnerability scanning |
-| **GHCR** (GitHub Container Registry) | GitHub | Tied to repos, free for public images |
-| **Docker Hub** | Docker | Largest public registry, free tier |
+| Registry                             | Provider     | Key Features                                |
+| ------------------------------------ | ------------ | ------------------------------------------- |
+| **ECR** (Elastic Container Registry) | AWS          | Integrated with ECS/EKS, lifecycle policies |
+| **ACR** (Azure Container Registry)   | Azure        | Geo-replication, integrated with AKS        |
+| **GCR** / **Artifact Registry**      | Google Cloud | Integrated with GKE, vulnerability scanning |
+| **GHCR** (GitHub Container Registry) | GitHub       | Tied to repos, free for public images       |
+| **Docker Hub**                       | Docker       | Largest public registry, free tier          |
 
 ### Pushing to a Cloud Registry (AWS ECR Example)
 
@@ -588,8 +590,7 @@ if __name__ == "__main__":
 
 Write the Dockerfile, build it, and run the container.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```dockerfile
 FROM python:3.12-slim
@@ -608,14 +609,13 @@ docker run -d -p 5000:5000 flask-app
 curl http://localhost:5000
 ```
 
-</details>
+:::
 
 ### Exercise 2: Multi-Container with Compose
 
 Create a `docker-compose.yml` that runs a Node.js API with a MongoDB database. The API should connect to MongoDB using the service name as hostname.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```yaml
 version: "3.9"
@@ -637,7 +637,7 @@ volumes:
   mongodata:
 ```
 
-</details>
+:::
 
 ### Exercise 3: Optimize an Image
 
@@ -652,8 +652,7 @@ EXPOSE 3000
 CMD ["node", "index.js"]
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Problems: not using alpine, no `.dockerignore`, no `WORKDIR`, running as root, poor layer caching order, dev dependencies included.
 
@@ -670,7 +669,7 @@ HEALTHCHECK CMD wget --quiet --tries=1 --spider http://localhost:3000/health || 
 CMD ["node", "index.js"]
 ```
 
-</details>
+:::
 
 ---
 

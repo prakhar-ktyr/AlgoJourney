@@ -28,12 +28,12 @@ A **load balancer** sits in front of a group of servers and decides which server
 
 ### Goals of Load Balancing
 
-| Goal | How the LB Achieves It |
-|---|---|
-| **High availability** | If a server fails, traffic goes to healthy ones |
-| **Scalability** | Add more servers behind the LB as traffic grows |
-| **Performance** | Spread load evenly so no single server is a bottleneck |
-| **Flexibility** | Deploy, upgrade, or restart servers without downtime |
+| Goal                  | How the LB Achieves It                                 |
+| --------------------- | ------------------------------------------------------ |
+| **High availability** | If a server fails, traffic goes to healthy ones        |
+| **Scalability**       | Add more servers behind the LB as traffic grows        |
+| **Performance**       | Spread load evenly so no single server is a bottleneck |
+| **Flexibility**       | Deploy, upgrade, or restart servers without downtime   |
 
 ---
 
@@ -52,10 +52,10 @@ Request 5 → Server B
 ...
 ```
 
-| Pros | Cons |
-|---|---|
-| Dead simple | Ignores server capacity differences |
-| Even distribution if servers are identical | Ignores current load |
+| Pros                                       | Cons                                |
+| ------------------------------------------ | ----------------------------------- |
+| Dead simple                                | Ignores server capacity differences |
+| Even distribution if servers are identical | Ignores current load                |
 
 ---
 
@@ -85,10 +85,10 @@ Active connections:
   Server C: 8
 ```
 
-| Pros | Cons |
-|---|---|
-| Adapts to real-time load | Slightly more overhead (must track connections) |
-| Handles slow requests well | May not account for request "weight" |
+| Pros                       | Cons                                            |
+| -------------------------- | ----------------------------------------------- |
+| Adapts to real-time load   | Slightly more overhead (must track connections) |
+| Handles slow requests well | May not account for request "weight"            |
 
 ---
 
@@ -116,10 +116,10 @@ def ip_hash(client_ip, num_servers):
     return hash_value % num_servers
 ```
 
-| Pros | Cons |
-|---|---|
-| Session persistence without cookies | Uneven distribution if IPs are clustered |
-| Simple to implement | Adding/removing servers remaps many clients |
+| Pros                                | Cons                                        |
+| ----------------------------------- | ------------------------------------------- |
+| Session persistence without cookies | Uneven distribution if IPs are clustered    |
+| Simple to implement                 | Adding/removing servers remaps many clients |
 
 ---
 
@@ -133,14 +133,14 @@ This is the most "intelligent" algorithm but requires constant measurement.
 
 ### Algorithm Comparison Summary
 
-| Algorithm | Best For | Sticky? | Complexity |
-|---|---|---|---|
-| Round Robin | Identical servers, stateless apps | No | Low |
-| Weighted Round Robin | Mixed-capacity servers | No | Low |
-| Least Connections | Long-lived connections (WebSocket) | No | Medium |
-| IP Hash | Session-dependent apps | Yes | Low |
-| Least Response Time | Latency-sensitive apps | No | High |
-| Random | Simple, low overhead | No | Low |
+| Algorithm            | Best For                           | Sticky? | Complexity |
+| -------------------- | ---------------------------------- | ------- | ---------- |
+| Round Robin          | Identical servers, stateless apps  | No      | Low        |
+| Weighted Round Robin | Mixed-capacity servers             | No      | Low        |
+| Least Connections    | Long-lived connections (WebSocket) | No      | Medium     |
+| IP Hash              | Session-dependent apps             | Yes     | Low        |
+| Least Response Time  | Latency-sensitive apps             | No      | High       |
+| Random               | Simple, low overhead               | No      | Low        |
 
 ---
 
@@ -159,11 +159,11 @@ Client ──TCP──▶ LB ──TCP──▶ Server
            Does NOT see: URL, headers, cookies
 ```
 
-| Pros | Cons |
-|---|---|
-| Very fast (no packet inspection) | Cannot route by URL or header |
-| Protocol-agnostic (HTTP, gRPC, DB) | No content-based decisions |
-| Lower latency | No SSL termination (usually) |
+| Pros                               | Cons                          |
+| ---------------------------------- | ----------------------------- |
+| Very fast (no packet inspection)   | Cannot route by URL or header |
+| Protocol-agnostic (HTTP, gRPC, DB) | No content-based decisions    |
+| Lower latency                      | No SSL termination (usually)  |
 
 ---
 
@@ -178,22 +178,22 @@ Client ──HTTPS──▶ LB ──HTTP──▶ Server
                     cookies, query params
 ```
 
-| Pros | Cons |
-|---|---|
-| Route by path: `/api/*` → API server | Slower (must parse HTTP) |
-| Route by header: mobile vs desktop | Higher resource usage |
-| SSL termination at the LB | More complex configuration |
-| Content-based health checks | |
+| Pros                                 | Cons                       |
+| ------------------------------------ | -------------------------- |
+| Route by path: `/api/*` → API server | Slower (must parse HTTP)   |
+| Route by header: mobile vs desktop   | Higher resource usage      |
+| SSL termination at the LB            | More complex configuration |
+| Content-based health checks          |                            |
 
 ### When to Use Which
 
-| Scenario | Layer |
-|---|---|
-| Simple TCP load balancing for databases | Layer 4 |
+| Scenario                                         | Layer   |
+| ------------------------------------------------ | ------- |
+| Simple TCP load balancing for databases          | Layer 4 |
 | Route `/api` and `/static` to different backends | Layer 7 |
-| gRPC or non-HTTP protocols | Layer 4 |
-| SSL termination + header inspection | Layer 7 |
-| Maximum performance, minimum latency | Layer 4 |
+| gRPC or non-HTTP protocols                       | Layer 4 |
+| SSL termination + header inspection              | Layer 7 |
+| Maximum performance, minimum latency             | Layer 4 |
 
 ---
 
@@ -201,12 +201,12 @@ Client ──HTTPS──▶ LB ──HTTP──▶ Server
 
 ### AWS Load Balancers
 
-| Type | Layer | Protocol | Best For |
-|---|---|---|---|
-| **ALB** (Application) | 7 | HTTP/HTTPS, gRPC | Web apps, microservices, containers |
-| **NLB** (Network) | 4 | TCP, UDP, TLS | Ultra-low latency, static IPs |
-| **CLB** (Classic) | 4 + 7 | HTTP/HTTPS, TCP | Legacy (not recommended for new apps) |
-| **GWLB** (Gateway) | 3 | IP | Third-party virtual appliances |
+| Type                  | Layer | Protocol         | Best For                              |
+| --------------------- | ----- | ---------------- | ------------------------------------- |
+| **ALB** (Application) | 7     | HTTP/HTTPS, gRPC | Web apps, microservices, containers   |
+| **NLB** (Network)     | 4     | TCP, UDP, TLS    | Ultra-low latency, static IPs         |
+| **CLB** (Classic)     | 4 + 7 | HTTP/HTTPS, TCP  | Legacy (not recommended for new apps) |
+| **GWLB** (Gateway)    | 3     | IP               | Third-party virtual appliances        |
 
 **ALB Example — Path-Based Routing:**
 
@@ -249,23 +249,23 @@ Client ──HTTPS──▶ LB ──HTTP──▶ Server
 
 ### Azure Load Balancers
 
-| Type | Layer | Best For |
-|---|---|---|
-| **Azure Load Balancer** | 4 | VM traffic, internal/external |
-| **Application Gateway** | 7 | Web apps, WAF, SSL offload |
-| **Front Door** | 7 | Global HTTP routing, CDN, WAF |
-| **Traffic Manager** | DNS | DNS-based global routing |
+| Type                    | Layer | Best For                      |
+| ----------------------- | ----- | ----------------------------- |
+| **Azure Load Balancer** | 4     | VM traffic, internal/external |
+| **Application Gateway** | 7     | Web apps, WAF, SSL offload    |
+| **Front Door**          | 7     | Global HTTP routing, CDN, WAF |
+| **Traffic Manager**     | DNS   | DNS-based global routing      |
 
 ---
 
 ### GCP Cloud Load Balancing
 
-| Type | Scope | Layer | Best For |
-|---|---|---|---|
-| **External HTTP(S) LB** | Global | 7 | Web apps, CDN integration |
-| **Internal HTTP(S) LB** | Regional | 7 | Internal microservices |
-| **TCP/SSL Proxy LB** | Global | 4 | Non-HTTP TCP traffic |
-| **Network LB** | Regional | 4 | UDP, non-proxied TCP |
+| Type                    | Scope    | Layer | Best For                  |
+| ----------------------- | -------- | ----- | ------------------------- |
+| **External HTTP(S) LB** | Global   | 7     | Web apps, CDN integration |
+| **Internal HTTP(S) LB** | Regional | 7     | Internal microservices    |
+| **TCP/SSL Proxy LB**    | Global   | 4     | Non-HTTP TCP traffic      |
+| **Network LB**          | Regional | 4     | UDP, non-proxied TCP      |
 
 ---
 
@@ -275,13 +275,13 @@ A load balancer must know which servers are **healthy**. It does this by sending
 
 ### Types of Health Checks
 
-| Type | How It Works | Example |
-|---|---|---|
-| **TCP** | Try to open a TCP connection | Connect to port 80 |
-| **HTTP** | Send an HTTP request, check status code | `GET /health` → expect `200` |
-| **HTTPS** | Same as HTTP but over TLS | `GET /health` → expect `200` |
-| **gRPC** | Call a gRPC health service | `grpc.health.v1.Health/Check` |
-| **Command** | Run a script inside the container | `pg_isready` for PostgreSQL |
+| Type        | How It Works                            | Example                       |
+| ----------- | --------------------------------------- | ----------------------------- |
+| **TCP**     | Try to open a TCP connection            | Connect to port 80            |
+| **HTTP**    | Send an HTTP request, check status code | `GET /health` → expect `200`  |
+| **HTTPS**   | Same as HTTP but over TLS               | `GET /health` → expect `200`  |
+| **gRPC**    | Call a gRPC health service              | `grpc.health.v1.Health/Check` |
+| **Command** | Run a script inside the container       | `pg_isready` for PostgreSQL   |
 
 ### Health Check Configuration
 
@@ -299,12 +299,12 @@ A load balancer must know which servers are **healthy**. It does this by sending
 }
 ```
 
-| Setting | Meaning |
-|---|---|
-| `interval: 30` | Check every 30 seconds |
-| `timeout: 5` | Wait 5 seconds for a response |
-| `healthyThreshold: 3` | Server must pass 3 checks to be marked healthy |
-| `unhealthyThreshold: 2` | Server is marked unhealthy after 2 failures |
+| Setting                 | Meaning                                        |
+| ----------------------- | ---------------------------------------------- |
+| `interval: 30`          | Check every 30 seconds                         |
+| `timeout: 5`            | Wait 5 seconds for a response                  |
+| `healthyThreshold: 3`   | Server must pass 3 checks to be marked healthy |
+| `unhealthyThreshold: 2` | Server is marked unhealthy after 2 failures    |
 
 ### Implementing a Health Endpoint (Node.js)
 
@@ -349,12 +349,12 @@ Client ──HTTPS──▶ Load Balancer ──HTTP──▶ Backend Server
 
 ### Benefits
 
-| Benefit | Why It Matters |
-|---|---|
+| Benefit                              | Why It Matters                  |
+| ------------------------------------ | ------------------------------- |
 | Offloads CPU-heavy TLS from backends | Backends can be smaller/cheaper |
-| Centralised certificate management | One place to renew certs |
-| Enables content inspection | LB can route by URL/header |
-| Simplifies backend config | No TLS setup on each server |
+| Centralised certificate management   | One place to renew certs        |
+| Enables content inspection           | LB can route by URL/header      |
+| Simplifies backend config            | No TLS setup on each server     |
 
 ### SSL Pass-Through (Alternative)
 
@@ -384,15 +384,15 @@ Low traffic (2 AM):        High traffic (Black Friday):
 
 ### Horizontal vs Vertical Scaling
 
-| Aspect | Horizontal (Scale Out/In) | Vertical (Scale Up/Down) |
-|---|---|---|
-| **What changes** | Number of instances | Size of each instance |
-| **Example** | 2 servers → 5 servers | 4 GB RAM → 16 GB RAM |
-| **Downtime** | None (add/remove instances) | Usually requires restart |
-| **Cost** | Pay per instance | Pay for bigger machine |
-| **Limit** | Virtually unlimited | Hardware maximum |
-| **Complexity** | App must be stateless | Simple (no code changes) |
-| **Cloud term** | Auto-scaling groups | Instance resizing |
+| Aspect           | Horizontal (Scale Out/In)   | Vertical (Scale Up/Down) |
+| ---------------- | --------------------------- | ------------------------ |
+| **What changes** | Number of instances         | Size of each instance    |
+| **Example**      | 2 servers → 5 servers       | 4 GB RAM → 16 GB RAM     |
+| **Downtime**     | None (add/remove instances) | Usually requires restart |
+| **Cost**         | Pay per instance            | Pay for bigger machine   |
+| **Limit**        | Virtually unlimited         | Hardware maximum         |
+| **Complexity**   | App must be stateless       | Simple (no code changes) |
+| **Cloud term**   | Auto-scaling groups         | Instance resizing        |
 
 **Horizontal scaling is the standard approach in cloud-native architectures.**
 
@@ -432,14 +432,14 @@ Current CPU: 58%  →  No change (within target)
 
 Define **steps** — different scaling actions for different metric ranges.
 
-| CPU Utilization | Action |
-|---|---|
-| 60–70 % | Add 1 instance |
-| 70–80 % | Add 2 instances |
-| 80–90 % | Add 3 instances |
-| > 90 % | Add 5 instances |
-| < 30 % | Remove 2 instances |
-| < 20 % | Remove 3 instances |
+| CPU Utilization | Action             |
+| --------------- | ------------------ |
+| 60–70 %         | Add 1 instance     |
+| 70–80 %         | Add 2 instances    |
+| 80–90 %         | Add 3 instances    |
+| > 90 %          | Add 5 instances    |
+| < 30 %          | Remove 2 instances |
+| < 20 %          | Remove 3 instances |
 
 Step scaling gives you more control but requires more tuning.
 
@@ -459,11 +459,11 @@ Scale based on a **known schedule** — useful for predictable traffic patterns.
 }
 ```
 
-| Time | Desired Capacity |
-|---|---|
-| 8 AM Mon–Fri | 10 instances |
-| 6 PM Mon–Fri | 4 instances |
-| Weekends | 2 instances |
+| Time         | Desired Capacity |
+| ------------ | ---------------- |
+| 8 AM Mon–Fri | 10 instances     |
+| 6 PM Mon–Fri | 4 instances      |
+| Weekends     | 2 instances      |
 
 ---
 
@@ -509,13 +509,13 @@ An **Auto Scaling Group** is a collection of EC2 instances managed as a unit.
 └──────────────────────────────────────┘
 ```
 
-| Setting | Purpose |
-|---|---|
-| **Min size** | Never go below this many instances |
-| **Max size** | Never exceed this many instances |
-| **Desired capacity** | The target number right now |
-| **Launch template** | Defines instance type, AMI, security groups |
-| **Scaling policies** | Rules for when to add/remove instances |
+| Setting              | Purpose                                     |
+| -------------------- | ------------------------------------------- |
+| **Min size**         | Never go below this many instances          |
+| **Max size**         | Never exceed this many instances            |
+| **Desired capacity** | The target number right now                 |
+| **Launch template**  | Defines instance type, AMI, security groups |
+| **Scaling policies** | Rules for when to add/remove instances      |
 
 ### ASG with ALB — Terraform Example
 
@@ -635,10 +635,10 @@ With cooldown (5 min):
   new instances absorb load → CPU normalises → stable
 ```
 
-| Setting | Typical Value | Purpose |
-|---|---|---|
-| **Scale-out cooldown** | 3–5 minutes | Wait for new instances to boot |
-| **Scale-in cooldown** | 10–15 minutes | Avoid removing instances too soon |
+| Setting                | Typical Value | Purpose                           |
+| ---------------------- | ------------- | --------------------------------- |
+| **Scale-out cooldown** | 3–5 minutes   | Wait for new instances to boot    |
+| **Scale-in cooldown**  | 10–15 minutes | Avoid removing instances too soon |
 
 ### Best Practices
 
@@ -650,15 +650,15 @@ With cooldown (5 min):
 
 ## Scaling Strategies for Different Workloads
 
-| Workload | Strategy | Why |
-|---|---|---|
-| **Web application** | Target tracking (CPU 60 %) | General purpose, self-adjusting |
-| **API server** | Target tracking (request count per target) | Scales with traffic directly |
-| **Batch processing** | Queue-based scaling (SQS queue depth) | Scale with backlog size |
-| **E-commerce (sale event)** | Scheduled + predictive | Pre-scale before known spikes |
-| **Real-time gaming** | Step scaling (connections) | Rapid response to player surges |
-| **ML inference** | Target tracking (GPU utilization) | Match compute to demand |
-| **Database read replicas** | Target tracking (CPU/connections) | Add replicas under read load |
+| Workload                    | Strategy                                   | Why                             |
+| --------------------------- | ------------------------------------------ | ------------------------------- |
+| **Web application**         | Target tracking (CPU 60 %)                 | General purpose, self-adjusting |
+| **API server**              | Target tracking (request count per target) | Scales with traffic directly    |
+| **Batch processing**        | Queue-based scaling (SQS queue depth)      | Scale with backlog size         |
+| **E-commerce (sale event)** | Scheduled + predictive                     | Pre-scale before known spikes   |
+| **Real-time gaming**        | Step scaling (connections)                 | Rapid response to player surges |
+| **ML inference**            | Target tracking (GPU utilization)          | Match compute to demand         |
+| **Database read replicas**  | Target tracking (CPU/connections)          | Add replicas under read load    |
 
 ### Queue-Based Scaling Example
 
@@ -703,14 +703,14 @@ Before going to production, test that your auto-scaling actually works.
 
 ### Tools for Load Testing
 
-| Tool | Language | Highlights |
-|---|---|---|
-| **k6** | JavaScript | Modern, scriptable, cloud-ready |
-| **Locust** | Python | Distributed, web UI |
-| **Apache JMeter** | Java | GUI-based, protocol support |
-| **wrk** | C | Ultra-fast, simple |
-| **Artillery** | JavaScript | YAML config, multiple protocols |
-| **hey** | Go | Simple HTTP load generator |
+| Tool              | Language   | Highlights                      |
+| ----------------- | ---------- | ------------------------------- |
+| **k6**            | JavaScript | Modern, scriptable, cloud-ready |
+| **Locust**        | Python     | Distributed, web UI             |
+| **Apache JMeter** | Java       | GUI-based, protocol support     |
+| **wrk**           | C          | Ultra-fast, simple              |
+| **Artillery**     | JavaScript | YAML config, multiple protocols |
+| **hey**           | Go         | Simple HTTP load generator      |
 
 ### k6 Load Test Script
 
@@ -720,15 +720,15 @@ import { check, sleep } from "k6";
 
 export const options = {
   stages: [
-    { duration: "2m", target: 100 },   // Ramp up to 100 users
-    { duration: "5m", target: 100 },   // Hold at 100
-    { duration: "2m", target: 500 },   // Spike to 500
-    { duration: "5m", target: 500 },   // Hold at 500
-    { duration: "2m", target: 0 },     // Ramp down
+    { duration: "2m", target: 100 }, // Ramp up to 100 users
+    { duration: "5m", target: 100 }, // Hold at 100
+    { duration: "2m", target: 500 }, // Spike to 500
+    { duration: "5m", target: 500 }, // Hold at 500
+    { duration: "2m", target: 0 }, // Ramp down
   ],
   thresholds: {
-    http_req_duration: ["p(95)<500"],   // 95% of requests < 500ms
-    http_req_failed: ["rate<0.01"],     // < 1% error rate
+    http_req_duration: ["p(95)<500"], // 95% of requests < 500ms
+    http_req_failed: ["rate<0.01"], // < 1% error rate
   },
 };
 
@@ -746,14 +746,14 @@ export default function () {
 
 ### What to Watch During the Test
 
-| Metric | What to Look For |
-|---|---|
-| **Instance count** | Does it scale out when load increases? |
-| **Response time** | Does latency stay acceptable? |
-| **Error rate** | Do errors spike during scaling? |
-| **CPU/Memory** | Do instances hit 100% before new ones join? |
-| **Boot time** | How long until new instances serve traffic? |
-| **Scale-in** | Does it scale back down after load drops? |
+| Metric             | What to Look For                            |
+| ------------------ | ------------------------------------------- |
+| **Instance count** | Does it scale out when load increases?      |
+| **Response time**  | Does latency stay acceptable?               |
+| **Error rate**     | Do errors spike during scaling?             |
+| **CPU/Memory**     | Do instances hit 100% before new ones join? |
+| **Boot time**      | How long until new instances serve traffic? |
+| **Scale-in**       | Does it scale back down after load drops?   |
 
 ---
 
@@ -763,26 +763,25 @@ export default function () {
 
 For each scenario, pick the best load-balancing algorithm:
 
-| # | Scenario | Best Algorithm |
-|---|---|---|
-| 1 | 4 identical web servers, stateless REST API | ? |
-| 2 | 3 servers (8-core, 4-core, 2-core), stateless app | ? |
-| 3 | WebSocket chat app with long-lived connections | ? |
-| 4 | Shopping cart app that stores sessions in server memory | ? |
-| 5 | Latency-critical financial trading API | ? |
+| #   | Scenario                                                | Best Algorithm |
+| --- | ------------------------------------------------------- | -------------- |
+| 1   | 4 identical web servers, stateless REST API             | ?              |
+| 2   | 3 servers (8-core, 4-core, 2-core), stateless app       | ?              |
+| 3   | WebSocket chat app with long-lived connections          | ?              |
+| 4   | Shopping cart app that stores sessions in server memory | ?              |
+| 5   | Latency-critical financial trading API                  | ?              |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| # | Best Algorithm | Why |
-|---|---|---|
-| 1 | **Round Robin** | Simple, servers are identical |
-| 2 | **Weighted Round Robin** | Different capacities |
-| 3 | **Least Connections** | Distributes long-lived connections |
-| 4 | **IP Hash** | Sticky sessions needed |
-| 5 | **Least Response Time** | Latency is the priority |
+| #   | Best Algorithm           | Why                                |
+| --- | ------------------------ | ---------------------------------- |
+| 1   | **Round Robin**          | Simple, servers are identical      |
+| 2   | **Weighted Round Robin** | Different capacities               |
+| 3   | **Least Connections**    | Distributes long-lived connections |
+| 4   | **IP Hash**              | Sticky sessions needed             |
+| 5   | **Least Response Time**  | Latency is the priority            |
 
-</details>
+:::
 
 ---
 
@@ -792,8 +791,7 @@ You run an e-commerce API. Normal traffic: 200 req/s. During flash sales: 2 000 
 
 **Design a scaling strategy using at least two policy types.**
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```
 1. SCHEDULED SCALING
@@ -817,7 +815,7 @@ You run an e-commerce API. Normal traffic: 200 req/s. During flash sales: 2 000 
 
 This approach uses scheduled scaling for the **predictable** part and target tracking for the **unpredictable** part.
 
-</details>
+:::
 
 ---
 
@@ -825,26 +823,25 @@ This approach uses scheduled scaling for the **predictable** part and target tra
 
 Classify each use case as Layer 4 or Layer 7:
 
-| # | Use Case | Layer |
-|---|---|---|
-| 1 | Route `/images/*` to a CDN origin | ? |
-| 2 | Load-balance PostgreSQL read replicas | ? |
-| 3 | Terminate SSL and add `X-Forwarded-For` header | ? |
-| 4 | Distribute UDP game server traffic | ? |
-| 5 | A/B test by sending 10% of traffic to a new UI | ? |
+| #   | Use Case                                       | Layer |
+| --- | ---------------------------------------------- | ----- |
+| 1   | Route `/images/*` to a CDN origin              | ?     |
+| 2   | Load-balance PostgreSQL read replicas          | ?     |
+| 3   | Terminate SSL and add `X-Forwarded-For` header | ?     |
+| 4   | Distribute UDP game server traffic             | ?     |
+| 5   | A/B test by sending 10% of traffic to a new UI | ?     |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| # | Layer | Why |
-|---|---|---|
-| 1 | **Layer 7** | Path-based routing |
-| 2 | **Layer 4** | TCP protocol, no HTTP |
-| 3 | **Layer 7** | SSL termination + header manipulation |
-| 4 | **Layer 4** | UDP protocol |
-| 5 | **Layer 7** | Content/header-based routing |
+| #   | Layer       | Why                                   |
+| --- | ----------- | ------------------------------------- |
+| 1   | **Layer 7** | Path-based routing                    |
+| 2   | **Layer 4** | TCP protocol, no HTTP                 |
+| 3   | **Layer 7** | SSL termination + header manipulation |
+| 4   | **Layer 4** | UDP protocol                          |
+| 5   | **Layer 7** | Content/header-based routing          |
 
-</details>
+:::
 
 ---
 
@@ -857,8 +854,7 @@ Write a `/health` endpoint in Express.js that:
 3. Returns `503` with `{ status: "unhealthy", error: "..." }` if the DB is down
 4. Includes uptime and a timestamp
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```js
 import express from "express";
@@ -896,7 +892,7 @@ app.get("/health", async (req, res) => {
 });
 ```
 
-</details>
+:::
 
 ---
 
@@ -911,8 +907,7 @@ You are launching a new API. Write a load test plan (in plain English) that test
 
 What metrics will you monitor, and what are your pass/fail criteria?
 
-<details>
-<summary>View Solution</summary>
+:::details View Solution
 
 ```
 LOAD TEST PLAN
@@ -951,7 +946,7 @@ FAIL CRITERIA:
   - Memory usage grows continuously (leak)
 ```
 
-</details>
+:::
 
 ---
 

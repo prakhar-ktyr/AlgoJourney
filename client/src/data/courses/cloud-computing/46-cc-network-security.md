@@ -31,12 +31,12 @@ Cloud network security follows a **defense-in-depth** approach — multiple laye
 
 ### The Four Security Layers
 
-| Layer | What It Protects | Examples |
-|-------|-----------------|----------|
-| **Perimeter** | The outer boundary of your cloud network | Firewalls, DDoS protection, WAF |
-| **Network** | Communication between subnets and VPCs | Network ACLs, route tables, VPC peering rules |
-| **Host** | Individual VMs and containers | Security groups, OS firewalls, endpoint protection |
-| **Application** | Your running applications and APIs | TLS/SSL, API gateways, input validation |
+| Layer           | What It Protects                         | Examples                                           |
+| --------------- | ---------------------------------------- | -------------------------------------------------- |
+| **Perimeter**   | The outer boundary of your cloud network | Firewalls, DDoS protection, WAF                    |
+| **Network**     | Communication between subnets and VPCs   | Network ACLs, route tables, VPC peering rules      |
+| **Host**        | Individual VMs and containers            | Security groups, OS firewalls, endpoint protection |
+| **Application** | Your running applications and APIs       | TLS/SSL, API gateways, input validation            |
 
 Think of it like airport security:
 
@@ -74,14 +74,14 @@ A **security group** acts as a virtual firewall for your cloud resources (like E
 
 ### Key Characteristics
 
-| Feature | Behavior |
-|---------|----------|
-| **Level** | Instance (host) level |
-| **State** | **Stateful** — return traffic is automatically allowed |
-| **Default inbound** | Deny all |
-| **Default outbound** | Allow all |
-| **Rule type** | Allow rules only (no deny rules) |
-| **Evaluation** | All rules evaluated together |
+| Feature              | Behavior                                               |
+| -------------------- | ------------------------------------------------------ |
+| **Level**            | Instance (host) level                                  |
+| **State**            | **Stateful** — return traffic is automatically allowed |
+| **Default inbound**  | Deny all                                               |
+| **Default outbound** | Allow all                                              |
+| **Rule type**        | Allow rules only (no deny rules)                       |
+| **Evaluation**       | All rules evaluated together                           |
 
 ### What Does "Stateful" Mean?
 
@@ -189,14 +189,14 @@ A **Network Access Control List (NACL)** is a firewall at the **subnet** level. 
 
 ### Security Groups vs. NACLs
 
-| Feature | Security Group | NACL |
-|---------|---------------|------|
-| **Level** | Instance | Subnet |
-| **State** | Stateful | **Stateless** |
-| **Rules** | Allow only | Allow **and** Deny |
-| **Evaluation** | All rules together | Rules in **order** (by number) |
-| **Default** | Deny inbound, allow outbound | Allow all |
-| **Association** | Multiple per instance | One per subnet |
+| Feature         | Security Group               | NACL                           |
+| --------------- | ---------------------------- | ------------------------------ |
+| **Level**       | Instance                     | Subnet                         |
+| **State**       | Stateful                     | **Stateless**                  |
+| **Rules**       | Allow only                   | Allow **and** Deny             |
+| **Evaluation**  | All rules together           | Rules in **order** (by number) |
+| **Default**     | Deny inbound, allow outbound | Allow all                      |
+| **Association** | Multiple per instance        | One per subnet                 |
 
 ### What Does "Stateless" Mean?
 
@@ -230,6 +230,7 @@ NACLs evaluate rules **in order**, starting from the lowest rule number. The fir
 ```
 
 In this example:
+
 - Rule 120 allows SSH from the VPC (10.0.0.0/16)
 - Rule 200 denies SSH from everywhere else
 - Rule `*` is the default deny (catches everything not matched)
@@ -267,11 +268,11 @@ User Request ──▶ WAF ──▶ Load Balancer ──▶ Application
 
 ### WAF Services by Provider
 
-| Provider | Service | Integrates With |
-|----------|---------|-----------------|
-| **AWS** | AWS WAF | CloudFront, ALB, API Gateway |
-| **Azure** | Azure WAF | Application Gateway, Front Door |
-| **GCP** | Cloud Armor | Cloud Load Balancing |
+| Provider  | Service     | Integrates With                 |
+| --------- | ----------- | ------------------------------- |
+| **AWS**   | AWS WAF     | CloudFront, ALB, API Gateway    |
+| **Azure** | Azure WAF   | Application Gateway, Front Door |
+| **GCP**   | Cloud Armor | Cloud Load Balancing            |
 
 ### AWS WAF Example
 
@@ -307,14 +308,14 @@ User Request ──▶ WAF ──▶ Load Balancer ──▶ Application
 
 ### Common WAF Rules
 
-| Rule Type | Protects Against | Example |
-|-----------|-----------------|---------|
-| **SQL Injection** | Database attacks | `' OR 1=1 --` |
-| **XSS** | Script injection | `<script>alert('xss')</script>` |
-| **Rate Limiting** | Brute force / DDoS | >1000 requests/5 min |
-| **Geo Blocking** | Unwanted regions | Block traffic from specific countries |
-| **IP Reputation** | Known bad actors | AWS/Azure managed threat intelligence lists |
-| **Bot Control** | Automated attacks | Block scrapers, credential stuffers |
+| Rule Type         | Protects Against   | Example                                     |
+| ----------------- | ------------------ | ------------------------------------------- |
+| **SQL Injection** | Database attacks   | `' OR 1=1 --`                               |
+| **XSS**           | Script injection   | `<script>alert('xss')</script>`             |
+| **Rate Limiting** | Brute force / DDoS | >1000 requests/5 min                        |
+| **Geo Blocking**  | Unwanted regions   | Block traffic from specific countries       |
+| **IP Reputation** | Known bad actors   | AWS/Azure managed threat intelligence lists |
+| **Bot Control**   | Automated attacks  | Block scrapers, credential stuffers         |
 
 ---
 
@@ -324,14 +325,14 @@ A **Distributed Denial of Service (DDoS)** attack floods your application with t
 
 ### DDoS Protection Services
 
-| Provider | Service | Tier |
-|----------|---------|------|
-| **AWS** | AWS Shield Standard | Free (automatic) |
-| **AWS** | AWS Shield Advanced | Paid ($3,000/month) |
-| **Azure** | Azure DDoS Protection Basic | Free (automatic) |
-| **Azure** | Azure DDoS Protection Standard | Paid |
-| **GCP** | Cloud Armor Standard | Included |
-| **GCP** | Cloud Armor Managed Protection Plus | Paid |
+| Provider  | Service                             | Tier                |
+| --------- | ----------------------------------- | ------------------- |
+| **AWS**   | AWS Shield Standard                 | Free (automatic)    |
+| **AWS**   | AWS Shield Advanced                 | Paid ($3,000/month) |
+| **Azure** | Azure DDoS Protection Basic         | Free (automatic)    |
+| **Azure** | Azure DDoS Protection Standard      | Paid                |
+| **GCP**   | Cloud Armor Standard                | Included            |
+| **GCP**   | Cloud Armor Managed Protection Plus | Paid                |
 
 ### What Each Tier Provides
 
@@ -348,10 +349,10 @@ Shield Standard (Free)           Shield Advanced (Paid)
 
 ### Types of DDoS Attacks
 
-| Layer | Attack Type | Example | Mitigation |
-|-------|------------|---------|------------|
-| **Layer 3** | Volumetric | UDP flood, ICMP flood | Shield/Armor automatic |
-| **Layer 4** | Protocol | SYN flood, TCP reset | Shield/Armor automatic |
+| Layer       | Attack Type | Example               | Mitigation               |
+| ----------- | ----------- | --------------------- | ------------------------ |
+| **Layer 3** | Volumetric  | UDP flood, ICMP flood | Shield/Armor automatic   |
+| **Layer 4** | Protocol    | SYN flood, TCP reset  | Shield/Armor automatic   |
 | **Layer 7** | Application | HTTP flood, slowloris | WAF rules, rate limiting |
 
 ---
@@ -362,11 +363,11 @@ A **Virtual Private Network (VPN)** creates an encrypted tunnel between your on-
 
 ### VPN Types
 
-| Type | Use Case | Connection |
-|------|----------|------------|
-| **Site-to-Site VPN** | Connect office network to cloud | IPsec tunnel over internet |
-| **Client VPN** | Remote employees access cloud | OpenVPN/IKEv2 client software |
-| **Transit VPN** | Connect multiple VPCs | Hub-and-spoke through transit gateway |
+| Type                 | Use Case                        | Connection                            |
+| -------------------- | ------------------------------- | ------------------------------------- |
+| **Site-to-Site VPN** | Connect office network to cloud | IPsec tunnel over internet            |
+| **Client VPN**       | Remote employees access cloud   | OpenVPN/IKEv2 client software         |
+| **Transit VPN**      | Connect multiple VPCs           | Hub-and-spoke through transit gateway |
 
 ### Site-to-Site VPN Architecture
 
@@ -411,11 +412,11 @@ EC2 Instance ──▶ VPC Endpoint ──▶ S3 Bucket
 
 ### Private Endpoint Services
 
-| Provider | Service | Types |
-|----------|---------|-------|
-| **AWS** | VPC Endpoints | Gateway (S3, DynamoDB), Interface (most services) |
-| **Azure** | Private Endpoints | Private Link for Azure services |
-| **GCP** | Private Service Connect | Access Google APIs privately |
+| Provider  | Service                 | Types                                             |
+| --------- | ----------------------- | ------------------------------------------------- |
+| **AWS**   | VPC Endpoints           | Gateway (S3, DynamoDB), Interface (most services) |
+| **Azure** | Private Endpoints       | Private Link for Azure services                   |
+| **GCP**   | Private Service Connect | Access Google APIs privately                      |
 
 ### AWS VPC Endpoint (Terraform)
 
@@ -464,12 +465,12 @@ resource "aws_vpc_endpoint" "secrets_manager" {
 
 ### Segmentation Strategies
 
-| Strategy | How It Works | Example |
-|----------|-------------|---------|
-| **Subnet isolation** | Separate subnets for each tier | Public, private, database subnets |
-| **VPC separation** | Separate VPCs for each environment | Dev VPC, Staging VPC, Prod VPC |
-| **Account separation** | Separate cloud accounts | Security account, Shared Services account |
-| **Region separation** | Resources in different regions | US data in us-east-1, EU data in eu-west-1 |
+| Strategy               | How It Works                       | Example                                    |
+| ---------------------- | ---------------------------------- | ------------------------------------------ |
+| **Subnet isolation**   | Separate subnets for each tier     | Public, private, database subnets          |
+| **VPC separation**     | Separate VPCs for each environment | Dev VPC, Staging VPC, Prod VPC             |
+| **Account separation** | Separate cloud accounts            | Security account, Shared Services account  |
+| **Region separation**  | Resources in different regions     | US data in us-east-1, EU data in eu-west-1 |
 
 ### Three-Tier Architecture Example
 
@@ -508,13 +509,13 @@ resource "aws_vpc_endpoint" "secrets_manager" {
 
 ### Network Segmentation vs. Micro-Segmentation
 
-| Feature | Network Segmentation | Micro-Segmentation |
-|---------|---------------------|-------------------|
-| **Scope** | Subnet / VPC level | Workload / container level |
-| **Granularity** | Coarse | Fine-grained |
-| **Policy basis** | IP addresses, ports | Identity, labels, tags |
-| **East-west traffic** | Limited control | Full control |
-| **Dynamic workloads** | Hard to manage | Adapts automatically |
+| Feature               | Network Segmentation | Micro-Segmentation         |
+| --------------------- | -------------------- | -------------------------- |
+| **Scope**             | Subnet / VPC level   | Workload / container level |
+| **Granularity**       | Coarse               | Fine-grained               |
+| **Policy basis**      | IP addresses, ports  | Identity, labels, tags     |
+| **East-west traffic** | Limited control      | Full control               |
+| **Dynamic workloads** | Hard to manage       | Adapts automatically       |
 
 ### Example: Kubernetes Network Policy
 
@@ -560,11 +561,11 @@ You can't protect what you can't see. **Network monitoring** gives you visibilit
 
 Flow logs capture information about IP traffic going to and from network interfaces.
 
-| Provider | Service | What It Captures |
-|----------|---------|-----------------|
-| **AWS** | VPC Flow Logs | Source/dest IP, ports, protocol, action, bytes |
-| **Azure** | NSG Flow Logs | Similar to AWS, plus MAC addresses |
-| **GCP** | VPC Flow Logs | Sampled network flows with metadata |
+| Provider  | Service       | What It Captures                               |
+| --------- | ------------- | ---------------------------------------------- |
+| **AWS**   | VPC Flow Logs | Source/dest IP, ports, protocol, action, bytes |
+| **Azure** | NSG Flow Logs | Similar to AWS, plus MAC addresses             |
+| **GCP**   | VPC Flow Logs | Sampled network flows with metadata            |
 
 ### AWS VPC Flow Log Example
 
@@ -576,6 +577,7 @@ Flow logs capture information about IP traffic going to and from network interfa
 ```
 
 Reading the log:
+
 - **Line 1**: Internal traffic from 10.0.1.5 to 10.0.2.10 on port 443 — **ACCEPTED**
 - **Line 2**: External traffic from 203.0.113.5 to 10.0.1.5 on port 22 (SSH) — **REJECTED** ✅
 
@@ -605,11 +607,11 @@ resource "aws_s3_bucket" "flow_logs" {
 
 ### Threat Detection Services
 
-| Provider | Service | What It Detects |
-|----------|---------|----------------|
-| **AWS** | GuardDuty | Malicious IPs, crypto mining, compromised instances |
-| **Azure** | Microsoft Defender for Cloud | Vulnerabilities, threats, misconfigurations |
-| **GCP** | Security Command Center | Threats, vulnerabilities, misconfigurations |
+| Provider  | Service                      | What It Detects                                     |
+| --------- | ---------------------------- | --------------------------------------------------- |
+| **AWS**   | GuardDuty                    | Malicious IPs, crypto mining, compromised instances |
+| **Azure** | Microsoft Defender for Cloud | Vulnerabilities, threats, misconfigurations         |
+| **GCP**   | Security Command Center      | Threats, vulnerabilities, misconfigurations         |
 
 ---
 
@@ -656,8 +658,7 @@ Design security groups for a three-tier web application:
 
 Write the inbound rules for each security group.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Web Tier SG (Inbound):
@@ -672,10 +673,12 @@ Database Tier SG (Inbound):
 ```
 
 Key points:
+
 - Use **security group references** instead of CIDR blocks for internal traffic
 - Each tier only allows traffic from the tier above it
 - The database is **never** directly accessible from the internet
-</details>
+
+:::
 
 ### Exercise 2: NACL Rule Ordering
 
@@ -688,17 +691,18 @@ Rule 200: ALLOW TCP 22  from 10.0.1.0/24
 Rule *:   DENY  All     from 0.0.0.0/0
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **SSH is DENIED.**
 
 NACLs evaluate rules in order. Rule 150 (DENY TCP 22 from 10.0.0.0/8) matches first because:
+
 - 10.0.1.50 is within 10.0.0.0/8
 - Rule 150 comes before Rule 200
 
 Rule 200 never gets evaluated. To fix this, **reorder** the rules so Rule 200 comes before Rule 150.
-</details>
+
+:::
 
 ### Exercise 3: Security Audit
 
@@ -712,8 +716,7 @@ Inbound: TCP 3306 from 0.0.0.0/0 (MySQL)
 2. What risks does it create?
 3. How would you fix it?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Problem**: MySQL (port 3306) is open to the **entire internet**
 2. **Risks**: Brute-force attacks, data exfiltration, unauthorized access, compliance violations
@@ -722,23 +725,24 @@ Inbound: TCP 3306 from 0.0.0.0/0 (MySQL)
    - Move the database to a **private subnet** with no internet gateway
    - Enable **VPC Flow Logs** to monitor access attempts
    - Consider adding a **VPC endpoint** for any AWS services that need access
-</details>
+
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Remember |
-|---------|----------|
-| **Security Groups** | Stateful, instance-level, allow-only rules |
-| **NACLs** | Stateless, subnet-level, allow and deny, order matters |
-| **WAF** | Layer 7 protection against SQL injection, XSS, bots |
-| **DDoS Protection** | AWS Shield / Azure DDoS / Cloud Armor |
-| **Private Endpoints** | Keep traffic off the public internet |
-| **Network Segmentation** | Isolate tiers into separate subnets |
-| **Micro-Segmentation** | Workload-level policies, Zero Trust |
-| **Flow Logs** | Visibility into all network traffic |
-| **Defense in Depth** | Multiple layers — never rely on just one |
+| Concept                  | Remember                                               |
+| ------------------------ | ------------------------------------------------------ |
+| **Security Groups**      | Stateful, instance-level, allow-only rules             |
+| **NACLs**                | Stateless, subnet-level, allow and deny, order matters |
+| **WAF**                  | Layer 7 protection against SQL injection, XSS, bots    |
+| **DDoS Protection**      | AWS Shield / Azure DDoS / Cloud Armor                  |
+| **Private Endpoints**    | Keep traffic off the public internet                   |
+| **Network Segmentation** | Isolate tiers into separate subnets                    |
+| **Micro-Segmentation**   | Workload-level policies, Zero Trust                    |
+| **Flow Logs**            | Visibility into all network traffic                    |
+| **Defense in Depth**     | Multiple layers — never rely on just one               |
 
 ---
 

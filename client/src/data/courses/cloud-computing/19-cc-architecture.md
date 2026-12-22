@@ -48,10 +48,10 @@ Every well-designed cloud system follows a set of fundamental principles. These 
 
 Scalability is the ability of a system to **handle increased load** by adding resources.
 
-| Type | Description | Example |
-|------|-------------|---------|
-| **Vertical Scaling** (Scale Up) | Add more power to an existing machine (CPU, RAM) | Upgrade from 4 GB to 16 GB RAM |
-| **Horizontal Scaling** (Scale Out) | Add more machines to distribute the load | Go from 1 server to 10 servers |
+| Type                               | Description                                      | Example                        |
+| ---------------------------------- | ------------------------------------------------ | ------------------------------ |
+| **Vertical Scaling** (Scale Up)    | Add more power to an existing machine (CPU, RAM) | Upgrade from 4 GB to 16 GB RAM |
+| **Horizontal Scaling** (Scale Out) | Add more machines to distribute the load         | Go from 1 server to 10 servers |
 
 ```
 Vertical Scaling:            Horizontal Scaling:
@@ -92,11 +92,11 @@ Elastic System:
 
 **Key Difference:**
 
-| Feature | Scalability | Elasticity |
-|---------|------------|------------|
-| Direction | Usually scales up/out | Scales both up AND down |
-| Trigger | Manual or scheduled | Automatic, real-time |
-| Cost Impact | May over-provision | Pay only for what you use |
+| Feature     | Scalability           | Elasticity                |
+| ----------- | --------------------- | ------------------------- |
+| Direction   | Usually scales up/out | Scales both up AND down   |
+| Trigger     | Manual or scheduled   | Automatic, real-time      |
+| Cost Impact | May over-provision    | Pay only for what you use |
 
 ---
 
@@ -134,12 +134,12 @@ High availability ensures that a system is **operational and accessible** for a 
 
 Availability is measured in "nines":
 
-| Availability | Downtime per Year | Downtime per Month |
-|-------------|-------------------|-------------------|
-| 99% (two nines) | 3.65 days | 7.31 hours |
-| 99.9% (three nines) | 8.77 hours | 43.83 minutes |
-| 99.99% (four nines) | 52.60 minutes | 4.38 minutes |
-| 99.999% (five nines) | 5.26 minutes | 26.30 seconds |
+| Availability         | Downtime per Year | Downtime per Month |
+| -------------------- | ----------------- | ------------------ |
+| 99% (two nines)      | 3.65 days         | 7.31 hours         |
+| 99.9% (three nines)  | 8.77 hours        | 43.83 minutes      |
+| 99.99% (four nines)  | 52.60 minutes     | 4.38 minutes       |
+| 99.999% (five nines) | 5.26 minutes      | 26.30 seconds      |
 
 **How to achieve HA:**
 
@@ -198,12 +198,12 @@ The framework has **six pillars**:
 
 **Focus:** Run and monitor systems to deliver business value, and continually improve processes.
 
-| Principle | Description |
-|-----------|-------------|
-| Perform operations as code | Use Infrastructure as Code (IaC) for all changes |
-| Make frequent, small changes | Reduce risk with smaller deployments |
-| Anticipate failure | Test failure scenarios with game days |
-| Learn from failures | Conduct blameless post-mortems |
+| Principle                    | Description                                      |
+| ---------------------------- | ------------------------------------------------ |
+| Perform operations as code   | Use Infrastructure as Code (IaC) for all changes |
+| Make frequent, small changes | Reduce risk with smaller deployments             |
+| Anticipate failure           | Test failure scenarios with game days            |
+| Learn from failures          | Conduct blameless post-mortems                   |
 
 ```yaml
 # Example: CloudFormation template for operational monitoring
@@ -285,11 +285,7 @@ Security Layers (Defense in Depth):
     "DesiredCapacity": 4,
     "HealthCheckType": "ELB",
     "HealthCheckGracePeriod": 300,
-    "AvailabilityZones": [
-      "us-east-1a",
-      "us-east-1b",
-      "us-east-1c"
-    ]
+    "AvailabilityZones": ["us-east-1a", "us-east-1b", "us-east-1c"]
   }
 }
 ```
@@ -300,12 +296,12 @@ Security Layers (Defense in Depth):
 
 **Focus:** Use computing resources efficiently to meet requirements, and maintain efficiency as demand and technologies evolve.
 
-| Strategy | Description | Example |
-|----------|-------------|---------|
-| **Right-sizing** | Match resource size to workload | Use t3.medium instead of m5.xlarge |
-| **Caching** | Store frequently accessed data closer | ElastiCache, CloudFront |
-| **Serverless** | Let the platform manage scaling | Lambda, Fargate |
-| **Database selection** | Choose the right DB for the job | DynamoDB for key-value, Aurora for relational |
+| Strategy               | Description                           | Example                                       |
+| ---------------------- | ------------------------------------- | --------------------------------------------- |
+| **Right-sizing**       | Match resource size to workload       | Use t3.medium instead of m5.xlarge            |
+| **Caching**            | Store frequently accessed data closer | ElastiCache, CloudFront                       |
+| **Serverless**         | Let the platform manage scaling       | Lambda, Fargate                               |
+| **Database selection** | Choose the right DB for the job       | DynamoDB for key-value, Aurora for relational |
 
 ---
 
@@ -317,12 +313,12 @@ Security Layers (Defense in Depth):
 
 1. **Use the right pricing model:**
 
-| Model | Best For | Savings |
-|-------|----------|---------|
-| On-Demand | Unpredictable workloads | 0% (baseline) |
-| Reserved Instances | Steady-state workloads | Up to 72% |
-| Spot Instances | Fault-tolerant, flexible workloads | Up to 90% |
-| Savings Plans | Consistent compute usage | Up to 66% |
+| Model              | Best For                           | Savings       |
+| ------------------ | ---------------------------------- | ------------- |
+| On-Demand          | Unpredictable workloads            | 0% (baseline) |
+| Reserved Instances | Steady-state workloads             | Up to 72%     |
+| Spot Instances     | Fault-tolerant, flexible workloads | Up to 90%     |
+| Savings Plans      | Consistent compute usage           | Up to 66%     |
 
 2. **Implement cost controls:**
 
@@ -448,13 +444,13 @@ The application is built as a collection of **small, independent services** that
 
 **Characteristics:**
 
-| Aspect | Microservices Approach |
-|--------|----------------------|
-| Deployment | Independent per service |
-| Database | Each service owns its data |
-| Communication | REST, gRPC, or messaging |
-| Scaling | Per-service scaling |
-| Team structure | Small, autonomous teams |
+| Aspect         | Microservices Approach     |
+| -------------- | -------------------------- |
+| Deployment     | Independent per service    |
+| Database       | Each service owns its data |
+| Communication  | REST, gRPC, or messaging   |
+| Scaling        | Per-service scaling        |
+| Team structure | Small, autonomous teams    |
 
 ---
 
@@ -508,10 +504,10 @@ Order Saga (Choreography):
 
 **Two variants:**
 
-| Type | How It Works | Best For |
-|------|-------------|----------|
-| **Choreography** | Each service listens for events and reacts | Simple flows, fewer services |
-| **Orchestration** | A central orchestrator directs the flow | Complex flows, many services |
+| Type              | How It Works                               | Best For                     |
+| ----------------- | ------------------------------------------ | ---------------------------- |
+| **Choreography**  | Each service listens for events and reacts | Simple flows, fewer services |
+| **Orchestration** | A central orchestrator directs the flow    | Complex flows, many services |
 
 ---
 
@@ -525,29 +521,36 @@ An **ADR** documents an important architecture decision along with its context a
 # ADR-001: Use PostgreSQL as Primary Database
 
 ## Status
+
 Accepted
 
 ## Context
+
 We need a relational database for our e-commerce platform.
 Our data is highly relational (users, orders, products).
 We need ACID transactions for payment processing.
 
 ## Decision
+
 We will use Amazon RDS for PostgreSQL as our primary database.
 
 ## Consequences
+
 ### Positive
+
 - Strong ACID compliance for transactions
 - Rich SQL query capabilities
 - Excellent tooling and community support
 - Managed service reduces operational burden
 
 ### Negative
+
 - Vertical scaling has limits
 - Schema changes require migrations
 - Cost is higher than NoSQL for simple key-value patterns
 
 ## Alternatives Considered
+
 - DynamoDB: Better scaling but poor for complex queries
 - MongoDB: Flexible schema but weaker transactions
 - Aurora: Higher cost, AWS lock-in
@@ -565,16 +568,16 @@ We will use Amazon RDS for PostgreSQL as our primary database.
 
 Understanding the difference is crucial for making the right architecture choices.
 
-| Aspect | Cloud-Enabled | Cloud-Native |
-|--------|--------------|-------------|
-| **Definition** | Traditional app moved to cloud | App built specifically for the cloud |
-| **Architecture** | Often monolithic | Microservices, serverless |
-| **Deployment** | VMs, lift-and-shift | Containers, orchestration |
-| **Scaling** | Manual or basic auto-scaling | Automatic, granular scaling |
-| **State** | Stateful servers | Stateless services, external state |
-| **Updates** | Scheduled maintenance windows | Continuous deployment, zero downtime |
-| **Resilience** | Basic failover | Self-healing, chaos-engineered |
-| **Cost model** | Reserved/fixed capacity | Pay-per-use, elastic |
+| Aspect           | Cloud-Enabled                  | Cloud-Native                         |
+| ---------------- | ------------------------------ | ------------------------------------ |
+| **Definition**   | Traditional app moved to cloud | App built specifically for the cloud |
+| **Architecture** | Often monolithic               | Microservices, serverless            |
+| **Deployment**   | VMs, lift-and-shift            | Containers, orchestration            |
+| **Scaling**      | Manual or basic auto-scaling   | Automatic, granular scaling          |
+| **State**        | Stateful servers               | Stateless services, external state   |
+| **Updates**      | Scheduled maintenance windows  | Continuous deployment, zero downtime |
+| **Resilience**   | Basic failover                 | Self-healing, chaos-engineered       |
+| **Cost model**   | Reserved/fixed capacity        | Pay-per-use, elastic                 |
 
 ```
 Cloud Maturity Spectrum:
@@ -673,8 +676,7 @@ For each scenario below, identify which architecture principle is most relevant:
 4. Your payment service can be updated without changing the order service.
 5. Your system guarantees 99.99% uptime.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **Scalability** — Ability to grow to meet demand
 2. **Fault Tolerance** — Continued operation despite failures
@@ -682,7 +684,7 @@ For each scenario below, identify which architecture principle is most relevant:
 4. **Loose Coupling** — Independent component changes
 5. **High Availability** — Operational for a high percentage of time
 
-</details>
+:::
 
 ---
 
@@ -690,22 +692,21 @@ For each scenario below, identify which architecture principle is most relevant:
 
 Match each scenario with the best architecture pattern:
 
-| Scenario | Pattern Options |
-|----------|----------------|
-| A. E-commerce site with separate product catalog reads and order writes | Multi-Tier, CQRS, Event-Driven |
-| B. Processing IoT sensor data from 10,000 devices in real-time | Multi-Tier, Event-Driven, Saga |
-| C. A simple company blog with a CMS | Multi-Tier, Microservices, CQRS |
-| D. A multi-step booking that spans flight, hotel, and car services | Saga, CQRS, Event-Driven |
+| Scenario                                                                | Pattern Options                 |
+| ----------------------------------------------------------------------- | ------------------------------- |
+| A. E-commerce site with separate product catalog reads and order writes | Multi-Tier, CQRS, Event-Driven  |
+| B. Processing IoT sensor data from 10,000 devices in real-time          | Multi-Tier, Event-Driven, Saga  |
+| C. A simple company blog with a CMS                                     | Multi-Tier, Microservices, CQRS |
+| D. A multi-step booking that spans flight, hotel, and car services      | Saga, CQRS, Event-Driven        |
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 - A → **CQRS** — Separate read-heavy product browsing from write-heavy order processing
 - B → **Event-Driven** — High-volume, real-time data from many producers
 - C → **Multi-Tier** — Simple application with clear presentation/logic/data layers
 - D → **Saga** — Distributed transaction across multiple independent services
 
-</details>
+:::
 
 ---
 
@@ -716,89 +717,97 @@ Write an Architecture Decision Record for the following scenario:
 > Your team needs to choose between a monolithic architecture and microservices for a new food delivery platform. The team has 4 developers and a 3-month deadline.
 
 Consider:
+
 - Team size and experience
 - Timeline constraints
 - Future scaling needs
 - Operational complexity
 
-<details>
-<summary>View Sample ADR</summary>
+:::details View Sample ADR
 
 ```markdown
 # ADR-002: Start with Modular Monolith
 
 ## Status
+
 Accepted
 
 ## Context
+
 We are building a food delivery platform with a team of 4 developers
 and a 3-month deadline. We need user management, restaurant listings,
 order processing, and delivery tracking.
 
 ## Decision
+
 Start with a modular monolith architecture, with clear module boundaries
 that can be extracted into microservices later.
 
 ## Consequences
+
 ### Positive
+
 - Faster initial development (single deployment)
 - Simpler debugging and testing
 - Appropriate for small team size
 - Module boundaries allow future extraction
 
 ### Negative
+
 - Must be disciplined about module boundaries
 - Scaling is all-or-nothing initially
 - Risk of modules becoming tightly coupled over time
 ```
 
-</details>
+:::
 
 ---
 
 ### Exercise 4: Availability Calculation
 
 Your application uses two services in sequence (both must work):
+
 - Service A has 99.9% availability
 - Service B has 99.95% availability
 
 Calculate:
+
 1. The combined availability of the system
 2. The maximum downtime per year
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 1. Combined availability = 99.9% × 99.95% = **99.85%**
 2. Downtime per year = (1 − 0.9985) × 525,600 minutes = **788.4 minutes ≈ 13.14 hours**
 
 To improve this, you could add redundancy to each service. With a redundant setup:
+
 - Service A redundant: 1 − (1 − 0.999)² = 99.9999%
 - Service B redundant: 1 − (1 − 0.9995)² = 99.999975%
 - Combined: ≈ 99.9999% (about 32 seconds of downtime per year)
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **Cloud Architecture** | The blueprint for organizing cloud components and services |
-| **Scalability** | Handle increased load by adding resources |
-| **Elasticity** | Automatically scale up AND down with demand |
-| **Fault Tolerance** | Continue operating despite component failures |
-| **High Availability** | Maintain operational uptime (measured in "nines") |
-| **Loose Coupling** | Components interact through defined interfaces |
+| Concept                        | Summary                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| **Cloud Architecture**         | The blueprint for organizing cloud components and services                                             |
+| **Scalability**                | Handle increased load by adding resources                                                              |
+| **Elasticity**                 | Automatically scale up AND down with demand                                                            |
+| **Fault Tolerance**            | Continue operating despite component failures                                                          |
+| **High Availability**          | Maintain operational uptime (measured in "nines")                                                      |
+| **Loose Coupling**             | Components interact through defined interfaces                                                         |
 | **Well-Architected Framework** | Six pillars: Ops Excellence, Security, Reliability, Perf Efficiency, Cost Optimization, Sustainability |
-| **Multi-Tier** | Classic layered architecture (presentation, logic, data) |
-| **Event-Driven** | Asynchronous communication through events |
-| **Microservices** | Small, independent, separately deployable services |
-| **CQRS** | Separate read and write models |
-| **Saga** | Manage distributed transactions across services |
-| **ADRs** | Document architecture decisions with context |
-| **Cloud-Native** | Built for the cloud from day one (stateless, containerized, auto-scaling) |
+| **Multi-Tier**                 | Classic layered architecture (presentation, logic, data)                                               |
+| **Event-Driven**               | Asynchronous communication through events                                                              |
+| **Microservices**              | Small, independent, separately deployable services                                                     |
+| **CQRS**                       | Separate read and write models                                                                         |
+| **Saga**                       | Manage distributed transactions across services                                                        |
+| **ADRs**                       | Document architecture decisions with context                                                           |
+| **Cloud-Native**               | Built for the cloud from day one (stateless, containerized, auto-scaling)                              |
 
 ---
 

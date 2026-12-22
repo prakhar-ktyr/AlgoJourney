@@ -26,8 +26,8 @@ $$
 
 For a recognizer $M$ of language $L$:
 
-| Input $w$ | $w \in L$ | $w \notin L$ |
-|-----------|-----------|--------------|
+| Input $w$      | $w \in L$                       | $w \notin L$                   |
+| -------------- | ------------------------------- | ------------------------------ |
 | $M$'s behavior | Accepts (halts in $q_{accept}$) | May reject OR may loop forever |
 
 > **Key Point:** A recognizer is allowed to run forever on strings NOT in the language. It only guarantees acceptance for strings that ARE in the language.
@@ -39,6 +39,7 @@ A language $L \subseteq \Sigma^*$ is **recursively enumerable** if there exists 
 $$
 w \in L \implies M \text{ accepts } w
 $$
+
 $$
 w \notin L \implies M \text{ rejects } w \text{ or } M \text{ loops on } w
 $$
@@ -67,8 +68,8 @@ AND $M$ **halts on every input**.
 
 For a decider $M$ of language $L$:
 
-| Input $w$ | $w \in L$ | $w \notin L$ |
-|-----------|-----------|--------------|
+| Input $w$      | $w \in L$                       | $w \notin L$                    |
+| -------------- | ------------------------------- | ------------------------------- |
 | $M$'s behavior | Accepts (halts in $q_{accept}$) | Rejects (halts in $q_{reject}$) |
 
 > **Key Point:** A decider ALWAYS halts. It never loops. You always get a yes/no answer in finite time.
@@ -80,6 +81,7 @@ A language $L \subseteq \Sigma^*$ is **decidable** if there exists a Turing mach
 $$
 w \in L \implies M \text{ accepts } w
 $$
+
 $$
 w \notin L \implies M \text{ rejects } w
 $$
@@ -195,6 +197,7 @@ Therefore both $L$ and $\bar{L}$ are recognizable. ∎
 ### Proof (⇐ direction: Both recognizable implies decidable)
 
 This is the more interesting direction. Assume:
+
 - $M_1$ recognizes $L$
 - $M_2$ recognizes $\bar{L}$
 
@@ -203,6 +206,7 @@ We construct a decider $D$ for $L$:
 **Construction of $D$:**
 
 On input $w$:
+
 1. Run $M_1$ and $M_2$ **in parallel** on $w$ (dovetailing)
 2. If $M_1$ accepts → $D$ accepts
 3. If $M_2$ accepts → $D$ rejects
@@ -210,6 +214,7 @@ On input $w$:
 **Why $D$ always halts:**
 
 For any $w \in \Sigma^*$:
+
 - Either $w \in L$, so $M_1$ eventually accepts, OR
 - $w \in \bar{L}$, so $M_2$ eventually accepts
 
@@ -238,6 +243,7 @@ $$
 **Proof of decidability:**
 
 Build TM $M$ that on input $\langle B, w \rangle$:
+
 1. Verify $\langle B \rangle$ is a valid DFA encoding
 2. Simulate $B$ on $w$, tracking the current state
 3. If simulation ends in an accept state → accept
@@ -258,6 +264,7 @@ $$
 **Proof of decidability:**
 
 Build TM $M$ that on input $\langle G, w \rangle$:
+
 1. Convert $G$ to Chomsky Normal Form (CNF)
 2. Run the CYK algorithm on $w$ using the CNF grammar
 3. If CYK determines $w$ is generated → accept
@@ -278,6 +285,7 @@ $$
 **Proof of decidability:**
 
 Build TM $M$ that on input $\langle A \rangle$:
+
 1. Verify $\langle A \rangle$ is a valid DFA encoding
 2. Perform a BFS/DFS from the start state
 3. If any accept state is reachable → reject (language is non-empty)
@@ -298,10 +306,11 @@ $$
 **Proof of decidability:**
 
 Build TM $M$ that on input $\langle A, B \rangle$:
+
 1. Construct DFA $C$ for the symmetric difference:
-$$
-L(C) = (L(A) \cap \overline{L(B)}) \cup (\overline{L(A)} \cap L(B))
-$$
+   $$
+   L(C) = (L(A) \cap \overline{L(B)}) \cup (\overline{L(A)} \cap L(B))
+   $$
 2. Test if $L(C) = \emptyset$ using the algorithm for $E_{DFA}$
 3. If $L(C) = \emptyset$ → accept (the languages are equal)
 4. If $L(C) \neq \emptyset$ → reject
@@ -314,12 +323,12 @@ $M$ always halts because all DFA operations are effective and $E_{DFA}$ is decid
 
 Every language falls into exactly one of these categories:
 
-| Category | $L$ recognizable? | $\bar{L}$ recognizable? | Example |
-|----------|-------------------|--------------------------|---------|
-| Decidable | Yes | Yes | $A_{DFA}$, $E_{DFA}$ |
-| R.E. but not decidable | Yes | No | $A_{TM}$ |
-| Co-R.E. but not decidable | No | Yes | $\overline{A_{TM}}$ |
-| Neither R.E. nor co-R.E. | No | No | Some exotic languages |
+| Category                  | $L$ recognizable? | $\bar{L}$ recognizable? | Example               |
+| ------------------------- | ----------------- | ----------------------- | --------------------- |
+| Decidable                 | Yes               | Yes                     | $A_{DFA}$, $E_{DFA}$  |
+| R.E. but not decidable    | Yes               | No                      | $A_{TM}$              |
+| Co-R.E. but not decidable | No                | Yes                     | $\overline{A_{TM}}$   |
+| Neither R.E. nor co-R.E.  | No                | No                      | Some exotic languages |
 
 ### Observations
 
@@ -333,23 +342,23 @@ Every language falls into exactly one of these categories:
 
 ### Decidable Languages are Closed Under:
 
-| Operation | Proof Sketch |
-|-----------|-------------|
-| Union ($L_1 \cup L_2$) | Run both deciders, accept if either accepts |
-| Intersection ($L_1 \cap L_2$) | Run both deciders, accept if both accept |
-| Complement ($\bar{L}$) | Flip accept/reject of the decider |
-| Concatenation ($L_1 \cdot L_2$) | Try all splits of input |
-| Kleene star ($L^*$) | Try all partitions of input |
+| Operation                       | Proof Sketch                                |
+| ------------------------------- | ------------------------------------------- |
+| Union ($L_1 \cup L_2$)          | Run both deciders, accept if either accepts |
+| Intersection ($L_1 \cap L_2$)   | Run both deciders, accept if both accept    |
+| Complement ($\bar{L}$)          | Flip accept/reject of the decider           |
+| Concatenation ($L_1 \cdot L_2$) | Try all splits of input                     |
+| Kleene star ($L^*$)             | Try all partitions of input                 |
 
 ### Recognizable Languages are Closed Under:
 
-| Operation | Closed? | Proof Sketch |
-|-----------|---------|-------------|
-| Union ($L_1 \cup L_2$) | Yes | Run both in parallel, accept if either accepts |
-| Intersection ($L_1 \cap L_2$) | Yes | Run both in parallel, accept if both accept |
-| Complement ($\bar{L}$) | **No** | If it were, then $L$ decidable (by theorem) |
-| Concatenation ($L_1 \cdot L_2$) | Yes | Nondeterministically split input |
-| Kleene star ($L^*$) | Yes | Nondeterministically partition input |
+| Operation                       | Closed? | Proof Sketch                                   |
+| ------------------------------- | ------- | ---------------------------------------------- |
+| Union ($L_1 \cup L_2$)          | Yes     | Run both in parallel, accept if either accepts |
+| Intersection ($L_1 \cap L_2$)   | Yes     | Run both in parallel, accept if both accept    |
+| Complement ($\bar{L}$)          | **No**  | If it were, then $L$ decidable (by theorem)    |
+| Concatenation ($L_1 \cdot L_2$) | Yes     | Nondeterministically split input               |
+| Kleene star ($L^*$)             | Yes     | Nondeterministically partition input           |
 
 > **Critical:** Recognizable languages are NOT closed under complement. This is equivalent to saying that recognizable ≠ decidable.
 
@@ -360,6 +369,7 @@ Every language falls into exactly one of these categories:
 In upcoming lessons, we will prove that certain languages are NOT decidable (like $A_{TM}$). The key technique is **diagonalization**, first used by Cantor to show that the real numbers are uncountable.
 
 The basic idea:
+
 1. Assume a decider $D$ exists for $A_{TM}$
 2. Construct a machine $H$ that uses $D$ to contradict itself
 3. $H$ on $\langle H \rangle$ leads to: "If $H$ accepts, then $H$ rejects, and vice versa"
@@ -371,13 +381,13 @@ This is the most important proof technique in computability theory.
 
 ## Summary Table
 
-| Property | Decidable | Recognizable (R.E.) | Co-Recognizable |
-|----------|-----------|--------------------|--------------------|
-| TM behavior | Always halts | Accepts members, may loop on non-members | Rejects non-members, may loop on members |
-| Complement | Also decidable | NOT necessarily recognizable | NOT necessarily recognizable |
-| Relationship | = R.E. ∩ co-R.E. | Contains decidable | Contains decidable |
-| Closure: ∪, ∩ | Yes | Yes | Yes |
-| Closure: complement | Yes | **No** | **No** |
+| Property            | Decidable        | Recognizable (R.E.)                      | Co-Recognizable                          |
+| ------------------- | ---------------- | ---------------------------------------- | ---------------------------------------- |
+| TM behavior         | Always halts     | Accepts members, may loop on non-members | Rejects non-members, may loop on members |
+| Complement          | Also decidable   | NOT necessarily recognizable             | NOT necessarily recognizable             |
+| Relationship        | = R.E. ∩ co-R.E. | Contains decidable                       | Contains decidable                       |
+| Closure: ∪, ∩       | Yes              | Yes                                      | Yes                                      |
+| Closure: complement | Yes              | **No**                                   | **No**                                   |
 
 ---
 
@@ -391,45 +401,45 @@ Prove that if $L$ is decidable, then $L$ is also recognizable. (Hint: every deci
 
 Let $L_1$ be recognizable and $L_2$ be decidable. Is $L_1 \cap L_2$ necessarily recognizable? Prove your answer.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes. On input $w$:
+
 1. Run the decider for $L_2$ on $w$. If it rejects, reject.
 2. If it accepts, run the recognizer for $L_1$ on $w$. Accept if it accepts.
 
 This recognizes $L_1 \cap L_2$: if $w \in L_1 \cap L_2$, both steps succeed. If $w \notin L_2$, step 1 rejects (halts). If $w \notin L_1$ but $w \in L_2$, step 2 may loop — which is fine for a recognizer.
 
-</details>
+:::
 
 ### Exercise 3
 
 Show that the class of decidable languages is closed under union. Give a complete proof.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $L_1$ and $L_2$ be decidable with deciders $M_1$ and $M_2$.
 
 Construct $M$ on input $w$:
+
 1. Run $M_1$ on $w$. If $M_1$ accepts, accept.
 2. Run $M_2$ on $w$. If $M_2$ accepts, accept.
 3. If both reject, reject.
 
 **Correctness:**
+
 - If $w \in L_1 \cup L_2$, then $w \in L_1$ or $w \in L_2$, so $M_1$ or $M_2$ accepts → $M$ accepts.
 - If $w \notin L_1 \cup L_2$, then both $M_1$ and $M_2$ reject → $M$ rejects.
 
 **Halting:** $M_1$ and $M_2$ are deciders, so both always halt. Therefore $M$ always halts. ∎
 
-</details>
+:::
 
 ### Exercise 4
 
 Prove: if $L$ is recognizable but not decidable, then $\bar{L}$ is not recognizable.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 By contrapositive of the fundamental theorem:
 
@@ -439,7 +449,7 @@ Contrapositive: If $L$ is NOT decidable, then it is NOT the case that both $L$ a
 
 Since $L$ IS recognizable (given), it must be $\bar{L}$ that is NOT recognizable. ∎
 
-</details>
+:::
 
 ### Exercise 5
 
@@ -450,15 +460,14 @@ Classify each language as decidable, recognizable (not decidable), co-recognizab
 3. $\overline{A_{TM}}$
 4. $\{ \langle M \rangle \mid M \text{ accepts at least 5 strings} \}$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Decidable** — Every DFA accepts either finitely or infinitely many strings. Check for cycles reachable from start that reach accept states.
 2. **Recognizable (not decidable)** — Simulate $M$ on $w$; accept if it accepts. Cannot detect loops.
 3. **Co-recognizable (not decidable)** — Complement of $A_{TM}$.
 4. **Recognizable (not decidable)** — Enumerate strings, simulate $M$ on each in parallel. Accept when 5 are found to be accepted. But if $M$ accepts fewer than 5, may loop.
 
-</details>
+:::
 
 ---
 
@@ -491,6 +500,7 @@ Strings may be printed in any order and may repeat.
 Let $M$ recognize $L$. Build enumerator $E$:
 
 For $i = 1, 2, 3, \ldots$:
+
 - For each string $s_j$ with $j \leq i$:
   - Run $M$ on $s_j$ for $i$ steps
   - If $M$ accepts $s_j$ within $i$ steps, print $s_j$
@@ -502,6 +512,7 @@ This eventually prints every string in $L$ (if $M$ accepts $s_j$ in $t$ steps, t
 Let $E$ enumerate $L$. Build recognizer $M$:
 
 $M$ on input $w$:
+
 1. Run $E$ step by step
 2. Each time $E$ prints a string $x$, compare $x$ to $w$
 3. If $x = w$, accept

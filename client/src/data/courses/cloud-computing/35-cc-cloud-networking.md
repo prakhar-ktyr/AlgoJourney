@@ -18,18 +18,18 @@ Before diving into cloud networking, let's ensure you understand the fundamental
 
 Every device on a network has an **IP address** — a unique identifier used to route traffic.
 
-| Version | Format | Example | Address Space |
-|---------|--------|---------|---------------|
-| IPv4 | 4 octets (32 bits) | `192.168.1.10` | ~4.3 billion |
-| IPv6 | 8 groups of hex (128 bits) | `2001:0db8:85a3::8a2e:0370:7334` | ~340 undecillion |
+| Version | Format                     | Example                          | Address Space    |
+| ------- | -------------------------- | -------------------------------- | ---------------- |
+| IPv4    | 4 octets (32 bits)         | `192.168.1.10`                   | ~4.3 billion     |
+| IPv6    | 8 groups of hex (128 bits) | `2001:0db8:85a3::8a2e:0370:7334` | ~340 undecillion |
 
 **Public vs. Private IP Addresses:**
 
-| Type | Range (IPv4) | Use |
-|------|-------------|-----|
-| Public | Routable on the internet | Web servers, APIs |
-| Private (Class A) | `10.0.0.0` – `10.255.255.255` | Large networks |
-| Private (Class B) | `172.16.0.0` – `172.31.255.255` | Medium networks |
+| Type              | Range (IPv4)                      | Use                   |
+| ----------------- | --------------------------------- | --------------------- |
+| Public            | Routable on the internet          | Web servers, APIs     |
+| Private (Class A) | `10.0.0.0` – `10.255.255.255`     | Large networks        |
+| Private (Class B) | `172.16.0.0` – `172.31.255.255`   | Medium networks       |
 | Private (Class C) | `192.168.0.0` – `192.168.255.255` | Small / home networks |
 
 > **Key Rule:** Private IP addresses are **not routable** on the public internet. You need a NAT gateway or public IP to reach the internet from a private address.
@@ -53,13 +53,13 @@ Example:  10.0.0.0/16
 
 **Common CIDR Blocks:**
 
-| CIDR | Subnet Mask | Available IPs | Use Case |
-|------|-------------|---------------|----------|
-| `/8` | 255.0.0.0 | 16,777,216 | Very large networks |
-| `/16` | 255.255.0.0 | 65,536 | VPC-level networks |
-| `/24` | 255.255.255.0 | 256 | Individual subnets |
-| `/28` | 255.255.255.240 | 16 | Small subnets |
-| `/32` | 255.255.255.255 | 1 | Single host |
+| CIDR  | Subnet Mask     | Available IPs | Use Case            |
+| ----- | --------------- | ------------- | ------------------- |
+| `/8`  | 255.0.0.0       | 16,777,216    | Very large networks |
+| `/16` | 255.255.0.0     | 65,536        | VPC-level networks  |
+| `/24` | 255.255.255.0   | 256           | Individual subnets  |
+| `/28` | 255.255.255.240 | 16            | Small subnets       |
+| `/32` | 255.255.255.255 | 1             | Single host         |
 
 **Calculating available hosts:**
 
@@ -80,25 +80,25 @@ Example: 10.0.1.0/24
 
 **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** are the primary transport protocols.
 
-| Feature | TCP | UDP |
-|---------|-----|-----|
-| Connection | Connection-oriented (handshake) | Connectionless |
-| Reliability | Guaranteed delivery, ordering | Best-effort, no guarantees |
-| Speed | Slower (overhead) | Faster (minimal overhead) |
-| Use Cases | HTTP, SSH, databases, email | DNS, streaming, gaming, VoIP |
+| Feature     | TCP                             | UDP                          |
+| ----------- | ------------------------------- | ---------------------------- |
+| Connection  | Connection-oriented (handshake) | Connectionless               |
+| Reliability | Guaranteed delivery, ordering   | Best-effort, no guarantees   |
+| Speed       | Slower (overhead)               | Faster (minimal overhead)    |
+| Use Cases   | HTTP, SSH, databases, email     | DNS, streaming, gaming, VoIP |
 
 **Common Port Numbers:**
 
-| Port | Protocol | Service |
-|------|----------|---------|
-| 22 | TCP | SSH |
-| 53 | TCP/UDP | DNS |
-| 80 | TCP | HTTP |
-| 443 | TCP | HTTPS |
-| 3306 | TCP | MySQL |
-| 5432 | TCP | PostgreSQL |
-| 6379 | TCP | Redis |
-| 27017 | TCP | MongoDB |
+| Port  | Protocol | Service    |
+| ----- | -------- | ---------- |
+| 22    | TCP      | SSH        |
+| 53    | TCP/UDP  | DNS        |
+| 80    | TCP      | HTTP       |
+| 443   | TCP      | HTTPS      |
+| 3306  | TCP      | MySQL      |
+| 5432  | TCP      | PostgreSQL |
+| 6379  | TCP      | Redis      |
+| 27017 | TCP      | MongoDB    |
 
 ---
 
@@ -130,25 +130,25 @@ User types: www.example.com
 
 **DNS Record Types:**
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| A | Maps domain to IPv4 | `example.com → 93.184.216.34` |
-| AAAA | Maps domain to IPv6 | `example.com → 2606:2800:...` |
-| CNAME | Alias to another domain | `www.example.com → example.com` |
-| MX | Mail server | `example.com → mail.example.com` |
-| TXT | Text records (SPF, DKIM) | `v=spf1 include:_spf.google.com` |
-| NS | Name server | `example.com → ns1.provider.com` |
+| Type  | Purpose                  | Example                          |
+| ----- | ------------------------ | -------------------------------- |
+| A     | Maps domain to IPv4      | `example.com → 93.184.216.34`    |
+| AAAA  | Maps domain to IPv6      | `example.com → 2606:2800:...`    |
+| CNAME | Alias to another domain  | `www.example.com → example.com`  |
+| MX    | Mail server              | `example.com → mail.example.com` |
+| TXT   | Text records (SPF, DKIM) | `v=spf1 include:_spf.google.com` |
+| NS    | Name server              | `example.com → ns1.provider.com` |
 
 ---
 
 ### HTTP and HTTPS
 
-| Feature | HTTP | HTTPS |
-|---------|------|-------|
-| Port | 80 | 443 |
-| Encryption | None | TLS/SSL |
-| Security | Insecure (data in plaintext) | Encrypted (data protected) |
-| Certificate | Not required | TLS certificate required |
+| Feature     | HTTP                         | HTTPS                      |
+| ----------- | ---------------------------- | -------------------------- |
+| Port        | 80                           | 443                        |
+| Encryption  | None                         | TLS/SSL                    |
+| Security    | Insecure (data in plaintext) | Encrypted (data protected) |
+| Certificate | Not required                 | TLS certificate required   |
 
 > **Best Practice:** Always use HTTPS in cloud environments. Cloud providers offer free or low-cost TLS certificates (AWS ACM, Azure App Service Managed Certs, GCP-managed SSL).
 
@@ -162,11 +162,11 @@ Now let's see how these fundamentals apply in the cloud.
 
 A **Virtual Private Cloud (VPC)** is an isolated, private network within the cloud provider's infrastructure. You have full control over IP ranges, subnets, routing, and security.
 
-| Provider | Name | Key Feature |
-|----------|------|-------------|
-| AWS | VPC | Most mature, very flexible |
-| Azure | VNet (Virtual Network) | Integrates with Azure AD and on-prem |
-| GCP | VPC | Global by default (subnets are regional) |
+| Provider | Name                   | Key Feature                              |
+| -------- | ---------------------- | ---------------------------------------- |
+| AWS      | VPC                    | Most mature, very flexible               |
+| Azure    | VNet (Virtual Network) | Integrates with Azure AD and on-prem     |
+| GCP      | VPC                    | Global by default (subnets are regional) |
 
 ```
 VPC Structure:
@@ -196,12 +196,12 @@ VPC Structure:
 
 The distinction between **public** and **private** subnets is one of the most important networking concepts in the cloud.
 
-| Feature | Public Subnet | Private Subnet |
-|---------|---------------|----------------|
-| Internet Access | Direct (via Internet Gateway) | Indirect (via NAT Gateway) or none |
-| Public IP | Instances can have public IPs | Instances have private IPs only |
-| Typical Resources | Load balancers, bastion hosts, NAT gateways | App servers, databases, caches |
-| Security | More exposed | More isolated |
+| Feature           | Public Subnet                               | Private Subnet                     |
+| ----------------- | ------------------------------------------- | ---------------------------------- |
+| Internet Access   | Direct (via Internet Gateway)               | Indirect (via NAT Gateway) or none |
+| Public IP         | Instances can have public IPs               | Instances have private IPs only    |
+| Typical Resources | Load balancers, bastion hosts, NAT gateways | App servers, databases, caches     |
+| Security          | More exposed                                | More isolated                      |
 
 > **Best Practice:** Place databases, application servers, and sensitive workloads in **private subnets**. Only expose load balancers and bastion hosts in public subnets.
 
@@ -259,13 +259,13 @@ Private Subnet Route Table:
 
 Cloud providers offer **two layers** of network security:
 
-| Feature | Network ACL (NACL) | Security Group (SG) |
-|---------|--------------------|---------------------|
-| Level | Subnet level | Instance / resource level |
-| State | **Stateless** (must define inbound AND outbound rules) | **Stateful** (return traffic auto-allowed) |
-| Rules | Allow AND Deny rules | Allow rules only (implicit deny) |
-| Evaluation | Rules processed in order (by number) | All rules evaluated together |
-| Default | Allow all inbound/outbound | Deny all inbound, allow all outbound |
+| Feature    | Network ACL (NACL)                                     | Security Group (SG)                        |
+| ---------- | ------------------------------------------------------ | ------------------------------------------ |
+| Level      | Subnet level                                           | Instance / resource level                  |
+| State      | **Stateless** (must define inbound AND outbound rules) | **Stateful** (return traffic auto-allowed) |
+| Rules      | Allow AND Deny rules                                   | Allow rules only (implicit deny)           |
+| Evaluation | Rules processed in order (by number)                   | All rules evaluated together               |
+| Default    | Allow all inbound/outbound                             | Deny all inbound, allow all outbound       |
 
 **Security Group Example:**
 
@@ -346,11 +346,11 @@ Without Transit Gateway:          With Transit Gateway:
    for 5 VPCs!)                    (5 connections for 5 VPCs)
 ```
 
-| Provider | Service |
-|----------|---------|
-| AWS | Transit Gateway |
-| Azure | Virtual WAN / VNet Hub |
-| GCP | Network Connectivity Center |
+| Provider | Service                     |
+| -------- | --------------------------- |
+| AWS      | Transit Gateway             |
+| Azure    | Virtual WAN / VNet Hub      |
+| GCP      | Network Connectivity Center |
 
 ---
 
@@ -362,14 +362,14 @@ Most enterprises need to connect their cloud environment to **on-premises data c
 
 Creates an **encrypted tunnel** over the public internet between your on-premises network and your cloud VPC.
 
-| Feature | Details |
-|---------|---------|
-| Bandwidth | Limited by internet connection (typically < 1 Gbps) |
-| Latency | Variable (depends on internet path) |
-| Encryption | IPsec |
-| Setup Time | Minutes to hours |
-| Cost | Low (no physical infrastructure) |
-| Redundancy | Set up two tunnels for failover |
+| Feature    | Details                                             |
+| ---------- | --------------------------------------------------- |
+| Bandwidth  | Limited by internet connection (typically < 1 Gbps) |
+| Latency    | Variable (depends on internet path)                 |
+| Encryption | IPsec                                               |
+| Setup Time | Minutes to hours                                    |
+| Cost       | Low (no physical infrastructure)                    |
+| Redundancy | Set up two tunnels for failover                     |
 
 ```
 VPN Connection:
@@ -387,26 +387,26 @@ On-Premises                          Cloud VPC
 
 A **dedicated, private connection** between your on-premises data center and the cloud provider — bypassing the public internet entirely.
 
-| Feature | AWS Direct Connect | Azure ExpressRoute | GCP Cloud Interconnect |
-|---------|--------------------|--------------------|------------------------|
-| Bandwidth | 1 – 100 Gbps | 50 Mbps – 100 Gbps | 10 – 200 Gbps |
-| Latency | Consistent, low | Consistent, low | Consistent, low |
+| Feature    | AWS Direct Connect       | Azure ExpressRoute       | GCP Cloud Interconnect   |
+| ---------- | ------------------------ | ------------------------ | ------------------------ |
+| Bandwidth  | 1 – 100 Gbps             | 50 Mbps – 100 Gbps       | 10 – 200 Gbps            |
+| Latency    | Consistent, low          | Consistent, low          | Consistent, low          |
 | Encryption | Not encrypted by default | Not encrypted by default | Not encrypted by default |
-| Setup Time | Weeks to months | Weeks to months | Weeks to months |
-| Cost | Higher (dedicated line) | Higher (dedicated line) | Higher (dedicated line) |
+| Setup Time | Weeks to months          | Weeks to months          | Weeks to months          |
+| Cost       | Higher (dedicated line)  | Higher (dedicated line)  | Higher (dedicated line)  |
 
 > **Tip:** Layer a VPN on top of Direct Connect/ExpressRoute for **encryption** — the dedicated connection itself is private but not encrypted.
 
 ### When to Use VPN vs. Dedicated Connection
 
-| Scenario | Recommendation |
-|----------|----------------|
-| Proof of concept / dev environment | VPN |
-| Low bandwidth needs (< 500 Mbps) | VPN |
-| Latency-sensitive production workloads | Dedicated connection |
-| High bandwidth (> 1 Gbps sustained) | Dedicated connection |
+| Scenario                                  | Recommendation       |
+| ----------------------------------------- | -------------------- |
+| Proof of concept / dev environment        | VPN                  |
+| Low bandwidth needs (< 500 Mbps)          | VPN                  |
+| Latency-sensitive production workloads    | Dedicated connection |
+| High bandwidth (> 1 Gbps sustained)       | Dedicated connection |
 | Compliance requiring private connectivity | Dedicated connection |
-| Budget-conscious with moderate needs | VPN with failover |
+| Budget-conscious with moderate needs      | VPN with failover    |
 
 ---
 
@@ -414,11 +414,11 @@ A **dedicated, private connection** between your on-premises data center and the
 
 Each cloud provider offers a managed DNS service:
 
-| Provider | Service | Key Features |
-|----------|---------|-------------|
-| AWS | Route 53 | Health checks, routing policies (latency, geolocation, weighted, failover) |
-| Azure | Azure DNS | Private DNS zones, alias records, Azure integration |
-| GCP | Cloud DNS | 100% SLA, DNSSEC support, global anycast |
+| Provider | Service   | Key Features                                                               |
+| -------- | --------- | -------------------------------------------------------------------------- |
+| AWS      | Route 53  | Health checks, routing policies (latency, geolocation, weighted, failover) |
+| Azure    | Azure DNS | Private DNS zones, alias records, Azure integration                        |
+| GCP      | Cloud DNS | 100% SLA, DNSSEC support, global anycast                                   |
 
 **Common DNS Patterns in the Cloud:**
 
@@ -508,6 +508,7 @@ You need to design a VPC for a three-tier web application:
 - **Data Tier** — PostgreSQL database + Redis cache (most restricted)
 
 Requirements:
+
 - Deploy across 2 availability zones for high availability
 - Web servers need internet access (inbound and outbound)
 - App servers need outbound internet access only (for package updates)
@@ -599,8 +600,7 @@ Calculate the following:
 3. Can `10.0.0.0/16` and `10.0.5.0/24` overlap? Why?
 4. Design a CIDR scheme for 3 VPCs that can be peered (no overlapping ranges).
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. `2^(32-24) - 5 = 256 - 5 = 251` usable IPs
 2. `2^(32-20) - 5 = 4096 - 5 = 4091` usable IPs
@@ -610,7 +610,7 @@ Calculate the following:
    - VPC-2: `10.1.0.0/16` (10.1.0.0 – 10.1.255.255)
    - VPC-3: `10.2.0.0/16` (10.2.0.0 – 10.2.255.255)
 
-</details>
+:::
 
 ### Exercise 2: Security Group Rules
 
@@ -621,8 +621,7 @@ Write security group rules for this scenario:
 - A MongoDB database (port 27017) that only the API server can access
 - SSH (port 22) access to the API server from a bastion host in `10.0.0.0/24`
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 ```
 SG: alb-sg
@@ -640,14 +639,13 @@ SG: mongo-sg
   Outbound: None needed (stateful — responses auto-allowed)
 ```
 
-</details>
+:::
 
 ### Exercise 3: Network Troubleshooting
 
 Your application in a private subnet can't reach the internet to download packages. What should you check? List 5 potential causes.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **NAT Gateway missing** — Is there a NAT Gateway in the public subnet?
 2. **Route table** — Does the private subnet's route table have `0.0.0.0/0 → nat-gateway`?
@@ -655,24 +653,24 @@ Your application in a private subnet can't reach the internet to download packag
 4. **Security group outbound rules** — Do the instance's SG outbound rules allow traffic on ports 80/443?
 5. **Network ACL** — Does the subnet's NACL allow outbound traffic AND the return inbound traffic (NACLs are stateless)?
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **VPC/VNet** | Your isolated private network in the cloud; you control CIDR, subnets, and routing |
+| Concept                        | Summary                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| **VPC/VNet**                   | Your isolated private network in the cloud; you control CIDR, subnets, and routing       |
 | **Public vs. Private Subnets** | Public subnets route to an Internet Gateway; private subnets use NAT or have no internet |
-| **Security Groups** | Stateful instance-level firewalls; allow rules only, implicit deny |
-| **Network ACLs** | Stateless subnet-level firewalls; allow AND deny rules, processed in order |
-| **VPC Peering** | Private connectivity between VPCs; non-transitive, CIDRs must not overlap |
-| **Transit Gateway** | Hub-and-spoke model for connecting many VPCs |
-| **VPN** | Encrypted tunnel over the internet; quick setup, variable performance |
-| **Direct Connect** | Dedicated private line; consistent performance, higher cost, longer setup |
-| **VPC Endpoints** | Keep traffic to cloud services private (no internet traversal) |
-| **CIDR Planning** | Plan non-overlapping ranges upfront; leave room for growth |
+| **Security Groups**            | Stateful instance-level firewalls; allow rules only, implicit deny                       |
+| **Network ACLs**               | Stateless subnet-level firewalls; allow AND deny rules, processed in order               |
+| **VPC Peering**                | Private connectivity between VPCs; non-transitive, CIDRs must not overlap                |
+| **Transit Gateway**            | Hub-and-spoke model for connecting many VPCs                                             |
+| **VPN**                        | Encrypted tunnel over the internet; quick setup, variable performance                    |
+| **Direct Connect**             | Dedicated private line; consistent performance, higher cost, longer setup                |
+| **VPC Endpoints**              | Keep traffic to cloud services private (no internet traversal)                           |
+| **CIDR Planning**              | Plan non-overlapping ranges upfront; leave room for growth                               |
 
 ---
 

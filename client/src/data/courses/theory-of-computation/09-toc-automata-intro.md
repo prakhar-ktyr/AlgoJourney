@@ -51,6 +51,7 @@ The language **recognized** (or **accepted**) by automaton $M$ is:
 $$L(M) = \{w \mid M \text{ accepts } w\}$$
 
 This connects automata to languages:
+
 - Every automaton defines a language (the set of strings it accepts)
 - Every language (at certain complexity levels) has an automaton that recognizes it
 
@@ -68,11 +69,13 @@ The Theory of Computation studies a hierarchy of automata, each more powerful th
 - **Key limitation:** Cannot count beyond a fixed bound
 
 **Examples of what FA can do:**
+
 - Check if a string ends with "01"
 - Verify that an email address has the right format (approximately)
 - Determine if a binary number is divisible by 3
 
 **Examples of what FA cannot do:**
+
 - Check if a string has equal numbers of $a$'s and $b$'s
 - Verify balanced parentheses
 - Determine if a string is a palindrome
@@ -85,6 +88,7 @@ The Theory of Computation studies a hierarchy of automata, each more powerful th
 - **Key ability:** Can match pairs (opening/closing brackets)
 
 **Examples:**
+
 - $\{a^n b^n \mid n \geq 0\}$ — push $a$'s, pop for each $b$
 - Balanced parentheses — push opens, pop for closes
 - Palindromes (non-deterministically)
@@ -97,6 +101,7 @@ The Theory of Computation studies a hierarchy of automata, each more powerful th
 - **Key ability:** Can use space proportional to input size
 
 **Examples:**
+
 - $\{a^n b^n c^n \mid n \geq 0\}$
 - $\{ww \mid w \in \{a, b\}^*\}$ (string doubling)
 
@@ -108,17 +113,18 @@ The Theory of Computation studies a hierarchy of automata, each more powerful th
 - **Key ability:** Unlimited memory, can compute anything that is computable
 
 **Examples:**
+
 - Every decidable problem
 - The halting problem (partially — it can recognize but not decide)
 
 ### The Hierarchy at a Glance
 
-| Automaton | Memory | Language Class | Example Language |
-|---|---|---|---|
-| DFA/NFA | Finite states only | Regular | Strings ending in $01$ |
-| PDA | Stack | Context-Free | $a^n b^n$ |
-| LBA | Bounded tape | Context-Sensitive | $a^n b^n c^n$ |
-| TM | Unbounded tape | Recursively Enumerable | Halting problem |
+| Automaton | Memory             | Language Class         | Example Language       |
+| --------- | ------------------ | ---------------------- | ---------------------- |
+| DFA/NFA   | Finite states only | Regular                | Strings ending in $01$ |
+| PDA       | Stack              | Context-Free           | $a^n b^n$              |
+| LBA       | Bounded tape       | Context-Sensitive      | $a^n b^n c^n$          |
+| TM        | Unbounded tape     | Recursively Enumerable | Halting problem        |
 
 $$\text{FA} \subset \text{PDA} \subset \text{LBA} \subset \text{TM}$$
 
@@ -134,11 +140,11 @@ Let's formalize what "running" an automaton means.
 
 A **configuration** (or instantaneous description) is a complete snapshot of the machine at one moment in time. It captures everything needed to continue the computation:
 
-| Automaton | Configuration includes |
-|---|---|
-| FA | Current state + remaining input |
-| PDA | Current state + remaining input + stack contents |
-| TM | Current state + tape contents + head position |
+| Automaton | Configuration includes                           |
+| --------- | ------------------------------------------------ |
+| FA        | Current state + remaining input                  |
+| PDA       | Current state + remaining input + stack contents |
+| TM        | Current state + tape contents + head position    |
 
 ### Computation Step
 
@@ -153,6 +159,7 @@ A **computation** on input $w$ is a sequence of configurations:
 $$C_0 \vdash C_1 \vdash C_2 \vdash \cdots \vdash C_n$$
 
 where:
+
 - $C_0$ is the **initial configuration** (start state, full input, empty stack/blank tape)
 - Each step follows the transition rules
 - $C_n$ is the **final configuration** (no more input to read, for FA/PDA)
@@ -162,6 +169,7 @@ where:
 The machine **accepts** input $w$ if there exists a computation on $w$ that ends in an **accept state** (final/accepting configuration).
 
 The machine **rejects** $w$ if:
+
 - (Deterministic) The unique computation ends in a non-accept state
 - (Non-deterministic) ALL possible computations end in non-accept states
 
@@ -201,11 +209,11 @@ $M$ rejects $w$ if **all** computations of $M$ on $w$ end in non-accept states (
 
 ### Power Comparison
 
-| Automaton Type | Deterministic = Non-deterministic? |
-|---|---|
-| Finite Automata | **Yes!** DFA and NFA recognize exactly the same languages |
-| Pushdown Automata | **No.** NPDA is strictly more powerful than DPDA |
-| Turing Machine | **Unknown!** This is related to the P vs NP problem |
+| Automaton Type    | Deterministic = Non-deterministic?                        |
+| ----------------- | --------------------------------------------------------- |
+| Finite Automata   | **Yes!** DFA and NFA recognize exactly the same languages |
+| Pushdown Automata | **No.** NPDA is strictly more powerful than DPDA          |
+| Turing Machine    | **Unknown!** This is related to the P vs NP problem       |
 
 The fact that DFA = NFA (in power) is remarkable and will be proven via the **subset construction** in a later lesson.
 
@@ -234,12 +242,13 @@ A turnstile has two states: **Locked** and **Unlocked**.
   │ coin                  │
   ▼                       │
  ((Unlocked)) ────────────┘
-  │        
-  │ coin   
+  │
+  │ coin
   └──→ ((Unlocked))
 ```
 
 More precisely:
+
 - States: $\{Locked, Unlocked\}$
 - Alphabet: $\{coin, push\}$
 - Start state: $Locked$
@@ -257,7 +266,7 @@ More precisely:
      ┌──────┐        ┌──────┐
      │      │        │      │
      ▼      │        ▼      │
-→ ((q₀)) ──────── (q₁) 
+→ ((q₀)) ──────── (q₁)
           1              1
      (q₁) ──────── ((q₀))
 ```
@@ -276,12 +285,12 @@ More precisely:
 
 There is a beautiful correspondence between the three pillars of formal language theory:
 
-| Languages | Grammars (Generate) | Automata (Recognize) |
-|---|---|---|
-| Regular | Regular (Type 3) | Finite Automata (DFA/NFA) |
-| Context-Free | Context-Free (Type 2) | Pushdown Automata |
-| Context-Sensitive | Context-Sensitive (Type 1) | Linear Bounded Automata |
-| Rec. Enumerable | Unrestricted (Type 0) | Turing Machines |
+| Languages         | Grammars (Generate)        | Automata (Recognize)      |
+| ----------------- | -------------------------- | ------------------------- |
+| Regular           | Regular (Type 3)           | Finite Automata (DFA/NFA) |
+| Context-Free      | Context-Free (Type 2)      | Pushdown Automata         |
+| Context-Sensitive | Context-Sensitive (Type 1) | Linear Bounded Automata   |
+| Rec. Enumerable   | Unrestricted (Type 0)      | Turing Machines           |
 
 For each row, the grammar and automaton are **equivalent** in power — they define exactly the same class of languages. This is one of the deepest results in theoretical computer science.
 
@@ -299,20 +308,21 @@ We will prove these equivalences as we study each level of the hierarchy.
 ### 1. Understanding Computational Limits
 
 Automata theory tells us what **cannot** be computed, not just what can:
+
 - No finite automaton can check balanced parentheses
 - No Turing machine can solve the halting problem
 - Understanding these limits shapes how we design systems
 
 ### 2. Practical Applications
 
-| Application | Automaton Used |
-|---|---|
-| Regular expressions (grep, regex) | NFA → DFA |
-| Compilers (lexical analysis) | DFA |
-| Compilers (parsing) | PDA |
-| Protocol verification | Finite state machines |
-| Model checking | Automata on infinite words |
-| Text search algorithms | Automata-based pattern matching |
+| Application                       | Automaton Used                  |
+| --------------------------------- | ------------------------------- |
+| Regular expressions (grep, regex) | NFA → DFA                       |
+| Compilers (lexical analysis)      | DFA                             |
+| Compilers (parsing)               | PDA                             |
+| Protocol verification             | Finite state machines           |
+| Model checking                    | Automata on infinite words      |
+| Text search algorithms            | Automata-based pattern matching |
 
 ### 3. Foundation for Complexity Theory
 
@@ -321,6 +331,7 @@ The P vs NP question — perhaps the most important open problem in computer sci
 ### 4. Design Methodology
 
 Thinking in terms of states and transitions is a powerful design methodology:
+
 - State machines in software engineering (UI states, game states)
 - Protocol design (TCP state machine)
 - Hardware design (sequential circuits = finite automata)
@@ -333,8 +344,7 @@ Thinking in terms of states and transitions is a powerful design methodology:
 
 A light switch has two states: ON and OFF. The input is a sequence of toggle operations. Model this as a finite automaton and determine what language it recognizes (assuming ON is the accept state and the switch starts OFF).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 - States: $\{OFF, ON\}$
 - Alphabet: $\{T\}$ (toggle)
@@ -344,29 +354,27 @@ A light switch has two states: ON and OFF. The input is a sequence of toggle ope
 
 Language recognized: $L = \{T^n \mid n \text{ is odd}\}$ — strings with an odd number of toggles.
 
-</details>
+:::
 
 ### Exercise 2
 
 Why can't a finite automaton recognize $L = \{0^n 1^n \mid n \geq 0\}$? Give an intuitive argument.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
-A finite automaton has a fixed number of states, say $k$. After reading $0^n$ for the first time, the machine is in some state. There are only $k$ possible states, but infinitely many possible values of $n$. By the pigeonhole principle, there exist $i \neq j$ such that $0^i$ and $0^j$ lead to the same state. 
+A finite automaton has a fixed number of states, say $k$. After reading $0^n$ for the first time, the machine is in some state. There are only $k$ possible states, but infinitely many possible values of $n$. By the pigeonhole principle, there exist $i \neq j$ such that $0^i$ and $0^j$ lead to the same state.
 
 But then the machine cannot distinguish between $0^i$ (which should be followed by exactly $i$ ones) and $0^j$ (which should be followed by $j$ ones). It will give the same answer for $0^i 1^j$ and $0^j 1^j$ — but only the latter is in the language.
 
 This is the intuition behind the **Pumping Lemma** for regular languages.
 
-</details>
+:::
 
 ### Exercise 3
 
 Describe informally (in terms of states, transitions, acceptance) a PDA that recognizes $L = \{a^n b^n \mid n \geq 0\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Strategy:** Use the stack to count $a$'s.
 
@@ -380,14 +388,13 @@ Describe informally (in terms of states, transitions, acceptance) a PDA that rec
 
 The stack gives the PDA the ability to "count" — something a finite automaton cannot do.
 
-</details>
+:::
 
 ### Exercise 4
 
 Explain why non-determinism doesn't add power to finite automata (DFA = NFA in power) but intuitively does add power to pushdown automata (NPDA > DPDA).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **DFA = NFA:** Given an NFA with $n$ states, we can build an equivalent DFA using the **subset construction**. Each DFA state represents a set of NFA states (the states the NFA "could be in"). Since there are at most $2^n$ subsets, the DFA has at most $2^n$ states. The DFA simulates all NFA branches simultaneously.
 
@@ -395,7 +402,7 @@ Explain why non-determinism doesn't add power to finite automata (DFA = NFA in p
 
 The subset construction doesn't work for PDAs because we would need to track multiple possible stack configurations simultaneously, and there are infinitely many possible stack contents.
 
-</details>
+:::
 
 ### Exercise 5
 
@@ -409,8 +416,7 @@ Match each language with the weakest automaton type that can recognize it:
 
 (d) Any problem a computer can solve
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 (a) **Finite Automaton (DFA/NFA)** — This is a regular language (just track progress through the pattern "101").
 
@@ -420,14 +426,13 @@ Match each language with the weakest automaton type that can recognize it:
 
 (d) **Turing Machine** — By the Church-Turing thesis, anything computable is computable by a Turing machine.
 
-</details>
+:::
 
 ### Exercise 6
 
 A combination lock accepts the sequence "L3-R7-L2" and rejects everything else. Model this as a DFA. How many states does it need?
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 We need states to track progress through the correct sequence:
 
@@ -440,14 +445,15 @@ We need states to track progress through the correct sequence:
 **States:** 5 (including the dead state)
 **Accept state:** $q_3$
 **Alphabet:** All possible moves (L0, L1, ..., L9, R0, R1, ..., R9)
-**Transitions:** 
+**Transitions:**
+
 - From $q_0$: L3 → $q_1$, everything else → $q_{dead}$
 - From $q_1$: R7 → $q_2$, everything else → $q_{dead}$
 - From $q_2$: L2 → $q_3$, everything else → $q_{dead}$
 - From $q_3$: everything → $q_{dead}$ (only accept exact sequence)
 - From $q_{dead}$: everything → $q_{dead}$
 
-</details>
+:::
 
 ---
 
@@ -500,14 +506,14 @@ The hierarchy of automata mirrors the hierarchy of human-designed systems: from 
 
 ## Summary
 
-| Concept | Key Idea |
-|---|---|
-| Automaton | Abstract machine that reads input and accepts/rejects |
-| Configuration | Complete snapshot of machine state |
-| Deterministic | Exactly one possible computation path |
-| Non-deterministic | Multiple possible paths; accepts if ANY path accepts |
-| Language of $M$ | $L(M) = \{w \mid M \text{ accepts } w\}$ |
-| Chomsky hierarchy | FA ⊂ PDA ⊂ LBA ⊂ TM (strict inclusions) |
+| Concept           | Key Idea                                              |
+| ----------------- | ----------------------------------------------------- |
+| Automaton         | Abstract machine that reads input and accepts/rejects |
+| Configuration     | Complete snapshot of machine state                    |
+| Deterministic     | Exactly one possible computation path                 |
+| Non-deterministic | Multiple possible paths; accepts if ANY path accepts  |
+| Language of $M$   | $L(M) = \{w \mid M \text{ accepts } w\}$              |
+| Chomsky hierarchy | FA ⊂ PDA ⊂ LBA ⊂ TM (strict inclusions)               |
 
 ---
 

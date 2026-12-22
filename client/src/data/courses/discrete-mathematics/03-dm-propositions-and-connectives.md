@@ -14,25 +14,25 @@ A **proposition** (or **statement**) is a declarative sentence that is either **
 
 ### Examples of Propositions
 
-| Statement | Proposition? | Truth Value |
-|-----------|:---:|:---:|
-| "The Earth is round." | ✅ Yes | True |
-| "2 + 2 = 5" | ✅ Yes | False |
-| "$7$ is a prime number." | ✅ Yes | True |
-| "Paris is the capital of Germany." | ✅ Yes | False |
-| "Every even number greater than 2 is the sum of two primes." | ✅ Yes | Unknown (Goldbach's conjecture) |
+| Statement                                                    | Proposition? |           Truth Value           |
+| ------------------------------------------------------------ | :----------: | :-----------------------------: |
+| "The Earth is round."                                        |    ✅ Yes    |              True               |
+| "2 + 2 = 5"                                                  |    ✅ Yes    |              False              |
+| "$7$ is a prime number."                                     |    ✅ Yes    |              True               |
+| "Paris is the capital of Germany."                           |    ✅ Yes    |              False              |
+| "Every even number greater than 2 is the sum of two primes." |    ✅ Yes    | Unknown (Goldbach's conjecture) |
 
 Even though we don't know the truth value of Goldbach's conjecture, it IS a proposition — it must be either true or false; we just haven't proven which one yet.
 
 ### NOT Propositions
 
-| Statement | Why Not? |
-|-----------|----------|
-| "What time is it?" | It's a question, not a declaration |
-| "Close the door!" | It's a command |
-| "x + 5 = 10" | Truth depends on value of x (it's a **predicate**, covered later) |
-| "This statement is false." | Paradox — neither true nor false (liar's paradox) |
-| "Wow!" | Exclamation, no truth value |
+| Statement                  | Why Not?                                                          |
+| -------------------------- | ----------------------------------------------------------------- |
+| "What time is it?"         | It's a question, not a declaration                                |
+| "Close the door!"          | It's a command                                                    |
+| "x + 5 = 10"               | Truth depends on value of x (it's a **predicate**, covered later) |
+| "This statement is false." | Paradox — neither true nor false (liar's paradox)                 |
+| "Wow!"                     | Exclamation, no truth value                                       |
 
 ### Notation
 
@@ -43,6 +43,7 @@ We typically use lowercase letters to represent propositions:
 - $r$: "I will carry an umbrella"
 
 The truth value of a proposition $p$ is denoted:
+
 - $T$ or $1$ if $p$ is true
 - $F$ or $0$ if $p$ is false
 
@@ -59,17 +60,17 @@ Logical connectives combine simple propositions into **compound propositions**. 
 The **negation** of a proposition $p$ is written $\neg p$ (read "not p") and has the opposite truth value.
 
 | $p$ | $\neg p$ |
-|:---:|:---:|
-| T | F |
-| F | T |
+| :-: | :------: |
+|  T  |    F     |
+|  F  |    T     |
 
 ### Examples
 
-| Proposition $p$ | Negation $\neg p$ |
-|----------------|-------------------|
-| "It is sunny" | "It is not sunny" |
-| "5 > 3" | "5 is not greater than 3" (i.e., $5 \leq 3$) |
-| "The file exists" | "The file does not exist" |
+| Proposition $p$   | Negation $\neg p$                            |
+| ----------------- | -------------------------------------------- |
+| "It is sunny"     | "It is not sunny"                            |
+| "5 > 3"           | "5 is not greater than 3" (i.e., $5 \leq 3$) |
+| "The file exists" | "The file does not exist"                    |
 
 ### In Programming
 
@@ -80,7 +81,7 @@ not_raining = not is_raining  # False
 
 ```javascript
 let isRaining = true;
-let notRaining = !isRaining;  // false
+let notRaining = !isRaining; // false
 ```
 
 ### Important Note
@@ -99,11 +100,11 @@ We'll explore this more when we cover quantifiers.
 The **conjunction** of $p$ and $q$ is written $p \wedge q$ (read "p and q") and is true **only when both** $p$ and $q$ are true.
 
 | $p$ | $q$ | $p \wedge q$ |
-|:---:|:---:|:---:|
-| T | T | T |
-| T | F | F |
-| F | T | F |
-| F | F | F |
+| :-: | :-: | :----------: |
+|  T  |  T  |      T       |
+|  T  |  F  |      F       |
+|  F  |  T  |      F       |
+|  F  |  F  |      F       |
 
 ### Analogy
 
@@ -116,11 +117,11 @@ Switch A ——[ON]——Switch B——[OFF]——💡 (Light OFF)
 
 ### Examples
 
-| $p$ | $q$ | $p \wedge q$ | True? |
-|-----|-----|-------------|:-----:|
-| "It is sunny" | "It is warm" | "It is sunny AND warm" | Depends on weather |
-| "$2 < 5$" | "$3$ is odd" | "$2 < 5$ AND $3$ is odd" | T (both true) |
-| "$2 < 5$" | "$4$ is odd" | "$2 < 5$ AND $4$ is odd" | F ($q$ is false) |
+| $p$           | $q$          | $p \wedge q$             |       True?        |
+| ------------- | ------------ | ------------------------ | :----------------: |
+| "It is sunny" | "It is warm" | "It is sunny AND warm"   | Depends on weather |
+| "$2 < 5$"     | "$3$ is odd" | "$2 < 5$ AND $3$ is odd" |   T (both true)    |
+| "$2 < 5$"     | "$4$ is odd" | "$2 < 5$ AND $4$ is odd" |  F ($q$ is false)  |
 
 ### In Programming
 
@@ -137,11 +138,11 @@ can_enter = (age >= 18) and has_id  # True (both conditions met)
 The **disjunction** of $p$ and $q$ is written $p \vee q$ (read "p or q") and is true **when at least one** of $p$ or $q$ is true.
 
 | $p$ | $q$ | $p \vee q$ |
-|:---:|:---:|:---:|
-| T | T | T |
-| T | F | T |
-| F | T | T |
-| F | F | F |
+| :-: | :-: | :--------: |
+|  T  |  T  |     T      |
+|  T  |  F  |     T      |
+|  F  |  T  |     T      |
+|  F  |  F  |     F      |
 
 ### Inclusive OR
 
@@ -154,18 +155,20 @@ Think of OR as a **parallel circuit** — current flows if EITHER switch (or bot
 ### Important: Math OR ≠ Everyday English OR
 
 In English, "or" is often **exclusive** (one or the other, not both):
+
 - "Would you like coffee or tea?" (you pick one)
 
 In math/logic, OR is **inclusive** (one or both):
+
 - "$x$ is divisible by 2 or by 3" — could be both (e.g., $x = 6$)
 
 ### Examples
 
-| $p$ | $q$ | $p \vee q$ | True? |
-|-----|-----|-----------|:-----:|
+| $p$           | $q$          | $p \vee q$            |        True?        |
+| ------------- | ------------ | --------------------- | :-----------------: |
 | "It is sunny" | "It is warm" | "It is sunny OR warm" | True if either/both |
-| "$5 > 3$" | "$2 > 7$" | "$5 > 3$ OR $2 > 7$" | T ($p$ is true) |
-| "$1 > 5$" | "$2 > 7$" | "$1 > 5$ OR $2 > 7$" | F (both false) |
+| "$5 > 3$"     | "$2 > 7$"    | "$5 > 3$ OR $2 > 7$"  |   T ($p$ is true)   |
+| "$1 > 5$"     | "$2 > 7$"    | "$1 > 5$ OR $2 > 7$"  |   F (both false)    |
 
 ### In Programming
 
@@ -182,22 +185,22 @@ day_off = is_weekend or is_holiday  # True (at least one is true)
 The **exclusive or** of $p$ and $q$ is written $p \oplus q$ and is true **when exactly one** of $p$ or $q$ is true (but not both).
 
 | $p$ | $q$ | $p \oplus q$ |
-|:---:|:---:|:---:|
-| T | T | F |
-| T | F | T |
-| F | T | T |
-| F | F | F |
+| :-: | :-: | :----------: |
+|  T  |  T  |      F       |
+|  T  |  F  |      T       |
+|  F  |  T  |      T       |
+|  F  |  F  |      F       |
 
 ### XOR vs OR
 
 The difference: XOR is **false** when both are true!
 
 | $p$ | $q$ | $p \vee q$ (OR) | $p \oplus q$ (XOR) |
-|:---:|:---:|:---:|:---:|
-| T | T | **T** | **F** |
-| T | F | T | T |
-| F | T | T | T |
-| F | F | F | F |
+| :-: | :-: | :-------------: | :----------------: |
+|  T  |  T  |      **T**      |       **F**        |
+|  T  |  F  |        T        |         T          |
+|  F  |  T  |        T        |         T          |
+|  F  |  F  |        F        |         F          |
 
 ### Real-World XOR
 
@@ -207,6 +210,7 @@ The difference: XOR is **false** when both are true!
 ### XOR in Computer Science
 
 XOR is incredibly useful:
+
 - **Swap two variables without a temp** (using XOR trick)
 - **Encryption** (XOR with a key to encrypt, XOR again to decrypt)
 - **Error detection** (parity bits)
@@ -223,7 +227,7 @@ result = a ^ b  # True (exactly one is true)
 ```javascript
 let a = true;
 let b = true;
-let result = a ^ b;  // 0 (false — both same)
+let result = a ^ b; // 0 (false — both same)
 ```
 
 ---
@@ -236,11 +240,11 @@ The **conditional** (or **implication**) $p \rightarrow q$ is read "if $p$ then 
 - $q$ is called the **conclusion** (or consequent)
 
 | $p$ | $q$ | $p \rightarrow q$ |
-|:---:|:---:|:---:|
-| T | T | T |
-| T | F | **F** |
-| F | T | T |
-| F | F | T |
+| :-: | :-: | :---------------: |
+|  T  |  T  |         T         |
+|  T  |  F  |       **F**       |
+|  F  |  T  |         T         |
+|  F  |  F  |         T         |
 
 ### The Tricky Part: Why is $F \rightarrow T$ true?
 
@@ -250,12 +254,12 @@ This confuses many students. Here's how to think about it:
 
 "If it rains ($p$), I will bring an umbrella ($q$)."
 
-| It rains? | Brought umbrella? | Promise broken? |
-|:---------:|:-----------------:|:---------------:|
-| Yes | Yes | No — promise kept ✓ |
-| Yes | No | **Yes — LIAR!** ✗ |
-| No | Yes | No — extra cautious, fine ✓ |
-| No | No | No — rain didn't happen, promise doesn't apply ✓ |
+| It rains? | Brought umbrella? |                 Promise broken?                  |
+| :-------: | :---------------: | :----------------------------------------------: |
+|    Yes    |        Yes        |               No — promise kept ✓                |
+|    Yes    |        No         |                **Yes — LIAR!** ✗                 |
+|    No     |        Yes        |           No — extra cautious, fine ✓            |
+|    No     |        No         | No — rain didn't happen, promise doesn't apply ✓ |
 
 The only way to **break** the promise is: the condition happened ($p$ is true) but you didn't follow through ($q$ is false).
 
@@ -268,11 +272,11 @@ $p \rightarrow q$ is equivalent to $\neg p \vee q$ ("either $p$ is false, or $q$
 Verify with truth table:
 
 | $p$ | $q$ | $\neg p$ | $\neg p \vee q$ | $p \rightarrow q$ |
-|:---:|:---:|:---:|:---:|:---:|
-| T | T | F | T | T ✓ |
-| T | F | F | F | F ✓ |
-| F | T | T | T | T ✓ |
-| F | F | T | T | T ✓ |
+| :-: | :-: | :------: | :-------------: | :---------------: |
+|  T  |  T  |    F     |        T        |        T ✓        |
+|  T  |  F  |    F     |        F        |        F ✓        |
+|  F  |  T  |    T     |        T        |        T ✓        |
+|  F  |  F  |    T     |        T        |        T ✓        |
 
 They match! So $p \rightarrow q \equiv \neg p \vee q$.
 
@@ -280,12 +284,12 @@ They match! So $p \rightarrow q \equiv \neg p \vee q$.
 
 Given the conditional $p \rightarrow q$:
 
-| Name | Form | Example |
-|------|------|---------|
-| **Conditional** | $p \rightarrow q$ | If it rains, the ground is wet |
-| **Converse** | $q \rightarrow p$ | If the ground is wet, it rained |
-| **Inverse** | $\neg p \rightarrow \neg q$ | If it doesn't rain, the ground isn't wet |
-| **Contrapositive** | $\neg q \rightarrow \neg p$ | If the ground isn't wet, it didn't rain |
+| Name               | Form                        | Example                                  |
+| ------------------ | --------------------------- | ---------------------------------------- |
+| **Conditional**    | $p \rightarrow q$           | If it rains, the ground is wet           |
+| **Converse**       | $q \rightarrow p$           | If the ground is wet, it rained          |
+| **Inverse**        | $\neg p \rightarrow \neg q$ | If it doesn't rain, the ground isn't wet |
+| **Contrapositive** | $\neg q \rightarrow \neg p$ | If the ground isn't wet, it didn't rain  |
 
 **Key fact:** A conditional and its contrapositive are **logically equivalent**:
 
@@ -311,15 +315,16 @@ The **biconditional** $p \leftrightarrow q$ is read "$p$ if and only if $q$" (of
 It's true when $p$ and $q$ have the **same truth value**.
 
 | $p$ | $q$ | $p \leftrightarrow q$ |
-|:---:|:---:|:---:|
-| T | T | T |
-| T | F | F |
-| F | T | F |
-| F | F | T |
+| :-: | :-: | :-------------------: |
+|  T  |  T  |           T           |
+|  T  |  F  |           F           |
+|  F  |  T  |           F           |
+|  F  |  F  |           T           |
 
 ### Understanding Biconditional
 
 $p \leftrightarrow q$ means:
+
 - "$p$ implies $q$" AND "$q$ implies $p$"
 - $p$ is true **exactly when** $q$ is true
 
@@ -330,7 +335,6 @@ $$p \leftrightarrow q \equiv (p \rightarrow q) \wedge (q \rightarrow p)$$
 - "You pass the course **if and only if** you score ≥ 60%"
   - Score ≥ 60% → you pass
   - You pass → your score was ≥ 60%
-  
 - "A triangle is equilateral **if and only if** all three sides are equal"
   - Both directions are true
 
@@ -349,13 +353,13 @@ biconditional = (p == q)  # True (same truth value)
 
 Just like arithmetic has PEMDAS, logic has a precedence order:
 
-| Priority | Operator | Name | Symbol |
-|:--------:|----------|------|:------:|
-| 1 (highest) | Negation | NOT | $\neg$ |
-| 2 | Conjunction | AND | $\wedge$ |
-| 3 | Disjunction | OR | $\vee$ |
-| 4 | Implication | IF-THEN | $\rightarrow$ |
-| 5 (lowest) | Biconditional | IFF | $\leftrightarrow$ |
+|  Priority   | Operator      | Name    |      Symbol       |
+| :---------: | ------------- | ------- | :---------------: |
+| 1 (highest) | Negation      | NOT     |      $\neg$       |
+|      2      | Conjunction   | AND     |     $\wedge$      |
+|      3      | Disjunction   | OR      |      $\vee$       |
+|      4      | Implication   | IF-THEN |   $\rightarrow$   |
+| 5 (lowest)  | Biconditional | IFF     | $\leftrightarrow$ |
 
 ### Examples
 
@@ -375,29 +379,30 @@ One of the most practical skills: converting English sentences into logical expr
 
 ### Common Patterns
 
-| English | Logic |
-|---------|-------|
-| "p and q" | $p \wedge q$ |
-| "p but q" | $p \wedge q$ (same as "and"!) |
-| "p or q" | $p \vee q$ (inclusive) |
-| "either p or q" | $p \oplus q$ (often exclusive) |
-| "not p" / "it is not the case that p" | $\neg p$ |
-| "if p then q" / "p implies q" | $p \rightarrow q$ |
-| "p only if q" | $p \rightarrow q$ |
-| "p whenever q" | $q \rightarrow p$ |
-| "p is necessary for q" | $q \rightarrow p$ |
-| "p is sufficient for q" | $p \rightarrow q$ |
-| "p if and only if q" | $p \leftrightarrow q$ |
-| "p unless q" | $\neg q \rightarrow p$ (equivalently, $p \vee q$) |
-| "neither p nor q" | $\neg p \wedge \neg q$ |
+| English                               | Logic                                             |
+| ------------------------------------- | ------------------------------------------------- |
+| "p and q"                             | $p \wedge q$                                      |
+| "p but q"                             | $p \wedge q$ (same as "and"!)                     |
+| "p or q"                              | $p \vee q$ (inclusive)                            |
+| "either p or q"                       | $p \oplus q$ (often exclusive)                    |
+| "not p" / "it is not the case that p" | $\neg p$                                          |
+| "if p then q" / "p implies q"         | $p \rightarrow q$                                 |
+| "p only if q"                         | $p \rightarrow q$                                 |
+| "p whenever q"                        | $q \rightarrow p$                                 |
+| "p is necessary for q"                | $q \rightarrow p$                                 |
+| "p is sufficient for q"               | $p \rightarrow q$                                 |
+| "p if and only if q"                  | $p \leftrightarrow q$                             |
+| "p unless q"                          | $\neg q \rightarrow p$ (equivalently, $p \vee q$) |
+| "neither p nor q"                     | $\neg p \wedge \neg q$                            |
 
 ### Worked Examples
 
 **Example 1:** "If it is sunny and warm, I will go to the beach."
 
 Let:
+
 - $s$: "It is sunny"
-- $w$: "It is warm"  
+- $w$: "It is warm"
 - $b$: "I will go to the beach"
 
 Translation: $(s \wedge w) \rightarrow b$
@@ -407,6 +412,7 @@ Translation: $(s \wedge w) \rightarrow b$
 **Example 2:** "You can't enter unless you have a ticket."
 
 Let:
+
 - $e$: "You can enter"
 - $t$: "You have a ticket"
 
@@ -419,6 +425,7 @@ Meaning: entering requires a ticket. (Having a ticket is **necessary** for entry
 **Example 3:** "Being a citizen is sufficient to vote, but not necessary."
 
 Let:
+
 - $c$: "You are a citizen"
 - $v$: "You can vote"
 
@@ -432,6 +439,7 @@ Combined: $(c \rightarrow v) \wedge \neg(v \rightarrow c)$
 **Example 4:** "Neither the server is down nor the network is congested."
 
 Let:
+
 - $s$: "The server is down"
 - $n$: "The network is congested"
 
@@ -454,6 +462,7 @@ You can combine connectives to build arbitrarily complex propositions:
 Translation: $(r \wedge \neg u) \rightarrow w$
 
 **Evaluating:** If $r = T$, $u = F$, $w = T$:
+
 1. $\neg u = T$
 2. $r \wedge \neg u = T \wedge T = T$
 3. $(r \wedge \neg u) \rightarrow w = T \rightarrow T = T$ ✓
@@ -636,14 +645,28 @@ print(f"p=T, q=F, r=T: result = {to_truth(result)}")
 ```
 
 ```javascript
-function NOT(p) { return !p; }
-function AND(p, q) { return p && q; }
-function OR(p, q) { return p || q; }
-function XOR(p, q) { return p !== q; }
-function IMPLIES(p, q) { return !p || q; }
-function IFF(p, q) { return p === q; }
+function NOT(p) {
+  return !p;
+}
+function AND(p, q) {
+  return p && q;
+}
+function OR(p, q) {
+  return p || q;
+}
+function XOR(p, q) {
+  return p !== q;
+}
+function IMPLIES(p, q) {
+  return !p || q;
+}
+function IFF(p, q) {
+  return p === q;
+}
 
-function toTruth(val) { return val ? "T" : "F"; }
+function toTruth(val) {
+  return val ? "T" : "F";
+}
 
 // Print complete truth table
 console.log("=== Logical Connectives Truth Table ===");
@@ -651,19 +674,21 @@ console.log("p | q | NOT p | p AND q | p OR q | p XOR q | p -> q | p <-> q");
 console.log("--|---|-------|---------|--------|---------|--------|--------");
 
 for (const p of [true, false]) {
-    for (const q of [true, false]) {
-        console.log(
-            `${toTruth(p)} | ${toTruth(q)} |   ${toTruth(NOT(p))}   |` +
-            `    ${toTruth(AND(p, q))}    |   ${toTruth(OR(p, q))}    |` +
-            `    ${toTruth(XOR(p, q))}    |   ${toTruth(IMPLIES(p, q))}    |` +
-            `    ${toTruth(IFF(p, q))}`
-        );
-    }
+  for (const q of [true, false]) {
+    console.log(
+      `${toTruth(p)} | ${toTruth(q)} |   ${toTruth(NOT(p))}   |` +
+        `    ${toTruth(AND(p, q))}    |   ${toTruth(OR(p, q))}    |` +
+        `    ${toTruth(XOR(p, q))}    |   ${toTruth(IMPLIES(p, q))}    |` +
+        `    ${toTruth(IFF(p, q))}`,
+    );
+  }
 }
 
 // Example: Evaluate (p ∧ ¬q) → r
 console.log("\n=== Evaluating (p AND NOT q) -> r ===");
-const p = true, q = false, r = true;
+const p = true,
+  q = false,
+  r = true;
 const result = IMPLIES(AND(p, NOT(q)), r);
 console.log(`p=T, q=F, r=T: result = ${toTruth(result)}`);
 ```
@@ -673,6 +698,7 @@ console.log(`p=T, q=F, r=T: result = ${toTruth(result)}`);
 ## Practice Problems
 
 ### Problem 1
+
 Let $p$ = "It is cold" and $q$ = "It is snowing." Translate each into English:
 
 a) $\neg p$
@@ -681,8 +707,7 @@ c) $p \vee q$
 d) $p \rightarrow q$
 e) $\neg p \wedge q$
 
-<details>
-<summary><strong>Solutions</strong></summary>
+:::details Solutions
 
 a) "It is not cold."
 b) "It is cold and it is snowing."
@@ -690,9 +715,10 @@ c) "It is cold or it is snowing (or both)."
 d) "If it is cold, then it is snowing."
 e) "It is not cold and it is snowing."
 
-</details>
+:::
 
 ### Problem 2
+
 Determine the truth value of each compound proposition, given $p = T$, $q = F$, $r = T$:
 
 a) $p \wedge q$
@@ -702,8 +728,7 @@ d) $p \rightarrow q$
 e) $(p \wedge r) \rightarrow q$
 f) $p \leftrightarrow r$
 
-<details>
-<summary><strong>Solutions</strong></summary>
+:::details Solutions
 
 a) $T \wedge F = F$
 b) $T \vee F = T$
@@ -712,17 +737,17 @@ d) $T \rightarrow F = F$
 e) $(T \wedge T) \rightarrow F = T \rightarrow F = F$
 f) $T \leftrightarrow T = T$
 
-</details>
+:::
 
 ### Problem 3
+
 Translate into logical notation:
 
 a) "If the password is correct and the account is not locked, then access is granted."
 b) "The alarm sounds if and only if a door or window is opened."
 c) "You won't pass unless you study."
 
-<details>
-<summary><strong>Solutions</strong></summary>
+:::details Solutions
 
 Let $p$ = "password correct", $l$ = "account locked", $a$ = "access granted", $s$ = "alarm sounds", $d$ = "door opened", $w$ = "window opened", $pass$ = "you pass", $study$ = "you study"
 
@@ -730,7 +755,7 @@ a) $(p \wedge \neg l) \rightarrow a$
 b) $s \leftrightarrow (d \vee w)$
 c) $\neg study \rightarrow \neg pass$, equivalently: $pass \rightarrow study$
 
-</details>
+:::
 
 ---
 
@@ -747,4 +772,4 @@ c) $\neg study \rightarrow \neg pass$, equivalently: $pass \rightarrow study$
 
 ---
 
-*Next lesson: Truth Tables & Logical Equivalences — we'll build truth tables systematically and discover powerful laws for simplifying logical expressions.*
+_Next lesson: Truth Tables & Logical Equivalences — we'll build truth tables systematically and discover powerful laws for simplifying logical expressions._

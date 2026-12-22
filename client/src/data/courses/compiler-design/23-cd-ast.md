@@ -50,13 +50,13 @@ The AST retains only the **essential structure**:
 
 ### Key Differences
 
-| Feature | Parse Tree | AST |
-|---------|-----------|-----|
-| Non-terminals | All preserved | Removed |
-| Parentheses | Explicit nodes | Implicit (tree structure) |
-| Operator nodes | Tokens in leaves | Internal nodes |
-| Size | Large | Compact |
-| Purpose | Shows derivation | Represents meaning |
+| Feature        | Parse Tree       | AST                       |
+| -------------- | ---------------- | ------------------------- |
+| Non-terminals  | All preserved    | Removed                   |
+| Parentheses    | Explicit nodes   | Implicit (tree structure) |
+| Operator nodes | Tokens in leaves | Internal nodes            |
+| Size           | Large            | Compact                   |
+| Purpose        | Shows derivation | Represents meaning        |
 
 ---
 
@@ -80,39 +80,39 @@ A typical imperative language AST uses these node kinds:
 
 ### Expression Nodes
 
-| Node | Children | Example |
-|------|----------|---------|
-| `IntLiteral` | value | `42` |
-| `FloatLiteral` | value | `3.14` |
-| `StringLiteral` | value | `"hello"` |
-| `BoolLiteral` | value | `true` |
-| `Identifier` | name | `x` |
-| `BinaryExpr` | op, left, right | `a + b` |
-| `UnaryExpr` | op, operand | `-x` |
-| `CallExpr` | callee, args[] | `f(1, 2)` |
-| `IndexExpr` | object, index | `arr[i]` |
-| `MemberExpr` | object, field | `obj.x` |
+| Node            | Children        | Example   |
+| --------------- | --------------- | --------- |
+| `IntLiteral`    | value           | `42`      |
+| `FloatLiteral`  | value           | `3.14`    |
+| `StringLiteral` | value           | `"hello"` |
+| `BoolLiteral`   | value           | `true`    |
+| `Identifier`    | name            | `x`       |
+| `BinaryExpr`    | op, left, right | `a + b`   |
+| `UnaryExpr`     | op, operand     | `-x`      |
+| `CallExpr`      | callee, args[]  | `f(1, 2)` |
+| `IndexExpr`     | object, index   | `arr[i]`  |
+| `MemberExpr`    | object, field   | `obj.x`   |
 
 ### Statement Nodes
 
-| Node | Children | Example |
-|------|----------|---------|
-| `ExprStmt` | expr | `f();` |
-| `VarDecl` | name, type?, init? | `int x = 5;` |
-| `Assignment` | target, value | `x = 10;` |
-| `IfStmt` | condition, then, else? | `if (x) {...}` |
-| `WhileStmt` | condition, body | `while (x) {...}` |
-| `ForStmt` | init, cond, update, body | `for (...)` |
-| `ReturnStmt` | value? | `return x;` |
-| `Block` | statements[] | `{ ... }` |
+| Node         | Children                 | Example           |
+| ------------ | ------------------------ | ----------------- |
+| `ExprStmt`   | expr                     | `f();`            |
+| `VarDecl`    | name, type?, init?       | `int x = 5;`      |
+| `Assignment` | target, value            | `x = 10;`         |
+| `IfStmt`     | condition, then, else?   | `if (x) {...}`    |
+| `WhileStmt`  | condition, body          | `while (x) {...}` |
+| `ForStmt`    | init, cond, update, body | `for (...)`       |
+| `ReturnStmt` | value?                   | `return x;`       |
+| `Block`      | statements[]             | `{ ... }`         |
 
 ### Declaration Nodes
 
-| Node | Children | Example |
-|------|----------|---------|
-| `FuncDecl` | name, params[], returnType, body | `int f(int x) {...}` |
-| `ParamDecl` | name, type | `int x` |
-| `Program` | declarations[] | top-level |
+| Node        | Children                         | Example              |
+| ----------- | -------------------------------- | -------------------- |
+| `FuncDecl`  | name, params[], returnType, body | `int f(int x) {...}` |
+| `ParamDecl` | name, type                       | `int x`              |
+| `Program`   | declarations[]                   | top-level            |
 
 ---
 
@@ -788,8 +788,7 @@ Produces a detailed dump of the C AST with types, source locations, and implicit
 
 Draw the AST for: `a = b + c * (d - e)`
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Assignment
@@ -805,17 +804,17 @@ Assignment
 
 Note: parentheses are not in the AST — the tree structure encodes precedence.
 
-</details>
+:::
 
 ### Exercise 2: AST Node Classes
 
 Define Python dataclasses for a `ForStmt` node representing:
+
 ```c
 for (init; condition; update) { body }
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 @dataclass
@@ -827,6 +826,7 @@ class ForStmt(ASTNode):
 ```
 
 Usage:
+
 ```python
 # for (int i = 0; i < 10; i = i + 1) { ... }
 ForStmt(
@@ -840,14 +840,13 @@ ForStmt(
 )
 ```
 
-</details>
+:::
 
 ### Exercise 3: AST Printer
 
 Write a visitor that converts an AST back to source code (pretty printing).
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 class CodeGenerator(ASTVisitor):
@@ -890,7 +889,7 @@ class CodeGenerator(ASTVisitor):
         return "return;"
 ```
 
-</details>
+:::
 
 ### Exercise 4: Constant Folding
 
@@ -898,8 +897,7 @@ Implement constant folding for the following operations: `+`, `-`, `*`, `/` (int
 
 Expected result: `IntLiteral(15)`
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 class ConstantFolder(ASTVisitor):
@@ -941,20 +939,20 @@ print(result)  # IntLiteral(value=15)
 
 $(2 + 3) \times (10 - 4) \div 2 = 5 \times 6 \div 2 = 15$ ✓
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Parse tree | Records every grammar derivation step |
-| AST | Captures essential meaning, discards syntax noise |
-| Node types | Expressions, statements, declarations |
-| Tagged union (C) | `struct` with `enum` type and `union` of data |
-| Dataclasses (Python) | Clean inheritance-based node hierarchy |
-| Visitor pattern | Separates tree structure from algorithms |
-| Constant folding | Evaluate compile-time expressions in AST |
+| Concept              | Key Point                                         |
+| -------------------- | ------------------------------------------------- |
+| Parse tree           | Records every grammar derivation step             |
+| AST                  | Captures essential meaning, discards syntax noise |
+| Node types           | Expressions, statements, declarations             |
+| Tagged union (C)     | `struct` with `enum` type and `union` of data     |
+| Dataclasses (Python) | Clean inheritance-based node hierarchy            |
+| Visitor pattern      | Separates tree structure from algorithms          |
+| Constant folding     | Evaluate compile-time expressions in AST          |
 
 The AST is the **central data structure** in a compiler — every subsequent phase reads from or transforms it.

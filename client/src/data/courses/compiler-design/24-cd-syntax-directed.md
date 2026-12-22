@@ -12,12 +12,12 @@ A **Syntax-Directed Definition (SDD)** attaches semantic rules to grammar produc
 
 An **attribute** is a value attached to a grammar symbol (terminal or non-terminal). Examples:
 
-| Symbol | Attribute | Meaning |
-|--------|-----------|---------|
-| `NUMBER` | `.val` | Numeric value of the token |
-| `expr` | `.val` | Computed value of expression |
-| `decl` | `.type` | Declared type |
-| `id` | `.entry` | Symbol table entry |
+| Symbol   | Attribute | Meaning                      |
+| -------- | --------- | ---------------------------- |
+| `NUMBER` | `.val`    | Numeric value of the token   |
+| `expr`   | `.val`    | Computed value of expression |
+| `decl`   | `.type`   | Declared type                |
+| `id`     | `.entry`  | Symbol table entry           |
 
 Attributes flow information through the parse tree, enabling **semantic computation** during or after parsing.
 
@@ -108,6 +108,7 @@ The type flows **down** from the parent to children.
 An SDD is **S-attributed** if it uses **only synthesized attributes**.
 
 Properties:
+
 - Can be evaluated in a single **bottom-up** pass.
 - Natural fit for LR parsing (evaluate on each reduce).
 - Yacc/Bison actions are exactly S-attributed evaluation.
@@ -134,6 +135,7 @@ X_i.\text{inherited} = f(A.\text{inherited}, X_1.\text{all}, X_2.\text{all}, \ld
 $$
 
 Properties:
+
 - Can be evaluated in a single **left-to-right** pass.
 - Superset of S-attributed (every S-attributed is L-attributed).
 - Natural fit for LL parsing and recursive descent.
@@ -204,6 +206,7 @@ For `float x, y`:
 ```
 
 Dependency edges:
+
 - `type.val` → `varlist.dtype` (inherited flows down)
 - `varlist.dtype` → `addtype(id(x))` (use in action)
 - `varlist.dtype` → inner `varlist.dtype` (inherited flows down)
@@ -353,6 +356,7 @@ term → 9                 { print('9') }
 ```
 
 For input `9 - 5 + 2`:
+
 - Parse `9` → print `9`
 - Parse `5` → print `5`
 - Reduce `expr - term` → print `-`
@@ -436,9 +440,11 @@ This defines **type widening**: `int + float → float`.
 $$
 \text{int} + \text{int} \rightarrow \text{int}
 $$
+
 $$
 \text{int} + \text{float} \rightarrow \text{float}
 $$
+
 $$
 \text{float} + \text{float} \rightarrow \text{float}
 $$
@@ -468,6 +474,7 @@ E.code = "PUSH a" || "PUSH b" || "PUSH c" || "MUL" || "ADD"
 ```
 
 Generated code:
+
 ```
 PUSH a
 PUSH b
@@ -509,8 +516,7 @@ F → ( E ) | digit
 
 Draw the annotated parse tree for `(3 + 2) * 4` with synthesized attribute `val`.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
            S
@@ -536,7 +542,7 @@ digit(3)
 
 Computation: $(3 + 2) \times 4 = 5 \times 4 = 20$ ✓
 
-</details>
+:::
 
 ### Exercise 2: Inherited Attribute
 
@@ -546,8 +552,7 @@ Grammar: `B → B₁ D | D`, where `D → 0 | 1`
 
 Hint: Each digit's position determines its weight: $d \times 2^{\text{pos}}$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 First, compute the length (synthesized), then pass position (inherited):
 
@@ -569,7 +574,7 @@ D → 1              D.val = 1
 
 For `101`: $1 \times 2^2 + 0 \times 2^1 + 1 \times 2^0 = 4 + 0 + 1 = 5$
 
-</details>
+:::
 
 ### Exercise 3: Dependency Graph
 
@@ -582,10 +587,10 @@ B → b         B.s = b.val
 C → c         C.s = C.i * c.val
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Dependencies:
+
 - `b.val` → `B.s` (synthesized)
 - `B.s` → `C.i` (inherited: parent to child, using sibling)
 - `c.val` → `C.s` (synthesized, plus C.i)
@@ -594,6 +599,7 @@ Dependencies:
 - `C.s` → `A.s` (synthesized)
 
 Evaluation order (topological sort):
+
 1. `b.val` (given by lexer)
 2. `c.val` (given by lexer)
 3. `B.s = b.val`
@@ -603,14 +609,13 @@ Evaluation order (topological sort):
 
 This is an L-attributed definition (C.i depends only on left sibling B.s).
 
-</details>
+:::
 
 ### Exercise 4: Translation Scheme
 
 Write a translation scheme that converts infix expressions to **prefix** notation.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 E → { print('+') } E₁ + T     /* Won't work in LR! Need restructuring */
@@ -628,6 +633,7 @@ F → id           F.pre = id.name
 ```
 
 For `3 + 4 * 2`:
+
 - `F.pre = "3"`, `T.pre = "3"`, `E₁.pre = "3"`
 - `F.pre = "4"`, `T₁.pre = "4"`
 - `F.pre = "2"`
@@ -636,21 +642,21 @@ For `3 + 4 * 2`:
 
 Output: `+ 3 * 4 2` ✓
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Attribute | Value attached to a grammar symbol |
-| Synthesized | Computed from children (bottom-up) |
-| Inherited | Computed from parent/siblings (top-down) |
-| S-attributed | Only synthesized; evaluated during LR parsing |
-| L-attributed | Inherited from left only; evaluated during LL parsing |
-| Dependency graph | Shows evaluation order; must be acyclic |
-| Translation scheme | Actions embedded within productions |
-| Annotated parse tree | Shows all computed attribute values |
+| Concept              | Key Point                                             |
+| -------------------- | ----------------------------------------------------- |
+| Attribute            | Value attached to a grammar symbol                    |
+| Synthesized          | Computed from children (bottom-up)                    |
+| Inherited            | Computed from parent/siblings (top-down)              |
+| S-attributed         | Only synthesized; evaluated during LR parsing         |
+| L-attributed         | Inherited from left only; evaluated during LL parsing |
+| Dependency graph     | Shows evaluation order; must be acyclic               |
+| Translation scheme   | Actions embedded within productions                   |
+| Annotated parse tree | Shows all computed attribute values                   |
 
 Syntax-directed definitions bridge **syntax** and **semantics** — they define how meaning is computed as structure is recognized.

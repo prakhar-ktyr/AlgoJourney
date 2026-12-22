@@ -1,6 +1,6 @@
 # Lesson Markdown Authoring Guide
 
-Course lessons live as `.md` files under `client/src/data/courses/<course-slug>/`. The custom Markdown renderer (`client/src/components/Markdown.jsx`) supports the syntax below.
+Course lessons live as `.md` files under `client/src/data/courses/<course-slug>/`. The custom Markdown renderer (`client/src/components/Markdown.jsx`) supports the syntax below. It shows anything else as text, HTML tags included. A test checks for tags and for incomplete `:::details` blocks.
 
 ## File Structure
 

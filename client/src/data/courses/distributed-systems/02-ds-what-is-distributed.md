@@ -15,7 +15,7 @@ There are several well-known definitions of distributed systems. Let's look at t
 ### Tanenbaum's Definition
 
 > **"A distributed system is a collection of independent computers that appears to its users as a single coherent system."**
-> — Andrew S. Tanenbaum, *Distributed Systems: Principles and Paradigms*
+> — Andrew S. Tanenbaum, _Distributed Systems: Principles and Paradigms_
 
 This definition emphasizes two key ideas:
 
@@ -103,13 +103,13 @@ response = sock.recv(4096)
 
 Nodes may differ in hardware, operating systems, programming languages, and network technologies. A distributed system must work across this diversity.
 
-| Node | OS | Language | Hardware |
-|------|----|----------|----------|
-| Web Server | Linux | Go | 8-core, 32GB RAM |
-| Database | Linux | C++ | 64-core, 512GB RAM, NVMe SSD |
-| Cache | Linux | C | 4-core, 128GB RAM |
-| Mobile Client | iOS | Swift | A15 chip, 6GB RAM |
-| Browser Client | Windows | JavaScript | Various |
+| Node           | OS      | Language   | Hardware                     |
+| -------------- | ------- | ---------- | ---------------------------- |
+| Web Server     | Linux   | Go         | 8-core, 32GB RAM             |
+| Database       | Linux   | C++        | 64-core, 512GB RAM, NVMe SSD |
+| Cache          | Linux   | C          | 4-core, 128GB RAM            |
+| Mobile Client  | iOS     | Swift      | A15 chip, 6GB RAM            |
+| Browser Client | Windows | JavaScript | Various                      |
 
 ---
 
@@ -140,6 +140,7 @@ Your computer ──► Local DNS Resolver
 ```
 
 **Key distributed properties**:
+
 - Hierarchical partitioning of the namespace
 - Replication (multiple DNS servers per zone)
 - Caching at every level
@@ -267,14 +268,14 @@ A **distributed** system has no central control at all. All nodes are equal peer
 
 ### Comparison Table
 
-| Property | Centralized | Decentralized | Distributed |
-|----------|------------|---------------|-------------|
-| Control | Single authority | Multiple authorities | No authority |
-| Failure tolerance | Low | Medium | High |
-| Scalability | Limited | Moderate | High |
-| Consistency | Easy (strong) | Moderate | Hard (eventual) |
-| Complexity | Low | Medium | High |
-| Examples | Traditional DB | Email, DNS | BitTorrent, Bitcoin |
+| Property          | Centralized      | Decentralized        | Distributed         |
+| ----------------- | ---------------- | -------------------- | ------------------- |
+| Control           | Single authority | Multiple authorities | No authority        |
+| Failure tolerance | Low              | Medium               | High                |
+| Scalability       | Limited          | Moderate             | High                |
+| Consistency       | Easy (strong)    | Moderate             | Hard (eventual)     |
+| Complexity        | Low              | Medium               | High                |
+| Examples          | Traditional DB   | Email, DNS           | BitTorrent, Bitcoin |
 
 ---
 
@@ -292,12 +293,14 @@ The most common distributed architecture. **Clients** request services; **server
 ```
 
 **Characteristics**:
+
 - Clear role separation
 - Server is the authority on data
 - Clients are typically stateless
 - Server can become a bottleneck
 
 **Modern variants**:
+
 - **Multi-tier**: Client → Web Server → Application Server → Database
 - **Microservices**: Client → API Gateway → Many small services
 
@@ -325,12 +328,14 @@ Every node is both a client and a server. Nodes cooperate to provide a service w
 ```
 
 **Characteristics**:
+
 - No central server
 - Each peer contributes resources (bandwidth, storage, compute)
 - Highly fault-tolerant
 - Challenging to maintain consistency
 
 **Examples**:
+
 - **BitTorrent** — File sharing
 - **Bitcoin** — Cryptocurrency
 - **IPFS** — InterPlanetary File System
@@ -353,6 +358,7 @@ Combines client-server and P2P elements. A central server handles coordination w
 ```
 
 **Examples**:
+
 - **Skype** (original architecture) — Central login server, P2P voice/video
 - **Spotify** (original) — Central index, P2P streaming
 - **Online gaming** — Matchmaking server, P2P gameplay
@@ -436,41 +442,41 @@ Request ──► Load Balancer ──► Server 1 (crashed!)
 
 ### Summary of Transparency Types
 
-| Type | What It Hides | Example |
-|------|--------------|---------|
-| Access | How a resource is accessed | Local vs remote file access |
-| Location | Where a resource is located | DNS, URL routing |
-| Migration | That a resource has moved | VM live migration |
-| Replication | That copies exist | Replicated databases |
-| Concurrency | That others are using it | Database transactions |
-| Failure | That something failed | Automatic failover |
+| Type        | What It Hides               | Example                     |
+| ----------- | --------------------------- | --------------------------- |
+| Access      | How a resource is accessed  | Local vs remote file access |
+| Location    | Where a resource is located | DNS, URL routing            |
+| Migration   | That a resource has moved   | VM live migration           |
+| Replication | That copies exist           | Replicated databases        |
+| Concurrency | That others are using it    | Database transactions       |
+| Failure     | That something failed       | Automatic failover          |
 
 ---
 
 ## Advantages of Distributed Systems
 
-| Advantage | Description |
-|-----------|-------------|
-| **Scalability** | Add more machines to handle more load (horizontal scaling) |
-| **Fault tolerance** | System continues working despite individual node failures |
-| **Low latency** | Place servers close to users geographically |
-| **Resource sharing** | Pool CPU, storage, and bandwidth across many machines |
-| **Modularity** | Independent services can be developed, deployed, and scaled separately |
-| **Cost efficiency** | Many commodity machines can be cheaper than one supercomputer |
+| Advantage            | Description                                                            |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Scalability**      | Add more machines to handle more load (horizontal scaling)             |
+| **Fault tolerance**  | System continues working despite individual node failures              |
+| **Low latency**      | Place servers close to users geographically                            |
+| **Resource sharing** | Pool CPU, storage, and bandwidth across many machines                  |
+| **Modularity**       | Independent services can be developed, deployed, and scaled separately |
+| **Cost efficiency**  | Many commodity machines can be cheaper than one supercomputer          |
 
 ---
 
 ## Challenges of Distributed Systems
 
-| Challenge | Description |
-|-----------|-------------|
-| **Partial failure** | Some components fail while others keep running — hard to detect and handle |
-| **No global clock** | Ordering events across machines requires special protocols |
-| **Network unreliability** | Messages can be lost, delayed, duplicated, or reordered |
-| **Consistency** | Keeping data in sync across replicas is fundamentally hard |
-| **Security** | More network communication means more attack surface |
-| **Debugging** | Reproducing bugs is difficult when behavior depends on timing and network conditions |
-| **Complexity** | Much harder to design, test, and operate than single-machine systems |
+| Challenge                 | Description                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| **Partial failure**       | Some components fail while others keep running — hard to detect and handle           |
+| **No global clock**       | Ordering events across machines requires special protocols                           |
+| **Network unreliability** | Messages can be lost, delayed, duplicated, or reordered                              |
+| **Consistency**           | Keeping data in sync across replicas is fundamentally hard                           |
+| **Security**              | More network communication means more attack surface                                 |
+| **Debugging**             | Reproducing bugs is difficult when behavior depends on timing and network conditions |
+| **Complexity**            | Much harder to design, test, and operate than single-machine systems                 |
 
 ### The Complexity Cost
 
@@ -506,8 +512,7 @@ For each of the following, determine: Is it a distributed system? If so, what ty
 5. Netflix streaming a video
 6. A blockchain network
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. **Not distributed** — Single machine, single process
 2. **Distributed (client-server)** — Your browser (client) talks to Google's servers, which involve many internal services
@@ -516,14 +521,13 @@ For each of the following, determine: Is it a distributed system? If so, what ty
 5. **Distributed (hybrid)** — Central catalog/control, CDN edge servers for content delivery
 6. **Distributed (P2P)** — All nodes are equal participants maintaining the ledger
 
-</details>
+:::
 
 ### Exercise 2: Transparency Analysis
 
 Think about your email system (e.g., Gmail). Which types of transparency does it provide?
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 - **Access transparency**: ✓ You access email the same way whether it's on Google's US servers or EU servers
 - **Location transparency**: ✓ You use `gmail.com` — you don't know which data center serves you
@@ -532,7 +536,7 @@ Think about your email system (e.g., Gmail). Which types of transparency does it
 - **Concurrency transparency**: ✓ Multiple devices can access your inbox simultaneously
 - **Migration transparency**: ✓ Google can move your data between servers without you noticing
 
-</details>
+:::
 
 ### Exercise 3: Design Thinking
 
@@ -549,25 +553,25 @@ There's no single right answer — this exercise is about thinking through the c
 
 ## A Brief History
 
-| Year | Milestone |
-|------|-----------|
-| 1969 | ARPANET — first packet-switched network (4 nodes) |
-| 1971 | First email sent over ARPANET |
-| 1973 | Ethernet invented at Xerox PARC |
-| 1978 | Lamport's "Time, Clocks, and the Ordering of Events" paper |
-| 1982 | Byzantine Generals Problem formulated |
-| 1983 | DNS introduced |
-| 1985 | Paxos consensus algorithm (published 1998) |
-| 1989 | World Wide Web invented by Tim Berners-Lee |
-| 1999 | Napster — P2P file sharing goes mainstream |
-| 2003 | Google File System (GFS) paper |
-| 2004 | MapReduce paper |
-| 2006 | Amazon Dynamo paper; AWS launches |
-| 2007 | Hadoop released |
-| 2009 | Bitcoin whitepaper; Raft consensus algorithm |
-| 2012 | Google Spanner paper (globally distributed DB) |
-| 2014 | Kubernetes released |
-| 2020s | Edge computing, serverless, distributed AI training |
+| Year  | Milestone                                                  |
+| ----- | ---------------------------------------------------------- |
+| 1969  | ARPANET — first packet-switched network (4 nodes)          |
+| 1971  | First email sent over ARPANET                              |
+| 1973  | Ethernet invented at Xerox PARC                            |
+| 1978  | Lamport's "Time, Clocks, and the Ordering of Events" paper |
+| 1982  | Byzantine Generals Problem formulated                      |
+| 1983  | DNS introduced                                             |
+| 1985  | Paxos consensus algorithm (published 1998)                 |
+| 1989  | World Wide Web invented by Tim Berners-Lee                 |
+| 1999  | Napster — P2P file sharing goes mainstream                 |
+| 2003  | Google File System (GFS) paper                             |
+| 2004  | MapReduce paper                                            |
+| 2006  | Amazon Dynamo paper; AWS launches                          |
+| 2007  | Hadoop released                                            |
+| 2009  | Bitcoin whitepaper; Raft consensus algorithm               |
+| 2012  | Google Spanner paper (globally distributed DB)             |
+| 2014  | Kubernetes released                                        |
+| 2020s | Edge computing, serverless, distributed AI training        |
 
 ---
 

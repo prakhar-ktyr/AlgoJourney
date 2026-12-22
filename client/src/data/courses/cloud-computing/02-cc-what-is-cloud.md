@@ -20,13 +20,13 @@ The **National Institute of Standards and Technology (NIST)** provides the most 
 
 Let's break this definition down into its key parts:
 
-| Part of Definition | What It Means |
-|-------------------|---------------|
-| On-demand network access | Get resources whenever you need them, via the internet |
-| Shared pool | Resources are shared across many customers |
-| Configurable | You choose exactly what you need |
-| Rapidly provisioned | Resources are available in minutes, not months |
-| Minimal management effort | The provider handles most of the heavy lifting |
+| Part of Definition        | What It Means                                          |
+| ------------------------- | ------------------------------------------------------ |
+| On-demand network access  | Get resources whenever you need them, via the internet |
+| Shared pool               | Resources are shared across many customers             |
+| Configurable              | You choose exactly what you need                       |
+| Rapidly provisioned       | Resources are available in minutes, not months         |
+| Minimal management effort | The provider handles most of the heavy lifting         |
 
 ---
 
@@ -163,17 +163,17 @@ Measured Service — Pay for What You Use:
 
 Here's how cloud computing compares to the traditional approach of owning your own servers:
 
-| Aspect | Traditional On-Premises | Cloud Computing |
-|--------|------------------------|-----------------|
-| **Hardware** | You buy and own it | Provider owns it; you rent it |
-| **Upfront Cost** | High (servers, networking, space) | Low or none |
-| **Ongoing Cost** | Fixed (even if underutilized) | Variable (pay per use) |
-| **Scaling** | Buy more hardware (weeks) | Click a button (minutes) |
-| **Maintenance** | Your team handles everything | Provider handles hardware |
-| **Location** | Your data center | Provider's data centers worldwide |
-| **Disaster Recovery** | Complex and expensive | Built-in options available |
-| **Updates** | Manual, scheduled downtime | Often automatic |
-| **Expertise Needed** | Hardware + software + networking | Mostly software + cloud skills |
+| Aspect                | Traditional On-Premises           | Cloud Computing                   |
+| --------------------- | --------------------------------- | --------------------------------- |
+| **Hardware**          | You buy and own it                | Provider owns it; you rent it     |
+| **Upfront Cost**      | High (servers, networking, space) | Low or none                       |
+| **Ongoing Cost**      | Fixed (even if underutilized)     | Variable (pay per use)            |
+| **Scaling**           | Buy more hardware (weeks)         | Click a button (minutes)          |
+| **Maintenance**       | Your team handles everything      | Provider handles hardware         |
+| **Location**          | Your data center                  | Provider's data centers worldwide |
+| **Disaster Recovery** | Complex and expensive             | Built-in options available        |
+| **Updates**           | Manual, scheduled downtime        | Often automatic                   |
+| **Expertise Needed**  | Hardware + software + networking  | Mostly software + cloud skills    |
 
 ---
 
@@ -203,13 +203,13 @@ Just as factories stopped building their own power generators and started using 
 
 ### The Water Utility Analogy
 
-| Aspect | Own Well (On-Prem) | City Water (Cloud) |
-|--------|-------------------|-------------------|
-| Setup | Dig a well, install pump | Turn on the tap |
-| Cost | Big upfront investment | Monthly bill based on usage |
-| Maintenance | You fix everything | The city handles it |
-| Capacity | Limited by your well | Virtually unlimited |
-| Reliability | What if your well dries up? | Redundant systems |
+| Aspect      | Own Well (On-Prem)          | City Water (Cloud)          |
+| ----------- | --------------------------- | --------------------------- |
+| Setup       | Dig a well, install pump    | Turn on the tap             |
+| Cost        | Big upfront investment      | Monthly bill based on usage |
+| Maintenance | You fix everything          | The city handles it         |
+| Capacity    | Limited by your well        | Virtually unlimited         |
+| Reliability | What if your well dries up? | Redundant systems           |
 
 ### The Taxi vs Car Ownership Analogy
 
@@ -224,18 +224,19 @@ Just as factories stopped building their own power generators and started using 
 
 You're probably using cloud computing every day without realizing it!
 
-| Service | What It Is | Cloud Feature |
-|---------|-----------|---------------|
-| **Gmail / Outlook** | Email | SaaS — software over the internet |
-| **Google Drive / Dropbox** | File storage | Cloud storage, accessible anywhere |
-| **Netflix / Disney+** | Video streaming | Massive scalable infrastructure |
-| **Spotify / Apple Music** | Music streaming | Content delivery, personalization |
-| **Zoom / Teams** | Video conferencing | Real-time communication at scale |
-| **Instagram / TikTok** | Social media | Global content distribution |
-| **iCloud / Google Photos** | Photo backup | Automatic sync and storage |
-| **ChatGPT / AI assistants** | AI services | Massive GPU cloud computing |
+| Service                     | What It Is         | Cloud Feature                      |
+| --------------------------- | ------------------ | ---------------------------------- |
+| **Gmail / Outlook**         | Email              | SaaS — software over the internet  |
+| **Google Drive / Dropbox**  | File storage       | Cloud storage, accessible anywhere |
+| **Netflix / Disney+**       | Video streaming    | Massive scalable infrastructure    |
+| **Spotify / Apple Music**   | Music streaming    | Content delivery, personalization  |
+| **Zoom / Teams**            | Video conferencing | Real-time communication at scale   |
+| **Instagram / TikTok**      | Social media       | Global content distribution        |
+| **iCloud / Google Photos**  | Photo backup       | Automatic sync and storage         |
+| **ChatGPT / AI assistants** | AI services        | Massive GPU cloud computing        |
 
 Every time you:
+
 - Send an email → **cloud computing**
 - Stream a video → **cloud computing**
 - Back up your photos → **cloud computing**
@@ -269,11 +270,11 @@ Cloud services are typically categorized into **three main models**. We'll cover
 └─────────────────────────────────────────────────────┘
 ```
 
-| Model | What You Get | Examples | You Manage | Provider Manages |
-|-------|-------------|----------|------------|-----------------|
-| **IaaS** | Virtual hardware | AWS EC2, Azure VMs | OS, runtime, app, data | Hardware, networking, virtualization |
-| **PaaS** | Platform to build on | Heroku, Google App Engine | App and data only | Everything else |
-| **SaaS** | Ready-to-use software | Gmail, Salesforce, Slack | Just use it | Everything |
+| Model    | What You Get          | Examples                  | You Manage             | Provider Manages                     |
+| -------- | --------------------- | ------------------------- | ---------------------- | ------------------------------------ |
+| **IaaS** | Virtual hardware      | AWS EC2, Azure VMs        | OS, runtime, app, data | Hardware, networking, virtualization |
+| **PaaS** | Platform to build on  | Heroku, Google App Engine | App and data only      | Everything else                      |
+| **SaaS** | Ready-to-use software | Gmail, Salesforce, Slack  | Just use it            | Everything                           |
 
 ### Quick Analogy: Pizza as a Service
 
@@ -335,6 +336,7 @@ Step 3: You access via internet              │
 ### Exercise 1: Identify Cloud Services
 
 Look at the apps on your phone or computer. List **5 services** you use that are cloud-based, and for each one, identify:
+
 - What type of cloud service it is (storage, compute, application, etc.)
 - What would happen if the cloud servers went down
 
@@ -342,28 +344,27 @@ Look at the apps on your phone or computer. List **5 services** you use that are
 
 For each item below, decide whether it's a cloud service or not, and explain why:
 
-| Service | Cloud? | Why? |
-|---------|--------|------|
-| Microsoft Word installed on your PC | | |
-| Google Docs in your browser | | |
-| A file saved to your USB drive | | |
-| A file saved to Google Drive | | |
-| A game running on your PlayStation | | |
-| A game running on Xbox Cloud Gaming | | |
+| Service                             | Cloud? | Why? |
+| ----------------------------------- | ------ | ---- |
+| Microsoft Word installed on your PC |        |      |
+| Google Docs in your browser         |        |      |
+| A file saved to your USB drive      |        |      |
+| A file saved to Google Drive        |        |      |
+| A game running on your PlayStation  |        |      |
+| A game running on Xbox Cloud Gaming |        |      |
 
-<details>
-<summary><strong>Click to see answers</strong></summary>
+:::details Click to see answers
 
-| Service | Cloud? | Why? |
-|---------|--------|------|
-| Microsoft Word installed on your PC | ❌ No | Runs locally, doesn't need internet |
-| Google Docs in your browser | ✅ Yes | Runs on Google's servers, accessed via internet |
-| A file saved to your USB drive | ❌ No | Stored locally on physical media |
-| A file saved to Google Drive | ✅ Yes | Stored on Google's cloud servers |
-| A game running on your PlayStation | ❌ No | Runs on local hardware |
+| Service                             | Cloud? | Why?                                              |
+| ----------------------------------- | ------ | ------------------------------------------------- |
+| Microsoft Word installed on your PC | ❌ No  | Runs locally, doesn't need internet               |
+| Google Docs in your browser         | ✅ Yes | Runs on Google's servers, accessed via internet   |
+| A file saved to your USB drive      | ❌ No  | Stored locally on physical media                  |
+| A file saved to Google Drive        | ✅ Yes | Stored on Google's cloud servers                  |
+| A game running on your PlayStation  | ❌ No  | Runs on local hardware                            |
 | A game running on Xbox Cloud Gaming | ✅ Yes | Game runs on Microsoft's servers, streamed to you |
 
-</details>
+:::
 
 ### Exercise 3: The Elevator Pitch
 

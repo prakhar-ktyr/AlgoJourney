@@ -309,7 +309,7 @@ if [[ $count -lt 10 ]]; then echo "less than 10"; fi
 if [[ $count -ge 1 ]]; then echo "at least 1"; fi
 ```
 
-### Integer Comparisons in (( ))
+### Integer Comparisons in `(( ))`
 
 Arithmetic context uses familiar operators:
 
@@ -356,16 +356,16 @@ fi
 
 ---
 
-## [[ ]] vs [ ] vs test
+## `[[ ]]` vs `[ ]` vs `test`
 
-| Feature | `[ ]` / `test` | `[[ ]]` |
-|---------|--------|---------|
-| Word splitting | Yes (quote everything!) | No |
-| Glob expansion | Yes (dangerous!) | Controlled |
-| Pattern matching | No | Yes (`==` with globs) |
-| Regex | No | Yes (`=~`) |
-| `&&` and `\|\|` | Use `-a` and `-o` | Yes |
-| `<` and `>` | Must escape | Works directly |
+| Feature          | `[ ]` / `test`          | `[[ ]]`               |
+| ---------------- | ----------------------- | --------------------- |
+| Word splitting   | Yes (quote everything!) | No                    |
+| Glob expansion   | Yes (dangerous!)        | Controlled            |
+| Pattern matching | No                      | Yes (`==` with globs) |
+| Regex            | No                      | Yes (`=~`)            |
+| `&&` and `\|\|`  | Use `-a` and `-o`       | Yes                   |
+| `<` and `>`      | Must escape             | Works directly        |
 
 **Always prefer `[[ ]]`** for new scripts.
 
@@ -446,26 +446,26 @@ echo "Connecting to $1:$2..."
 
 ## Summary
 
-| Category | Operator | Meaning |
-|----------|----------|---------|
-| **File existence** | `-e` | Exists (any type) |
-| | `-f` | Regular file |
-| | `-d` | Directory |
-| | `-L` | Symbolic link |
-| **Permissions** | `-r` | Readable |
-| | `-w` | Writable |
-| | `-x` | Executable |
-| **Size** | `-s` | Non-empty |
-| **Comparison** | `-nt` | Newer than |
-| | `-ot` | Older than |
-| | `-ef` | Same file |
-| **String** | `==` | Equal (glob in `[[ ]]`) |
-| | `!=` | Not equal |
-| | `=~` | Regex match |
-| | `-z` | Empty |
-| | `-n` | Non-empty |
-| **Integer** | `-eq -ne -lt -gt -le -ge` | Numeric comparisons |
-| **Logic** | `&&` `\|\|` `!` | AND, OR, NOT |
+| Category           | Operator                  | Meaning                 |
+| ------------------ | ------------------------- | ----------------------- |
+| **File existence** | `-e`                      | Exists (any type)       |
+|                    | `-f`                      | Regular file            |
+|                    | `-d`                      | Directory               |
+|                    | `-L`                      | Symbolic link           |
+| **Permissions**    | `-r`                      | Readable                |
+|                    | `-w`                      | Writable                |
+|                    | `-x`                      | Executable              |
+| **Size**           | `-s`                      | Non-empty               |
+| **Comparison**     | `-nt`                     | Newer than              |
+|                    | `-ot`                     | Older than              |
+|                    | `-ef`                     | Same file               |
+| **String**         | `==`                      | Equal (glob in `[[ ]]`) |
+|                    | `!=`                      | Not equal               |
+|                    | `=~`                      | Regex match             |
+|                    | `-z`                      | Empty                   |
+|                    | `-n`                      | Non-empty               |
+| **Integer**        | `-eq -ne -lt -gt -le -ge` | Numeric comparisons     |
+| **Logic**          | `&&` `\|\|` `!`           | AND, OR, NOT            |
 
 ---
 

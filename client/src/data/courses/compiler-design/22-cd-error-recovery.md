@@ -49,6 +49,7 @@ The compiler **reports multiple errors** in a single run, saving the programmer 
 The simplest and most common strategy.
 
 **Algorithm**:
+
 1. On error, discard input tokens until a **synchronizing token** is found.
 2. Synchronizing tokens are typically statement terminators (`;`), block delimiters (`}`), or keywords (`if`, `while`).
 3. Pop the parser stack until a state is found that can shift the synchronizing token.
@@ -70,11 +71,13 @@ void panic_mode_recovery(Parser *p) {
 ```
 
 **Pros**:
+
 - Simple to implement.
 - Guaranteed to terminate.
 - Rarely causes cascading errors.
 
 **Cons**:
+
 - May skip large portions of input without checking.
 - Misses errors in skipped text.
 
@@ -85,6 +88,7 @@ void panic_mode_recovery(Parser *p) {
 More refined than panic mode — the parser makes **local corrections** at the point of error.
 
 **Techniques**:
+
 - **Insert** a missing token (e.g., insert `;` if missing).
 - **Delete** an extra token (e.g., remove duplicate operator).
 - **Replace** a token (e.g., replace `:` with `;`).
@@ -104,10 +108,12 @@ void parse_statement() {
 ```
 
 **Pros**:
+
 - Minimal input is skipped.
 - Good error messages ("expected X, found Y").
 
 **Cons**:
+
 - Difficult to avoid infinite loops (if insertion triggers same error).
 - Hard to implement for all cases.
 
@@ -129,10 +135,12 @@ stmt: ';' { yyerror("unexpected ';'"); } ;
 ```
 
 **Pros**:
+
 - Very precise error messages.
 - Full control over recovery.
 
 **Cons**:
+
 - Bloats the grammar.
 - Must anticipate specific errors.
 - Grammar becomes harder to maintain.
@@ -150,9 +158,11 @@ $$
 where $w$ assigns weights to different edit operations.
 
 **Pros**:
+
 - Theoretically optimal correction.
 
 **Cons**:
+
 - Very expensive ($O(n^3)$ or worse).
 - Rarely used in practice.
 - May produce corrections that don't match programmer intent.
@@ -166,6 +176,7 @@ Bison provides the special **`error`** pseudo-token for error recovery.
 ### The `error` Token
 
 When the parser encounters an error:
+
 1. It calls `yyerror()` to report the error.
 2. It pushes the `error` token onto the stack.
 3. It discards states until it finds one that can shift `error`.
@@ -188,6 +199,7 @@ statement:
 ```
 
 When a syntax error occurs, the parser:
+
 1. Discards stack items until `program` is on top.
 2. Shifts `error`.
 3. Discards input until `'\n'` is found.
@@ -195,12 +207,12 @@ When a syntax error occurs, the parser:
 
 ### Special Macros
 
-| Macro | Purpose |
-|-------|---------|
-| `yyerrok` | Clear the error state; resume normal parsing |
-| `yyclearin` | Discard the current lookahead token |
-| `YYERROR` | Manually trigger an error from an action |
-| `YYRECOVERING()` | Returns true if still in error recovery |
+| Macro            | Purpose                                      |
+| ---------------- | -------------------------------------------- |
+| `yyerrok`        | Clear the error state; resume normal parsing |
+| `yyclearin`      | Discard the current lookahead token          |
+| `YYERROR`        | Manually trigger an error from an action     |
+| `YYRECOVERING()` | Returns true if still in error recovery      |
 
 ### Suppressing Cascading Errors
 
@@ -388,6 +400,7 @@ test.c:5:5: error: use of undeclared identifier 'y'
 ```
 
 Features:
+
 - **Caret** pointing to the exact error location.
 - **Fix-it hints** suggesting corrections.
 - **Range highlighting** showing the relevant expression.
@@ -405,6 +418,7 @@ error[E0308]: mismatched types
 ```
 
 Features:
+
 - **Error codes** (E0308) linking to detailed explanations.
 - **Multi-line spans** with annotations.
 - **Suggestions** with `help:` messages.
@@ -514,12 +528,12 @@ loop_stmt:
 
 ## Error Recovery Strategy Comparison
 
-| Strategy | Implementation | Quality | Use Case |
-|----------|---------------|---------|----------|
-| Panic mode | Easy | Fair | Most parsers |
-| Phrase-level | Moderate | Good | Hand-written parsers |
-| Error productions | Moderate | Excellent | Known error patterns |
-| Global correction | Hard | Optimal | Research / IDEs |
+| Strategy          | Implementation | Quality   | Use Case             |
+| ----------------- | -------------- | --------- | -------------------- |
+| Panic mode        | Easy           | Fair      | Most parsers         |
+| Phrase-level      | Moderate       | Good      | Hand-written parsers |
+| Error productions | Moderate       | Excellent | Known error patterns |
+| Global correction | Hard           | Optimal   | Research / IDEs      |
 
 ---
 
@@ -536,8 +550,7 @@ stmt: assignment | if_stmt | while_stmt | block ;
 block: '{' stmt_list '}' ;
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 program: stmt_list ;
@@ -561,7 +574,7 @@ block:
     ;
 ```
 
-</details>
+:::
 
 ### Exercise 2: Cascading Error Prevention
 
@@ -581,8 +594,7 @@ stmt:
     ;
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 expr:
@@ -601,21 +613,22 @@ stmt:
 ```
 
 Key changes:
+
 1. Error rule in `stmt` requires `;` synchronization.
 2. Added `yyerrok` to resume normal parsing.
 3. Added parenthesized error recovery for expressions.
 
-</details>
+:::
 
 ### Exercise 3: Custom Error Messages
 
 Write a `yyerror` function that:
+
 1. Shows filename and line number.
 2. Shows the unexpected token.
 3. Lists expected tokens (hint: use Bison's `%define parse.error verbose`).
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 %define parse.error verbose
@@ -647,14 +660,13 @@ void yyerror(YYLTYPE *loc, const char *s) {
 
 With `%define parse.error verbose`, the string `s` already contains "unexpected TOKEN, expecting TOKEN1 or TOKEN2".
 
-</details>
+:::
 
 ### Exercise 4: Recovery in Recursive Descent
 
 Write a recursive descent parser for simple assignments (`id = expr ;`) with error recovery. Use synchronization to the next `;` on error.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```c
 #include <stdio.h>
@@ -713,20 +725,20 @@ void synchronize(void) {
 }
 ```
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Panic mode | Discard tokens to synchronizing point; simple and robust |
-| Phrase-level | Local correction (insert/delete/replace tokens) |
-| Error productions | Grammar rules matching common mistakes |
-| Bison `error` token | Built-in panic-mode recovery mechanism |
-| `yyerrok` | Reset error state to resume normal parsing |
-| Three-token rule | Suppress cascading errors until 3 tokens shifted |
-| Good messages | Show location, context, expected alternatives, fix-its |
+| Concept             | Key Point                                                |
+| ------------------- | -------------------------------------------------------- |
+| Panic mode          | Discard tokens to synchronizing point; simple and robust |
+| Phrase-level        | Local correction (insert/delete/replace tokens)          |
+| Error productions   | Grammar rules matching common mistakes                   |
+| Bison `error` token | Built-in panic-mode recovery mechanism                   |
+| `yyerrok`           | Reset error state to resume normal parsing               |
+| Three-token rule    | Suppress cascading errors until 3 tokens shifted         |
+| Good messages       | Show location, context, expected alternatives, fix-its   |
 
 A compiler that gives clear, plentiful error messages in one pass is a compiler programmers love to use.

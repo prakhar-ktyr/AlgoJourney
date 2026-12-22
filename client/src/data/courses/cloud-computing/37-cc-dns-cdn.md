@@ -30,18 +30,18 @@ Without DNS, you'd have to memorize IP addresses for every website!
 
 DNS stores different types of records, each serving a specific purpose:
 
-| Record Type | Purpose | Example |
-|-------------|---------|---------|
-| **A** | Maps domain to IPv4 address | `example.com → 93.184.216.34` |
-| **AAAA** | Maps domain to IPv6 address | `example.com → 2606:2800:220:1:...` |
-| **CNAME** | Alias — points to another domain name | `www.example.com → example.com` |
-| **MX** | Mail server for the domain | `example.com → mail.example.com (priority 10)` |
-| **TXT** | Text data (verification, SPF, DKIM) | `example.com → "v=spf1 include:_spf.google.com"` |
-| **NS** | Name servers for the domain | `example.com → ns1.awsdns.com` |
-| **SOA** | Start of Authority — primary DNS info | Zone serial number, refresh intervals |
-| **SRV** | Service location (host + port) | `_sip._tcp.example.com → sipserver.example.com:5060` |
-| **PTR** | Reverse DNS — IP to domain | `34.216.184.93 → example.com` |
-| **CAA** | Certificate Authority Authorization | `example.com → 0 issue "letsencrypt.org"` |
+| Record Type | Purpose                               | Example                                              |
+| ----------- | ------------------------------------- | ---------------------------------------------------- |
+| **A**       | Maps domain to IPv4 address           | `example.com → 93.184.216.34`                        |
+| **AAAA**    | Maps domain to IPv6 address           | `example.com → 2606:2800:220:1:...`                  |
+| **CNAME**   | Alias — points to another domain name | `www.example.com → example.com`                      |
+| **MX**      | Mail server for the domain            | `example.com → mail.example.com (priority 10)`       |
+| **TXT**     | Text data (verification, SPF, DKIM)   | `example.com → "v=spf1 include:_spf.google.com"`     |
+| **NS**      | Name servers for the domain           | `example.com → ns1.awsdns.com`                       |
+| **SOA**     | Start of Authority — primary DNS info | Zone serial number, refresh intervals                |
+| **SRV**     | Service location (host + port)        | `_sip._tcp.example.com → sipserver.example.com:5060` |
+| **PTR**     | Reverse DNS — IP to domain            | `34.216.184.93 → example.com`                        |
+| **CAA**     | Certificate Authority Authorization   | `example.com → 0 issue "letsencrypt.org"`            |
 
 ### Record Examples in Zone File Format
 
@@ -113,12 +113,12 @@ Your Browser
 
 Each DNS record has a **TTL** value — how long (in seconds) the result should be cached:
 
-| TTL Value | Duration | Use Case |
-|-----------|----------|----------|
-| 60 | 1 minute | Records that change frequently (failover) |
-| 300 | 5 minutes | Standard web applications |
-| 3600 | 1 hour | Stable records |
-| 86400 | 24 hours | NS records, rarely changing values |
+| TTL Value | Duration  | Use Case                                  |
+| --------- | --------- | ----------------------------------------- |
+| 60        | 1 minute  | Records that change frequently (failover) |
+| 300       | 5 minutes | Standard web applications                 |
+| 3600      | 1 hour    | Stable records                            |
+| 86400     | 24 hours  | NS records, rarely changing values        |
 
 ```
 Lower TTL = Faster propagation of changes, more DNS queries (higher cost)
@@ -136,6 +136,7 @@ Higher TTL = Slower propagation, fewer queries (lower cost)
 Amazon's DNS service, named after the DNS port number (53).
 
 **Key features:**
+
 - Hosted zones (public and private)
 - Health checks and failover
 - Domain registration
@@ -171,14 +172,14 @@ Managed Zone: example-com
 
 ### Comparison
 
-| Feature | Route 53 | Azure DNS | Cloud DNS |
-|---------|----------|-----------|-----------|
-| Hosted zone cost | $0.50/month | $0.50/month | $0.20/month |
-| Query cost | $0.40/million | $0.40/million | $0.40/million |
-| Health checks | Yes (extra cost) | Via Traffic Manager | Via Cloud Monitoring |
-| Domain registration | Yes | No | Yes |
-| Private zones | Yes | Yes | Yes |
-| DNSSEC | Yes | No (preview) | Yes |
+| Feature             | Route 53         | Azure DNS           | Cloud DNS            |
+| ------------------- | ---------------- | ------------------- | -------------------- |
+| Hosted zone cost    | $0.50/month      | $0.50/month         | $0.20/month          |
+| Query cost          | $0.40/million    | $0.40/million       | $0.40/million        |
+| Health checks       | Yes (extra cost) | Via Traffic Manager | Via Cloud Monitoring |
+| Domain registration | Yes              | No                  | Yes                  |
+| Private zones       | Yes              | Yes                 | Yes                  |
+| DNSSEC              | Yes              | No (preview)        | Yes                  |
 
 ---
 
@@ -251,14 +252,14 @@ example.com →
 
 ### Routing Policy Comparison
 
-| Policy | Best For | Health Checks |
-|--------|----------|---------------|
-| Simple | Single resource | No |
-| Weighted | Gradual deployments, A/B testing | Optional |
-| Latency | Global apps, minimize latency | Optional |
-| Failover | Disaster recovery, active-passive | Required |
-| Geolocation | Compliance, localized content | Optional |
-| Multi-Value | Simple load distribution | Yes |
+| Policy      | Best For                          | Health Checks |
+| ----------- | --------------------------------- | ------------- |
+| Simple      | Single resource                   | No            |
+| Weighted    | Gradual deployments, A/B testing  | Optional      |
+| Latency     | Global apps, minimize latency     | Optional      |
+| Failover    | Disaster recovery, active-passive | Required      |
+| Geolocation | Compliance, localized content     | Optional      |
+| Multi-Value | Simple load distribution          | Yes           |
 
 ---
 
@@ -303,15 +304,15 @@ With CDN:
 
 ### Key CDN Terms
 
-| Term | Definition |
-|------|------------|
-| **Edge Location** | A server/data center close to end users (AWS has 400+ globally) |
-| **Origin** | The original source of content (S3 bucket, web server, ALB) |
-| **Cache Hit** | Content found in edge cache — served immediately |
-| **Cache Miss** | Content not cached — fetched from origin, then cached |
-| **TTL** | How long content stays cached at the edge |
-| **Cache Invalidation** | Forcing the CDN to remove cached content |
-| **Distribution** | A CDN configuration (what origin, what behaviors, what domain) |
+| Term                   | Definition                                                      |
+| ---------------------- | --------------------------------------------------------------- |
+| **Edge Location**      | A server/data center close to end users (AWS has 400+ globally) |
+| **Origin**             | The original source of content (S3 bucket, web server, ALB)     |
+| **Cache Hit**          | Content found in edge cache — served immediately                |
+| **Cache Miss**         | Content not cached — fetched from origin, then cached           |
+| **TTL**                | How long content stays cached at the edge                       |
+| **Cache Invalidation** | Forcing the CDN to remove cached content                        |
+| **Distribution**       | A CDN configuration (what origin, what behaviors, what domain)  |
 
 ---
 
@@ -343,11 +344,11 @@ aws cloudfront create-invalidation \
   --paths "/index.html" "/api/*"
 ```
 
-| Consideration | Details |
-|---------------|---------|
-| Cost | First 1,000 paths/month free, then $0.005 per path |
-| Speed | Takes 1–15 minutes to propagate globally |
-| Wildcard | Supported (`/images/*`) but counts as one path |
+| Consideration | Details                                            |
+| ------------- | -------------------------------------------------- |
+| Cost          | First 1,000 paths/month free, then $0.005 per path |
+| Speed         | Takes 1–15 minutes to propagate globally           |
+| Wildcard      | Supported (`/images/*`) but counts as one path     |
 
 ### Strategy 3: Short TTLs
 
@@ -463,12 +464,12 @@ resource "aws_cloudfront_distribution" "cdn" {
 
 ### Azure CDN
 
-| Profile Type | Best For |
-|-------------|----------|
-| Azure Front Door | Global load balancing + CDN |
-| Azure CDN Standard from Microsoft | Basic CDN needs |
-| Azure CDN from Akamai | Premium features |
-| Azure CDN from Verizon | Advanced rules engine |
+| Profile Type                      | Best For                    |
+| --------------------------------- | --------------------------- |
+| Azure Front Door                  | Global load balancing + CDN |
+| Azure CDN Standard from Microsoft | Basic CDN needs             |
+| Azure CDN from Akamai             | Premium features            |
+| Azure CDN from Verizon            | Advanced rules engine       |
 
 ### Google Cloud CDN
 
@@ -478,14 +479,14 @@ resource "aws_cloudfront_distribution" "cdn" {
 
 ### CDN Comparison
 
-| Feature | CloudFront | Azure CDN | Cloud CDN |
-|---------|-----------|-----------|-----------|
-| Edge locations | 400+ | 100+ | 100+ |
-| Free SSL | Yes (ACM) | Yes | Yes (managed) |
-| WebSocket | Yes | Yes | No |
-| HTTP/3 | Yes | Preview | Yes |
-| Real-time logs | Yes | Yes | Yes |
-| Price class | 3 tiers | Varies by provider | Single tier |
+| Feature        | CloudFront | Azure CDN          | Cloud CDN     |
+| -------------- | ---------- | ------------------ | ------------- |
+| Edge locations | 400+       | 100+               | 100+          |
+| Free SSL       | Yes (ACM)  | Yes                | Yes (managed) |
+| WebSocket      | Yes        | Yes                | No            |
+| HTTP/3         | Yes        | Preview            | Yes           |
+| Real-time logs | Yes        | Yes                | Yes           |
+| Price class    | 3 tiers    | Varies by provider | Single tier   |
 
 ---
 
@@ -567,13 +568,13 @@ Below 80%: Review cache settings, check query strings, headers
 
 ### Tips to Improve Cache Hit Ratio
 
-| Problem | Solution |
-|---------|----------|
-| Query strings vary | Normalize or ignore query string order |
-| Cookies forwarded | Only forward cookies for paths that need them |
-| Too many origins | Consolidate static assets to fewer origins |
-| Short TTLs | Increase TTLs where possible |
-| Headers vary | Forward only necessary headers |
+| Problem            | Solution                                      |
+| ------------------ | --------------------------------------------- |
+| Query strings vary | Normalize or ignore query string order        |
+| Cookies forwarded  | Only forward cookies for paths that need them |
+| Too many origins   | Consolidate static assets to fewer origins    |
+| Short TTLs         | Increase TTLs where possible                  |
+| Headers vary       | Forward only necessary headers                |
 
 ---
 
@@ -581,12 +582,12 @@ Below 80%: Review cache settings, check query strings, headers
 
 ### DNS Costs
 
-| Component | AWS Route 53 | Azure DNS | Cloud DNS |
-|-----------|-------------|-----------|-----------|
-| Hosted zone | $0.50/month | $0.50/month | $0.20/month |
-| Standard queries | $0.40/million | $0.40/million | $0.40/million |
-| Latency queries | $0.60/million | N/A (via Traffic Manager) | N/A |
-| Health checks | $0.50–$2.00/month each | Included in Traffic Manager | Included |
+| Component        | AWS Route 53           | Azure DNS                   | Cloud DNS     |
+| ---------------- | ---------------------- | --------------------------- | ------------- |
+| Hosted zone      | $0.50/month            | $0.50/month                 | $0.20/month   |
+| Standard queries | $0.40/million          | $0.40/million               | $0.40/million |
+| Latency queries  | $0.60/million          | N/A (via Traffic Manager)   | N/A           |
+| Health checks    | $0.50–$2.00/month each | Included in Traffic Manager | Included      |
 
 ### CDN Costs
 
@@ -612,13 +613,13 @@ Cost optimization strategies:
 ### Exercise 1: DNS Record Setup
 
 You're setting up DNS for `myshop.com`. Create the necessary records for:
+
 - Main website hosted on an ALB
 - Blog at `blog.myshop.com` hosted on WordPress.com
 - Email through Google Workspace
 - SPF record to prevent email spoofing
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```dns
 ; Website — Alias/A record to ALB
@@ -636,18 +637,18 @@ myshop.com.          3600 IN  MX     5   alt2.aspmx.l.google.com.
 myshop.com.          3600 IN  TXT    "v=spf1 include:_spf.google.com ~all"
 ```
 
-</details>
+:::
 
 ### Exercise 2: CDN Behavior Design
 
 Design CDN cache behaviors for an e-commerce site with:
+
 - Static assets (`/static/*`) — images, JS, CSS
 - Product pages (`/products/*`) — change daily
 - Shopping cart API (`/api/cart/*`) — must not cache
 - User-specific content (`/account/*`) — private
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Behavior 1: /static/*
@@ -679,17 +680,17 @@ Behavior 4: /account/*
   Headers: Cache-Control: private, no-store
 ```
 
-</details>
+:::
 
 ### Exercise 3: Routing Policy
 
 Your app runs in `us-east-1` (primary) and `eu-west-1` (secondary). Design a Route 53 configuration that:
+
 1. Routes European users to `eu-west-1`
 2. Routes everyone else to `us-east-1`
 3. Fails over to the other region if one is unhealthy
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Use a **combination of Geolocation and Failover routing**:
 
@@ -714,24 +715,24 @@ Step 2: Create Geolocation records with failover
 
 This ensures European users go to `eu-west-1` normally, but fail over to `us-east-1` if the EU region is unhealthy (and vice versa).
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Remember |
-|---------|----------|
-| **DNS** | Translates domain names to IP addresses |
-| **A record** | Maps domain → IPv4; AAAA maps → IPv6 |
-| **CNAME** | Alias to another domain name (not at zone apex) |
-| **TTL** | Lower = faster updates, more queries; higher = fewer queries |
-| **Routing policies** | Simple, weighted, latency, failover, geolocation |
-| **CDN** | Caches content at edge locations near users |
-| **Cache hit ratio** | Aim above 90% — optimize headers, TTLs, and forwarding |
-| **Cache busting** | Use versioned filenames instead of invalidation APIs |
-| **HTTPS** | Always encrypt viewer ↔ edge and edge ↔ origin |
-| **Cost** | Compress content, use regional price classes, set proper TTLs |
+| Concept              | Remember                                                      |
+| -------------------- | ------------------------------------------------------------- |
+| **DNS**              | Translates domain names to IP addresses                       |
+| **A record**         | Maps domain → IPv4; AAAA maps → IPv6                          |
+| **CNAME**            | Alias to another domain name (not at zone apex)               |
+| **TTL**              | Lower = faster updates, more queries; higher = fewer queries  |
+| **Routing policies** | Simple, weighted, latency, failover, geolocation              |
+| **CDN**              | Caches content at edge locations near users                   |
+| **Cache hit ratio**  | Aim above 90% — optimize headers, TTLs, and forwarding        |
+| **Cache busting**    | Use versioned filenames instead of invalidation APIs          |
+| **HTTPS**            | Always encrypt viewer ↔ edge and edge ↔ origin                |
+| **Cost**             | Compress content, use regional price classes, set proper TTLs |
 
 ---
 

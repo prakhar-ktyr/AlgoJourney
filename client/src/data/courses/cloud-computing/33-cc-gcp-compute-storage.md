@@ -16,13 +16,13 @@ Compute Engine is GCP's **Infrastructure-as-a-Service (IaaS)** offering — virt
 
 GCP organizes machine types into families optimized for different workloads:
 
-| Family | Prefix | Optimized For | vCPUs | Memory |
-|--------|--------|--------------|-------|--------|
-| **General Purpose** | `e2`, `n2`, `n2d`, `t2d`, `c4` | Balanced workloads | 2–224 | Up to 896 GB |
-| **Compute Optimized** | `c2`, `c2d`, `h3` | CPU-intensive tasks | 4–360 | Up to 1.4 TB |
-| **Memory Optimized** | `m1`, `m2`, `m3` | In-memory databases | 96–416 | Up to 12 TB |
-| **Accelerator Optimized** | `a2`, `a3`, `g2` | ML training, GPUs/TPUs | 12–208 | Up to 1.9 TB |
-| **Storage Optimized** | `z3` | High disk throughput | 88–176 | Up to 1.4 TB |
+| Family                    | Prefix                         | Optimized For          | vCPUs  | Memory       |
+| ------------------------- | ------------------------------ | ---------------------- | ------ | ------------ |
+| **General Purpose**       | `e2`, `n2`, `n2d`, `t2d`, `c4` | Balanced workloads     | 2–224  | Up to 896 GB |
+| **Compute Optimized**     | `c2`, `c2d`, `h3`              | CPU-intensive tasks    | 4–360  | Up to 1.4 TB |
+| **Memory Optimized**      | `m1`, `m2`, `m3`               | In-memory databases    | 96–416 | Up to 12 TB  |
+| **Accelerator Optimized** | `a2`, `a3`, `g2`               | ML training, GPUs/TPUs | 12–208 | Up to 1.9 TB |
+| **Storage Optimized**     | `z3`                           | High disk throughput   | 88–176 | Up to 1.4 TB |
 
 ### Machine Type Naming Convention
 
@@ -32,17 +32,17 @@ GCP organizes machine types into families optimized for different workloads:
 
 **Examples:**
 
-| Machine Type | Family | vCPUs | Memory |
-|-------------|--------|-------|--------|
-| `e2-micro` | General (economy) | 0.25–2 shared | 1 GB |
-| `e2-medium` | General (economy) | 1–2 shared | 4 GB |
-| `e2-standard-4` | General (economy) | 4 | 16 GB |
-| `n2-standard-8` | General (2nd gen) | 8 | 32 GB |
-| `n2-highmem-16` | General (high memory) | 16 | 128 GB |
-| `n2-highcpu-32` | General (high CPU) | 32 | 32 GB |
-| `c2-standard-60` | Compute optimized | 60 | 240 GB |
-| `m2-megamem-416` | Memory optimized | 416 | 5.8 TB |
-| `a2-highgpu-8g` | Accelerator (8× A100 GPUs) | 96 | 680 GB |
+| Machine Type     | Family                     | vCPUs         | Memory |
+| ---------------- | -------------------------- | ------------- | ------ |
+| `e2-micro`       | General (economy)          | 0.25–2 shared | 1 GB   |
+| `e2-medium`      | General (economy)          | 1–2 shared    | 4 GB   |
+| `e2-standard-4`  | General (economy)          | 4             | 16 GB  |
+| `n2-standard-8`  | General (2nd gen)          | 8             | 32 GB  |
+| `n2-highmem-16`  | General (high memory)      | 16            | 128 GB |
+| `n2-highcpu-32`  | General (high CPU)         | 32            | 32 GB  |
+| `c2-standard-60` | Compute optimized          | 60            | 240 GB |
+| `m2-megamem-416` | Memory optimized           | 416           | 5.8 TB |
+| `a2-highgpu-8g`  | Accelerator (8× A100 GPUs) | 96            | 680 GB |
 
 ### Custom Machine Types
 
@@ -92,13 +92,13 @@ gcloud compute instances delete web-server --zone=us-central1-a
 
 **Spot VMs** (successor to Preemptible VMs) offer up to **91% discounts** but can be reclaimed by Google at any time with 30 seconds notice.
 
-| Feature | Standard VM | Preemptible VM | Spot VM |
-|---------|------------|----------------|---------|
-| **Max lifetime** | Unlimited | 24 hours | Unlimited |
-| **Preemption** | No | Yes (after 24h or on demand) | Yes (any time) |
-| **Discount** | 0% | Up to 80% | Up to 91% |
-| **Availability** | Guaranteed | Best effort | Best effort |
-| **Use case** | Production workloads | Batch processing, CI/CD | Fault-tolerant, stateless workloads |
+| Feature          | Standard VM          | Preemptible VM               | Spot VM                             |
+| ---------------- | -------------------- | ---------------------------- | ----------------------------------- |
+| **Max lifetime** | Unlimited            | 24 hours                     | Unlimited                           |
+| **Preemption**   | No                   | Yes (after 24h or on demand) | Yes (any time)                      |
+| **Discount**     | 0%                   | Up to 80%                    | Up to 91%                           |
+| **Availability** | Guaranteed           | Best effort                  | Best effort                         |
+| **Use case**     | Production workloads | Batch processing, CI/CD      | Fault-tolerant, stateless workloads |
 
 ```bash
 # Create a Spot VM
@@ -137,6 +137,7 @@ gcloud compute instances create isolated-vm \
 ```
 
 **Use cases for sole-tenant nodes:**
+
 - BYOL (Bring Your Own License) for Windows Server or Oracle
 - Compliance requirements mandating physical separation
 - Workloads sensitive to noisy-neighbor effects
@@ -150,18 +151,18 @@ App Engine is GCP's fully managed **Platform-as-a-Service (PaaS)**. It handles i
 
 ### Standard vs. Flexible Environment
 
-| Feature | Standard | Flexible |
-|---------|----------|----------|
-| **Startup time** | Seconds | Minutes |
-| **Scale to zero** | Yes | No (minimum 1 instance) |
-| **Languages** | Python, Java, Node.js, Go, PHP, Ruby | Any (via custom Docker image) |
-| **SSH access** | No | Yes |
-| **Write to disk** | No (use Cloud Storage) | Yes (ephemeral) |
-| **Pricing** | Per instance-hour (free tier available) | Per vCPU + memory per hour |
-| **Max request timeout** | 10 minutes | 60 minutes |
-| **Background threads** | Limited | Yes |
-| **Network** | No VPC by default | VPC-native |
-| **Use case** | Web apps, APIs, microservices | Custom runtimes, legacy apps |
+| Feature                 | Standard                                | Flexible                      |
+| ----------------------- | --------------------------------------- | ----------------------------- |
+| **Startup time**        | Seconds                                 | Minutes                       |
+| **Scale to zero**       | Yes                                     | No (minimum 1 instance)       |
+| **Languages**           | Python, Java, Node.js, Go, PHP, Ruby    | Any (via custom Docker image) |
+| **SSH access**          | No                                      | Yes                           |
+| **Write to disk**       | No (use Cloud Storage)                  | Yes (ephemeral)               |
+| **Pricing**             | Per instance-hour (free tier available) | Per vCPU + memory per hour    |
+| **Max request timeout** | 10 minutes                              | 60 minutes                    |
+| **Background threads**  | Limited                                 | Yes                           |
+| **Network**             | No VPC by default                       | VPC-native                    |
+| **Use case**            | Web apps, APIs, microservices           | Custom runtimes, legacy apps  |
 
 ### App Engine Configuration (app.yaml)
 
@@ -238,16 +239,16 @@ Cloud Run is a fully managed platform for running **stateless containers**. It a
 
 ### Key Features
 
-| Feature | Details |
-|---------|---------|
-| **Scale to zero** | No charge when no requests |
-| **Auto-scaling** | 0 to 1,000+ instances |
-| **Any language** | Anything that runs in a container |
-| **HTTPS** | Automatic TLS certificates |
-| **Concurrency** | Up to 1,000 requests per instance |
-| **CPU allocation** | Always-on or request-only |
-| **Max timeout** | Up to 60 minutes |
-| **VPC access** | Connect to private resources |
+| Feature            | Details                           |
+| ------------------ | --------------------------------- |
+| **Scale to zero**  | No charge when no requests        |
+| **Auto-scaling**   | 0 to 1,000+ instances             |
+| **Any language**   | Anything that runs in a container |
+| **HTTPS**          | Automatic TLS certificates        |
+| **Concurrency**    | Up to 1,000 requests per instance |
+| **CPU allocation** | Always-on or request-only         |
+| **Max timeout**    | Up to 60 minutes                  |
+| **VPC access**     | Connect to private resources      |
 
 ### Deploying to Cloud Run
 
@@ -309,15 +310,15 @@ Cloud Functions (2nd gen) is built on Cloud Run and Eventarc, providing a server
 
 ### 1st Gen vs. 2nd Gen
 
-| Feature | 1st Gen | 2nd Gen |
-|---------|---------|---------|
-| **Max timeout** | 9 minutes | 60 minutes |
-| **Max instances** | 3,000 | 1,000 (configurable) |
-| **Concurrency** | 1 request/instance | Up to 1,000 requests/instance |
-| **Min instances** | Not supported | Supported (reduce cold starts) |
-| **Event sources** | Limited set | 125+ via Eventarc |
-| **Traffic splitting** | No | Yes (via Cloud Run revisions) |
-| **Infrastructure** | Custom | Cloud Run |
+| Feature               | 1st Gen            | 2nd Gen                        |
+| --------------------- | ------------------ | ------------------------------ |
+| **Max timeout**       | 9 minutes          | 60 minutes                     |
+| **Max instances**     | 3,000              | 1,000 (configurable)           |
+| **Concurrency**       | 1 request/instance | Up to 1,000 requests/instance  |
+| **Min instances**     | Not supported      | Supported (reduce cold starts) |
+| **Event sources**     | Limited set        | 125+ via Eventarc              |
+| **Traffic splitting** | No                 | Yes (via Cloud Run revisions)  |
+| **Infrastructure**    | Custom             | Cloud Run                      |
 
 ### Deploying a 2nd Gen Function
 
@@ -387,10 +388,10 @@ GKE is Google's managed Kubernetes service. Since Google created Kubernetes, GKE
 
 ### GKE Modes
 
-| Mode | Description | Best For |
-|------|-------------|----------|
+| Mode          | Description                                             | Best For                             |
+| ------------- | ------------------------------------------------------- | ------------------------------------ |
 | **Autopilot** | Fully managed — Google manages nodes, scaling, security | Most workloads, hands-off management |
-| **Standard** | You manage node pools and configuration | Fine-grained control, GPU workloads |
+| **Standard**  | You manage node pools and configuration                 | Fine-grained control, GPU workloads  |
 
 ```bash
 # Create an Autopilot cluster
@@ -428,21 +429,21 @@ Cloud Storage is GCP's **object storage** service — the equivalent of AWS S3 o
 
 ### Storage Classes
 
-| Class | Min Storage Duration | Use Case | Availability SLA |
-|-------|---------------------|----------|-----------------|
-| **Standard** | None | Frequently accessed data (hot data) | 99.95% (multi-region: 99.99%) |
-| **Nearline** | 30 days | Accessed less than once a month | 99.9% |
-| **Coldline** | 90 days | Accessed less than once a quarter | 99.9% |
-| **Archive** | 365 days | Accessed less than once a year | 99.9% |
+| Class        | Min Storage Duration | Use Case                            | Availability SLA              |
+| ------------ | -------------------- | ----------------------------------- | ----------------------------- |
+| **Standard** | None                 | Frequently accessed data (hot data) | 99.95% (multi-region: 99.99%) |
+| **Nearline** | 30 days              | Accessed less than once a month     | 99.9%                         |
+| **Coldline** | 90 days              | Accessed less than once a quarter   | 99.9%                         |
+| **Archive**  | 365 days             | Accessed less than once a year      | 99.9%                         |
 
 **Pricing comparison (per GB/month, us-multi-region):**
 
-| Class | Storage | Class A ops (per 10K) | Class B ops (per 10K) | Retrieval (per GB) |
-|-------|---------|----------------------|----------------------|-------------------|
-| **Standard** | $0.026 | $0.05 | $0.004 | Free |
-| **Nearline** | $0.010 | $0.10 | $0.01 | $0.01 |
-| **Coldline** | $0.004 | $0.10 | $0.05 | $0.02 |
-| **Archive** | $0.0012 | $0.50 | $0.50 | $0.05 |
+| Class        | Storage | Class A ops (per 10K) | Class B ops (per 10K) | Retrieval (per GB) |
+| ------------ | ------- | --------------------- | --------------------- | ------------------ |
+| **Standard** | $0.026  | $0.05                 | $0.004                | Free               |
+| **Nearline** | $0.010  | $0.10                 | $0.01                 | $0.01              |
+| **Coldline** | $0.004  | $0.10                 | $0.05                 | $0.02              |
+| **Archive**  | $0.0012 | $0.50                 | $0.50                 | $0.05              |
 
 > **Key insight:** Colder classes have lower storage costs but higher retrieval costs. Choose based on your access pattern.
 
@@ -536,14 +537,14 @@ Persistent Disks provide durable, high-performance **block storage** for Compute
 
 ### Disk Types
 
-| Disk Type | IOPS (read/write) | Throughput | Use Case |
-|-----------|-------------------|------------|----------|
-| **pd-standard** | Up to 7,500 / 15,000 | 180 / 240 MB/s | Cost-effective, bulk storage |
-| **pd-balanced** | Up to 80,000 / 80,000 | 1,200 / 1,200 MB/s | General workloads (best value) |
-| **pd-ssd** | Up to 100,000 / 100,000 | 1,200 / 1,200 MB/s | High-performance databases |
-| **pd-extreme** | Up to 120,000 / 120,000 | 2,400 / 2,400 MB/s | Mission-critical, lowest latency |
-| **Hyperdisk Extreme** | Up to 350,000 / 350,000 | 5,000 / 5,000 MB/s | Highest performance tier |
-| **Local SSD** | 900,000 / 800,000 | 9,400 / 6,600 MB/s | Caching, temp data (ephemeral!) |
+| Disk Type             | IOPS (read/write)       | Throughput         | Use Case                         |
+| --------------------- | ----------------------- | ------------------ | -------------------------------- |
+| **pd-standard**       | Up to 7,500 / 15,000    | 180 / 240 MB/s     | Cost-effective, bulk storage     |
+| **pd-balanced**       | Up to 80,000 / 80,000   | 1,200 / 1,200 MB/s | General workloads (best value)   |
+| **pd-ssd**            | Up to 100,000 / 100,000 | 1,200 / 1,200 MB/s | High-performance databases       |
+| **pd-extreme**        | Up to 120,000 / 120,000 | 2,400 / 2,400 MB/s | Mission-critical, lowest latency |
+| **Hyperdisk Extreme** | Up to 350,000 / 350,000 | 5,000 / 5,000 MB/s | Highest performance tier         |
+| **Local SSD**         | 900,000 / 800,000       | 9,400 / 6,600 MB/s | Caching, temp data (ephemeral!)  |
 
 ```bash
 # Create a persistent disk
@@ -576,12 +577,12 @@ gcloud compute disks resize my-data-disk \
 
 Filestore is a managed **NFS file share** service for applications that need a file system interface.
 
-| Tier | Min Capacity | IOPS | Throughput | Use Case |
-|------|-------------|------|------------|----------|
-| **Basic HDD** | 1 TB | 600 | 100 MB/s | General file sharing |
-| **Basic SSD** | 2.5 TB | 60,000 | 1,200 MB/s | Low-latency workloads |
-| **Zonal** | 1 TB | Up to 160,000 | Up to 2,560 MB/s | Performance-sensitive apps |
-| **Enterprise** | 1 TB | Up to 120,000 | Up to 1,920 MB/s | Business-critical, multi-zone |
+| Tier           | Min Capacity | IOPS          | Throughput       | Use Case                      |
+| -------------- | ------------ | ------------- | ---------------- | ----------------------------- |
+| **Basic HDD**  | 1 TB         | 600           | 100 MB/s         | General file sharing          |
+| **Basic SSD**  | 2.5 TB       | 60,000        | 1,200 MB/s       | Low-latency workloads         |
+| **Zonal**      | 1 TB         | Up to 160,000 | Up to 2,560 MB/s | Performance-sensitive apps    |
+| **Enterprise** | 1 TB         | Up to 120,000 | Up to 1,920 MB/s | Business-critical, multi-zone |
 
 ```bash
 # Create a Filestore instance
@@ -607,14 +608,14 @@ df -h /mnt/filestore
 
 Cloud SQL is a fully managed relational database supporting **MySQL**, **PostgreSQL**, and **SQL Server**.
 
-| Feature | Details |
-|---------|---------|
-| **Engines** | MySQL 8.0+, PostgreSQL 14+, SQL Server 2019+ |
-| **Max storage** | 64 TB |
-| **High availability** | Regional (automatic failover) |
-| **Backups** | Automated daily + on-demand |
-| **Read replicas** | Up to 10 per instance |
-| **Maintenance** | Automatic patching with configurable window |
+| Feature               | Details                                      |
+| --------------------- | -------------------------------------------- |
+| **Engines**           | MySQL 8.0+, PostgreSQL 14+, SQL Server 2019+ |
+| **Max storage**       | 64 TB                                        |
+| **High availability** | Regional (automatic failover)                |
+| **Backups**           | Automated daily + on-demand                  |
+| **Read replicas**     | Up to 10 per instance                        |
+| **Maintenance**       | Automatic patching with configurable window  |
 
 ```bash
 # Create a PostgreSQL instance
@@ -648,14 +649,14 @@ gcloud sql instances create my-db-replica \
 
 AlloyDB is Google's **PostgreSQL-compatible** database built for demanding workloads. It combines the familiarity of PostgreSQL with Google's infrastructure.
 
-| Feature | Cloud SQL PostgreSQL | AlloyDB |
-|---------|---------------------|---------|
-| **Performance** | Standard | Up to 4× faster than standard PostgreSQL |
-| **Analytics** | Separate tool needed | Built-in columnar engine |
-| **AI integration** | Manual | Built-in vector search, pgvector |
-| **Availability** | 99.95% (regional) | 99.99% (with multi-zone) |
-| **Storage** | Attached disk | Distributed, auto-scaling |
-| **Use case** | Standard OLTP | High-performance OLTP + analytics |
+| Feature            | Cloud SQL PostgreSQL | AlloyDB                                  |
+| ------------------ | -------------------- | ---------------------------------------- |
+| **Performance**    | Standard             | Up to 4× faster than standard PostgreSQL |
+| **Analytics**      | Separate tool needed | Built-in columnar engine                 |
+| **AI integration** | Manual               | Built-in vector search, pgvector         |
+| **Availability**   | 99.95% (regional)    | 99.99% (with multi-zone)                 |
+| **Storage**        | Attached disk        | Distributed, auto-scaling                |
+| **Use case**       | Standard OLTP        | High-performance OLTP + analytics        |
 
 ```bash
 # Create an AlloyDB cluster
@@ -679,13 +680,13 @@ Memorystore provides fully managed **in-memory data stores** for caching and rea
 
 ### Redis vs. Memcached
 
-| Feature | Memorystore for Redis | Memorystore for Memcached |
-|---------|----------------------|--------------------------|
-| **Data structures** | Strings, hashes, lists, sets, sorted sets | Key-value only |
-| **Persistence** | Optional (RDB snapshots) | No |
-| **Replication** | Yes (read replicas, HA) | No |
-| **Max size** | 300 GB | 5 TB (distributed) |
-| **Use case** | Caching, session store, pub/sub, leaderboards | Simple caching, large-scale cache layer |
+| Feature             | Memorystore for Redis                         | Memorystore for Memcached               |
+| ------------------- | --------------------------------------------- | --------------------------------------- |
+| **Data structures** | Strings, hashes, lists, sets, sorted sets     | Key-value only                          |
+| **Persistence**     | Optional (RDB snapshots)                      | No                                      |
+| **Replication**     | Yes (read replicas, HA)                       | No                                      |
+| **Max size**        | 300 GB                                        | 5 TB (distributed)                      |
+| **Use case**        | Caching, session store, pub/sub, leaderboards | Simple caching, large-scale cache layer |
 
 ```bash
 # Create a Redis instance
@@ -733,14 +734,14 @@ Do you need full control over the OS?
 
 ### Quick Comparison
 
-| Service | Abstraction | Scale to Zero | Cold Start | Best For |
-|---------|------------|---------------|------------|----------|
-| **Compute Engine** | VM | No | N/A | Full control, legacy apps |
-| **GKE** | Container cluster | No | N/A | Microservices, K8s ecosystem |
-| **Cloud Run** | Container | Yes | ~1–2s | Stateless APIs, async workers |
-| **App Engine Standard** | App code | Yes | ~0.5–2s | Web apps, rapid prototyping |
-| **App Engine Flexible** | Container | No | ~1–5 min | Custom runtimes, long requests |
-| **Cloud Functions** | Function | Yes | ~0.5–3s | Event handling, glue logic |
+| Service                 | Abstraction       | Scale to Zero | Cold Start | Best For                       |
+| ----------------------- | ----------------- | ------------- | ---------- | ------------------------------ |
+| **Compute Engine**      | VM                | No            | N/A        | Full control, legacy apps      |
+| **GKE**                 | Container cluster | No            | N/A        | Microservices, K8s ecosystem   |
+| **Cloud Run**           | Container         | Yes           | ~1–2s      | Stateless APIs, async workers  |
+| **App Engine Standard** | App code          | Yes           | ~0.5–2s    | Web apps, rapid prototyping    |
+| **App Engine Flexible** | Container         | No            | ~1–5 min   | Custom runtimes, long requests |
+| **Cloud Functions**     | Function          | Yes           | ~0.5–3s    | Event handling, glue logic     |
 
 ---
 
@@ -782,8 +783,7 @@ For each scenario, choose the best machine type family and specify whether you'd
 4. Running a web application with moderate, balanced resource needs
 5. Processing large in-memory datasets for real-time analytics
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Accelerator-optimized (a2/a3)**, Standard VM — GPU workloads need reliability
 2. **General purpose (e2)**, Spot VM — CI/CD is fault-tolerant, save up to 91%
@@ -791,7 +791,7 @@ For each scenario, choose the best machine type family and specify whether you'd
 4. **General purpose (e2 or n2)**, Standard VM — balanced compute/memory ratio
 5. **Memory-optimized (m2)**, Standard VM — needs large amounts of RAM for in-memory processing
 
-</details>
+:::
 
 ### Exercise 2: Storage Class Selection
 
@@ -803,8 +803,7 @@ Match each data type to the most cost-effective Cloud Storage class:
 4. Monthly financial reports accessed during quarterly audits
 5. Database backups retained for disaster recovery (accessed if primary fails)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Standard** — actively accessed during the first week; use lifecycle rules to transition to Nearline after 30 days
 2. **Archive** — 365-day minimum retention fits 7-year requirement, rarely accessed
@@ -812,18 +811,18 @@ Match each data type to the most cost-effective Cloud Storage class:
 4. **Coldline** — accessed quarterly (every 90 days), 90-day minimum retention matches
 5. **Nearline** — infrequently accessed but must be available within hours if needed
 
-</details>
+:::
 
 ### Exercise 3: Practical gcloud Commands
 
 Write gcloud commands to:
+
 1. Create an `e2-standard-4` VM in `us-west1-a` with a 100 GB SSD boot disk
 2. Create a Cloud Storage bucket with Nearline default class in `us-west1`
 3. Deploy a Node.js 20 Cloud Function triggered by HTTP
 4. Create a Cloud SQL PostgreSQL 16 instance with high availability
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```bash
 # 1. Create VM
@@ -862,7 +861,7 @@ gcloud sql instances create my-postgres \
   --storage-auto-increase
 ```
 
-</details>
+:::
 
 ---
 

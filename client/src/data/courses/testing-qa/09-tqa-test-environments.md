@@ -17,6 +17,7 @@ Software typically flows through multiple environments before reaching users:
 **Purpose:** Where developers write and initially test code.
 
 **Characteristics:**
+
 - Individual developer machines or shared dev server
 - Frequently updated (multiple times per day)
 - May have debug tools and verbose logging enabled
@@ -31,6 +32,7 @@ Software typically flows through multiple environments before reaching users:
 **Purpose:** Dedicated environment for systematic testing by the QA team.
 
 **Characteristics:**
+
 - Stable builds deployed on a schedule (e.g., nightly)
 - Isolated from developer changes during test cycles
 - Contains representative test data sets
@@ -45,6 +47,7 @@ Software typically flows through multiple environments before reaching users:
 **Purpose:** Mirror of production for final validation before release.
 
 **Characteristics:**
+
 - Architecture matches production (same servers, services, scaling)
 - Uses production-like data (anonymized copy or representative set)
 - Connected to sandbox versions of third-party services
@@ -59,6 +62,7 @@ Software typically flows through multiple environments before reaching users:
 **Purpose:** Live environment serving real users.
 
 **Characteristics:**
+
 - Highest security and access controls
 - Real user data (protected by privacy regulations)
 - Performance monitoring and alerting
@@ -88,35 +92,39 @@ Environment parity means keeping non-production environments as similar to produ
 
 ### Common Parity Issues
 
-| Aspect | Risk of Divergence |
-|--------|-------------------|
-| **OS version** | System-level bugs missed (e.g., path handling on Linux vs Windows) |
-| **Database version** | Query behavior differences, missing features |
-| **Service versions** | API incompatibilities, different response formats |
-| **Network topology** | Latency, DNS resolution, firewall rules |
-| **Data volume** | Performance issues only visible at scale |
-| **Configuration** | Feature flags, timeouts, rate limits differ |
-| **Hardware specs** | Memory and CPU constraints not tested |
-| **SSL/TLS** | Certificate issues only found in production |
+| Aspect               | Risk of Divergence                                                 |
+| -------------------- | ------------------------------------------------------------------ |
+| **OS version**       | System-level bugs missed (e.g., path handling on Linux vs Windows) |
+| **Database version** | Query behavior differences, missing features                       |
+| **Service versions** | API incompatibilities, different response formats                  |
+| **Network topology** | Latency, DNS resolution, firewall rules                            |
+| **Data volume**      | Performance issues only visible at scale                           |
+| **Configuration**    | Feature flags, timeouts, rate limits differ                        |
+| **Hardware specs**   | Memory and CPU constraints not tested                              |
+| **SSL/TLS**          | Certificate issues only found in production                        |
 
 ### Achieving Parity
 
 **Infrastructure as Code (IaC):**
+
 - Use Terraform, CloudFormation, or Pulumi to define environments
 - Same templates for staging and production (with size parameters)
 - Version-controlled infrastructure definitions
 
 **Containerization:**
+
 - Docker ensures identical runtime environments
 - Same images across all environments
 - Docker Compose or Kubernetes for service orchestration
 
 **Configuration Management:**
+
 - Environment-specific values in config files or secret managers
 - Same application code with different environment variables
 - Document all configuration differences between environments
 
 **Data Parity:**
+
 - Regular anonymized copies of production data to staging
 - Synthetic data generators that match production patterns
 - Same schema migrations applied across all environments
@@ -138,6 +146,7 @@ Some differences are intentional and acceptable:
 ### Synthetic vs Production-Like Data
 
 **Synthetic Data:**
+
 - Generated algorithmically
 - No real user information
 - Controlled distribution and edge cases
@@ -145,6 +154,7 @@ Some differences are intentional and acceptable:
 - May not reflect real-world patterns
 
 **Production-Like Data:**
+
 - Copied from production and anonymized
 - Reflects real data distribution and volumes
 - Uncovers issues with actual data patterns
@@ -153,13 +163,13 @@ Some differences are intentional and acceptable:
 
 ### Test Data Strategies
 
-| Strategy | When to Use | Pros | Cons |
-|----------|------------|------|------|
-| **Hardcoded** | Unit tests, simple scenarios | Fast, predictable | Brittle, doesn't scale |
-| **Generated** | Load testing, variety needed | Scalable, customizable | May miss real patterns |
-| **Anonymized production** | Realistic system testing | Most realistic | Privacy risk, complex process |
-| **API-driven creation** | Integration tests | Fresh per run, isolated | Slower setup, API dependencies |
-| **Database snapshots** | Regression testing | Quick restore, consistent | Storage cost, stale over time |
+| Strategy                  | When to Use                  | Pros                      | Cons                           |
+| ------------------------- | ---------------------------- | ------------------------- | ------------------------------ |
+| **Hardcoded**             | Unit tests, simple scenarios | Fast, predictable         | Brittle, doesn't scale         |
+| **Generated**             | Load testing, variety needed | Scalable, customizable    | May miss real patterns         |
+| **Anonymized production** | Realistic system testing     | Most realistic            | Privacy risk, complex process  |
+| **API-driven creation**   | Integration tests            | Fresh per run, isolated   | Slower setup, API dependencies |
+| **Database snapshots**    | Regression testing           | Quick restore, consistent | Storage cost, stale over time  |
 
 ### Test Data Characteristics
 
@@ -189,6 +199,7 @@ The General Data Protection Regulation requires:
 ### PII in Test Environments
 
 **Personally Identifiable Information includes:**
+
 - Names, email addresses, phone numbers
 - Physical addresses
 - Social Security / National ID numbers
@@ -199,15 +210,15 @@ The General Data Protection Regulation requires:
 
 ### Data Anonymization Techniques
 
-| Technique | Description | Example |
-|-----------|-------------|---------|
-| **Masking** | Replace with fixed characters | 555-***-**** |
-| **Substitution** | Replace with fake but realistic data | Real name → Faker-generated name |
-| **Shuffling** | Rearrange values across records | Swap emails between users |
-| **Generalization** | Reduce precision | Age 34 → "30-40" |
-| **Nullification** | Remove sensitive fields entirely | Phone = NULL |
-| **Tokenization** | Replace with reversible tokens | CC# → TKN_A3F2B1 |
-| **Hashing** | One-way transformation | email → SHA256 hash |
+| Technique          | Description                          | Example                          |
+| ------------------ | ------------------------------------ | -------------------------------- |
+| **Masking**        | Replace with fixed characters        | `555-***-****`                   |
+| **Substitution**   | Replace with fake but realistic data | Real name → Faker-generated name |
+| **Shuffling**      | Rearrange values across records      | Swap emails between users        |
+| **Generalization** | Reduce precision                     | Age 34 → "30-40"                 |
+| **Nullification**  | Remove sensitive fields entirely     | Phone = NULL                     |
+| **Tokenization**   | Replace with reversible tokens       | CC# → TKN_A3F2B1                 |
+| **Hashing**        | One-way transformation               | email → SHA256 hash              |
 
 ### Best Practices for Test Data Privacy
 
@@ -373,15 +384,11 @@ describe("User queries", () => {
   test("should return only active users", async () => {
     const activeUsers = await knex("users").where({ is_active: true });
     expect(activeUsers).toHaveLength(2);
-    expect(activeUsers.map((u) => u.username)).toEqual(
-      expect.arrayContaining(["alice", "bob"])
-    );
+    expect(activeUsers.map((u) => u.username)).toEqual(expect.arrayContaining(["alice", "bob"]));
   });
 
   test("should find user by email", async () => {
-    const user = await knex("users")
-      .where({ email: "alice@test.com" })
-      .first();
+    const user = await knex("users").where({ email: "alice@test.com" }).first();
     expect(user.username).toBe("alice");
   });
 });
@@ -574,6 +581,7 @@ public class DatabaseSeedingTests : IDisposable
 ### Why Configuration Matters for Testing
 
 Different environments require different configuration values. Mismanaged configuration causes:
+
 - Tests passing in QA but failing in staging
 - Features accidentally enabled in production
 - Security credentials exposed in test environments
@@ -581,13 +589,13 @@ Different environments require different configuration values. Mismanaged config
 
 ### Configuration Layers
 
-| Layer | Purpose | Examples |
-|-------|---------|----------|
-| **Application defaults** | Base configuration | Timeouts, retry counts |
-| **Environment variables** | Environment-specific values | DB host, API keys |
-| **Config files** | Structured settings | logging levels, feature toggles |
-| **Secrets management** | Sensitive credentials | Passwords, tokens, certificates |
-| **Runtime overrides** | Per-request or per-test | Test-specific settings |
+| Layer                     | Purpose                     | Examples                        |
+| ------------------------- | --------------------------- | ------------------------------- |
+| **Application defaults**  | Base configuration          | Timeouts, retry counts          |
+| **Environment variables** | Environment-specific values | DB host, API keys               |
+| **Config files**          | Structured settings         | logging levels, feature toggles |
+| **Secrets management**    | Sensitive credentials       | Passwords, tokens, certificates |
+| **Runtime overrides**     | Per-request or per-test     | Test-specific settings          |
 
 ### Best Practices
 
@@ -623,22 +631,24 @@ Feature flags (feature toggles) are conditional switches that enable or disable 
 
 ### Types of Feature Flags
 
-| Type | Purpose | Lifespan |
-|------|---------|----------|
-| **Release flags** | Hide incomplete features | Short (remove after launch) |
-| **Experiment flags** | A/B testing | Medium (duration of experiment) |
-| **Ops flags** | Kill switches, gradual rollout | Medium |
-| **Permission flags** | Premium features, beta access | Long |
+| Type                 | Purpose                        | Lifespan                        |
+| -------------------- | ------------------------------ | ------------------------------- |
+| **Release flags**    | Hide incomplete features       | Short (remove after launch)     |
+| **Experiment flags** | A/B testing                    | Medium (duration of experiment) |
+| **Ops flags**        | Kill switches, gradual rollout | Medium                          |
+| **Permission flags** | Premium features, beta access  | Long                            |
 
 ### Feature Flags in Testing
 
 **Benefits for testing:**
+
 - Test new features in isolation before they're user-visible
 - Enable features only in QA/staging without affecting production
 - Reproduce production bugs by matching flag configuration
 - Test both enabled and disabled paths
 
 **Testing considerations:**
+
 - Test with flag ON and flag OFF (both paths)
 - Test flag transitions (what happens when toggled mid-session?)
 - Include flag state in bug reports
@@ -708,6 +718,7 @@ production:
 ### Environment Health Monitoring
 
 Regular checks for test environments:
+
 - Service health endpoints responding
 - Database connections active
 - Queue consumers running

@@ -50,29 +50,29 @@ xlarge = Size
 
 ### Instance Families
 
-| Family | Optimized For | Use Cases | Example Types |
-|---|---|---|---|
-| **T** (General — burstable) | Variable workloads | Dev/test, small apps | t3.micro, t3.small |
-| **M** (General — steady) | Balanced compute/memory | Web servers, app servers | m5.large, m6i.xlarge |
-| **C** (Compute) | CPU-intensive tasks | Batch processing, ML inference, gaming | c5.xlarge, c6g.2xlarge |
-| **R** (Memory) | Memory-intensive tasks | In-memory databases, caching | r5.large, r6g.xlarge |
-| **I** (Storage) | High I/O operations | NoSQL databases, data warehouses | i3.large, i3en.xlarge |
-| **G / P** (Accelerated) | GPU workloads | ML training, video rendering | g4dn.xlarge, p4d.24xlarge |
-| **D** (Dense storage) | Large local storage | Hadoop, distributed file systems | d2.xlarge |
-| **Hpc** (HPC) | High-performance computing | Simulations, modeling | hpc6a.48xlarge |
+| Family                      | Optimized For              | Use Cases                              | Example Types             |
+| --------------------------- | -------------------------- | -------------------------------------- | ------------------------- |
+| **T** (General — burstable) | Variable workloads         | Dev/test, small apps                   | t3.micro, t3.small        |
+| **M** (General — steady)    | Balanced compute/memory    | Web servers, app servers               | m5.large, m6i.xlarge      |
+| **C** (Compute)             | CPU-intensive tasks        | Batch processing, ML inference, gaming | c5.xlarge, c6g.2xlarge    |
+| **R** (Memory)              | Memory-intensive tasks     | In-memory databases, caching           | r5.large, r6g.xlarge      |
+| **I** (Storage)             | High I/O operations        | NoSQL databases, data warehouses       | i3.large, i3en.xlarge     |
+| **G / P** (Accelerated)     | GPU workloads              | ML training, video rendering           | g4dn.xlarge, p4d.24xlarge |
+| **D** (Dense storage)       | Large local storage        | Hadoop, distributed file systems       | d2.xlarge                 |
+| **Hpc** (HPC)               | High-performance computing | Simulations, modeling                  | hpc6a.48xlarge            |
 
 ### Instance Sizes
 
-| Size | vCPUs | Memory (GiB) | Example Price (us-east-1) |
-|---|---|---|---|
-| nano | 2 | 0.5 | ~$0.0042/hr |
-| micro | 2 | 1 | ~$0.0104/hr |
-| small | 2 | 2 | ~$0.0208/hr |
-| medium | 2 | 4 | ~$0.0416/hr |
-| large | 2 | 8 | ~$0.0832/hr |
-| xlarge | 4 | 16 | ~$0.1664/hr |
-| 2xlarge | 8 | 32 | ~$0.3328/hr |
-| 4xlarge | 16 | 64 | ~$0.6656/hr |
+| Size    | vCPUs | Memory (GiB) | Example Price (us-east-1) |
+| ------- | ----- | ------------ | ------------------------- |
+| nano    | 2     | 0.5          | ~$0.0042/hr               |
+| micro   | 2     | 1            | ~$0.0104/hr               |
+| small   | 2     | 2            | ~$0.0208/hr               |
+| medium  | 2     | 4            | ~$0.0416/hr               |
+| large   | 2     | 8            | ~$0.0832/hr               |
+| xlarge  | 4     | 16           | ~$0.1664/hr               |
+| 2xlarge | 8     | 32           | ~$0.3328/hr               |
+| 4xlarge | 16    | 64           | ~$0.6656/hr               |
 
 > **Note:** Sizes above are approximate for t3 instances. Actual specs vary by family and generation.
 
@@ -102,12 +102,12 @@ An **AMI** is a template that contains the OS, application server, and applicati
 
 ### Types of AMIs
 
-| Type | Description | Examples |
-|---|---|---|
-| **AWS-provided** | Official, maintained by AWS | Amazon Linux 2023, Ubuntu, Windows Server |
-| **Marketplace** | Third-party vendor images | Nginx, WordPress, Deep Learning AMI |
-| **Community** | Shared by other users | Custom Linux builds |
-| **Custom** | Created by you from a running instance | Your app pre-installed and configured |
+| Type             | Description                            | Examples                                  |
+| ---------------- | -------------------------------------- | ----------------------------------------- |
+| **AWS-provided** | Official, maintained by AWS            | Amazon Linux 2023, Ubuntu, Windows Server |
+| **Marketplace**  | Third-party vendor images              | Nginx, WordPress, Deep Learning AMI       |
+| **Community**    | Shared by other users                  | Custom Linux builds                       |
+| **Custom**       | Created by you from a running instance | Your app pre-installed and configured     |
 
 ### Creating a Custom AMI
 
@@ -161,12 +161,12 @@ A **Security Group** acts as a virtual firewall for your EC2 instance, controlli
 
 ### Key Rules
 
-| Property | Detail |
-|---|---|
-| **Default inbound** | All traffic DENIED |
-| **Default outbound** | All traffic ALLOWED |
-| **Stateful** | If you allow inbound traffic, the response is automatically allowed |
-| **Rules** | Allow only (no explicit deny rules) |
+| Property             | Detail                                                              |
+| -------------------- | ------------------------------------------------------------------- |
+| **Default inbound**  | All traffic DENIED                                                  |
+| **Default outbound** | All traffic ALLOWED                                                 |
+| **Stateful**         | If you allow inbound traffic, the response is automatically allowed |
+| **Rules**            | Allow only (no explicit deny rules)                                 |
 
 ### Common Security Group Configuration
 
@@ -213,13 +213,13 @@ Choosing the right pricing model can save you **up to 90%** compared to On-Deman
 
 ### Comparison
 
-| Model | Discount | Commitment | Best For |
-|---|---|---|---|
-| **On-Demand** | 0% (full price) | None | Unpredictable workloads, testing |
-| **Reserved (RI)** | Up to 72% | 1 or 3 years | Steady-state workloads |
-| **Savings Plans** | Up to 72% | 1 or 3 years | Flexible commitment across services |
-| **Spot** | Up to 90% | None (can be interrupted) | Fault-tolerant, flexible workloads |
-| **Dedicated Hosts** | Varies | On-demand or reserved | Compliance, licensing requirements |
+| Model               | Discount        | Commitment                | Best For                            |
+| ------------------- | --------------- | ------------------------- | ----------------------------------- |
+| **On-Demand**       | 0% (full price) | None                      | Unpredictable workloads, testing    |
+| **Reserved (RI)**   | Up to 72%       | 1 or 3 years              | Steady-state workloads              |
+| **Savings Plans**   | Up to 72%       | 1 or 3 years              | Flexible commitment across services |
+| **Spot**            | Up to 90%       | None (can be interrupted) | Fault-tolerant, flexible workloads  |
+| **Dedicated Hosts** | Varies          | On-demand or reserved     | Compliance, licensing requirements  |
 
 ### On-Demand
 
@@ -238,11 +238,11 @@ Example: t3.micro in us-east-1
 - Choose payment: All Upfront, Partial Upfront, or No Upfront
 - Bigger discount for longer term and more upfront payment
 
-| Payment Option | 1-Year Discount | 3-Year Discount |
-|---|---|---|
-| No Upfront | ~36% | ~56% |
-| Partial Upfront | ~40% | ~60% |
-| All Upfront | ~42% | ~62% |
+| Payment Option  | 1-Year Discount | 3-Year Discount |
+| --------------- | --------------- | --------------- |
+| No Upfront      | ~36%            | ~56%            |
+| Partial Upfront | ~40%            | ~60%            |
+| All Upfront     | ~42%            | ~62%            |
 
 ### Savings Plans
 
@@ -278,12 +278,12 @@ aws ec2 run-instances \
 
 Running a `c5.xlarge` in us-east-1 for 1 year:
 
-| Model | Monthly Cost | Annual Cost | Savings |
-|---|---|---|---|
-| On-Demand | ~$124 | ~$1,489 | 0% |
-| Reserved (1yr, All Upfront) | ~$74 | ~$887 | 40% |
-| Reserved (3yr, All Upfront) | ~$49 | ~$592 | 60% |
-| Spot (average) | ~$37 | ~$447 | 70% |
+| Model                       | Monthly Cost | Annual Cost | Savings |
+| --------------------------- | ------------ | ----------- | ------- |
+| On-Demand                   | ~$124        | ~$1,489     | 0%      |
+| Reserved (1yr, All Upfront) | ~$74         | ~$887       | 40%     |
+| Reserved (3yr, All Upfront) | ~$49         | ~$592       | 60%     |
+| Spot (average)              | ~$37         | ~$447       | 70%     |
 
 ---
 
@@ -426,12 +426,12 @@ An **Auto Scaling Group** automatically adjusts the number of EC2 instances base
 
 ### Scaling Policies
 
-| Policy Type | How It Works | Example |
-|---|---|---|
-| **Target Tracking** | Maintain a target metric value | Keep average CPU at 50% |
-| **Step Scaling** | Add/remove based on alarm thresholds | CPU > 70% → add 2; CPU > 90% → add 4 |
-| **Scheduled** | Scale at specific times | Add 5 instances weekdays 9am–5pm |
-| **Predictive** | ML-based forecasting | Scale based on predicted traffic patterns |
+| Policy Type         | How It Works                         | Example                                   |
+| ------------------- | ------------------------------------ | ----------------------------------------- |
+| **Target Tracking** | Maintain a target metric value       | Keep average CPU at 50%                   |
+| **Step Scaling**    | Add/remove based on alarm thresholds | CPU > 70% → add 2; CPU > 90% → add 4      |
+| **Scheduled**       | Scale at specific times              | Add 5 instances weekdays 9am–5pm          |
+| **Predictive**      | ML-based forecasting                 | Scale based on predicted traffic patterns |
 
 ### Creating an ASG with the CLI
 
@@ -476,11 +476,11 @@ aws autoscaling put-scaling-policy \
 
 **Placement Groups** control how instances are placed on the underlying hardware.
 
-| Strategy | Behavior | Use Case |
-|---|---|---|
-| **Cluster** | All instances in the same rack in one AZ | Low-latency HPC, big data (10 Gbps between instances) |
-| **Spread** | Each instance on different hardware (max 7 per AZ) | Critical apps that need isolation |
-| **Partition** | Instances in logical partitions on separate racks | Large distributed systems (Hadoop, Kafka, Cassandra) |
+| Strategy      | Behavior                                           | Use Case                                              |
+| ------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| **Cluster**   | All instances in the same rack in one AZ           | Low-latency HPC, big data (10 Gbps between instances) |
+| **Spread**    | Each instance on different hardware (max 7 per AZ) | Critical apps that need isolation                     |
+| **Partition** | Instances in logical partitions on separate racks  | Large distributed systems (Hadoop, Kafka, Cassandra)  |
 
 ```
 Cluster:                    Spread:                    Partition:
@@ -545,10 +545,10 @@ eb open   # Opens your app in a browser
 
 Run Docker containers on AWS. Two launch modes:
 
-| Mode | You Manage | AWS Manages |
-|---|---|---|
-| **EC2 launch type** | EC2 instances (cluster) | Container orchestration |
-| **Fargate launch type** | Nothing (serverless) | EC2 instances + orchestration |
+| Mode                    | You Manage              | AWS Manages                   |
+| ----------------------- | ----------------------- | ----------------------------- |
+| **EC2 launch type**     | EC2 instances (cluster) | Container orchestration       |
+| **Fargate launch type** | Nothing (serverless)    | EC2 instances + orchestration |
 
 ```
 ECS Architecture:
@@ -608,24 +608,24 @@ export const handler = async (event) => {
 
 **Lambda Limits:**
 
-| Limit | Value |
-|---|---|
-| Max execution time | 15 minutes |
-| Max memory | 10 GB |
-| Max deployment package | 50 MB (zipped), 250 MB (unzipped) |
-| Max concurrent executions | 1,000 (default, can increase) |
-| Ephemeral storage (/tmp) | 10 GB |
+| Limit                     | Value                             |
+| ------------------------- | --------------------------------- |
+| Max execution time        | 15 minutes                        |
+| Max memory                | 10 GB                             |
+| Max deployment package    | 50 MB (zipped), 250 MB (unzipped) |
+| Max concurrent executions | 1,000 (default, can increase)     |
+| Ephemeral storage (/tmp)  | 10 GB                             |
 
 ### Lightsail
 
 The **simplest** way to run a virtual server on AWS. Fixed monthly pricing, includes compute, storage, and data transfer.
 
-| Plan | vCPUs | RAM | Storage | Transfer | Price |
-|---|---|---|---|---|---|
-| Nano | 2 | 0.5 GB | 20 GB SSD | 1 TB | $3.50/month |
-| Micro | 2 | 1 GB | 40 GB SSD | 2 TB | $5/month |
-| Small | 2 | 2 GB | 60 GB SSD | 3 TB | $10/month |
-| Medium | 2 | 4 GB | 80 GB SSD | 4 TB | $20/month |
+| Plan   | vCPUs | RAM    | Storage   | Transfer | Price       |
+| ------ | ----- | ------ | --------- | -------- | ----------- |
+| Nano   | 2     | 0.5 GB | 20 GB SSD | 1 TB     | $3.50/month |
+| Micro  | 2     | 1 GB   | 40 GB SSD | 2 TB     | $5/month    |
+| Small  | 2     | 2 GB   | 60 GB SSD | 3 TB     | $10/month   |
+| Medium | 2     | 4 GB   | 80 GB SSD | 4 TB     | $20/month   |
 
 **When to use Lightsail:** Simple websites, blogs, dev/test environments, small business applications. When your needs grow, you can migrate to EC2.
 
@@ -660,15 +660,15 @@ Need full OS control?
 
 ### Quick Comparison
 
-| Service | Server Mgmt | Scaling | Pricing | Best For |
-|---|---|---|---|---|
-| **EC2** | You manage | Manual or Auto Scaling | Per second | Full control |
-| **Beanstalk** | AWS manages | Automatic | Per underlying resource | Quick deployment |
-| **ECS (EC2)** | You manage cluster | Service auto scaling | Per EC2 instance | Containers, control |
-| **Fargate** | None | Automatic | Per vCPU + memory/sec | Containers, no ops |
-| **Lambda** | None | Automatic (instant) | Per request + duration | Event-driven, APIs |
-| **Lightsail** | Minimal | Manual | Fixed monthly | Simple apps |
-| **Batch** | None | Automatic | Per underlying resource | Batch processing |
+| Service       | Server Mgmt        | Scaling                | Pricing                 | Best For            |
+| ------------- | ------------------ | ---------------------- | ----------------------- | ------------------- |
+| **EC2**       | You manage         | Manual or Auto Scaling | Per second              | Full control        |
+| **Beanstalk** | AWS manages        | Automatic              | Per underlying resource | Quick deployment    |
+| **ECS (EC2)** | You manage cluster | Service auto scaling   | Per EC2 instance        | Containers, control |
+| **Fargate**   | None               | Automatic              | Per vCPU + memory/sec   | Containers, no ops  |
+| **Lambda**    | None               | Automatic (instant)    | Per request + duration  | Event-driven, APIs  |
+| **Lightsail** | Minimal            | Manual                 | Fixed monthly           | Simple apps         |
+| **Batch**     | None               | Automatic              | Per underlying resource | Batch processing    |
 
 ---
 
@@ -678,26 +678,25 @@ Need full OS control?
 
 For each scenario, choose the best EC2 instance family:
 
-| Scenario | Best Family |
-|---|---|
-| 1. Machine learning model training with GPUs | ? |
-| 2. A web server with unpredictable traffic spikes | ? |
-| 3. An in-memory Redis cache with 256 GB RAM | ? |
-| 4. A balanced web application server | ? |
-| 5. A batch job doing heavy number crunching | ? |
+| Scenario                                          | Best Family |
+| ------------------------------------------------- | ----------- |
+| 1. Machine learning model training with GPUs      | ?           |
+| 2. A web server with unpredictable traffic spikes | ?           |
+| 3. An in-memory Redis cache with 256 GB RAM       | ?           |
+| 4. A balanced web application server              | ?           |
+| 5. A batch job doing heavy number crunching       | ?           |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Scenario | Best Family | Reason |
-|---|---|---|
-| 1. ML training with GPUs | **P family** (p4d, p5) | GPU-optimized for ML |
-| 2. Unpredictable traffic | **T family** (t3, t3a) | Burstable, cost-effective |
-| 3. 256 GB in-memory cache | **R family** (r5, r6g) | Memory-optimized |
-| 4. Balanced web app | **M family** (m5, m6i) | General purpose, steady |
-| 5. Heavy computation | **C family** (c5, c6i) | Compute-optimized |
+| Scenario                  | Best Family            | Reason                    |
+| ------------------------- | ---------------------- | ------------------------- |
+| 1. ML training with GPUs  | **P family** (p4d, p5) | GPU-optimized for ML      |
+| 2. Unpredictable traffic  | **T family** (t3, t3a) | Burstable, cost-effective |
+| 3. 256 GB in-memory cache | **R family** (r5, r6g) | Memory-optimized          |
+| 4. Balanced web app       | **M family** (m5, m6i) | General purpose, steady   |
+| 5. Heavy computation      | **C family** (c5, c6i) | Compute-optimized         |
 
-</details>
+:::
 
 ### Exercise 2: Cost Comparison
 
@@ -705,12 +704,12 @@ You need to run a `m5.large` instance 24/7 for 1 year in us-east-1.
 On-Demand price: $0.096/hour.
 
 Calculate the cost for:
+
 1. On-Demand (full year)
 2. Reserved Instance (1-year, All Upfront, 40% discount)
 3. If your workload can tolerate interruptions, Spot Instance (average 70% discount)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 1. On-Demand:
@@ -728,11 +727,12 @@ But remember: Spot can be interrupted!
 Use it only for fault-tolerant workloads.
 ```
 
-</details>
+:::
 
 ### Exercise 3: Launch an EC2 Instance
 
 Write the AWS CLI command to:
+
 1. Launch a `t3.micro` instance
 2. Using the Amazon Linux 2023 AMI (`ami-0c02fb55956c7d316`)
 3. In the `us-east-1a` availability zone
@@ -740,8 +740,7 @@ Write the AWS CLI command to:
 5. With a tag `Environment=Development`
 6. With a user data script that installs and starts Apache
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```bash
 # Create the user data script
@@ -766,11 +765,12 @@ aws ec2 run-instances \
   --count 1
 ```
 
-</details>
+:::
 
 ### Exercise 4: Auto Scaling Design
 
 Design an Auto Scaling Group for a web application that:
+
 - Normally handles 1,000 requests/second
 - Peaks at 5,000 requests/second during sales events
 - Must always have at least 2 healthy instances
@@ -778,8 +778,7 @@ Design an Auto Scaling Group for a web application that:
 
 What would you set for: minimum, desired, maximum, and what scaling policy would you use?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Capacity:
@@ -802,27 +801,27 @@ For scheduled sales events, add a Scheduled Action:
   Scale back to desired=3 after the event ends
 ```
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---|---|
-| **EC2** | Virtual servers with full OS control; choose instance type for your workload |
-| **Instance Families** | T (burstable), M (general), C (compute), R (memory), G/P (GPU) |
-| **AMIs** | Templates for launching instances; use golden AMIs for consistency |
-| **Security Groups** | Virtual firewalls; stateful, allow-only rules |
-| **Pricing** | On-Demand (flexible), Reserved (committed savings), Spot (cheapest, interruptible) |
-| **User Data** | Startup scripts that run on first boot |
-| **Auto Scaling** | Automatically adjust instance count based on demand |
-| **Placement Groups** | Control hardware placement: Cluster, Spread, Partition |
-| **Elastic IP** | Static public IP you can move between instances |
-| **Beanstalk** | PaaS — deploy without managing infrastructure |
-| **ECS / Fargate** | Container orchestration — EC2 launch or serverless |
-| **Lambda** | Serverless functions — pay per invocation, max 15 minutes |
-| **Lightsail** | Simple fixed-price VMs for small workloads |
+| Concept               | Summary                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| **EC2**               | Virtual servers with full OS control; choose instance type for your workload       |
+| **Instance Families** | T (burstable), M (general), C (compute), R (memory), G/P (GPU)                     |
+| **AMIs**              | Templates for launching instances; use golden AMIs for consistency                 |
+| **Security Groups**   | Virtual firewalls; stateful, allow-only rules                                      |
+| **Pricing**           | On-Demand (flexible), Reserved (committed savings), Spot (cheapest, interruptible) |
+| **User Data**         | Startup scripts that run on first boot                                             |
+| **Auto Scaling**      | Automatically adjust instance count based on demand                                |
+| **Placement Groups**  | Control hardware placement: Cluster, Spread, Partition                             |
+| **Elastic IP**        | Static public IP you can move between instances                                    |
+| **Beanstalk**         | PaaS — deploy without managing infrastructure                                      |
+| **ECS / Fargate**     | Container orchestration — EC2 launch or serverless                                 |
+| **Lambda**            | Serverless functions — pay per invocation, max 15 minutes                          |
+| **Lightsail**         | Simple fixed-price VMs for small workloads                                         |
 
 > **Remember:** Start with the simplest compute option that meets your needs. You can always migrate to more powerful or flexible services as your application grows.
 

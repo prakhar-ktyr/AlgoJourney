@@ -12,13 +12,13 @@ In this lesson, you'll learn **why** distributed systems are necessary, the fund
 
 Consider the numbers behind some of the world's largest services:
 
-| Service | Scale |
-|---------|-------|
-| Google Search | ~8.5 billion searches per day |
-| YouTube | 500 hours of video uploaded per minute |
-| Amazon | ~1.6 million packages shipped per day |
-| WhatsApp | 100 billion messages per day |
-| Netflix | 238 million subscribers streaming simultaneously |
+| Service       | Scale                                            |
+| ------------- | ------------------------------------------------ |
+| Google Search | ~8.5 billion searches per day                    |
+| YouTube       | 500 hours of video uploaded per minute           |
+| Amazon        | ~1.6 million packages shipped per day            |
+| WhatsApp      | 100 billion messages per day                     |
+| Netflix       | 238 million subscribers streaming simultaneously |
 
 **No single machine — no matter how powerful — can handle this load.** Even the most advanced server you can buy today has limits:
 
@@ -55,11 +55,13 @@ After:    [64 cores, 512 GB RAM] → handles 10,000 req/s
 ```
 
 **Advantages**:
+
 - Simple — no code changes needed
 - No network overhead
 - Strong consistency is easy
 
 **Disadvantages**:
+
 - **Hard limit** — You can't add infinite CPU/RAM to one machine
 - **Expensive** — High-end hardware costs exponentially more
 - **Single point of failure** — If that machine dies, everything stops
@@ -79,25 +81,27 @@ After:    [Server A] ──┐
 ```
 
 **Advantages**:
+
 - **Near-unlimited scaling** — Just add more machines
 - **Cost-effective** — Commodity hardware is cheap
 - **Fault-tolerant** — Losing one machine doesn't bring down the system
 - **Geographic distribution** — Place machines near users
 
 **Disadvantages**:
+
 - **Complexity** — Must manage data partitioning, replication, coordination
 - **Network overhead** — Communication between machines adds latency
 - **Consistency challenges** — Keeping data in sync is hard
 
 ### Comparison
 
-| Aspect | Vertical (Scale Up) | Horizontal (Scale Out) |
-|--------|-------------------|----------------------|
-| Cost curve | Exponential | Linear |
-| Upper limit | Hardware limit | Practically unlimited |
-| Complexity | Low | High |
-| Fault tolerance | None (SPOF) | Built-in |
-| Consistency | Easy | Hard |
+| Aspect            | Vertical (Scale Up) | Horizontal (Scale Out) |
+| ----------------- | ------------------- | ---------------------- |
+| Cost curve        | Exponential         | Linear                 |
+| Upper limit       | Hardware limit      | Practically unlimited  |
+| Complexity        | Low                 | High                   |
+| Fault tolerance   | None (SPOF)         | Built-in               |
+| Consistency       | Easy                | Hard                   |
 | Downtime to scale | Yes (hardware swap) | No (add machines live) |
 
 ### The Cost Curve
@@ -133,12 +137,12 @@ Hardware fails. It's not a question of **if**, but **when**.
 
 ### Failure Rates in Practice
 
-| Component | Annual Failure Rate | In a 10,000-node cluster |
-|-----------|-------------------|-------------------------|
-| Hard drive | 2-4% | 200-400 failures/year |
-| Server | 2-10% | 200-1,000 failures/year |
-| Network switch | 1-5% | 100-500 failures/year |
-| Power supply | 1-2% | 100-200 failures/year |
+| Component      | Annual Failure Rate | In a 10,000-node cluster |
+| -------------- | ------------------- | ------------------------ |
+| Hard drive     | 2-4%                | 200-400 failures/year    |
+| Server         | 2-10%               | 200-1,000 failures/year  |
+| Network switch | 1-5%                | 100-500 failures/year    |
+| Power supply   | 1-2%                | 100-200 failures/year    |
 
 In a large data center with 10,000 servers, you can expect **multiple failures every day**.
 
@@ -160,13 +164,13 @@ That's **nine nines** of availability — about 0.03 seconds of downtime per yea
 
 ### Availability Levels
 
-| Nines | Availability | Downtime/Year | Typical Use |
-|-------|-------------|---------------|-------------|
-| 2 | 99% | 3.65 days | Internal tools |
-| 3 | 99.9% | 8.76 hours | Business apps |
-| 4 | 99.99% | 52.6 minutes | E-commerce |
-| 5 | 99.999% | 5.26 minutes | Financial systems |
-| 6 | 99.9999% | 31.5 seconds | Life-critical systems |
+| Nines | Availability | Downtime/Year | Typical Use           |
+| ----- | ------------ | ------------- | --------------------- |
+| 2     | 99%          | 3.65 days     | Internal tools        |
+| 3     | 99.9%        | 8.76 hours    | Business apps         |
+| 4     | 99.99%       | 52.6 minutes  | E-commerce            |
+| 5     | 99.999%      | 5.26 minutes  | Financial systems     |
+| 6     | 99.9999%     | 31.5 seconds  | Life-critical systems |
 
 **Key insight**: Achieving high availability requires **redundancy**, which inherently means distributing across multiple machines (and ideally multiple data centers and regions).
 
@@ -178,14 +182,14 @@ That's **nine nines** of availability — about 0.03 seconds of downtime per yea
 
 The speed of light imposes hard physical limits on network communication:
 
-| Route | Distance | Minimum Round-Trip Time |
-|-------|----------|------------------------|
-| Same data center | ~1 km | ~0.01 ms |
-| Same region | ~100 km | ~1 ms |
-| Cross-continent (US) | ~4,000 km | ~40 ms |
-| Cross-Atlantic | ~6,000 km | ~60 ms |
-| Cross-Pacific | ~10,000 km | ~100 ms |
-| Around the world | ~40,000 km | ~200 ms |
+| Route                | Distance   | Minimum Round-Trip Time |
+| -------------------- | ---------- | ----------------------- |
+| Same data center     | ~1 km      | ~0.01 ms                |
+| Same region          | ~100 km    | ~1 ms                   |
+| Cross-continent (US) | ~4,000 km  | ~40 ms                  |
+| Cross-Atlantic       | ~6,000 km  | ~60 ms                  |
+| Cross-Pacific        | ~10,000 km | ~100 ms                 |
+| Around the world     | ~40,000 km | ~200 ms                 |
 
 **Note**: These are theoretical minimums. Real-world latencies are 2-5x higher due to routing, switching, and processing.
 
@@ -251,9 +255,9 @@ Some applications **inherently** require geographic distribution:
 
 ### Commodity Hardware vs Supercomputers
 
-| Approach | Configuration | Cost |
-|----------|--------------|------|
-| 1 supercomputer | 256 cores, 12 TB RAM | ~$500,000 |
+| Approach             | Configuration                                     | Cost      |
+| -------------------- | ------------------------------------------------- | --------- |
+| 1 supercomputer      | 256 cores, 12 TB RAM                              | ~$500,000 |
 | 50 commodity servers | 8 cores, 64 GB RAM each = 400 cores, 3.2 TB total | ~$100,000 |
 
 The commodity cluster provides **more total compute power** at **1/5 the cost** — but requires distributed systems software to manage.
@@ -304,6 +308,7 @@ Not all parts of a program can be parallelized. **Amdahl's Law** gives the theor
 $$S(N) = \frac{1}{(1 - P) + \frac{P}{N}}$$
 
 Where:
+
 - $S(N)$ = speedup with $N$ processors
 - $P$ = fraction of the program that can be parallelized
 - $N$ = number of processors
@@ -311,14 +316,14 @@ Where:
 **Example**: If 95% of a program is parallelizable ($P = 0.95$):
 
 | Processors ($N$) | Speedup $S(N)$ |
-|-------------------|-----------------|
-| 1 | 1.0x |
-| 2 | 1.9x |
-| 4 | 3.5x |
-| 10 | 6.9x |
-| 100 | 16.8x |
-| 1,000 | 19.6x |
-| ∞ | 20.0x |
+| ---------------- | -------------- |
+| 1                | 1.0x           |
+| 2                | 1.9x           |
+| 4                | 3.5x           |
+| 10               | 6.9x           |
+| 100              | 16.8x          |
+| 1,000            | 19.6x          |
+| ∞                | 20.0x          |
 
 Even with **infinite** processors, the maximum speedup is $\frac{1}{1-P} = \frac{1}{0.05} = 20\times$!
 
@@ -349,6 +354,7 @@ Gustafson offers a more optimistic view: as you add processors, you can also **i
 $$S(N) = N - \sigma(N - 1)$$
 
 Where:
+
 - $S(N)$ = scaled speedup
 - $N$ = number of processors
 - $\sigma$ = serial fraction of the **parallel** workload
@@ -362,6 +368,7 @@ The **USL** (by Neil Gunther) adds a crucial missing factor: **coherence** (the 
 $$S(N) = \frac{N}{1 + \sigma(N - 1) + \kappa N(N - 1)}$$
 
 Where:
+
 - $\sigma$ = contention penalty (serialization)
 - $\kappa$ = coherence penalty (communication/consistency)
 
@@ -441,13 +448,13 @@ Designing for partial failure is one of the hardest aspects of distributed syste
 
 The network is the weakest link. Messages can be:
 
-| Problem | Description | Example |
-|---------|-------------|---------|
-| **Lost** | Message never arrives | Packet dropped by overloaded router |
-| **Delayed** | Message arrives much later than expected | Network congestion, routing changes |
-| **Duplicated** | Same message arrives multiple times | Retransmission after false timeout |
-| **Reordered** | Messages arrive in different order than sent | Different network paths |
-| **Corrupted** | Message content is altered | Bit flips (rare but possible) |
+| Problem        | Description                                  | Example                             |
+| -------------- | -------------------------------------------- | ----------------------------------- |
+| **Lost**       | Message never arrives                        | Packet dropped by overloaded router |
+| **Delayed**    | Message arrives much later than expected     | Network congestion, routing changes |
+| **Duplicated** | Same message arrives multiple times          | Retransmission after false timeout  |
+| **Reordered**  | Messages arrive in different order than sent | Different network paths             |
+| **Corrupted**  | Message content is altered                   | Bit flips (rare but possible)       |
 
 ### 5. Consistency-Availability Trade-off
 
@@ -466,14 +473,14 @@ Distribution is not always the answer. Here's when a single machine (or simpler 
 
 ### Signs You Don't Need Distribution
 
-| Situation | Why Stay Simple |
-|-----------|----------------|
-| Low traffic | A single server handles thousands of req/s |
-| Small data | If your data fits on one machine, keep it there |
-| Strong consistency needed | ACID transactions are trivial on one machine |
-| Small team | Distributed systems require ops expertise |
-| Early-stage product | Focus on product-market fit, not scale |
-| Computation is CPU-bound | Vertical scaling (bigger CPU) may be simpler |
+| Situation                 | Why Stay Simple                                 |
+| ------------------------- | ----------------------------------------------- |
+| Low traffic               | A single server handles thousands of req/s      |
+| Small data                | If your data fits on one machine, keep it there |
+| Strong consistency needed | ACID transactions are trivial on one machine    |
+| Small team                | Distributed systems require ops expertise       |
+| Early-stage product       | Focus on product-market fit, not scale          |
+| Computation is CPU-bound  | Vertical scaling (bigger CPU) may be simpler    |
 
 ### The "You Aren't Gonna Need It" Principle
 
@@ -615,16 +622,16 @@ for p in fractions:
 ```
 
 **Questions**:
+
 1. What is the maximum speedup when $P = 0.99$ and $N \to \infty$?
 2. If your application's serial fraction is 10%, is it worth adding more than 20 nodes?
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. Maximum speedup = $\frac{1}{1-0.99} = \frac{1}{0.01} = 100\times$
 2. With $P = 0.9$, at $N = 20$: $S = \frac{1}{0.1 + 0.9/20} = \frac{1}{0.145} = 6.9\times$. At $N = 100$: $S = \frac{1}{0.1 + 0.009} = 9.2\times$. The marginal gain from 20→100 nodes is only 2.3x. It may not be worth the complexity unless you also reduce the serial fraction.
 
-</details>
+:::
 
 ### Exercise 2: Availability Calculation
 
@@ -634,14 +641,13 @@ A service has three replicas, each with 99.5% availability. Calculate:
 2. The overall system availability (assuming the system is available if at least one replica is up)
 3. The annual downtime in minutes
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. $P(\text{all down}) = (1 - 0.995)^3 = (0.005)^3 = 1.25 \times 10^{-7}$
 2. $P(\text{available}) = 1 - 1.25 \times 10^{-7} = 99.9999875\%$
 3. Annual downtime = $1.25 \times 10^{-7} \times 365.25 \times 24 \times 60 \approx 0.066$ minutes ≈ 4 seconds/year
 
-</details>
+:::
 
 ### Exercise 3: Scaling Decision
 
@@ -652,6 +658,7 @@ Your e-commerce app currently runs on a single server handling 500 requests/seco
 - Data size: 200 GB and growing 50 GB/year
 
 Design your scaling strategy. Consider:
+
 - When do you need to scale?
 - Vertical or horizontal first?
 - What components need distribution?

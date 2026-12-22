@@ -27,6 +27,7 @@ Both participants are BLOCKED:
 ```
 
 This blocking occurs because participants have **no way to distinguish** between:
+
 - Coordinator crashed before deciding
 - Coordinator decided COMMIT but message was lost
 - Coordinator decided ABORT but message was lost
@@ -45,11 +46,11 @@ This property is called the **non-blocking** guarantee.
 
 ### Phase Overview
 
-| Phase | Coordinator Action | Participant Action | Purpose |
-|-------|-------------------|-------------------|---------|
-| **canCommit** | Send VOTE-REQUEST | Reply YES/NO | Gather votes |
-| **preCommit** | Send PRE-COMMIT | Acknowledge | Prepare to commit |
-| **doCommit** | Send DO-COMMIT | Commit | Execute commit |
+| Phase         | Coordinator Action | Participant Action | Purpose           |
+| ------------- | ------------------ | ------------------ | ----------------- |
+| **canCommit** | Send VOTE-REQUEST  | Reply YES/NO       | Gather votes      |
+| **preCommit** | Send PRE-COMMIT    | Acknowledge        | Prepare to commit |
+| **doCommit**  | Send DO-COMMIT     | Commit             | Execute commit    |
 
 ### Phase 1: canCommit (Voting Phase)
 
@@ -65,11 +66,13 @@ This property is called the **non-blocking** guarantee.
 ```
 
 **Coordinator:**
+
 1. Sends `VOTE-REQUEST` to all participants
 2. Waits for responses (with timeout)
 3. If any participant votes NO or times out → ABORT
 
 **Participant:**
+
 1. Receives `VOTE-REQUEST`
 2. Checks if it can commit the transaction
 3. Replies `YES` (can commit) or `NO` (cannot commit)
@@ -89,11 +92,13 @@ This property is called the **non-blocking** guarantee.
 ```
 
 **Coordinator (if all voted YES):**
+
 1. Sends `PRE-COMMIT` to all participants
 2. Waits for acknowledgments (with timeout)
 3. Records decision in stable storage
 
 **Participant:**
+
 1. Receives `PRE-COMMIT`
 2. Writes commit record to log (but does NOT commit yet)
 3. Sends `ACK` to coordinator
@@ -113,10 +118,12 @@ This property is called the **non-blocking** guarantee.
 ```
 
 **Coordinator (if all ACKed):**
+
 1. Sends `DO-COMMIT` to all participants
 2. Waits for confirmation
 
 **Participant:**
+
 1. Receives `DO-COMMIT`
 2. Commits the transaction
 3. Sends `COMMITTED` confirmation
@@ -148,11 +155,11 @@ COMMITTED/ABORTED    preCommit (PREPARED-TO-COMMIT)
 
 The extra phase creates a **buffer zone** between uncertainty and commitment:
 
-| If coordinator fails... | Participant State | Safe Action |
-|------------------------|-------------------|-------------|
-| Before PRE-COMMIT sent | UNCERTAIN | **ABORT** (safe: no one committed) |
-| After PRE-COMMIT, before DO-COMMIT | PREPARED-TO-COMMIT | **COMMIT** (safe: all agreed) |
-| After DO-COMMIT | COMMITTED | Already done |
+| If coordinator fails...            | Participant State  | Safe Action                        |
+| ---------------------------------- | ------------------ | ---------------------------------- |
+| Before PRE-COMMIT sent             | UNCERTAIN          | **ABORT** (safe: no one committed) |
+| After PRE-COMMIT, before DO-COMMIT | PREPARED-TO-COMMIT | **COMMIT** (safe: all agreed)      |
+| After DO-COMMIT                    | COMMITTED          | Already done                       |
 
 ### Why This Works
 
@@ -221,11 +228,11 @@ Phase 3 Timeout (Participant):
 
 ### Timeout Decision Table
 
-| Participant State | Timeout Event | Decision | Reasoning |
-|------------------|---------------|----------|-----------|
-| INITIAL | No VOTE-REQUEST | ABORT | Transaction never started |
-| UNCERTAIN | No PRE-COMMIT | ABORT | Coordinator may have aborted |
-| PREPARED-TO-COMMIT | No DO-COMMIT | COMMIT | All voted YES, safe to proceed |
+| Participant State  | Timeout Event   | Decision | Reasoning                      |
+| ------------------ | --------------- | -------- | ------------------------------ |
+| INITIAL            | No VOTE-REQUEST | ABORT    | Transaction never started      |
+| UNCERTAIN          | No PRE-COMMIT   | ABORT    | Coordinator may have aborted   |
+| PREPARED-TO-COMMIT | No DO-COMMIT    | COMMIT   | All voted YES, safe to proceed |
 
 ---
 
@@ -304,13 +311,13 @@ Coordinator          Participant A       Participant B
 
 ### Comparison of Failure Scenarios
 
-| Failure Scenario | 2PC Behavior | 3PC Behavior |
-|-----------------|-------------|-------------|
-| Coordinator fails before decision | **Blocked** until recovery | Participants timeout and ABORT |
-| Coordinator fails after decision | **Blocked** until recovery | Participants elect new coordinator |
-| Participant fails before voting | Coordinator aborts (timeout) | Same as 2PC |
-| Participant fails after voting YES | Coordinator proceeds | Same as 2PC |
-| Both coordinator + participant fail | **May be permanently blocked** | Remaining nodes can decide |
+| Failure Scenario                    | 2PC Behavior                   | 3PC Behavior                       |
+| ----------------------------------- | ------------------------------ | ---------------------------------- |
+| Coordinator fails before decision   | **Blocked** until recovery     | Participants timeout and ABORT     |
+| Coordinator fails after decision    | **Blocked** until recovery     | Participants elect new coordinator |
+| Participant fails before voting     | Coordinator aborts (timeout)   | Same as 2PC                        |
+| Participant fails after voting YES  | Coordinator proceeds           | Same as 2PC                        |
+| Both coordinator + participant fail | **May be permanently blocked** | Remaining nodes can decide         |
 
 ### Recovery Protocol
 
@@ -428,14 +435,14 @@ This relates to the **FLP Impossibility Result** (Fischer, Lynch, Paterson 1985)
 
 ### Practical Problems
 
-| Issue | Explanation |
-|-------|-------------|
-| Network partitions are common | Real networks partition frequently |
-| Extra round trip | 3 message rounds vs 2 in 2PC |
-| Higher latency | Each phase adds network delay |
-| Complex implementation | More states, more failure modes |
-| Timeout tuning | Wrong timeouts cause incorrect decisions |
-| Better alternatives exist | Paxos/Raft solve the problem properly |
+| Issue                         | Explanation                              |
+| ----------------------------- | ---------------------------------------- |
+| Network partitions are common | Real networks partition frequently       |
+| Extra round trip              | 3 message rounds vs 2 in 2PC             |
+| Higher latency                | Each phase adds network delay            |
+| Complex implementation        | More states, more failure modes          |
+| Timeout tuning                | Wrong timeouts cause incorrect decisions |
+| Better alternatives exist     | Paxos/Raft solve the problem properly    |
 
 ### Cost Analysis
 
@@ -478,16 +485,16 @@ None use 3PC in production!
 
 ### Protocol Comparison Table
 
-| Property | 2PC | 3PC | Paxos Commit |
-|----------|-----|-----|--------------|
-| Message rounds | 2 | 3 | 3+ |
-| Messages (n participants) | 3n | 5n | O(n²) |
-| Blocking on coordinator failure | **Yes** | No | No |
-| Handles network partitions | No | **No** | **Yes** |
-| Safety guaranteed | Yes | Only without partitions | **Yes** |
-| Liveness guaranteed | No (blocks) | Yes (without partitions) | Yes (probabilistic) |
-| Implementation complexity | Low | Medium | High |
-| Used in production | Yes | Rarely | Yes |
+| Property                        | 2PC         | 3PC                      | Paxos Commit        |
+| ------------------------------- | ----------- | ------------------------ | ------------------- |
+| Message rounds                  | 2           | 3                        | 3+                  |
+| Messages (n participants)       | 3n          | 5n                       | O(n²)               |
+| Blocking on coordinator failure | **Yes**     | No                       | No                  |
+| Handles network partitions      | No          | **No**                   | **Yes**             |
+| Safety guaranteed               | Yes         | Only without partitions  | **Yes**             |
+| Liveness guaranteed             | No (blocks) | Yes (without partitions) | Yes (probabilistic) |
+| Implementation complexity       | Low         | Medium                   | High                |
+| Used in production              | Yes         | Rarely                   | Yes                 |
 
 ### When to Use Each
 
@@ -635,6 +642,7 @@ Examples:
 **2. Educational Value**
 
 Understanding 3PC teaches important distributed systems concepts:
+
 - Why extra phases help with non-blocking
 - The fundamental trade-off between safety and liveness
 - Why network partition handling is hard
@@ -693,14 +701,13 @@ Coordinator crashes.
 Question: What should the termination protocol decide?
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **ABORT**. The termination protocol queries all surviving participants. Since C and D are in the UNCERTAIN state, the protocol cannot safely commit (they never received PRE-COMMIT, meaning not all participants acknowledged readiness). The correct decision is ABORT.
 
 Key rule: If ANY participant is UNCERTAIN, the decision must be ABORT.
 
-</details>
+:::
 
 ### Exercise 2: Partition Scenario
 
@@ -714,8 +721,7 @@ What happens in each partition?
 Why is this problematic?
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Partition {P1, P2}:** Elects new coordinator. All visible participants are PREPARED-TO-COMMIT → decides COMMIT.
 
@@ -725,7 +731,7 @@ In this specific case, both partitions reach the same decision (COMMIT), so ther
 
 The problematic case is when PRE-COMMIT was only partially delivered before the partition, leading to mixed states across partitions (as shown in Exercise 1 but with a partition instead of just a crash).
 
-</details>
+:::
 
 ### Exercise 3: Implementation
 
@@ -747,8 +753,7 @@ class ThreePhaseCoordinator {
 }
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```javascript
 class ThreePhaseCoordinator {
@@ -778,7 +783,7 @@ class ThreePhaseCoordinator {
     }
 
     if (this.votes.size === this.participants.length) {
-      if ([...this.votes.values()].every(v => v === "YES")) {
+      if ([...this.votes.values()].every((v) => v === "YES")) {
         this.sendPreCommit();
       } else {
         this.abort();
@@ -829,21 +834,21 @@ class ThreePhaseCoordinator {
 }
 ```
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Purpose of 3PC | Eliminate blocking when coordinator fails |
-| Three phases | canCommit → preCommit → doCommit |
-| Non-blocking property | No uncertain participant while another committed |
-| Timeout decisions | UNCERTAIN → ABORT; PREPARED → COMMIT |
-| Fatal limitation | Breaks under network partitions |
-| Practice | Rarely used; 2PC + replication or Paxos preferred |
-| Legacy | Concepts live on in modern protocol design |
+| Concept               | Key Point                                         |
+| --------------------- | ------------------------------------------------- |
+| Purpose of 3PC        | Eliminate blocking when coordinator fails         |
+| Three phases          | canCommit → preCommit → doCommit                  |
+| Non-blocking property | No uncertain participant while another committed  |
+| Timeout decisions     | UNCERTAIN → ABORT; PREPARED → COMMIT              |
+| Fatal limitation      | Breaks under network partitions                   |
+| Practice              | Rarely used; 2PC + replication or Paxos preferred |
+| Legacy                | Concepts live on in modern protocol design        |
 
 ### Key Takeaways
 

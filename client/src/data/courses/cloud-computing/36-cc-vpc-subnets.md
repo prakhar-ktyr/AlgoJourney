@@ -14,12 +14,12 @@ In this lesson, you'll learn how to design production-ready VPCs with proper sub
 
 Without a VPC, your cloud resources would share network space with everyone else. A VPC gives you:
 
-| Benefit | Description |
-|---------|-------------|
-| **Isolation** | Your resources are logically separated from other customers |
-| **Security** | You control inbound and outbound traffic with fine-grained rules |
+| Benefit           | Description                                                                      |
+| ----------------- | -------------------------------------------------------------------------------- |
+| **Isolation**     | Your resources are logically separated from other customers                      |
+| **Security**      | You control inbound and outbound traffic with fine-grained rules                 |
 | **Customization** | You choose your own IP address range, create subnets, and configure route tables |
-| **Connectivity** | You can connect your VPC to on-premises networks or other VPCs |
+| **Connectivity**  | You can connect your VPC to on-premises networks or other VPCs                   |
 
 ---
 
@@ -40,14 +40,14 @@ CIDR stands for **Classless Inter-Domain Routing**. It defines a range of IP add
 
 The prefix length determines how many IP addresses are available:
 
-| CIDR Block | Prefix | Available IPs | Usable IPs* |
-|------------|--------|---------------|-------------|
-| `10.0.0.0/16` | /16 | 65,536 | 65,531 |
-| `10.0.0.0/20` | /20 | 4,096 | 4,091 |
-| `10.0.0.0/24` | /24 | 256 | 251 |
-| `10.0.0.0/28` | /28 | 16 | 11 |
+| CIDR Block    | Prefix | Available IPs | Usable IPs\* |
+| ------------- | ------ | ------------- | ------------ |
+| `10.0.0.0/16` | /16    | 65,536        | 65,531       |
+| `10.0.0.0/20` | /20    | 4,096         | 4,091        |
+| `10.0.0.0/24` | /24    | 256           | 251          |
+| `10.0.0.0/28` | /28    | 16            | 11           |
 
-> *AWS reserves 5 IPs in each subnet (first 4 + last 1). Azure and GCP also reserve addresses.
+> \*AWS reserves 5 IPs in each subnet (first 4 + last 1). Azure and GCP also reserve addresses.
 
 ### CIDR Block Planning Rules
 
@@ -84,11 +84,11 @@ A **subnet** is a subdivision of your VPC's IP range. You place resources (like 
 
 There are three types of subnets based on their connectivity:
 
-| Subnet Type | Internet Access | Use Case |
-|-------------|----------------|----------|
-| **Public** | Yes — has a route to an Internet Gateway | Web servers, load balancers, bastion hosts |
-| **Private** | Outbound only — via NAT Gateway | Application servers, backend services |
-| **Isolated** | None — no internet access at all | Databases, sensitive workloads |
+| Subnet Type  | Internet Access                          | Use Case                                   |
+| ------------ | ---------------------------------------- | ------------------------------------------ |
+| **Public**   | Yes — has a route to an Internet Gateway | Web servers, load balancers, bastion hosts |
+| **Private**  | Outbound only — via NAT Gateway          | Application servers, backend services      |
+| **Isolated** | None — no internet access at all         | Databases, sensitive workloads             |
 
 ### How a Subnet Becomes "Public" or "Private"
 
@@ -231,13 +231,13 @@ Internet ← NAT Gateway ← Private Subnet (app server)
 
 ### Comparison Table
 
-| Feature | Internet Gateway | NAT Gateway |
-|---------|-----------------|-------------|
-| Direction | Bidirectional | Outbound only |
-| Placed in | VPC level | Public subnet |
-| Cost | Free (data transfer charges) | Hourly + data charges |
-| High availability | Built-in | One per AZ recommended |
-| Use case | Public-facing resources | Private resources needing internet |
+| Feature           | Internet Gateway             | NAT Gateway                        |
+| ----------------- | ---------------------------- | ---------------------------------- |
+| Direction         | Bidirectional                | Outbound only                      |
+| Placed in         | VPC level                    | Public subnet                      |
+| Cost              | Free (data transfer charges) | Hourly + data charges              |
+| High availability | Built-in                     | One per AZ recommended             |
+| Use case          | Public-facing resources      | Private resources needing internet |
 
 ---
 
@@ -272,12 +272,12 @@ Your Subnet
   └── ENI (10.0.10.55) → SQS service
 ```
 
-| Feature | Gateway Endpoint | Interface Endpoint |
-|---------|-----------------|-------------------|
-| Cost | Free | ~$0.01/hour + data |
-| Services | S3, DynamoDB | 100+ services |
+| Feature      | Gateway Endpoint  | Interface Endpoint |
+| ------------ | ----------------- | ------------------ |
+| Cost         | Free              | ~$0.01/hour + data |
+| Services     | S3, DynamoDB      | 100+ services      |
 | How it works | Route table entry | ENI in your subnet |
-| DNS | Uses prefix lists | Private DNS names |
+| DNS          | Uses prefix lists | Private DNS names  |
 
 ---
 
@@ -298,11 +298,11 @@ Example:
 
 ### Where to Send Flow Logs
 
-| Destination | Best For |
-|-------------|----------|
-| **CloudWatch Logs** | Real-time monitoring, metric filters, alarms |
-| **S3** | Long-term storage, cost-effective, Athena queries |
-| **Kinesis Firehose** | Streaming analytics, third-party tools |
+| Destination          | Best For                                          |
+| -------------------- | ------------------------------------------------- |
+| **CloudWatch Logs**  | Real-time monitoring, metric filters, alarms      |
+| **S3**               | Long-term storage, cost-effective, Athena queries |
+| **Kinesis Firehose** | Streaming analytics, third-party tools            |
 
 ### Enabling Flow Logs
 
@@ -654,15 +654,15 @@ Always create a custom VPC for production.
 
 ## VPC Across Cloud Providers
 
-| Feature | AWS | Azure | GCP |
-|---------|-----|-------|-----|
-| VPC equivalent | VPC | VNet | VPC |
-| Max CIDR | /16 | /8 | Custom |
-| Subnets | Per-AZ | Per-region | Per-region |
-| NAT | NAT Gateway | NAT Gateway | Cloud NAT |
-| Endpoints | VPC Endpoints | Private Endpoints | Private Service Connect |
-| Flow logs | VPC Flow Logs | NSG Flow Logs | VPC Flow Logs |
-| Peering | VPC Peering | VNet Peering | VPC Peering |
+| Feature        | AWS           | Azure             | GCP                     |
+| -------------- | ------------- | ----------------- | ----------------------- |
+| VPC equivalent | VPC           | VNet              | VPC                     |
+| Max CIDR       | /16           | /8                | Custom                  |
+| Subnets        | Per-AZ        | Per-region        | Per-region              |
+| NAT            | NAT Gateway   | NAT Gateway       | Cloud NAT               |
+| Endpoints      | VPC Endpoints | Private Endpoints | Private Service Connect |
+| Flow logs      | VPC Flow Logs | NSG Flow Logs     | VPC Flow Logs           |
+| Peering        | VPC Peering   | VNet Peering      | VPC Peering             |
 
 ---
 
@@ -671,14 +671,14 @@ Always create a custom VPC for production.
 ### Exercise 1: CIDR Calculation
 
 Given a VPC with CIDR `172.16.0.0/16`, plan subnets for:
+
 - 3 public subnets (small — for load balancers)
 - 3 private subnets (large — for application servers)
 - 3 isolated subnets (small — for databases)
 
 Write out the CIDR block for each subnet.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Public Subnets (/24 — 251 usable IPs each):
@@ -697,14 +697,13 @@ Isolated Subnets (/24 — 251 usable IPs each):
   172.16.102.0/24 → AZ-c
 ```
 
-</details>
+:::
 
 ### Exercise 2: Troubleshooting
 
 An EC2 instance in a private subnet cannot reach `https://api.github.com`. The instance can reach other instances in the VPC. What would you check?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Route table**: Does the private subnet's route table have `0.0.0.0/0 → NAT Gateway`?
 2. **NAT Gateway status**: Is the NAT Gateway in an `Available` state?
@@ -712,11 +711,12 @@ An EC2 instance in a private subnet cannot reach `https://api.github.com`. The i
 4. **Security Group**: Does the instance's security group allow **outbound** traffic on port 443?
 5. **NACL**: Do the subnet NACLs allow outbound 443 and inbound ephemeral ports (1024–65535)?
 
-</details>
+:::
 
 ### Exercise 3: Design Challenge
 
 Design a VPC for a microservices application with:
+
 - A public-facing API Gateway
 - 5 microservices (internal only)
 - A shared Redis cache
@@ -725,8 +725,7 @@ Design a VPC for a microservices application with:
 
 Decide: VPC CIDR, subnet types, subnet sizes, NAT Gateway strategy, and VPC endpoints needed.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 VPC CIDR: 10.0.0.0/16
@@ -749,24 +748,24 @@ VPC Endpoints:
   - Secrets Manager Interface Endpoint (for credentials)
 ```
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Remember |
-|---------|----------|
-| **VPC** | Your isolated virtual network in the cloud |
-| **CIDR blocks** | Plan carefully — you can't easily change them later |
-| **Public subnets** | Route table has a route to an Internet Gateway |
-| **Private subnets** | Route table routes through a NAT Gateway (outbound only) |
-| **Isolated subnets** | No internet route at all — maximum security |
-| **Multi-AZ** | Spread subnets across AZs for high availability |
-| **NAT Gateway** | One per AZ in production; costs money |
-| **VPC Endpoints** | Keep AWS service traffic off the internet — use Gateway endpoints (free) when possible |
-| **Flow Logs** | Enable them — essential for security and troubleshooting |
-| **Plan ahead** | Use non-overlapping CIDRs and size subnets for growth |
+| Concept              | Remember                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| **VPC**              | Your isolated virtual network in the cloud                                             |
+| **CIDR blocks**      | Plan carefully — you can't easily change them later                                    |
+| **Public subnets**   | Route table has a route to an Internet Gateway                                         |
+| **Private subnets**  | Route table routes through a NAT Gateway (outbound only)                               |
+| **Isolated subnets** | No internet route at all — maximum security                                            |
+| **Multi-AZ**         | Spread subnets across AZs for high availability                                        |
+| **NAT Gateway**      | One per AZ in production; costs money                                                  |
+| **VPC Endpoints**    | Keep AWS service traffic off the internet — use Gateway endpoints (free) when possible |
+| **Flow Logs**        | Enable them — essential for security and troubleshooting                               |
+| **Plan ahead**       | Use non-overlapping CIDRs and size subnets for growth                                  |
 
 ---
 

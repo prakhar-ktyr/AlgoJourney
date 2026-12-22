@@ -14,14 +14,14 @@ Traditional on-premises databases require you to manage hardware, patching, back
 
 **Benefits of cloud databases:**
 
-| Benefit | Description |
-|---|---|
-| **Managed operations** | Provider handles patching, backups, and failover |
-| **Elastic scaling** | Scale up/down or out based on demand |
-| **High availability** | Built-in replication and multi-AZ deployments |
-| **Pay-as-you-go** | Pay only for storage and compute you use |
-| **Global distribution** | Deploy close to users worldwide |
-| **Security** | Encryption at rest and in transit by default |
+| Benefit                 | Description                                      |
+| ----------------------- | ------------------------------------------------ |
+| **Managed operations**  | Provider handles patching, backups, and failover |
+| **Elastic scaling**     | Scale up/down or out based on demand             |
+| **High availability**   | Built-in replication and multi-AZ deployments    |
+| **Pay-as-you-go**       | Pay only for storage and compute you use         |
+| **Global distribution** | Deploy close to users worldwide                  |
+| **Security**            | Encryption at rest and in transit by default     |
 
 ---
 
@@ -37,14 +37,14 @@ Relational databases store data in structured tables with rows and columns. They
 
 #### Major Managed Services
 
-| Service | Provider | Engine Support |
-|---|---|---|
-| **Amazon RDS** | AWS | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
-| **Amazon Aurora** | AWS | MySQL-compatible, PostgreSQL-compatible |
-| **Azure SQL Database** | Azure | SQL Server |
-| **Azure Database for PostgreSQL** | Azure | PostgreSQL |
-| **Cloud SQL** | GCP | MySQL, PostgreSQL, SQL Server |
-| **AlloyDB** | GCP | PostgreSQL-compatible |
+| Service                           | Provider | Engine Support                                 |
+| --------------------------------- | -------- | ---------------------------------------------- |
+| **Amazon RDS**                    | AWS      | MySQL, PostgreSQL, MariaDB, Oracle, SQL Server |
+| **Amazon Aurora**                 | AWS      | MySQL-compatible, PostgreSQL-compatible        |
+| **Azure SQL Database**            | Azure    | SQL Server                                     |
+| **Azure Database for PostgreSQL** | Azure    | PostgreSQL                                     |
+| **Cloud SQL**                     | GCP      | MySQL, PostgreSQL, SQL Server                  |
+| **AlloyDB**                       | GCP      | PostgreSQL-compatible                          |
 
 #### Example: Creating an RDS Instance (AWS CLI)
 
@@ -94,13 +94,13 @@ connect_to_cloud_sql()
 
 Aurora is Amazon's cloud-native relational database, designed for high performance and availability.
 
-| Feature | Aurora | Standard RDS |
-|---|---|---|
-| **Performance** | Up to 5x MySQL, 3x PostgreSQL | Standard engine performance |
-| **Storage** | Auto-scales up to 128 TB | Manual allocation |
-| **Replication** | 6 copies across 3 AZs | Single standby in Multi-AZ |
-| **Failover** | < 30 seconds | 60–120 seconds |
-| **Serverless option** | Yes (Aurora Serverless v2) | No |
+| Feature               | Aurora                        | Standard RDS                |
+| --------------------- | ----------------------------- | --------------------------- |
+| **Performance**       | Up to 5x MySQL, 3x PostgreSQL | Standard engine performance |
+| **Storage**           | Auto-scales up to 128 TB      | Manual allocation           |
+| **Replication**       | 6 copies across 3 AZs         | Single standby in Multi-AZ  |
+| **Failover**          | < 30 seconds                  | 60–120 seconds              |
+| **Serverless option** | Yes (Aurora Serverless v2)    | No                          |
 
 ---
 
@@ -112,22 +112,22 @@ NoSQL databases handle unstructured or semi-structured data and scale horizontal
 
 #### Types of NoSQL Databases
 
-| Type | Description | Example Services |
-|---|---|---|
-| **Key-Value** | Simple key → value lookups | DynamoDB, Azure Table Storage |
-| **Document** | JSON-like documents | Firestore, Cosmos DB, MongoDB Atlas |
-| **Wide-Column** | Column families for analytics | Cassandra, Bigtable |
-| **Graph** | Nodes and edges for relationships | Neptune, Cosmos DB (Gremlin) |
+| Type            | Description                       | Example Services                    |
+| --------------- | --------------------------------- | ----------------------------------- |
+| **Key-Value**   | Simple key → value lookups        | DynamoDB, Azure Table Storage       |
+| **Document**    | JSON-like documents               | Firestore, Cosmos DB, MongoDB Atlas |
+| **Wide-Column** | Column families for analytics     | Cassandra, Bigtable                 |
+| **Graph**       | Nodes and edges for relationships | Neptune, Cosmos DB (Gremlin)        |
 
 #### Major Managed Services
 
-| Service | Provider | Data Model |
-|---|---|---|
-| **Amazon DynamoDB** | AWS | Key-value and document |
-| **Azure Cosmos DB** | Azure | Multi-model (document, graph, key-value, column) |
-| **Google Firestore** | GCP | Document |
-| **Google Bigtable** | GCP | Wide-column |
-| **MongoDB Atlas** | Multi-cloud | Document |
+| Service              | Provider    | Data Model                                       |
+| -------------------- | ----------- | ------------------------------------------------ |
+| **Amazon DynamoDB**  | AWS         | Key-value and document                           |
+| **Azure Cosmos DB**  | Azure       | Multi-model (document, graph, key-value, column) |
+| **Google Firestore** | GCP         | Document                                         |
+| **Google Bigtable**  | GCP         | Wide-column                                      |
+| **MongoDB Atlas**    | Multi-cloud | Document                                         |
 
 #### Example: DynamoDB Operations (JavaScript)
 
@@ -234,12 +234,12 @@ In-memory databases store data in RAM for ultra-low-latency reads and writes. Th
 
 #### Major Managed Services
 
-| Service | Provider | Engine |
-|---|---|---|
-| **Amazon ElastiCache** | AWS | Redis, Memcached, Valkey |
-| **Amazon MemoryDB** | AWS | Redis-compatible (durable) |
-| **Azure Cache for Redis** | Azure | Redis |
-| **Google Memorystore** | GCP | Redis, Memcached |
+| Service                   | Provider | Engine                     |
+| ------------------------- | -------- | -------------------------- |
+| **Amazon ElastiCache**    | AWS      | Redis, Memcached, Valkey   |
+| **Amazon MemoryDB**       | AWS      | Redis-compatible (durable) |
+| **Azure Cache for Redis** | Azure    | Redis                      |
+| **Google Memorystore**    | GCP      | Redis, Memcached           |
 
 #### Example: Using ElastiCache Redis for Caching
 
@@ -288,11 +288,11 @@ Graph databases model data as nodes (entities) and edges (relationships). They e
 
 #### Major Managed Services
 
-| Service | Provider | Query Language |
-|---|---|---|
-| **Amazon Neptune** | AWS | Gremlin, SPARQL, openCypher |
-| **Azure Cosmos DB (Gremlin API)** | Azure | Gremlin |
-| **Neo4j Aura** | Multi-cloud | Cypher |
+| Service                           | Provider    | Query Language              |
+| --------------------------------- | ----------- | --------------------------- |
+| **Amazon Neptune**                | AWS         | Gremlin, SPARQL, openCypher |
+| **Azure Cosmos DB (Gremlin API)** | Azure       | Gremlin                     |
+| **Neo4j Aura**                    | Multi-cloud | Cypher                      |
 
 #### Example: Neptune Gremlin Query
 
@@ -323,12 +323,12 @@ Time-series databases are optimized for storing and querying timestamped data po
 
 #### Major Managed Services
 
-| Service | Provider | Notes |
-|---|---|---|
-| **Amazon Timestream** | AWS | Serverless, auto-tiering |
-| **Azure Data Explorer** | Azure | Fast analytics on streaming data |
-| **InfluxDB Cloud** | Multi-cloud | Popular open-source based |
-| **Google Cloud Bigtable** | GCP | Can model time-series at scale |
+| Service                   | Provider    | Notes                            |
+| ------------------------- | ----------- | -------------------------------- |
+| **Amazon Timestream**     | AWS         | Serverless, auto-tiering         |
+| **Azure Data Explorer**   | Azure       | Fast analytics on streaming data |
+| **InfluxDB Cloud**        | Multi-cloud | Popular open-source based        |
+| **Google Cloud Bigtable** | GCP         | Can model time-series at scale   |
 
 #### Example: Writing to Amazon Timestream
 
@@ -372,16 +372,16 @@ def write_sensor_data(device_id, temperature, humidity):
 
 ## Managed vs Self-Managed Databases
 
-| Aspect | Managed (e.g., RDS) | Self-Managed (e.g., EC2 + MySQL) |
-|---|---|---|
-| **Setup** | Minutes | Hours to days |
-| **Patching** | Automatic | Manual |
-| **Backups** | Automatic, point-in-time | Manual configuration |
-| **Scaling** | One-click or auto | Manual provisioning |
-| **HA / Failover** | Built-in Multi-AZ | Manual setup (Pacemaker, etc.) |
-| **Cost** | Higher per-unit price | Lower per-unit, higher ops cost |
-| **Control** | Limited OS/engine access | Full control |
-| **Best for** | Most workloads | Custom configs, legacy engines |
+| Aspect            | Managed (e.g., RDS)      | Self-Managed (e.g., EC2 + MySQL) |
+| ----------------- | ------------------------ | -------------------------------- |
+| **Setup**         | Minutes                  | Hours to days                    |
+| **Patching**      | Automatic                | Manual                           |
+| **Backups**       | Automatic, point-in-time | Manual configuration             |
+| **Scaling**       | One-click or auto        | Manual provisioning              |
+| **HA / Failover** | Built-in Multi-AZ        | Manual setup (Pacemaker, etc.)   |
+| **Cost**          | Higher per-unit price    | Lower per-unit, higher ops cost  |
+| **Control**       | Limited OS/engine access | Full control                     |
+| **Best for**      | Most workloads           | Custom configs, legacy engines   |
 
 > **Rule of thumb:** Use managed databases unless you have a specific reason not to (e.g., an unsupported engine or OS-level customization requirement).
 
@@ -410,6 +410,7 @@ Read replicas are read-only copies of your primary database that handle read tra
 ```
 
 **Key points:**
+
 - Replication is **asynchronous** — slight lag is normal
 - Can be in the same region or **cross-region**
 - Replicas can be promoted to standalone databases
@@ -419,13 +420,13 @@ Read replicas are read-only copies of your primary database that handle read tra
 
 Multi-AZ provides high availability by maintaining a **synchronous standby** in a different Availability Zone.
 
-| Feature | Read Replica | Multi-AZ Standby |
-|---|---|---|
-| **Purpose** | Scale reads | High availability |
-| **Replication** | Asynchronous | Synchronous |
-| **Readable?** | Yes | No (standby only) |
-| **Failover** | Manual promotion | Automatic |
-| **Cross-region** | Yes | Same region (typically) |
+| Feature          | Read Replica     | Multi-AZ Standby        |
+| ---------------- | ---------------- | ----------------------- |
+| **Purpose**      | Scale reads      | High availability       |
+| **Replication**  | Asynchronous     | Synchronous             |
+| **Readable?**    | Yes              | No (standby only)       |
+| **Failover**     | Manual promotion | Automatic               |
+| **Cross-region** | Yes              | Same region (typically) |
 
 ---
 
@@ -444,6 +445,7 @@ When moving databases to the cloud, use managed migration services to minimize d
 ```
 
 **DMS supports:**
+
 - Homogeneous migrations (MySQL → MySQL)
 - Heterogeneous migrations (Oracle → PostgreSQL) — use **Schema Conversion Tool (SCT)** first
 - Continuous replication (CDC) for minimal downtime
@@ -465,18 +467,18 @@ When moving databases to the cloud, use managed migration services to minimize d
 
 The **CAP theorem** states that a distributed system can guarantee only **two of three** properties simultaneously:
 
-| Property | Description |
-|---|---|
-| **Consistency (C)** | Every read returns the most recent write |
-| **Availability (A)** | Every request receives a response (success or failure) |
+| Property                    | Description                                                |
+| --------------------------- | ---------------------------------------------------------- |
+| **Consistency (C)**         | Every read returns the most recent write                   |
+| **Availability (A)**        | Every request receives a response (success or failure)     |
 | **Partition Tolerance (P)** | The system continues to operate despite network partitions |
 
 Since network partitions are unavoidable in distributed systems, the real choice is between **CP** and **AP**:
 
-| Type | Guarantees | Trade-off | Example Services |
-|---|---|---|---|
-| **CP** | Consistency + Partition Tolerance | May reject requests during partitions | DynamoDB (strong consistency mode), Spanner |
-| **AP** | Availability + Partition Tolerance | May return stale data | DynamoDB (eventual consistency), Cassandra, CouchDB |
+| Type   | Guarantees                         | Trade-off                             | Example Services                                    |
+| ------ | ---------------------------------- | ------------------------------------- | --------------------------------------------------- |
+| **CP** | Consistency + Partition Tolerance  | May reject requests during partitions | DynamoDB (strong consistency mode), Spanner         |
+| **AP** | Availability + Partition Tolerance | May return stale data                 | DynamoDB (eventual consistency), Cassandra, CouchDB |
 
 > **In practice**, many cloud databases let you choose the consistency level per query. DynamoDB, for example, supports both **eventually consistent** (default, cheaper) and **strongly consistent** reads.
 
@@ -512,18 +514,18 @@ Use this decision guide to pick the right database for your workload:
 
 ### Quick Reference Table
 
-| Workload | Recommended Database Type | Example Service |
-|---|---|---|
-| E-commerce orders | Relational | Aurora, Cloud SQL |
-| User profiles | Document (NoSQL) | DynamoDB, Firestore |
-| Session storage | In-memory | ElastiCache Redis |
-| Social network | Graph | Neptune |
-| IoT sensor data | Time-series | Timestream |
-| Product catalog | Document (NoSQL) | MongoDB Atlas |
-| Financial ledger | Relational (ACID) | Aurora, Spanner |
-| Real-time leaderboard | In-memory | ElastiCache Redis |
-| Log analytics | Time-series / Wide-column | Bigtable, Timestream |
-| Content management | Document (NoSQL) | Firestore, Cosmos DB |
+| Workload              | Recommended Database Type | Example Service      |
+| --------------------- | ------------------------- | -------------------- |
+| E-commerce orders     | Relational                | Aurora, Cloud SQL    |
+| User profiles         | Document (NoSQL)          | DynamoDB, Firestore  |
+| Session storage       | In-memory                 | ElastiCache Redis    |
+| Social network        | Graph                     | Neptune              |
+| IoT sensor data       | Time-series               | Timestream           |
+| Product catalog       | Document (NoSQL)          | MongoDB Atlas        |
+| Financial ledger      | Relational (ACID)         | Aurora, Spanner      |
+| Real-time leaderboard | In-memory                 | ElastiCache Redis    |
+| Log analytics         | Time-series / Wide-column | Bigtable, Timestream |
+| Content management    | Document (NoSQL)          | Firestore, Cosmos DB |
 
 ---
 
@@ -531,25 +533,25 @@ Use this decision guide to pick the right database for your workload:
 
 Cloud database pricing typically involves these components:
 
-| Component | Description |
-|---|---|
-| **Compute** | Instance size (vCPU, RAM) or request units |
-| **Storage** | GB stored per month |
-| **I/O** | Read/write operations (some services) |
-| **Data transfer** | Outbound data across regions/internet |
-| **Backups** | Storage beyond free retention period |
-| **Replicas** | Additional cost per read replica |
+| Component         | Description                                |
+| ----------------- | ------------------------------------------ |
+| **Compute**       | Instance size (vCPU, RAM) or request units |
+| **Storage**       | GB stored per month                        |
+| **I/O**           | Read/write operations (some services)      |
+| **Data transfer** | Outbound data across regions/internet      |
+| **Backups**       | Storage beyond free retention period       |
+| **Replicas**      | Additional cost per read replica           |
 
 ### Pricing Comparison (Approximate)
 
-| Service | Pricing Model | Starting Cost |
-|---|---|---|
-| **RDS (db.t3.micro)** | Per-hour instance | ~$0.017/hr |
-| **Aurora Serverless v2** | Per ACU-hour | ~$0.12/ACU-hr |
-| **DynamoDB (On-Demand)** | Per request | ~$1.25 per million writes |
-| **DynamoDB (Provisioned)** | Per capacity unit | ~$0.00065/WCU-hr |
-| **Firestore** | Per operation + storage | $0.06 per 100K reads |
-| **ElastiCache (t3.micro)** | Per-hour node | ~$0.017/hr |
+| Service                    | Pricing Model           | Starting Cost             |
+| -------------------------- | ----------------------- | ------------------------- |
+| **RDS (db.t3.micro)**      | Per-hour instance       | ~$0.017/hr                |
+| **Aurora Serverless v2**   | Per ACU-hour            | ~$0.12/ACU-hr             |
+| **DynamoDB (On-Demand)**   | Per request             | ~$1.25 per million writes |
+| **DynamoDB (Provisioned)** | Per capacity unit       | ~$0.00065/WCU-hr          |
+| **Firestore**              | Per operation + storage | $0.06 per 100K reads      |
+| **ElastiCache (t3.micro)** | Per-hour node           | ~$0.017/hr                |
 
 > **Tip:** Use **reserved instances** or **committed use discounts** for predictable workloads to save 30–60%.
 
@@ -561,23 +563,23 @@ Cloud database pricing typically involves these components:
 
 Match each workload to the best database type:
 
-| Workload | Database Type |
-|---|---|
-| 1. Online banking transactions | a. Graph |
-| 2. Social media friend suggestions | b. In-memory |
-| 3. Weather station readings | c. Relational |
-| 4. Shopping cart sessions | d. Document (NoSQL) |
-| 5. Blog posts with comments | e. Time-series |
+| Workload                           | Database Type       |
+| ---------------------------------- | ------------------- |
+| 1. Online banking transactions     | a. Graph            |
+| 2. Social media friend suggestions | b. In-memory        |
+| 3. Weather station readings        | c. Relational       |
+| 4. Shopping cart sessions          | d. Document (NoSQL) |
+| 5. Blog posts with comments        | e. Time-series      |
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1 → c (Relational — ACID transactions required)
 2 → a (Graph — relationship traversal)
 3 → e (Time-series — timestamped sensor data)
 4 → b (In-memory — fast, ephemeral session data)
 5 → d (Document — flexible nested structure)
-</details>
+
+:::
 
 ---
 
@@ -592,19 +594,18 @@ You are building an e-commerce platform. Design which database(s) you would use 
 - Search and filtering
 - Real-time analytics dashboard
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Component | Database | Reasoning |
-|---|---|---|
-| Product catalog | DynamoDB or Firestore | Flexible product attributes, high read throughput |
-| User accounts / orders | Aurora PostgreSQL | ACID transactions, complex joins |
-| Shopping cart / sessions | ElastiCache Redis | Low latency, auto-expiry with TTL |
-| Recommendations | Neptune (Graph) | Traverses purchase relationships |
-| Search and filtering | OpenSearch / Elasticsearch | Full-text search, faceted filtering |
-| Real-time analytics | Timestream + ElastiCache | Time-series metrics, cached dashboards |
+| Component                | Database                   | Reasoning                                         |
+| ------------------------ | -------------------------- | ------------------------------------------------- |
+| Product catalog          | DynamoDB or Firestore      | Flexible product attributes, high read throughput |
+| User accounts / orders   | Aurora PostgreSQL          | ACID transactions, complex joins                  |
+| Shopping cart / sessions | ElastiCache Redis          | Low latency, auto-expiry with TTL                 |
+| Recommendations          | Neptune (Graph)            | Traverses purchase relationships                  |
+| Search and filtering     | OpenSearch / Elasticsearch | Full-text search, faceted filtering               |
+| Real-time analytics      | Timestream + ElastiCache   | Time-series metrics, cached dashboards            |
 
-</details>
+:::
 
 ---
 
@@ -617,15 +618,14 @@ For each scenario, decide whether you need **CP** or **AP** and explain why:
 3. A distributed inventory system for a warehouse
 4. A DNS resolution service
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **CP** — Financial transactions must be consistent; it is better to reject a request than process it with stale data.
 2. **AP** — A "like" count being slightly stale for a moment is acceptable; availability matters more.
 3. **CP** — Inventory must be accurate to avoid overselling; consistency is critical.
 4. **AP** — DNS can serve slightly stale records; availability and speed matter more than instant consistency.
 
-</details>
+:::
 
 ---
 

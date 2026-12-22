@@ -472,8 +472,7 @@ Given this space-time diagram, classify every pair of labeled events as $\righta
       |           |           |
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | Pair   | Relation          | Reason                                                 |
 | ------ | ----------------- | ------------------------------------------------------ |
@@ -488,7 +487,7 @@ Given this space-time diagram, classify every pair of labeled events as $\righta
 | $c, d$ | $c \Vert d$       | No causal path                                         |
 | $d, e$ | $d \rightarrow e$ | Same process, $d$ before $e$                           |
 
-</details>
+:::
 
 ### Exercise 2: Consistent Cut
 
@@ -509,14 +508,13 @@ Which of these cuts are consistent?
 - **Cut B:** includes $\{\}$ from P1, $\{b\}$ from P2, $\{\}$ from P3
 - **Cut C:** includes $\{a\}$ from P1, $\{b\}$ from P2, $\{c\}$ from P3
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 - **Cut A:** Consistent. $b$ is included, and $a \rightarrow b$ — $a$ is also included.
 - **Cut B:** **Inconsistent.** $b$ is included, but $a \rightarrow b$ and $a$ is not included. A message was received but not sent.
 - **Cut C:** Consistent. $c$ requires $b$ (via m2), $b$ requires $a$ (via m1) — all present.
 
-</details>
+:::
 
 ### Exercise 3: Vector Clock Verification
 
@@ -535,8 +533,7 @@ Assign vector clocks to all events in this diagram and verify the happens-before
      [e]          |           |
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | Event | Vector Clock | Derivation                                                        |
 | ----- | ------------ | ----------------------------------------------------------------- |
@@ -548,7 +545,7 @@ Assign vector clocks to all events in this diagram and verify the happens-before
 
 Verification: $c \| d$ because $[2,0,0]$ vs $[1,1,1]$: $2>1$ but $0<1$ — confirmed concurrent.
 
-</details>
+:::
 
 ---
 

@@ -52,11 +52,13 @@ $$L = \text{SPACE}(\log n)$$
 Languages decidable using only $O(\log n)$ work tape cells (with read-only input).
 
 **Examples in L:**
+
 - Checking if a string is a palindrome (using two pointers encoded in $O(\log n)$ bits)
 - PATH in directed graphs with out-degree 1 (following a unique path)
 - Arithmetic: addition, comparison of numbers
 
 **What can $O(\log n)$ space store?**
+
 - A constant number of pointers into the input (each needs $\log n$ bits)
 - A constant number of counters up to $n$
 - NOT the entire input (that's $n$ bits)
@@ -139,6 +141,7 @@ REACH(c₁, c₂, t):
 ```
 
 **Space analysis:**
+
 - Recursion depth: $\log t = \log(2^{O(f(n))}) = O(f(n))$
 - Each recursion level stores: $c_{\text{mid}}$ (size $O(f(n))$) + bookkeeping
 - Total space: $O(f(n)) \times O(f(n)) = O(f(n)^2)$
@@ -185,14 +188,14 @@ $$L \subseteq NL \subseteq P \subseteq NP \subseteq PSPACE \subseteq EXPTIME \su
 
 Let's justify each inclusion:
 
-| Inclusion | Reason |
-|-----------|--------|
-| $L \subseteq NL$ | Deterministic is a special case of nondeterministic |
-| $NL \subseteq P$ | $\text{NSPACE}(\log n) \subseteq \text{SPACE}(\log^2 n) \subseteq \text{TIME}(n^{O(1)})$ |
-| $P \subseteq NP$ | Deterministic is a special case of nondeterministic |
-| $NP \subseteq PSPACE$ | Verify all certificates using polynomial space |
-| $PSPACE \subseteq EXPTIME$ | $\text{SPACE}(n^k) \subseteq \text{TIME}(2^{O(n^k)})$ |
-| $EXPTIME \subseteq EXPSPACE$ | Time bounds space |
+| Inclusion                    | Reason                                                                                   |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| $L \subseteq NL$             | Deterministic is a special case of nondeterministic                                      |
+| $NL \subseteq P$             | $\text{NSPACE}(\log n) \subseteq \text{SPACE}(\log^2 n) \subseteq \text{TIME}(n^{O(1)})$ |
+| $P \subseteq NP$             | Deterministic is a special case of nondeterministic                                      |
+| $NP \subseteq PSPACE$        | Verify all certificates using polynomial space                                           |
+| $PSPACE \subseteq EXPTIME$   | $\text{SPACE}(n^k) \subseteq \text{TIME}(2^{O(n^k)})$                                    |
+| $EXPTIME \subseteq EXPSPACE$ | Time bounds space                                                                        |
 
 ---
 
@@ -230,14 +233,14 @@ $$P \subsetneq EXPTIME$$
 
 The following are all major **open problems**:
 
-| Question | Status |
-|----------|--------|
-| $L \stackrel{?}{=} NL$ | Open |
-| $L \stackrel{?}{=} P$ | Open |
-| $P \stackrel{?}{=} NP$ | Open (million-dollar problem!) |
-| $NP \stackrel{?}{=} PSPACE$ | Open |
-| $P \stackrel{?}{=} PSPACE$ | Open |
-| $NL \stackrel{?}{=} P$ | Open |
+| Question                    | Status                         |
+| --------------------------- | ------------------------------ |
+| $L \stackrel{?}{=} NL$      | Open                           |
+| $L \stackrel{?}{=} P$       | Open                           |
+| $P \stackrel{?}{=} NP$      | Open (million-dollar problem!) |
+| $NP \stackrel{?}{=} PSPACE$ | Open                           |
+| $P \stackrel{?}{=} PSPACE$  | Open                           |
+| $NL \stackrel{?}{=} P$      | Open                           |
 
 We know at least ONE of these must be strict (since $L \neq PSPACE$), but we can't pinpoint which ones!
 
@@ -269,38 +272,38 @@ This contrasts sharply with time: we don't know if $NP = \text{co-}NP$ (and most
 
 ### Problems in L
 
-| Problem | Description |
-|---------|-------------|
-| Undirected reachability* | Path between two vertices (Reingold 2004) |
-| Sorting | Given pointers, check if sequence is sorted |
-| Balanced parentheses | Are parentheses properly nested? |
+| Problem                   | Description                                 |
+| ------------------------- | ------------------------------------------- |
+| Undirected reachability\* | Path between two vertices (Reingold 2004)   |
+| Sorting                   | Given pointers, check if sequence is sorted |
+| Balanced parentheses      | Are parentheses properly nested?            |
 
-*Reingold's theorem: undirected reachability is in L (surprising and deep!)
+\*Reingold's theorem: undirected reachability is in L (surprising and deep!)
 
 ### Problems in NL
 
-| Problem | Description |
-|---------|-------------|
-| PATH | Directed graph reachability |
-| 2SAT | Satisfiability of 2-CNF formulas |
-| Bipartite testing | Is a graph bipartite? |
+| Problem           | Description                      |
+| ----------------- | -------------------------------- |
+| PATH              | Directed graph reachability      |
+| 2SAT              | Satisfiability of 2-CNF formulas |
+| Bipartite testing | Is a graph bipartite?            |
 
 ### Problems in P (but not known to be in NL)
 
-| Problem | Description |
-|---------|-------------|
+| Problem            | Description                               |
+| ------------------ | ----------------------------------------- |
 | Circuit evaluation | Evaluate a Boolean circuit on given input |
-| Linear programming | Is there a feasible solution? |
-| Primality | Is a number prime? |
+| Linear programming | Is there a feasible solution?             |
+| Primality          | Is a number prime?                        |
 
 ### Problems in PSPACE
 
-| Problem | Description |
-|---------|-------------|
-| TQBF | True quantified Boolean formulas |
-| Generalized geography | Two-player game on a graph |
-| Regular expression equivalence | With complement operator |
-| Generalized chess | On $n \times n$ board |
+| Problem                        | Description                      |
+| ------------------------------ | -------------------------------- |
+| TQBF                           | True quantified Boolean formulas |
+| Generalized geography          | Two-player game on a graph       |
+| Regular expression equivalence | With complement operator         |
+| Generalized chess              | On $n \times n$ board            |
 
 ---
 
@@ -313,6 +316,7 @@ $$PSPACE = NPSPACE = \text{co-}NPSPACE = AP$$
 where $AP$ is **alternating polynomial time** (TMs with both universal and existential states).
 
 PSPACE captures problems that involve:
+
 - **Game-like reasoning** (alternating quantifiers)
 - **Exhaustive search** with reusable space
 - **Planning** with polynomial-length plans
@@ -337,6 +341,7 @@ Just as the time hierarchy theorem separates time classes, the space hierarchy t
 ### What It Doesn't Tell Us
 
 The hierarchy theorem requires a **strict** asymptotic gap. It doesn't separate:
+
 - $L$ from $NL$ (same asymptotic: both $O(\log n)$)
 - $P$ from $NP$ (different models: deterministic vs nondeterministic)
 - $NP$ from $PSPACE$ (different resources: time vs space)
@@ -354,12 +359,14 @@ means there's a **log-space computable** function $f$ with $w \in A \iff f(w) \i
 ### NL-Completeness
 
 PATH is **NL-complete** under log-space reductions:
+
 - PATH $\in NL$ (nondeterministic walk)
 - Every $NL$ problem log-space reduces to PATH (encode NTM computation as graph reachability)
 
 ### P-Completeness
 
 **Circuit Value Problem (CVP)** is **P-complete** under log-space reductions:
+
 - Given a Boolean circuit with inputs, evaluate the output
 - CVP $\in P$ (topological evaluation)
 - Every $P$ problem reduces to CVP (simulate TM step-by-step as a circuit)
@@ -370,28 +377,29 @@ P-complete problems are believed to be inherently sequential — not efficiently
 
 ## Practical Implications
 
-| If your problem is in... | What it means practically |
-|--------------------------|--------------------------|
-| $L$ | Extremely memory-efficient algorithms exist |
-| $P$ | Efficient algorithms exist |
-| $NP$-complete | Likely no efficient algorithm (time) |
-| $PSPACE$-complete | Likely even harder — no short certificates |
-| $EXPTIME$-complete | Provably requires exponential time |
+| If your problem is in... | What it means practically                   |
+| ------------------------ | ------------------------------------------- |
+| $L$                      | Extremely memory-efficient algorithms exist |
+| $P$                      | Efficient algorithms exist                  |
+| $NP$-complete            | Likely no efficient algorithm (time)        |
+| $PSPACE$-complete        | Likely even harder — no short certificates  |
+| $EXPTIME$-complete       | Provably requires exponential time          |
 
 ---
 
 ## Summary
 
-| Class | Definition | Key Property |
-|-------|-----------|--------------|
-| $L$ | $\text{SPACE}(\log n)$ | Pointer-based algorithms |
-| $NL$ | $\text{NSPACE}(\log n)$ | Reachability problems |
-| $P$ | $\bigcup_k \text{TIME}(n^k)$ | Efficiently solvable |
-| $NP$ | Polynomial-time verifiable | Short certificates |
-| $PSPACE$ | $\bigcup_k \text{SPACE}(n^k)$ | Game-like problems |
-| $EXPTIME$ | $\bigcup_k \text{TIME}(2^{n^k})$ | Provably hard |
+| Class     | Definition                       | Key Property             |
+| --------- | -------------------------------- | ------------------------ |
+| $L$       | $\text{SPACE}(\log n)$           | Pointer-based algorithms |
+| $NL$      | $\text{NSPACE}(\log n)$          | Reachability problems    |
+| $P$       | $\bigcup_k \text{TIME}(n^k)$     | Efficiently solvable     |
+| $NP$      | Polynomial-time verifiable       | Short certificates       |
+| $PSPACE$  | $\bigcup_k \text{SPACE}(n^k)$    | Game-like problems       |
+| $EXPTIME$ | $\bigcup_k \text{TIME}(2^{n^k})$ | Provably hard            |
 
 Key theorems:
+
 - Savitch: $\text{NSPACE}(f) \subseteq \text{SPACE}(f^2)$ → $PSPACE = NPSPACE$
 - Immerman-Szelepcsényi: $\text{NSPACE}(f) = \text{co-NSPACE}(f)$ → $NL = \text{co-}NL$
 - Hierarchy: $L \neq PSPACE$, $P \neq EXPTIME$
@@ -404,30 +412,29 @@ Key theorems:
 
 A TM processes input $w$ of length $n$ by copying $w$ to the work tape, then sorting it using bubble sort. What is its space complexity?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The work tape needs to hold the entire input plus constant extra space for swapping. Space complexity: $O(n)$.
 
 This TM is in $\text{SPACE}(n) \subseteq PSPACE$ but not necessarily in $L$.
-</details>
+
+:::
 
 ### Exercise 2: L ⊆ NL
 
 Prove that $L \subseteq NL$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Any deterministic TM is a special case of a nondeterministic TM (one that never uses nondeterministic choices). If $M$ is a DTM using $O(\log n)$ space, it's also an NTM using $O(\log n)$ space. Therefore $\text{SPACE}(\log n) \subseteq \text{NSPACE}(\log n)$, i.e., $L \subseteq NL$. ∎
-</details>
+
+:::
 
 ### Exercise 3: Configuration Counting
 
 A TM has 5 states, tape alphabet of size 3, and uses at most $\log_2 n$ tape cells. How many possible configurations does it have?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 A configuration consists of: state × head position × tape contents.
 
@@ -439,65 +446,68 @@ A configuration consists of: state × head position × tape contents.
 Total configurations: $5 \cdot \log_2 n \cdot n \cdot n^{\log_2 3} = O(n^{2.585} \log n)$
 
 This is polynomial in $n$, confirming that the machine runs in polynomial time (consistent with $L \subseteq P$).
-</details>
+
+:::
 
 ### Exercise 4: NP ⊆ PSPACE
 
 Give a detailed proof that $NP \subseteq PSPACE$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $L \in NP$. Then there exists a polynomial-time verifier $V$ such that $w \in L \iff \exists c$ with $|c| \leq n^k$ and $V(w,c)$ accepts.
 
 **PSPACE algorithm for $L$:**
+
 1. For each string $c$ with $|c| \leq n^k$ (enumerate in lexicographic order):
    a. Simulate $V(w, c)$
    b. If $V$ accepts, ACCEPT
 2. REJECT
 
 **Space analysis:**
+
 - Storing current certificate $c$: $O(n^k)$ space
 - Simulating $V(w,c)$: $V$ runs in $O(n^k)$ time, so uses $O(n^k)$ space
 - After each certificate, we **reuse** the space (erase and try next $c$)
 
 Total space: $O(n^k)$, which is polynomial. So $L \in PSPACE$. ∎
-</details>
+
+:::
 
 ### Exercise 5: Savitch's Theorem Application
 
 Using Savitch's theorem, what is the deterministic space needed to simulate an NTM that uses $n^2$ space?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 By Savitch's theorem: $\text{NSPACE}(n^2) \subseteq \text{SPACE}((n^2)^2) = \text{SPACE}(n^4)$.
 
 So we need at most $O(n^4)$ deterministic space to simulate an NTM using $n^2$ space.
-</details>
+
+:::
 
 ### Exercise 6: Reachability in L?
 
 Is the following problem in L? "Given a directed graph $G$ and vertex $s$, does $s$ have out-degree 0?"
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes! The algorithm:
+
 1. Scan the edge list
 2. For each edge $(u, v)$, check if $u = s$
 3. If any edge starts at $s$, reject (out-degree $> 0$)
 4. If no edge starts at $s$, accept (out-degree $= 0$)
 
 Space: we only need to store $s$ (given on input tape, read-only) and compare with each edge. Work tape uses $O(1)$ extra space. Since $O(1) \subseteq O(\log n)$, this is in L.
-</details>
+
+:::
 
 ### Exercise 7: Space vs Time Trade-off
 
 A problem $L$ can be solved in $O(n^2)$ time or $O(n)$ space. What can you conclude about $L$'s complexity class membership?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 From the time bound: $L \in \text{TIME}(n^2) \subseteq P$.
 
@@ -508,7 +518,8 @@ The time bound is more informative here: $L \in P$ (which already implies $L \in
 From $\text{SPACE}(n) \subseteq \text{TIME}(2^{O(n)})$: the space bound guarantees at most exponential time, but the time bound gives us polynomial — much better.
 
 Key insight: knowing a problem is in P is always at least as strong as knowing it's in PSPACE. The space bound is useful mainly when the time bound is unknown.
-</details>
+
+:::
 
 ---
 

@@ -16,16 +16,16 @@ Despite being over 30 years old, these fallacies remain **just as relevant today
 
 ### The 8 Fallacies at a Glance
 
-| # | Fallacy | Reality |
-|---|---------|---------|
-| 1 | The network is reliable | Networks fail all the time |
-| 2 | Latency is zero | Every network hop adds delay |
-| 3 | Bandwidth is infinite | Bandwidth is limited and costly |
-| 4 | The network is secure | Networks are attack surfaces |
-| 5 | Topology doesn't change | Network topology changes constantly |
-| 6 | There is one administrator | Many teams manage the network |
-| 7 | Transport cost is zero | Serialization and transmission have real costs |
-| 8 | The network is homogeneous | Networks use diverse technologies |
+| #   | Fallacy                    | Reality                                        |
+| --- | -------------------------- | ---------------------------------------------- |
+| 1   | The network is reliable    | Networks fail all the time                     |
+| 2   | Latency is zero            | Every network hop adds delay                   |
+| 3   | Bandwidth is infinite      | Bandwidth is limited and costly                |
+| 4   | The network is secure      | Networks are attack surfaces                   |
+| 5   | Topology doesn't change    | Network topology changes constantly            |
+| 6   | There is one administrator | Many teams manage the network                  |
+| 7   | Transport cost is zero     | Serialization and transmission have real costs |
+| 8   | The network is homogeneous | Networks use diverse technologies              |
 
 ---
 
@@ -41,14 +41,14 @@ Developers who've only built single-machine applications assume network communic
 
 Networks fail in many ways:
 
-| Failure Mode | Cause | Frequency |
-|-------------|-------|-----------|
-| **Packet loss** | Congested routers drop packets | Common (0.1-1% on the internet) |
-| **Connection reset** | Server crashes, firewall kills idle connections | Common |
-| **DNS failure** | DNS server down or misconfigured | Occasional |
-| **Hardware failure** | Switch, router, or NIC dies | Regular in large deployments |
-| **Cable cut** | Construction, animals, anchors damage cables | Happens to undersea cables yearly |
-| **Partition** | Network split — some nodes can't reach others | Rare but devastating |
+| Failure Mode         | Cause                                           | Frequency                         |
+| -------------------- | ----------------------------------------------- | --------------------------------- |
+| **Packet loss**      | Congested routers drop packets                  | Common (0.1-1% on the internet)   |
+| **Connection reset** | Server crashes, firewall kills idle connections | Common                            |
+| **DNS failure**      | DNS server down or misconfigured                | Occasional                        |
+| **Hardware failure** | Switch, router, or NIC dies                     | Regular in large deployments      |
+| **Cable cut**        | Construction, animals, anchors damage cables    | Happens to undersea cables yearly |
+| **Partition**        | Network split — some nodes can't reach others   | Rare but devastating              |
 
 ### Real-World Examples
 
@@ -82,6 +82,7 @@ def send_with_retry(message, destination, max_retries=3):
 ```
 
 **Key patterns**:
+
 - **Retry with exponential backoff** — Don't hammer a failing server
 - **Circuit breakers** — Stop calling a service that's consistently failing
 - **Timeouts** — Never wait forever for a response
@@ -111,16 +112,16 @@ Service A failing:
 
 Even within a single data center, network latency is **orders of magnitude** greater than local operations:
 
-| Operation | Latency |
-|-----------|---------|
-| L1 cache reference | 0.5 ns |
-| L2 cache reference | 7 ns |
-| RAM access | 100 ns |
-| SSD read | 16,000 ns (16 μs) |
-| **Network round-trip (same data center)** | **500,000 ns (0.5 ms)** |
-| **Network round-trip (same region)** | **5,000,000 ns (5 ms)** |
-| **Network round-trip (cross-continent)** | **100,000,000 ns (100 ms)** |
-| HDD seek | 10,000,000 ns (10 ms) |
+| Operation                                 | Latency                     |
+| ----------------------------------------- | --------------------------- |
+| L1 cache reference                        | 0.5 ns                      |
+| L2 cache reference                        | 7 ns                        |
+| RAM access                                | 100 ns                      |
+| SSD read                                  | 16,000 ns (16 μs)           |
+| **Network round-trip (same data center)** | **500,000 ns (0.5 ms)**     |
+| **Network round-trip (same region)**      | **5,000,000 ns (5 ms)**     |
+| **Network round-trip (cross-continent)**  | **100,000,000 ns (100 ms)** |
+| HDD seek                                  | 10,000,000 ns (10 ms)       |
 
 A network call within the same data center is **5,000x slower** than a RAM access. A cross-continent call is **1,000,000x slower**.
 
@@ -204,13 +205,13 @@ Every additional network hop eats into your budget.
 
 Bandwidth is finite, expensive, and shared:
 
-| Connection | Typical Bandwidth |
-|-----------|------------------|
-| Home WiFi | 50-500 Mbps |
-| 4G Mobile | 10-50 Mbps |
-| Server NIC | 1-25 Gbps |
-| Data center backbone | 100-400 Gbps |
-| Undersea cable | 200-500 Tbps (shared by millions) |
+| Connection           | Typical Bandwidth                 |
+| -------------------- | --------------------------------- |
+| Home WiFi            | 50-500 Mbps                       |
+| 4G Mobile            | 10-50 Mbps                        |
+| Server NIC           | 1-25 Gbps                         |
+| Data center backbone | 100-400 Gbps                      |
+| Undersea cable       | 200-500 Tbps (shared by millions) |
 
 ### When Bandwidth Matters
 
@@ -262,12 +263,12 @@ This means 12.5 MB of data can be in the network at any moment. TCP's window siz
 }
 ```
 
-| Format | Size for 1000 records |
-|--------|----------------------|
-| XML | ~1.2 MB |
-| JSON | ~800 KB |
-| Protocol Buffers | ~300 KB |
-| Compressed Protobuf | ~100 KB |
+| Format              | Size for 1000 records |
+| ------------------- | --------------------- |
+| XML                 | ~1.2 MB               |
+| JSON                | ~800 KB               |
+| Protocol Buffers    | ~300 KB               |
+| Compressed Protobuf | ~100 KB               |
 
 ---
 
@@ -294,14 +295,14 @@ Any hop could be:
 
 ### Common Attack Vectors
 
-| Attack | Description | Mitigation |
-|--------|-------------|------------|
-| **Eavesdropping** | Reading unencrypted traffic | TLS/SSL encryption |
-| **Man-in-the-middle** | Intercepting and altering traffic | Certificate pinning, mutual TLS |
-| **Replay attacks** | Re-sending captured valid requests | Nonces, timestamps, HMAC |
-| **DNS spoofing** | Redirecting DNS to malicious servers | DNSSEC, DNS over HTTPS |
-| **DDoS** | Overwhelming a service with traffic | Rate limiting, CDN, WAF |
-| **Injection** | Sending malicious data in requests | Input validation, parameterized queries |
+| Attack                | Description                          | Mitigation                              |
+| --------------------- | ------------------------------------ | --------------------------------------- |
+| **Eavesdropping**     | Reading unencrypted traffic          | TLS/SSL encryption                      |
+| **Man-in-the-middle** | Intercepting and altering traffic    | Certificate pinning, mutual TLS         |
+| **Replay attacks**    | Re-sending captured valid requests   | Nonces, timestamps, HMAC                |
+| **DNS spoofing**      | Redirecting DNS to malicious servers | DNSSEC, DNS over HTTPS                  |
+| **DDoS**              | Overwhelming a service with traffic  | Rate limiting, CDN, WAF                 |
+| **Injection**         | Sending malicious data in requests   | Input validation, parameterized queries |
 
 ### How to Design for It
 
@@ -319,6 +320,7 @@ connection = http.client.HTTPSConnection(
 ```
 
 **Security principles for distributed systems**:
+
 - **Encrypt everything in transit** — Use TLS for all internal and external communication
 - **Authenticate all parties** — Mutual TLS (mTLS) between services
 - **Authorize every request** — Don't trust internal traffic automatically
@@ -351,13 +353,13 @@ Service meshes (like Istio, Linkerd) help by automatically providing mTLS betwee
 
 Network topology changes constantly:
 
-| Change | Cause | Frequency |
-|--------|-------|-----------|
-| Server added/removed | Auto-scaling, maintenance | Daily |
-| Route change | BGP updates, traffic engineering | Continuously |
-| Failover | Hardware failure, disaster recovery | Weekly-monthly |
-| Cloud instance relocation | Spot instances, rebalancing | Hourly |
-| DNS changes | Service discovery updates | Continuously |
+| Change                    | Cause                               | Frequency      |
+| ------------------------- | ----------------------------------- | -------------- |
+| Server added/removed      | Auto-scaling, maintenance           | Daily          |
+| Route change              | BGP updates, traffic engineering    | Continuously   |
+| Failover                  | Hardware failure, disaster recovery | Weekly-monthly |
+| Cloud instance relocation | Spot instances, rebalancing         | Hourly         |
+| DNS changes               | Service discovery updates           | Continuously   |
 
 ### Consequences
 
@@ -377,6 +379,7 @@ DATABASE_HOST = service_registry.lookup("database-primary")
 ```
 
 **Key patterns**:
+
 - **Service discovery** — Use systems like Consul, etcd, or Kubernetes DNS to find services by name
 - **Load balancers** — Abstract away individual server addresses
 - **Health checks** — Continuously verify that endpoints are reachable
@@ -436,12 +439,12 @@ $$\text{Overall availability} = (0.999)^5 = 0.995 = 99.5\%$$
 That's only **99.5%** — not 99.9%! Each dependency **multiplies** your downtime.
 
 | Dependencies | Compound Availability | Annual Downtime |
-|-------------|----------------------|-----------------|
-| 1 | 99.9% | 8.7 hours |
-| 3 | 99.7% | 26.3 hours |
-| 5 | 99.5% | 43.8 hours |
-| 10 | 99.0% | 87.6 hours |
-| 20 | 98.0% | 175.2 hours |
+| ------------ | --------------------- | --------------- |
+| 1            | 99.9%                 | 8.7 hours       |
+| 3            | 99.7%                 | 26.3 hours      |
+| 5            | 99.5%                 | 43.8 hours      |
+| 10           | 99.0%                 | 87.6 hours      |
+| 20           | 98.0%                 | 175.2 hours     |
 
 ### How to Design for It
 
@@ -496,13 +499,13 @@ print(f"Payload:     {len(json_bytes) / 1024:.1f} KB")
 
 Cloud providers charge for network traffic:
 
-| Traffic Type | AWS Cost (approximate) |
-|-------------|----------------------|
-| Same AZ | Free |
-| Cross AZ (same region) | $0.01/GB |
-| Cross region | $0.02/GB |
-| Internet egress | $0.09/GB |
-| CloudFront (CDN) | $0.085/GB |
+| Traffic Type           | AWS Cost (approximate) |
+| ---------------------- | ---------------------- |
+| Same AZ                | Free                   |
+| Cross AZ (same region) | $0.01/GB               |
+| Cross region           | $0.02/GB               |
+| Internet egress        | $0.09/GB               |
+| CloudFront (CDN)       | $0.085/GB              |
 
 For a service doing 1 TB/day of cross-region traffic: $0.02 × 1,000 × 30 = **$600/month** just for network!
 
@@ -544,17 +547,17 @@ Co-locating services saves real money at scale!
 
 Real networks are a patchwork of different technologies:
 
-| Layer | Heterogeneity |
-|-------|--------------|
-| **Physical** | Ethernet, WiFi, 5G, fiber, satellite |
-| **Protocols** | TCP, UDP, HTTP/1.1, HTTP/2, HTTP/3 (QUIC), gRPC, WebSocket |
-| **Serialization** | JSON, XML, Protobuf, Avro, MessagePack, CBOR |
-| **Encoding** | UTF-8, UTF-16, ASCII, Latin-1 |
-| **Byte order** | Big-endian, little-endian |
-| **OS** | Linux, Windows, macOS, embedded RTOS |
-| **Languages** | Java, Python, Go, Rust, C++, JavaScript |
-| **Time zones** | UTC, local, with/without DST |
-| **Date formats** | ISO 8601, Unix timestamps, locale-specific |
+| Layer             | Heterogeneity                                              |
+| ----------------- | ---------------------------------------------------------- |
+| **Physical**      | Ethernet, WiFi, 5G, fiber, satellite                       |
+| **Protocols**     | TCP, UDP, HTTP/1.1, HTTP/2, HTTP/3 (QUIC), gRPC, WebSocket |
+| **Serialization** | JSON, XML, Protobuf, Avro, MessagePack, CBOR               |
+| **Encoding**      | UTF-8, UTF-16, ASCII, Latin-1                              |
+| **Byte order**    | Big-endian, little-endian                                  |
+| **OS**            | Linux, Windows, macOS, embedded RTOS                       |
+| **Languages**     | Java, Python, Go, Rust, C++, JavaScript                    |
+| **Time zones**    | UTC, local, with/without DST                               |
+| **Date formats**  | ISO 8601, Unix timestamps, locale-specific                 |
 
 ### The Interoperability Challenge
 
@@ -599,16 +602,16 @@ local_time = now.astimezone(user_timezone)
 
 ## Summary Table: All 8 Fallacies
 
-| # | Fallacy | Consequence of Believing It | How to Avoid |
-|---|---------|---------------------------|--------------|
-| 1 | Network is reliable | Dropped messages, lost data | Retries, idempotency, circuit breakers |
-| 2 | Latency is zero | Slow UX, chatty protocols | Batching, caching, async |
-| 3 | Bandwidth is infinite | Network congestion, slow transfers | Compression, pagination, efficient formats |
-| 4 | Network is secure | Data breaches, MITM attacks | TLS, mTLS, zero trust |
-| 5 | Topology doesn't change | Broken connections, stale routes | Service discovery, health checks |
-| 6 | One administrator | Coordination failures, blame games | SLAs, monitoring, fallbacks |
-| 7 | Transport cost is zero | Wasted CPU, high cloud bills | Efficient serialization, co-location |
-| 8 | Network is homogeneous | Integration failures, encoding bugs | Standard protocols, schemas |
+| #   | Fallacy                 | Consequence of Believing It         | How to Avoid                               |
+| --- | ----------------------- | ----------------------------------- | ------------------------------------------ |
+| 1   | Network is reliable     | Dropped messages, lost data         | Retries, idempotency, circuit breakers     |
+| 2   | Latency is zero         | Slow UX, chatty protocols           | Batching, caching, async                   |
+| 3   | Bandwidth is infinite   | Network congestion, slow transfers  | Compression, pagination, efficient formats |
+| 4   | Network is secure       | Data breaches, MITM attacks         | TLS, mTLS, zero trust                      |
+| 5   | Topology doesn't change | Broken connections, stale routes    | Service discovery, health checks           |
+| 6   | One administrator       | Coordination failures, blame games  | SLAs, monitoring, fallbacks                |
+| 7   | Transport cost is zero  | Wasted CPU, high cloud bills        | Efficient serialization, co-location       |
+| 8   | Network is homogeneous  | Integration failures, encoding bugs | Standard protocols, schemas                |
 
 ---
 
@@ -656,8 +659,7 @@ For each scenario, identify which fallacy (or fallacies) are being violated:
 6. An architect designs a system with 15 external API dependencies and promises 99.99% uptime
 7. A developer uses `datetime.now()` (local time) in log timestamps across global services
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. **Fallacy 1** (Network is reliable) — No retry, no error handling
 2. **Fallacy 2** (Latency is zero) — Chatty protocol, no batching
@@ -667,7 +669,7 @@ For each scenario, identify which fallacy (or fallacies) are being violated:
 6. **Fallacy 6** (One administrator) — Compound availability: $(0.9999)^{15} = 99.85\%$, not 99.99%
 7. **Fallacy 8** (Network is homogeneous) — Assuming all servers use the same timezone
 
-</details>
+:::
 
 ### Exercise 2: Design Review
 
@@ -676,33 +678,32 @@ Review this code and identify all the fallacies it assumes:
 ```java
 public class OrderService {
     private static final String PAYMENT_URL = "http://10.0.1.42:8080";
-    
+
     public Order createOrder(OrderRequest request) {
         // Call payment service
         PaymentResult payment = httpClient.post(
             PAYMENT_URL + "/charge",
             request.getPaymentInfo()
         );
-        
+
         // Call inventory service
         InventoryResult inventory = httpClient.post(
             "http://10.0.1.43:8081/reserve",
             request.getItems()
         );
-        
+
         // Call notification service
         httpClient.post(
             "http://10.0.1.44:8082/notify",
             new NotificationRequest(request.getUserEmail(), "Order placed!")
         );
-        
+
         return new Order(payment, inventory);
     }
 }
 ```
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 - **Fallacy 1**: No error handling, no retries — what if payment service is down?
 - **Fallacy 2**: Three sequential network calls — should batch or parallelize
@@ -712,22 +713,23 @@ public class OrderService {
 
 Improved version would use service discovery, HTTPS, retry logic, parallel calls for independent operations, and async notification.
 
-</details>
+:::
 
 ### Exercise 3: Calculate the Cost
 
 Your microservice architecture has:
+
 - 20 services
 - Each service averages 100 inter-service calls/second
 - Average payload size: 5 KB
 - Services are spread across 3 AWS availability zones
 
 Calculate:
+
 1. Total inter-service traffic per day (in GB)
 2. Monthly cross-AZ network cost (at $0.01/GB per direction)
 
-<details>
-<summary>Click to see answers</summary>
+:::details Click to see answers
 
 1. Traffic per day:
    - 20 services × 100 calls/s = 2,000 calls/second
@@ -740,7 +742,7 @@ Calculate:
    - Cost (both directions): 17,280 × $0.01 × 2 = **$345.60/month**
    - That's just network transfer cost — not including compute, storage, etc.!
 
-</details>
+:::
 
 ---
 

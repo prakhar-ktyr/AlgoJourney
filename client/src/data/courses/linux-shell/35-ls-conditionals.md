@@ -110,11 +110,11 @@ echo "Your grade: $grade"
 
 ---
 
-## Test Commands: [ ] vs [[ ]] vs (( ))
+## Test Commands: `[ ]` vs `[[ ]]` vs `(( ))`
 
 Bash provides three ways to test conditions:
 
-### [ ] — Single brackets (POSIX test)
+### `[ ]` — Single brackets (POSIX test)
 
 ```bash
 # Works in all POSIX shells (sh, bash, dash, etc.)
@@ -123,7 +123,7 @@ if [ "$name" = "Alice" ]; then
 fi
 ```
 
-### [[ ]] — Double brackets (Bash extended test)
+### `[[ ]]` — Double brackets (Bash extended test)
 
 ```bash
 # Bash-specific, more features, safer
@@ -132,7 +132,7 @@ if [[ "$name" == "Alice" ]]; then
 fi
 ```
 
-### (( )) — Arithmetic evaluation
+### `(( ))` — Arithmetic evaluation
 
 ```bash
 # For numeric comparisons only
@@ -145,7 +145,7 @@ fi
 
 ## String Comparisons
 
-### Using [ ] (POSIX)
+### Using `[ ]` (POSIX)
 
 ```bash
 #!/bin/bash
@@ -175,7 +175,7 @@ if [ -n "$str1" ]; then
 fi
 ```
 
-### Using [[ ]] (Bash — recommended for strings)
+### Using `[[ ]]` (Bash — recommended for strings)
 
 ```bash
 #!/bin/bash
@@ -205,21 +205,21 @@ fi
 
 ### String comparison operators summary
 
-| Operator | Meaning | Context |
-|----------|---------|---------|
-| `=` | Equal | `[ ]` and `[[ ]]` |
-| `==` | Equal | `[[ ]]` only |
-| `!=` | Not equal | Both |
-| `-z` | Empty (zero length) | Both |
-| `-n` | Not empty (non-zero length) | Both |
-| `<` | Less than (alphabetical) | `[[ ]]` (needs `\<` in `[ ]`) |
-| `>` | Greater than (alphabetical) | `[[ ]]` (needs `\>` in `[ ]`) |
+| Operator | Meaning                     | Context                       |
+| -------- | --------------------------- | ----------------------------- |
+| `=`      | Equal                       | `[ ]` and `[[ ]]`             |
+| `==`     | Equal                       | `[[ ]]` only                  |
+| `!=`     | Not equal                   | Both                          |
+| `-z`     | Empty (zero length)         | Both                          |
+| `-n`     | Not empty (non-zero length) | Both                          |
+| `<`      | Less than (alphabetical)    | `[[ ]]` (needs `\<` in `[ ]`) |
+| `>`      | Greater than (alphabetical) | `[[ ]]` (needs `\>` in `[ ]`) |
 
 ---
 
 ## Integer Comparisons
 
-### Using [ ] with flags
+### Using `[ ]` with flags
 
 ```bash
 #!/bin/bash
@@ -237,16 +237,16 @@ if [ $a -ge $b ]; then echo "$a >= $b"; fi
 
 ### Integer comparison operators
 
-| Operator | Meaning |
-|----------|---------|
-| `-eq` | Equal |
-| `-ne` | Not equal |
-| `-lt` | Less than |
-| `-gt` | Greater than |
-| `-le` | Less than or equal |
-| `-ge` | Greater than or equal |
+| Operator | Meaning               |
+| -------- | --------------------- |
+| `-eq`    | Equal                 |
+| `-ne`    | Not equal             |
+| `-lt`    | Less than             |
+| `-gt`    | Greater than          |
+| `-le`    | Less than or equal    |
+| `-ge`    | Greater than or equal |
 
-### Using (( )) for numeric comparisons (cleaner)
+### Using `(( ))` for numeric comparisons (cleaner)
 
 ```bash
 #!/bin/bash
@@ -315,23 +315,23 @@ fi
 
 ### Complete file test operators
 
-| Operator | True if... |
-|----------|-----------|
-| `-f file` | Regular file exists |
-| `-d file` | Directory exists |
-| `-e file` | File exists (any type) |
-| `-r file` | File is readable |
-| `-w file` | File is writable |
-| `-x file` | File is executable |
-| `-s file` | File is non-empty (size > 0) |
-| `-L file` | File is a symbolic link |
-| `-p file` | File is a named pipe |
-| `-b file` | File is a block device |
-| `-c file` | File is a character device |
-| `-O file` | You own the file |
-| `-G file` | File's group matches yours |
-| `f1 -nt f2` | f1 is newer than f2 |
-| `f1 -ot f2` | f1 is older than f2 |
+| Operator    | True if...                   |
+| ----------- | ---------------------------- |
+| `-f file`   | Regular file exists          |
+| `-d file`   | Directory exists             |
+| `-e file`   | File exists (any type)       |
+| `-r file`   | File is readable             |
+| `-w file`   | File is writable             |
+| `-x file`   | File is executable           |
+| `-s file`   | File is non-empty (size > 0) |
+| `-L file`   | File is a symbolic link      |
+| `-p file`   | File is a named pipe         |
+| `-b file`   | File is a block device       |
+| `-c file`   | File is a character device   |
+| `-O file`   | You own the file             |
+| `-G file`   | File's group matches yours   |
+| `f1 -nt f2` | f1 is newer than f2          |
+| `f1 -ot f2` | f1 is older than f2          |
 
 **Practical example:**
 
@@ -460,16 +460,16 @@ fi
 
 ---
 
-## [[ ]] vs [ ] — Key Differences
+## `[[ ]]` vs `[ ]` — Key Differences
 
-| Feature | `[ ]` | `[[ ]]` |
-|---------|-------|---------|
-| POSIX compatible | Yes | No (bash only) |
-| Variable quoting | Required | Optional (but recommended) |
-| Pattern matching | No | Yes (`==` with `*`, `?`) |
-| Regex matching | No | Yes (`=~`) |
-| Logical `&&` `\|\|` inside | No (use `-a` `-o`) | Yes |
-| Word splitting | Yes | No |
+| Feature                    | `[ ]`              | `[[ ]]`                    |
+| -------------------------- | ------------------ | -------------------------- |
+| POSIX compatible           | Yes                | No (bash only)             |
+| Variable quoting           | Required           | Optional (but recommended) |
+| Pattern matching           | No                 | Yes (`==` with `*`, `?`)   |
+| Regex matching             | No                 | Yes (`=~`)                 |
+| Logical `&&` `\|\|` inside | No (use `-a` `-o`) | Yes                        |
+| Word splitting             | Yes                | No                         |
 
 ```bash
 #!/bin/bash
@@ -574,15 +574,15 @@ fi
 
 ## Summary
 
-| Construct | Usage |
-|-----------|-------|
-| `if [ ]; then ... fi` | Basic conditional |
-| `if ... else ... fi` | Two branches |
-| `if ... elif ... else ... fi` | Multiple branches |
-| `[ ]` | POSIX test (quote vars!) |
-| `[[ ]]` | Bash extended test (patterns, regex) |
-| `(( ))` | Arithmetic conditions |
-| `case ... esac` | Pattern-based branching |
+| Construct                     | Usage                                |
+| ----------------------------- | ------------------------------------ |
+| `if [ ]; then ... fi`         | Basic conditional                    |
+| `if ... else ... fi`          | Two branches                         |
+| `if ... elif ... else ... fi` | Multiple branches                    |
+| `[ ]`                         | POSIX test (quote vars!)             |
+| `[[ ]]`                       | Bash extended test (patterns, regex) |
+| `(( ))`                       | Arithmetic conditions                |
+| `case ... esac`               | Pattern-based branching              |
 
 **String tests:** `=`, `!=`, `-z`, `-n`
 **Integer tests:** `-eq`, `-ne`, `-lt`, `-gt`, `-le`, `-ge`

@@ -18,15 +18,15 @@ Azure Virtual Machines provide on-demand, scalable computing resources. A VM giv
 
 Azure organizes VM sizes into **series**, each optimized for different workloads:
 
-| Series | Optimized For | Example Use Cases |
-|--------|--------------|-------------------|
-| **B** | Burstable | Dev/test, small databases, low-traffic web servers |
-| **D** | General purpose | Enterprise apps, mid-tier databases, gaming servers |
-| **E** | Memory optimized | In-memory analytics, large caches, SAP HANA |
-| **F** | Compute optimized | Batch processing, gaming, CPU-intensive analytics |
-| **N** | GPU enabled | Machine learning, 3D rendering, video encoding |
-| **L** | Storage optimized | Big data, large databases, data warehousing |
-| **M** | Memory intensive | Very large in-memory databases (up to 4 TB RAM) |
+| Series | Optimized For     | Example Use Cases                                   |
+| ------ | ----------------- | --------------------------------------------------- |
+| **B**  | Burstable         | Dev/test, small databases, low-traffic web servers  |
+| **D**  | General purpose   | Enterprise apps, mid-tier databases, gaming servers |
+| **E**  | Memory optimized  | In-memory analytics, large caches, SAP HANA         |
+| **F**  | Compute optimized | Batch processing, gaming, CPU-intensive analytics   |
+| **N**  | GPU enabled       | Machine learning, 3D rendering, video encoding      |
+| **L**  | Storage optimized | Big data, large databases, data warehousing         |
+| **M**  | Memory intensive  | Very large in-memory databases (up to 4 TB RAM)     |
 
 ### VM Naming Convention
 
@@ -71,13 +71,13 @@ az vm open-port \
 
 Azure Managed Disks handle storage account management for you. They come in several performance tiers:
 
-| Disk Type | Max IOPS | Max Throughput | Best For |
-|-----------|----------|----------------|----------|
-| **Ultra Disk** | 160,000 | 4,000 MB/s | SAP HANA, top-tier databases |
-| **Premium SSD v2** | 80,000 | 1,200 MB/s | Production workloads needing tunable performance |
-| **Premium SSD** | 20,000 | 900 MB/s | Production and performance-sensitive workloads |
-| **Standard SSD** | 6,000 | 750 MB/s | Web servers, light enterprise apps |
-| **Standard HDD** | 2,000 | 500 MB/s | Backup, non-critical, infrequent access |
+| Disk Type          | Max IOPS | Max Throughput | Best For                                         |
+| ------------------ | -------- | -------------- | ------------------------------------------------ |
+| **Ultra Disk**     | 160,000  | 4,000 MB/s     | SAP HANA, top-tier databases                     |
+| **Premium SSD v2** | 80,000   | 1,200 MB/s     | Production workloads needing tunable performance |
+| **Premium SSD**    | 20,000   | 900 MB/s       | Production and performance-sensitive workloads   |
+| **Standard SSD**   | 6,000    | 750 MB/s       | Web servers, light enterprise apps               |
+| **Standard HDD**   | 2,000    | 500 MB/s       | Backup, non-critical, infrequent access          |
 
 ```bash
 # Create a managed disk
@@ -138,13 +138,13 @@ az monitor autoscale rule create \
 
 ### Availability Sets vs. Availability Zones
 
-| Feature | Availability Sets | Availability Zones |
-|---------|------------------|--------------------|
-| **Scope** | Single data center | Across data centers |
-| **Fault domains** | Up to 3 | Each zone is a fault domain |
-| **Update domains** | Up to 20 | Managed per zone |
-| **SLA** | 99.95% | 99.99% |
-| **Use case** | Protect from rack failures | Protect from data center failures |
+| Feature            | Availability Sets          | Availability Zones                |
+| ------------------ | -------------------------- | --------------------------------- |
+| **Scope**          | Single data center         | Across data centers               |
+| **Fault domains**  | Up to 3                    | Each zone is a fault domain       |
+| **Update domains** | Up to 20                   | Managed per zone                  |
+| **SLA**            | 99.95%                     | 99.99%                            |
+| **Use case**       | Protect from rack failures | Protect from data center failures |
 
 ```bash
 # Create an availability set
@@ -165,13 +165,13 @@ Azure App Service is a fully managed platform for building, deploying, and scali
 
 An App Service Plan defines the compute resources for your app:
 
-| Tier | Features | Use Case |
-|------|----------|----------|
-| **Free (F1)** | Shared infrastructure, 1 GB disk, no custom domain | Testing and exploration |
-| **Basic (B1-B3)** | Dedicated compute, custom domains, manual scale | Dev/test environments |
-| **Standard (S1-S3)** | Auto-scale, deployment slots, VNet integration | Production workloads |
-| **Premium (P1-P3v3)** | Enhanced performance, more slots, zone redundancy | High-traffic production |
-| **Isolated (I1-I3v2)** | Private environment (ASE), network isolation | Enterprise compliance |
+| Tier                   | Features                                           | Use Case                |
+| ---------------------- | -------------------------------------------------- | ----------------------- |
+| **Free (F1)**          | Shared infrastructure, 1 GB disk, no custom domain | Testing and exploration |
+| **Basic (B1-B3)**      | Dedicated compute, custom domains, manual scale    | Dev/test environments   |
+| **Standard (S1-S3)**   | Auto-scale, deployment slots, VNet integration     | Production workloads    |
+| **Premium (P1-P3v3)**  | Enhanced performance, more slots, zone redundancy  | High-traffic production |
+| **Isolated (I1-I3v2)** | Private environment (ASE), network isolation       | Enterprise compliance   |
 
 ```bash
 # Create an App Service Plan
@@ -242,14 +242,14 @@ Azure Functions is a **serverless** compute service that lets you run event-driv
 
 **Triggers** cause a function to run. Each function must have exactly one trigger:
 
-| Trigger Type | Description | Example |
-|-------------|-------------|---------|
-| **HTTP** | Runs on HTTP request | REST API endpoints |
-| **Timer** | Runs on a schedule (CRON) | Scheduled cleanup jobs |
-| **Blob** | Runs when a blob is added/modified | Image processing pipeline |
-| **Queue** | Runs when a queue message arrives | Order processing |
-| **Event Hub** | Runs on event stream data | IoT telemetry ingestion |
-| **Cosmos DB** | Runs on document changes | Change feed processing |
+| Trigger Type  | Description                        | Example                   |
+| ------------- | ---------------------------------- | ------------------------- |
+| **HTTP**      | Runs on HTTP request               | REST API endpoints        |
+| **Timer**     | Runs on a schedule (CRON)          | Scheduled cleanup jobs    |
+| **Blob**      | Runs when a blob is added/modified | Image processing pipeline |
+| **Queue**     | Runs when a queue message arrives  | Order processing          |
+| **Event Hub** | Runs on event stream data          | IoT telemetry ingestion   |
+| **Cosmos DB** | Runs on document changes           | Change feed processing    |
 
 **Bindings** connect your function to other resources (input or output) without writing boilerplate:
 
@@ -315,6 +315,7 @@ df.app.orchestration("orderWorkflow", function* (context) {
 ```
 
 Durable Functions patterns include:
+
 - **Function chaining** — sequential steps
 - **Fan-out/fan-in** — parallel processing
 - **Async HTTP APIs** — long-running operations
@@ -329,12 +330,12 @@ Azure Blob Storage is optimized for storing massive amounts of unstructured data
 
 ### Access Tiers
 
-| Tier | Storage Cost | Access Cost | Min Retention | Use Case |
-|------|-------------|-------------|---------------|----------|
-| **Hot** | Highest | Lowest | None | Frequently accessed data |
-| **Cool** | Lower | Higher | 30 days | Infrequently accessed, stored 30+ days |
-| **Cold** | Even lower | Even higher | 90 days | Rarely accessed, stored 90+ days |
-| **Archive** | Lowest | Highest | 180 days | Compliance, long-term backup |
+| Tier        | Storage Cost | Access Cost | Min Retention | Use Case                               |
+| ----------- | ------------ | ----------- | ------------- | -------------------------------------- |
+| **Hot**     | Highest      | Lowest      | None          | Frequently accessed data               |
+| **Cool**    | Lower        | Higher      | 30 days       | Infrequently accessed, stored 30+ days |
+| **Cold**    | Even lower   | Even higher | 90 days       | Rarely accessed, stored 90+ days       |
+| **Archive** | Lowest       | Highest     | 180 days      | Compliance, long-term backup           |
 
 > **Note:** Archive tier data is offline. Rehydrating to Hot or Cool can take up to 15 hours (standard) or 1 hour (high priority).
 
@@ -437,13 +438,13 @@ az storage entity insert \
   --entity PartitionKey=US RowKey=001 Name="Alice Smith" Email="alice@example.com"
 ```
 
-| Feature | Table Storage | Cosmos DB Table API |
-|---------|--------------|---------------------|
-| **Latency** | Variable | < 10 ms guaranteed |
-| **Throughput** | Up to 20,000 ops/s | Unlimited (with RUs) |
-| **Global distribution** | Single region | Multi-region |
-| **Indexing** | Primary key only | Automatic secondary |
-| **Cost** | Very low | Higher |
+| Feature                 | Table Storage      | Cosmos DB Table API  |
+| ----------------------- | ------------------ | -------------------- |
+| **Latency**             | Variable           | < 10 ms guaranteed   |
+| **Throughput**          | Up to 20,000 ops/s | Unlimited (with RUs) |
+| **Global distribution** | Single region      | Multi-region         |
+| **Indexing**            | Primary key only   | Automatic secondary  |
+| **Cost**                | Very low           | Higher               |
 
 ### Queue Storage
 
@@ -507,14 +508,14 @@ az storage fs file upload \
 
 ## Azure Storage Comparison Summary
 
-| Service | Data Type | Protocol | Best For |
-|---------|-----------|----------|----------|
-| **Blob Storage** | Unstructured (files, images, videos) | REST/HTTP | Media, backups, static content |
-| **Azure Files** | File shares | SMB, NFS | Lift-and-shift, shared config files |
-| **Disk Storage** | Block storage (VHDs) | Attached to VM | VM OS and data disks |
-| **Table Storage** | Semi-structured (key-value) | REST/HTTP | IoT data, user profiles, metadata |
-| **Queue Storage** | Messages (up to 64 KB) | REST/HTTP | Decoupling, task queues |
-| **Data Lake Gen2** | Analytics data (big data) | REST/HTTP, HDFS | Data lakes, big data pipelines |
+| Service            | Data Type                            | Protocol        | Best For                            |
+| ------------------ | ------------------------------------ | --------------- | ----------------------------------- |
+| **Blob Storage**   | Unstructured (files, images, videos) | REST/HTTP       | Media, backups, static content      |
+| **Azure Files**    | File shares                          | SMB, NFS        | Lift-and-shift, shared config files |
+| **Disk Storage**   | Block storage (VHDs)                 | Attached to VM  | VM OS and data disks                |
+| **Table Storage**  | Semi-structured (key-value)          | REST/HTTP       | IoT data, user profiles, metadata   |
+| **Queue Storage**  | Messages (up to 64 KB)               | REST/HTTP       | Decoupling, task queues             |
+| **Data Lake Gen2** | Analytics data (big data)            | REST/HTTP, HDFS | Data lakes, big data pipelines      |
 
 ---
 
@@ -523,13 +524,13 @@ az storage fs file upload \
 ### Exercise 1: VM Deployment
 
 Using Azure CLI, write the commands to:
+
 1. Create a resource group named `webapp-rg` in `westus2`
 2. Create a `Standard_D2s_v5` VM named `webserver` running Ubuntu
 3. Open ports 80 and 443
 4. Attach a 64 GB Premium SSD data disk
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```bash
 # 1. Resource group
@@ -553,17 +554,17 @@ az disk create --resource-group webapp-rg --name webserver-data --size-gb 64 --s
 az vm disk attach --resource-group webapp-rg --vm-name webserver --name webserver-data
 ```
 
-</details>
+:::
 
 ### Exercise 2: Storage Lifecycle
 
 Design a lifecycle management policy that:
+
 - Moves blobs in the `logs/` prefix to Cool tier after 14 days
 - Moves them to Archive tier after 60 days
 - Deletes them after 180 days
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```json
 {
@@ -589,18 +590,18 @@ Design a lifecycle management policy that:
 }
 ```
 
-</details>
+:::
 
 ### Exercise 3: Serverless Function
 
 Write an Azure Function (Node.js) that:
+
 - Triggers on HTTP POST requests
 - Accepts a JSON body with `{ "name": "...", "email": "..." }`
 - Validates the input
 - Returns a 201 response with a welcome message
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```javascript
 export default async function (context, req) {
@@ -633,7 +634,7 @@ export default async function (context, req) {
 }
 ```
 
-</details>
+:::
 
 ---
 

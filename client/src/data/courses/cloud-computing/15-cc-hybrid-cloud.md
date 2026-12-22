@@ -18,11 +18,11 @@ A **hybrid cloud** is a computing environment that combines **private cloud** (o
 
 These terms are often confused:
 
-| Term | Definition |
-|---|---|
-| **Hybrid cloud** | Private cloud/on-premises + public cloud, working together |
-| **Multi-cloud** | Multiple public clouds (e.g., AWS + Azure), not necessarily connected to private infrastructure |
-| **Hybrid multi-cloud** | Private cloud + multiple public clouds, all integrated |
+| Term                   | Definition                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| **Hybrid cloud**       | Private cloud/on-premises + public cloud, working together                                      |
+| **Multi-cloud**        | Multiple public clouds (e.g., AWS + Azure), not necessarily connected to private infrastructure |
+| **Hybrid multi-cloud** | Private cloud + multiple public clouds, all integrated                                          |
 
 ```
 Hybrid Cloud                    Multi-Cloud
@@ -94,12 +94,12 @@ Different tiers of the application run in different environments.
 
 Primary workloads run on-premises; the public cloud serves as the DR site.
 
-| DR Strategy | RPO | RTO | Cost | Description |
-|---|---|---|---|---|
-| **Backup & Restore** | Hours | Hours | Low | Back up data to cloud; restore when needed |
-| **Pilot Light** | Minutes | 30–60 min | Medium | Core services pre-provisioned in cloud, scaled up on failover |
-| **Warm Standby** | Seconds | Minutes | Medium–High | Smaller replica running in cloud, scaled up on failover |
-| **Hot Standby** | Near-zero | Seconds | High | Full replica running in cloud, instant failover |
+| DR Strategy          | RPO       | RTO       | Cost        | Description                                                   |
+| -------------------- | --------- | --------- | ----------- | ------------------------------------------------------------- |
+| **Backup & Restore** | Hours     | Hours     | Low         | Back up data to cloud; restore when needed                    |
+| **Pilot Light**      | Minutes   | 30–60 min | Medium      | Core services pre-provisioned in cloud, scaled up on failover |
+| **Warm Standby**     | Seconds   | Minutes   | Medium–High | Smaller replica running in cloud, scaled up on failover       |
+| **Hot Standby**      | Near-zero | Seconds   | High        | Full replica running in cloud, instant failover               |
 
 ```yaml
 # Example: AWS CloudFormation for DR pilot light
@@ -107,7 +107,7 @@ Resources:
   DRDatabase:
     Type: AWS::RDS::DBInstance
     Properties:
-      DBInstanceClass: db.t3.medium  # Smaller than production
+      DBInstanceClass: db.t3.medium # Smaller than production
       Engine: mysql
       SourceDBInstanceIdentifier: arn:aws:rds:us-east-1:123456:db:prod-db
       # Read replica that can be promoted during failover
@@ -115,8 +115,8 @@ Resources:
   DRAutoScaling:
     Type: AWS::AutoScaling::AutoScalingGroup
     Properties:
-      MinSize: "1"        # Minimal during normal operations
-      MaxSize: "20"       # Scale up during failover
+      MinSize: "1" # Minimal during normal operations
+      MaxSize: "20" # Scale up during failover
       DesiredCapacity: "1"
 ```
 
@@ -169,24 +169,24 @@ aws ec2 create-vpn-connection \
   --options "{\"StaticRoutesOnly\": false}"
 ```
 
-| Aspect | Detail |
-|---|---|
-| **Bandwidth** | Limited by internet connection (typically 1–10 Gbps) |
-| **Latency** | Variable (depends on internet path) |
-| **Cost** | Low (cloud VPN gateway fee + internet costs) |
-| **Setup time** | Hours |
-| **Encryption** | IPsec (always encrypted) |
-| **Reliability** | Depends on internet quality |
+| Aspect          | Detail                                               |
+| --------------- | ---------------------------------------------------- |
+| **Bandwidth**   | Limited by internet connection (typically 1–10 Gbps) |
+| **Latency**     | Variable (depends on internet path)                  |
+| **Cost**        | Low (cloud VPN gateway fee + internet costs)         |
+| **Setup time**  | Hours                                                |
+| **Encryption**  | IPsec (always encrypted)                             |
+| **Reliability** | Depends on internet quality                          |
 
 ### 2. Dedicated / Direct Connection
 
 A private, dedicated network link between your data center and the cloud provider.
 
-| Provider | Service Name | Max Bandwidth |
-|---|---|---|
-| **AWS** | Direct Connect | 100 Gbps |
-| **Azure** | ExpressRoute | 100 Gbps |
-| **GCP** | Cloud Interconnect | 100 Gbps |
+| Provider  | Service Name       | Max Bandwidth |
+| --------- | ------------------ | ------------- |
+| **AWS**   | Direct Connect     | 100 Gbps      |
+| **Azure** | ExpressRoute       | 100 Gbps      |
+| **GCP**   | Cloud Interconnect | 100 Gbps      |
 
 ```
 ┌──────────────┐    Dedicated Fiber Link     ┌──────────────┐
@@ -217,14 +217,14 @@ aws directconnect create-private-virtual-interface \
     virtualGatewayId=vgw-xyz789
 ```
 
-| Aspect | Detail |
-|---|---|
-| **Bandwidth** | 1–100 Gbps (dedicated) |
-| **Latency** | Low and consistent |
-| **Cost** | High (port fees + cross-connect + partner circuit) |
-| **Setup time** | Weeks to months |
-| **Encryption** | Not encrypted by default (add MACsec or VPN overlay) |
-| **Reliability** | High (SLA-backed) |
+| Aspect          | Detail                                               |
+| --------------- | ---------------------------------------------------- |
+| **Bandwidth**   | 1–100 Gbps (dedicated)                               |
+| **Latency**     | Low and consistent                                   |
+| **Cost**        | High (port fees + cross-connect + partner circuit)   |
+| **Setup time**  | Weeks to months                                      |
+| **Encryption**  | Not encrypted by default (add MACsec or VPN overlay) |
+| **Reliability** | High (SLA-backed)                                    |
 
 ### 3. Azure ExpressRoute (Deep Dive)
 
@@ -240,11 +240,11 @@ ExpressRoute provides a private connection to Azure through a connectivity partn
 
 **ExpressRoute Circuit SKUs:**
 
-| SKU | Description |
-|---|---|
-| **Local** | Access to 1–2 nearby Azure regions; no egress charges |
-| **Standard** | Access to all regions within a geopolitical area |
-| **Premium** | Access to all Azure regions globally |
+| SKU          | Description                                           |
+| ------------ | ----------------------------------------------------- |
+| **Local**    | Access to 1–2 nearby Azure regions; no egress charges |
+| **Standard** | Access to all regions within a geopolitical area      |
+| **Premium**  | Access to all Azure regions globally                  |
 
 ```powershell
 # Example: Create ExpressRoute circuit (Azure CLI)
@@ -260,16 +260,16 @@ az network express-route create \
 
 ### Connectivity Comparison
 
-| Feature | VPN | Direct Connect / ExpressRoute |
-|---|---|---|
-| **Connection type** | Over internet | Private dedicated link |
-| **Bandwidth** | Up to 10 Gbps | Up to 100 Gbps |
-| **Latency** | Variable | Low, consistent |
-| **Cost** | Low | High |
-| **Setup time** | Hours | Weeks–months |
-| **Encryption** | Built-in (IPsec) | Optional (add MACsec) |
-| **SLA** | None (best effort) | 99.9%–99.99% |
-| **Best for** | Dev/test, small workloads | Production, large data transfers |
+| Feature             | VPN                       | Direct Connect / ExpressRoute    |
+| ------------------- | ------------------------- | -------------------------------- |
+| **Connection type** | Over internet             | Private dedicated link           |
+| **Bandwidth**       | Up to 10 Gbps             | Up to 100 Gbps                   |
+| **Latency**         | Variable                  | Low, consistent                  |
+| **Cost**            | Low                       | High                             |
+| **Setup time**      | Hours                     | Weeks–months                     |
+| **Encryption**      | Built-in (IPsec)          | Optional (add MACsec)            |
+| **SLA**             | None (best effort)        | 99.9%–99.99%                     |
+| **Best for**        | Dev/test, small workloads | Production, large data transfers |
 
 ---
 
@@ -316,12 +316,12 @@ to local DB    (RabbitMQ /        updates
 
 ### Data Sync Comparison
 
-| Strategy | Latency | Consistency | Complexity | Best For |
-|---|---|---|---|---|
-| **DB Replication** | Seconds | Eventual or strong | Medium | Relational data |
-| **Object Sync** | Minutes | Eventual | Low | Files, backups |
-| **Event-Driven** | Milliseconds–seconds | Eventual | High | Real-time sync |
-| **ETL / Batch** | Hours | Eventual | Low | Analytics, reporting |
+| Strategy           | Latency              | Consistency        | Complexity | Best For             |
+| ------------------ | -------------------- | ------------------ | ---------- | -------------------- |
+| **DB Replication** | Seconds              | Eventual or strong | Medium     | Relational data      |
+| **Object Sync**    | Minutes              | Eventual           | Low        | Files, backups       |
+| **Event-Driven**   | Milliseconds–seconds | Eventual           | High       | Real-time sync       |
+| **ETL / Batch**    | Hours                | Eventual           | Low        | Analytics, reporting |
 
 ---
 
@@ -362,16 +362,16 @@ Deciding which workloads go where is a critical hybrid cloud design decision.
 
 ### Placement Recommendations
 
-| Workload Type | Recommended Location | Reason |
-|---|---|---|
-| **Customer-facing web apps** | Public cloud | Global reach, auto-scaling |
-| **Databases with PII** | Private cloud | Compliance, data sovereignty |
-| **Dev/test environments** | Public cloud | Easy to spin up/tear down |
-| **AI/ML training** | Public cloud | GPU availability, scale |
-| **Legacy applications** | Private cloud | Dependencies on on-prem systems |
-| **Backup and DR** | Public cloud | Cost-effective, geographically diverse |
-| **Real-time analytics** | Edge / private | Low latency requirements |
-| **Batch processing** | Public cloud | Scale to zero when idle |
+| Workload Type                | Recommended Location | Reason                                 |
+| ---------------------------- | -------------------- | -------------------------------------- |
+| **Customer-facing web apps** | Public cloud         | Global reach, auto-scaling             |
+| **Databases with PII**       | Private cloud        | Compliance, data sovereignty           |
+| **Dev/test environments**    | Public cloud         | Easy to spin up/tear down              |
+| **AI/ML training**           | Public cloud         | GPU availability, scale                |
+| **Legacy applications**      | Private cloud        | Dependencies on on-prem systems        |
+| **Backup and DR**            | Public cloud         | Cost-effective, geographically diverse |
+| **Real-time analytics**      | Edge / private       | Low latency requirements               |
+| **Batch processing**         | Public cloud         | Scale to zero when idle                |
 
 ---
 
@@ -398,6 +398,7 @@ Azure Arc extends Azure management to any infrastructure — on-premises, multi-
 ```
 
 **Arc-enabled resources:**
+
 - **Servers** — Manage on-premises and multi-cloud VMs from Azure portal
 - **Kubernetes** — Manage any Kubernetes cluster with Azure policies
 - **Data Services** — Run Azure SQL and PostgreSQL on any infrastructure
@@ -422,6 +423,7 @@ az policy assignment create \
 AWS Outposts brings native AWS services to your data center while maintaining a connection to the parent AWS Region.
 
 **Available services on Outposts:**
+
 - EC2 (compute)
 - EBS (block storage)
 - S3 on Outposts (object storage)
@@ -447,13 +449,13 @@ Anthos lets you build and manage applications across on-premises, Google Cloud, 
 
 ### Platform Comparison
 
-| Feature | Azure Arc | AWS Outposts | Google Anthos |
-|---|---|---|---|
-| **Approach** | Extend Azure control plane | Bring AWS hardware on-prem | Kubernetes-centric |
-| **Multi-cloud** | Yes (manages AWS, GCP resources) | No (AWS only) | Yes (GKE, EKS, AKS) |
-| **Hardware required** | No (agent-based) | Yes (AWS-provided racks) | No (runs on existing K8s) |
-| **Primary unit** | VMs, K8s, data services | AWS service instances | Kubernetes clusters |
-| **Best for** | Azure-centric orgs wanting multi-cloud | AWS-centric orgs needing on-prem | Container-first organizations |
+| Feature               | Azure Arc                              | AWS Outposts                     | Google Anthos                 |
+| --------------------- | -------------------------------------- | -------------------------------- | ----------------------------- |
+| **Approach**          | Extend Azure control plane             | Bring AWS hardware on-prem       | Kubernetes-centric            |
+| **Multi-cloud**       | Yes (manages AWS, GCP resources)       | No (AWS only)                    | Yes (GKE, EKS, AKS)           |
+| **Hardware required** | No (agent-based)                       | Yes (AWS-provided racks)         | No (runs on existing K8s)     |
+| **Primary unit**      | VMs, K8s, data services                | AWS service instances            | Kubernetes clusters           |
+| **Best for**          | Azure-centric orgs wanting multi-cloud | AWS-centric orgs needing on-prem | Container-first organizations |
 
 ---
 
@@ -463,12 +465,12 @@ Anthos lets you build and manage applications across on-premises, Google Cloud, 
 
 Hybrid cloud is inherently more complex than using a single environment.
 
-| Challenge | Description | Mitigation |
-|---|---|---|
-| **Networking** | Routing, DNS, firewalls across environments | Use infrastructure as code (Terraform) |
-| **Identity** | Users need access to both environments | Federated identity (Azure AD, Okta) |
-| **Monitoring** | Unified visibility across environments | Centralized monitoring (Datadog, Splunk) |
-| **Deployment** | CI/CD must target multiple environments | GitOps with ArgoCD or Flux |
+| Challenge      | Description                                 | Mitigation                               |
+| -------------- | ------------------------------------------- | ---------------------------------------- |
+| **Networking** | Routing, DNS, firewalls across environments | Use infrastructure as code (Terraform)   |
+| **Identity**   | Users need access to both environments      | Federated identity (Azure AD, Okta)      |
+| **Monitoring** | Unified visibility across environments      | Centralized monitoring (Datadog, Splunk) |
+| **Deployment** | CI/CD must target multiple environments     | GitOps with ArgoCD or Flux               |
 
 ### 2. Network Latency and Bandwidth
 
@@ -529,14 +531,14 @@ az tag create --resource-id /subscriptions/.../vm1 \
 
 ### Unified Management Platforms
 
-| Tool | Type | Manages |
-|---|---|---|
-| **Terraform** | Infrastructure as Code | AWS, Azure, GCP, VMware, OpenStack |
-| **Ansible** | Configuration Management | Any SSH/WinRM accessible system |
-| **Kubernetes** | Container Orchestration | Containers across any environment |
-| **HashiCorp Consul** | Service Mesh | Service discovery across environments |
-| **Datadog** | Monitoring | Metrics, logs, traces across all environments |
-| **Vault** | Secrets Management | Secrets and certificates everywhere |
+| Tool                 | Type                     | Manages                                       |
+| -------------------- | ------------------------ | --------------------------------------------- |
+| **Terraform**        | Infrastructure as Code   | AWS, Azure, GCP, VMware, OpenStack            |
+| **Ansible**          | Configuration Management | Any SSH/WinRM accessible system               |
+| **Kubernetes**       | Container Orchestration  | Containers across any environment             |
+| **HashiCorp Consul** | Service Mesh             | Service discovery across environments         |
+| **Datadog**          | Monitoring               | Metrics, logs, traces across all environments |
+| **Vault**            | Secrets Management       | Secrets and certificates everywhere           |
 
 ```hcl
 # Example: Terraform managing hybrid cloud resources
@@ -580,34 +582,34 @@ resource "aws_instance" "cloud_app" {
 
 **Scenario:** A major bank needed to modernize its application portfolio while maintaining compliance with financial regulations.
 
-| Aspect | Details |
-|---|---|
-| **Challenge** | Legacy mainframe applications, strict data residency laws, need for modern customer-facing apps |
-| **Solution** | Private cloud for core banking (on-premises Azure Stack Hub); Azure public cloud for customer-facing apps and analytics |
-| **Connectivity** | Azure ExpressRoute (10 Gbps, redundant circuits) |
-| **Results** | 40% reduction in infrastructure costs, 3x faster deployment of new features, maintained full regulatory compliance |
+| Aspect           | Details                                                                                                                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Challenge**    | Legacy mainframe applications, strict data residency laws, need for modern customer-facing apps                         |
+| **Solution**     | Private cloud for core banking (on-premises Azure Stack Hub); Azure public cloud for customer-facing apps and analytics |
+| **Connectivity** | Azure ExpressRoute (10 Gbps, redundant circuits)                                                                        |
+| **Results**      | 40% reduction in infrastructure costs, 3x faster deployment of new features, maintained full regulatory compliance      |
 
 ### Case Study 2: E-Commerce Retailer
 
 **Scenario:** An online retailer experiencing massive traffic spikes during sales events.
 
-| Aspect | Details |
-|---|---|
-| **Challenge** | 10x traffic spikes during Black Friday/Cyber Monday; paying for peak capacity year-round was wasteful |
-| **Solution** | On-premises private cloud for baseline (handles 80% of annual traffic); AWS for burst capacity during sales events |
-| **Architecture** | Cloud bursting pattern with auto-scaling groups in AWS |
-| **Results** | 60% reduction in infrastructure spend, zero downtime during peak events, scaled from 50 to 500 servers in minutes |
+| Aspect           | Details                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Challenge**    | 10x traffic spikes during Black Friday/Cyber Monday; paying for peak capacity year-round was wasteful              |
+| **Solution**     | On-premises private cloud for baseline (handles 80% of annual traffic); AWS for burst capacity during sales events |
+| **Architecture** | Cloud bursting pattern with auto-scaling groups in AWS                                                             |
+| **Results**      | 60% reduction in infrastructure spend, zero downtime during peak events, scaled from 50 to 500 servers in minutes  |
 
 ### Case Study 3: Healthcare Provider
 
 **Scenario:** A hospital network needed to deploy AI-powered diagnostic tools while keeping patient data on-premises.
 
-| Aspect | Details |
-|---|---|
-| **Challenge** | HIPAA compliance for patient data, need for GPU compute for AI model training, multiple hospital locations |
-| **Solution** | Patient data stays on-premises (VMware private cloud); AI model training on GCP with de-identified data; trained models deployed back to on-premises inference servers |
-| **Connectivity** | Google Cloud Interconnect + VPN backup |
-| **Results** | AI diagnostics deployed 6 months faster than building on-prem GPU infrastructure, full HIPAA compliance maintained |
+| Aspect           | Details                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Challenge**    | HIPAA compliance for patient data, need for GPU compute for AI model training, multiple hospital locations                                                             |
+| **Solution**     | Patient data stays on-premises (VMware private cloud); AI model training on GCP with de-identified data; trained models deployed back to on-premises inference servers |
+| **Connectivity** | Google Cloud Interconnect + VPN backup                                                                                                                                 |
+| **Results**      | AI diagnostics deployed 6 months faster than building on-prem GPU infrastructure, full HIPAA compliance maintained                                                     |
 
 ---
 
@@ -616,6 +618,7 @@ resource "aws_instance" "cloud_app" {
 ### Exercise 1: Design a Hybrid Architecture
 
 A media company has:
+
 - 500 TB of video content stored on-premises
 - A video transcoding pipeline that needs to process uploads quickly
 - A customer-facing streaming platform with global users
@@ -623,25 +626,24 @@ A media company has:
 
 Design a hybrid cloud architecture. Specify where each component runs and how they connect.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Architecture:**
 
-| Component | Location | Reason |
-|---|---|---|
-| **Raw video storage** | On-premises (EU data center) | EU data residency requirement |
-| **Transcoding pipeline** | Cloud bursting (AWS EU region) | Scale for processing spikes; fall back to on-prem for steady state |
-| **Transcoded content CDN** | AWS CloudFront (global) | Global distribution for streaming |
-| **Streaming platform** | AWS (multi-region) | Global reach, auto-scaling |
-| **User database** | AWS RDS (EU region) | Co-located with app, GDPR-compliant region |
-| **Content management** | On-premises | Close to raw storage |
+| Component                  | Location                       | Reason                                                             |
+| -------------------------- | ------------------------------ | ------------------------------------------------------------------ |
+| **Raw video storage**      | On-premises (EU data center)   | EU data residency requirement                                      |
+| **Transcoding pipeline**   | Cloud bursting (AWS EU region) | Scale for processing spikes; fall back to on-prem for steady state |
+| **Transcoded content CDN** | AWS CloudFront (global)        | Global distribution for streaming                                  |
+| **Streaming platform**     | AWS (multi-region)             | Global reach, auto-scaling                                         |
+| **User database**          | AWS RDS (EU region)            | Co-located with app, GDPR-compliant region                         |
+| **Content management**     | On-premises                    | Close to raw storage                                               |
 
 **Connectivity:** AWS Direct Connect (10 Gbps) from EU data center to AWS eu-west-1, with VPN backup.
 
 **Data flow:** Raw uploads → on-prem storage → sync to S3 (EU) → Lambda triggers transcoding → transcoded files → CloudFront → global streaming.
 
-</details>
+:::
 
 ### Exercise 2: Connectivity Selection
 
@@ -652,15 +654,14 @@ For each scenario, choose the best connectivity option (VPN or Direct Connect) a
 3. A retailer sending daily sales reports (50 MB) to cloud analytics
 4. A factory streaming IoT sensor data (10 Gbps) to cloud for processing
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **VPN** — Low cost, easy setup, small data volume, non-critical (dev/test)
 2. **Direct Connect** — Large data volume (100 TB), consistent bandwidth needed, healthcare compliance requires reliable private connectivity
 3. **VPN** — Small data volume (50 MB), daily batch, cost-effective
 4. **Direct Connect** — High bandwidth (10 Gbps), continuous streaming, low latency required for real-time processing
 
-</details>
+:::
 
 ### Exercise 3: Workload Placement
 
@@ -673,8 +674,7 @@ Categorize the following workloads as "Private Cloud," "Public Cloud," or "Eithe
 5. Seasonal e-commerce storefront
 6. Internal code repository (GitLab)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Private Cloud** — PCI DSS compliance, low-latency requirements, sensitive financial data
 2. **Public Cloud** — Public content, needs global reach and CDN, no sensitive data
@@ -683,7 +683,7 @@ Categorize the following workloads as "Private Cloud," "Public Cloud," or "Eithe
 5. **Public Cloud** — Variable traffic (seasonal), auto-scaling needed, cost savings when idle
 6. **Either** — Contains proprietary code (argues for private), but many orgs use cloud-hosted Git (GitHub, GitLab SaaS) with SSO and encryption. Depends on security policy.
 
-</details>
+:::
 
 ---
 

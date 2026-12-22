@@ -30,11 +30,11 @@ Carol's reply only makes sense **after** Bob's suggestion. If Carol's message ar
 
 Distributed systems define three progressively stronger ordering guarantees:
 
-| Property | Guarantee | Strength |
-|----------|-----------|----------|
-| **FIFO Order** | Messages from the *same* sender arrive in send order | Weakest |
-| **Causal Order** | If event $a$ causally precedes event $b$, then $a$ is delivered before $b$ | Medium |
-| **Total Order** | All processes deliver *all* messages in the *same* global order | Strongest |
+| Property         | Guarantee                                                                  | Strength  |
+| ---------------- | -------------------------------------------------------------------------- | --------- |
+| **FIFO Order**   | Messages from the _same_ sender arrive in send order                       | Weakest   |
+| **Causal Order** | If event $a$ causally precedes event $b$, then $a$ is delivered before $b$ | Medium    |
+| **Total Order**  | All processes deliver _all_ messages in the _same_ global order            | Strongest |
 
 ### FIFO Order
 
@@ -190,9 +190,9 @@ procedure check_delivery_queue():
 
 A message $(m, VC_{msg})$ from process $P_j$ is **deliverable** at $P_i$ when:
 
-| Condition | Meaning |
-|-----------|---------|
-| $VC_{msg}[j] = VC_i[j] + 1$ | This is the next message expected from $P_j$ (FIFO from $P_j$) |
+| Condition                                    | Meaning                                                                                |
+| -------------------------------------------- | -------------------------------------------------------------------------------------- |
+| $VC_{msg}[j] = VC_i[j] + 1$                  | This is the next message expected from $P_j$ (FIFO from $P_j$)                         |
 | $\forall k \neq j: VC_{msg}[k] \leq VC_i[k]$ | All messages that $P_j$ delivered before sending $m$ have also been delivered at $P_i$ |
 
 Together, these two conditions guarantee causal delivery.
@@ -265,12 +265,12 @@ Sender S wants to broadcast message m:
 
 ### Properties of ISIS/ABCAST
 
-| Property | Guaranteed? |
-|----------|-------------|
-| Total Order | Yes — all processes use the same agreed sequence numbers |
-| Causal Order | Yes — if integrated with vector clocks |
-| FIFO Order | Yes — subsumed by total order |
-| Fault Tolerance | Requires additional view-change protocol |
+| Property        | Guaranteed?                                              |
+| --------------- | -------------------------------------------------------- |
+| Total Order     | Yes — all processes use the same agreed sequence numbers |
+| Causal Order    | Yes — if integrated with vector clocks                   |
+| FIFO Order      | Yes — subsumed by total order                            |
+| Fault Tolerance | Requires additional view-change protocol                 |
 
 ### Cost Analysis
 
@@ -302,12 +302,12 @@ $$
 
 ### Causal Consistency vs Other Models
 
-| Model | Strength | Description |
-|-------|----------|-------------|
-| **Linearizability** | Strongest | Real-time order preserved; behaves like a single copy |
-| **Sequential Consistency** | Strong | All processes see the same total order (may not match real time) |
-| **Causal Consistency** | Medium | Only causally related operations are ordered |
-| **Eventual Consistency** | Weakest | All replicas converge eventually; no ordering guarantee |
+| Model                      | Strength  | Description                                                      |
+| -------------------------- | --------- | ---------------------------------------------------------------- |
+| **Linearizability**        | Strongest | Real-time order preserved; behaves like a single copy            |
+| **Sequential Consistency** | Strong    | All processes see the same total order (may not match real time) |
+| **Causal Consistency**     | Medium    | Only causally related operations are ordered                     |
+| **Eventual Consistency**   | Weakest   | All replicas converge eventually; no ordering guarantee          |
 
 ### Why Causal Consistency?
 
@@ -430,12 +430,12 @@ Real systems like **COPS** (Cluster of Order-Preserving Servers) track only the 
 
 Vector clocks and causal ordering are deeply connected:
 
-| Concept | Role |
-|---------|------|
-| **Vector Clocks** | The *mechanism* — a data structure that encodes the happened-before relation |
-| **Causal Ordering** | The *property* — messages are delivered respecting the happened-before order |
-| **Causal Broadcast** | The *algorithm* — uses vector clocks to buffer and deliver messages in causal order |
-| **Causal Consistency** | The *guarantee* — a consistency model built on causal delivery |
+| Concept                | Role                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| **Vector Clocks**      | The _mechanism_ — a data structure that encodes the happened-before relation        |
+| **Causal Ordering**    | The _property_ — messages are delivered respecting the happened-before order        |
+| **Causal Broadcast**   | The _algorithm_ — uses vector clocks to buffer and deliver messages in causal order |
+| **Causal Consistency** | The _guarantee_ — a consistency model built on causal delivery                      |
 
 The fundamental theorem connecting them:
 
@@ -455,16 +455,16 @@ The converse ($L(a) < L(b) \implies a \rightarrow b$) does **not** hold for Lamp
 
 ## Real-World Systems Using Causal Ordering
 
-| System | How It Uses Causality |
-|--------|-----------------------|
-| **COPS** (SOSP 2011) | Causal+ consistency for wide-area key-value stores; tracks nearest dependencies |
-| **Eiger** (NSDI 2013) | Read-only and write-only causal transactions across data centers |
-| **MongoDB** (v3.6+) | Causal sessions with causal consistency using Lamport timestamps + session tracking |
-| **Riak** (Basho) | Vector clocks (later dotted version vectors) for conflict detection |
-| **Kafka** | Per-partition FIFO; causal ordering across partitions requires application-level tracking |
-| **ZooKeeper** | Total order via Zab protocol; causal order is a byproduct |
-| **ISIS / Horus** | Pioneered ABCAST (total order) and CBCAST (causal broadcast) |
-| **SwiftCloud** | Causal consistency with client-side caching for geo-replication |
+| System                | How It Uses Causality                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| **COPS** (SOSP 2011)  | Causal+ consistency for wide-area key-value stores; tracks nearest dependencies           |
+| **Eiger** (NSDI 2013) | Read-only and write-only causal transactions across data centers                          |
+| **MongoDB** (v3.6+)   | Causal sessions with causal consistency using Lamport timestamps + session tracking       |
+| **Riak** (Basho)      | Vector clocks (later dotted version vectors) for conflict detection                       |
+| **Kafka**             | Per-partition FIFO; causal ordering across partitions requires application-level tracking |
+| **ZooKeeper**         | Total order via Zab protocol; causal order is a byproduct                                 |
+| **ISIS / Horus**      | Pioneered ABCAST (total order) and CBCAST (causal broadcast)                              |
+| **SwiftCloud**        | Causal consistency with client-side caching for geo-replication                           |
 
 ### MongoDB Causal Sessions
 
@@ -476,16 +476,10 @@ const session = client.startSession({ causalConsistency: true });
 const coll = client.db("app").collection("posts");
 
 // Write
-await coll.insertOne(
-  { text: "Hello!", author: "Alice" },
-  { session }
-);
+await coll.insertOne({ text: "Hello!", author: "Alice" }, { session });
 
 // Subsequent read in same session sees the write
-const post = await coll.findOne(
-  { author: "Alice" },
-  { session }
-);
+const post = await coll.findOne({ author: "Alice" }, { session });
 // post is guaranteed to reflect the insertOne above
 ```
 
@@ -495,15 +489,15 @@ MongoDB tracks an **operation time** and **cluster time** for each session. A re
 
 ## FIFO vs Causal vs Total Order: Comparison
 
-| Aspect | FIFO | Causal | Total |
-|--------|------|--------|-------|
-| **Orders messages from** | Same sender | Causally related senders | All senders |
-| **Concurrent messages** | Any order | Any order | Fixed global order |
-| **Implementation** | Sequence numbers per sender | Vector clocks | Consensus / sequencer |
-| **Message overhead** | $O(1)$ per message | $O(n)$ per message | $O(n)$ messages per broadcast |
-| **Latency** | Low | Low-Medium | High (agreement round) |
-| **Examples** | TCP, Kafka partitions | COPS, MongoDB sessions | ZooKeeper, Raft, Paxos |
-| **Availability under partition** | High | High | Low (requires majority) |
+| Aspect                           | FIFO                        | Causal                   | Total                         |
+| -------------------------------- | --------------------------- | ------------------------ | ----------------------------- |
+| **Orders messages from**         | Same sender                 | Causally related senders | All senders                   |
+| **Concurrent messages**          | Any order                   | Any order                | Fixed global order            |
+| **Implementation**               | Sequence numbers per sender | Vector clocks            | Consensus / sequencer         |
+| **Message overhead**             | $O(1)$ per message          | $O(n)$ per message       | $O(n)$ messages per broadcast |
+| **Latency**                      | Low                         | Low-Medium               | High (agreement round)        |
+| **Examples**                     | TCP, Kafka partitions       | COPS, MongoDB sessions   | ZooKeeper, Raft, Paxos        |
+| **Availability under partition** | High                        | High                     | Low (requires majority)       |
 
 ### Visual Comparison
 
@@ -537,11 +531,11 @@ $$
 \text{FIFO} \xrightarrow{\text{+ cross-sender deps}} \text{Causal} \xrightarrow{\text{+ concurrent ordering}} \text{Total}
 $$
 
-| Ordering | Messages | Metadata | Latency | Availability |
-|----------|----------|----------|---------|--------------|
-| FIFO | $n - 1$ | Sequence number ($O(1)$) | 1 hop | Full |
-| Causal | $n - 1$ | Vector clock ($O(n)$) | 1 hop + possible buffering | Full |
-| Total | $3(n - 1)$ | Sequence number ($O(1)$) | 2+ hops (agreement) | Requires majority |
+| Ordering | Messages   | Metadata                 | Latency                    | Availability      |
+| -------- | ---------- | ------------------------ | -------------------------- | ----------------- |
+| FIFO     | $n - 1$    | Sequence number ($O(1)$) | 1 hop                      | Full              |
+| Causal   | $n - 1$    | Vector clock ($O(n)$)    | 1 hop + possible buffering | Full              |
+| Total    | $3(n - 1)$ | Sequence number ($O(1)$) | 2+ hops (agreement)        | Requires majority |
 
 In practice, **causal ordering** is often the sweet spot — it provides meaningful guarantees without the coordination overhead of total ordering.
 
@@ -571,14 +565,13 @@ Scenario C:
   P4 delivers m1 then m2.
 ```
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 - **Scenario A**: FIFO violated (P3 delivers m2 before m1, both from P1).
 - **Scenario B**: Causal order satisfied — $m_1 \rightarrow m_2$ and both P3, P4 deliver m1 first.
 - **Scenario C**: Total order satisfied — concurrent messages delivered in the same order at both processes.
 
-</details>
+:::
 
 ---
 
@@ -591,8 +584,7 @@ Process $P_0$, $P_1$, $P_2$ start with $VC = [0, 0, 0]$. Messages arrive at $P_2
 
 In what order does $P_2$ deliver them?
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 1. $m_b$ arrives: Check $VC_{msg}[1] = 1 = VC_2[1] + 1$? Yes. Check $VC_{msg}[0] = 1 \leq VC_2[0] = 0$? No! **Buffer $m_b$.**
 2. $m_a$ arrives: Check $VC_{msg}[0] = 1 = VC_2[0] + 1$? Yes. Check $VC_{msg}[1] = 0 \leq VC_2[1] = 0$? Yes. **Deliver $m_a$**. $VC_2 = [1, 0, 0]$.
@@ -600,7 +592,7 @@ In what order does $P_2$ deliver them?
 
 **Delivery order: $m_a$, then $m_b$** — even though $m_b$ arrived first.
 
-</details>
+:::
 
 ---
 
@@ -614,14 +606,13 @@ Three processes run the ISIS algorithm. Process $P_0$ broadcasts message $m$:
 
 What is the agreed sequence number? Why does ISIS pick the maximum?
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 The agreed sequence number is $\max(5, 7, 3) = 7$.
 
 ISIS picks the maximum to ensure the agreed number is **higher than any previously proposed number** at any process. This prevents conflicts with previously agreed messages and ensures a consistent total order across all processes.
 
-</details>
+:::
 
 ---
 
@@ -630,12 +621,12 @@ ISIS picks the maximum to ensure the agreed number is **higher than any previous
 Design a simple causal chat system for 3 servers. Each server hosts some users. When a user posts a message, it should be broadcast to all servers with causal ordering.
 
 Specify:
+
 1. What metadata each message carries
 2. The delivery condition at each server
 3. How to handle a message that arrives "too early"
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 1. **Metadata**: Each message carries `(sender_server_id, message_text, vector_clock[3])` where the vector clock has one entry per server.
 
@@ -645,7 +636,7 @@ Specify:
 
 3. **Early messages**: Buffer the message in a queue. After each successful delivery, re-scan the buffer for newly deliverable messages.
 
-</details>
+:::
 
 ---
 
@@ -653,8 +644,7 @@ Specify:
 
 Give an example of a message delivery sequence that satisfies causal ordering but **violates** total ordering.
 
-<details>
-<summary>Answer</summary>
+:::details Answer
 
 Let $P_1$ send $m_1$ and $P_2$ send $m_2$ concurrently ($m_1 \| m_2$):
 
@@ -665,7 +655,7 @@ This satisfies **causal ordering** because $m_1$ and $m_2$ are concurrent — th
 
 This violates **total ordering** because $P_3$ and $P_4$ deliver the messages in different orders. Total order requires all processes to agree on one global sequence.
 
-</details>
+:::
 
 ---
 

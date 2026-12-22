@@ -13,7 +13,7 @@ squares = [x * x for x in range(10)]
 # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
 ```
 
-Read it left-to-right: *the value `x*x`for each`x`in`range(10)`\*.
+Read it left-to-right: _the value `x*x` for each `x` in `range(10)`_.
 
 The general shape:
 

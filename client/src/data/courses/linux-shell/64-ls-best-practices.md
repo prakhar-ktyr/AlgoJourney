@@ -155,7 +155,7 @@ done
 
 ---
 
-## 4. Use [[ ]] Over [ ] in Bash
+## 4. Use `[[ ]]` Over `[ ]` in Bash
 
 Double brackets are safer and more powerful:
 
@@ -171,7 +171,7 @@ if [[ -f "$file" ]]; then
 if [[ "$a" -gt "$b" ]]; then
 ```
 
-### [[ ]] Advantages
+### `[[ ]]` Advantages
 
 ```bash
 # Pattern matching (glob)
@@ -612,6 +612,7 @@ done
 ```
 
 Problems with this script:
+
 - No `set -e` or error handling
 - Unquoted variables (breaks on spaces)
 - Uses `ls` in a for loop (never do this)
@@ -744,20 +745,20 @@ head -30 script.sh
 
 ## Summary
 
-| Practice | Why |
-|----------|-----|
-| `#!/usr/bin/env bash` | Explicit interpreter |
-| `set -euo pipefail` | Fail fast on errors |
-| Quote `"$variables"` | Prevent word splitting |
-| Use `[[ ]]` | Safer conditionals |
-| Use `$()` | Readable, nestable |
-| Use functions | Reusable, testable |
-| Validate inputs | Prevent surprises |
-| Meaningful names | Readable code |
-| Comments | Explain why, not what |
-| `trap cleanup EXIT` | Always clean up |
-| ShellCheck | Catch mistakes early |
-| Know POSIX limits | Write portable code |
+| Practice              | Why                    |
+| --------------------- | ---------------------- |
+| `#!/usr/bin/env bash` | Explicit interpreter   |
+| `set -euo pipefail`   | Fail fast on errors    |
+| Quote `"$variables"`  | Prevent word splitting |
+| Use `[[ ]]`           | Safer conditionals     |
+| Use `$()`             | Readable, nestable     |
+| Use functions         | Reusable, testable     |
+| Validate inputs       | Prevent surprises      |
+| Meaningful names      | Readable code          |
+| Comments              | Explain why, not what  |
+| `trap cleanup EXIT`   | Always clean up        |
+| ShellCheck            | Catch mistakes early   |
+| Know POSIX limits     | Write portable code    |
 
 ### The Golden Rules
 

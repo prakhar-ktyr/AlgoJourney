@@ -37,6 +37,7 @@ $$
 **Proof:** Construct TM $M$ as follows:
 
 $M$ = "On input $\langle B, w \rangle$ where $B$ is a DFA and $w$ is a string:
+
 1. Verify that $\langle B, w \rangle$ is a valid encoding. If not, reject.
 2. Simulate $B$ on input $w$:
    - Start in $B$'s start state $q_0$
@@ -62,6 +63,7 @@ $$
 **Proof:** Construct TM $N$ as follows:
 
 $N$ = "On input $\langle B, w \rangle$ where $B$ is an NFA:
+
 1. Convert NFA $B$ to an equivalent DFA $C$ using the subset construction.
 2. Run TM $M$ (from above) on input $\langle C, w \rangle$.
 3. Accept if $M$ accepts; reject if $M$ rejects."
@@ -85,6 +87,7 @@ $$
 **Proof:** Construct TM $P$ as follows:
 
 $P$ = "On input $\langle R, w \rangle$ where $R$ is a regex:
+
 1. Convert $R$ to an equivalent NFA $B$ using Thompson's construction.
 2. Run TM $N$ (from above) on input $\langle B, w \rangle$.
 3. Accept if $N$ accepts; reject if $N$ rejects."
@@ -104,6 +107,7 @@ $$
 **Proof:** Construct TM $T$ as follows:
 
 $T$ = "On input $\langle A \rangle$ where $A$ is a DFA:
+
 1. Mark the start state $q_0$.
 2. Repeat until no new states are marked:
    - For each marked state $q$ and each symbol $a \in \Sigma$:
@@ -130,10 +134,11 @@ $$
 **Proof:** Construct TM $F$ as follows:
 
 $F$ = "On input $\langle A, B \rangle$ where $A, B$ are DFAs:
+
 1. Construct DFA $C$ for the symmetric difference:
-$$
-L(C) = L(A) \triangle L(B) = (L(A) \setminus L(B)) \cup (L(B) \setminus L(A))
-$$
+   $$
+   L(C) = L(A) \triangle L(B) = (L(A) \setminus L(B)) \cup (L(B) \setminus L(A))
+   $$
    This is done by:
    - Building DFA for $\overline{L(B)}$ (complement: swap accept/non-accept states)
    - Building DFA for $L(A) \cap \overline{L(B)}$ (product construction)
@@ -164,6 +169,7 @@ $$
 **Proof:** Construct TM $S$ as follows:
 
 $S$ = "On input $\langle G, w \rangle$ where $G$ is a CFG and $w$ is a string:
+
 1. Convert $G$ to Chomsky Normal Form (CNF), producing $G'$.
 2. If $w = \varepsilon$: check if $S \to \varepsilon$ is a rule in $G'$. Accept/reject accordingly.
 3. If $w \neq \varepsilon$ (let $n = |w|$): Run the CYK algorithm:
@@ -175,6 +181,7 @@ $S$ = "On input $\langle G, w \rangle$ where $G$ is a CFG and $w$ is a string:
 5. Otherwise, reject."
 
 **Why $S$ always halts:**
+
 - CNF conversion always terminates (finite grammar manipulation)
 - CYK fills an $n \times n$ table with at most $|V|$ entries per cell
 - No loops possible
@@ -203,6 +210,7 @@ $$
 **Proof:** Construct TM $R$ as follows:
 
 $R$ = "On input $\langle G \rangle$ where $G$ is a CFG:
+
 1. Mark all terminal symbols as 'generating'.
 2. Repeat until no new variables are marked:
    - If there's a rule $A \to \alpha$ where every symbol in $\alpha$ is marked, mark $A$.
@@ -224,6 +232,7 @@ $$
 > **Theorem:** $EQ_{CFG}$ is **UNDECIDABLE**.
 
 This is a critical contrast with $EQ_{DFA}$! The reason:
+
 - CFLs are NOT closed under complement or intersection
 - We cannot build a "symmetric difference" PDA
 - Formally: $EQ_{CFG}$ can be reduced from the Post Correspondence Problem
@@ -251,6 +260,7 @@ For CFGs: we cannot construct a PDA for $L(G) \triangle L(H)$ because CFLs aren'
 > **Theorem:** If $L$ is context-free, then $L$ is decidable.
 
 **Proof:** If $L$ is context-free, there exists a CFG $G$ with $L(G) = L$. Convert $G$ to CNF and hardcode the CYK algorithm for $G$. The resulting TM:
+
 - On input $w$, runs CYK in $O(|w|^3)$ time
 - Always terminates
 - Correctly determines if $w \in L$
@@ -273,6 +283,7 @@ Decidable languages are closed under all Boolean operations:
 **Proof:** Let $M_1$ decide $L_1$ and $M_2$ decide $L_2$.
 
 Construct $M$ on input $w$:
+
 1. Run $M_1$ on $w$. If $M_1$ accepts, accept.
 2. Run $M_2$ on $w$. If $M_2$ accepts, accept.
 3. Reject.
@@ -284,6 +295,7 @@ $M$ always halts (both $M_1$ and $M_2$ halt on all inputs). ∎
 > **Theorem:** If $L_1$ and $L_2$ are decidable, then $L_1 \cap L_2$ is decidable.
 
 **Proof:** Construct $M$ on input $w$:
+
 1. Run $M_1$ on $w$. If $M_1$ rejects, reject.
 2. Run $M_2$ on $w$. If $M_2$ rejects, reject.
 3. Accept.
@@ -295,6 +307,7 @@ $M$ accepts iff both $M_1$ and $M_2$ accept. Always halts. ∎
 > **Theorem:** If $L$ is decidable, then $\bar{L}$ is decidable.
 
 **Proof:** Let $M$ decide $L$. Construct $M'$ that:
+
 1. Runs $M$ on input $w$
 2. Flips the answer: accept ↔ reject
 
@@ -307,6 +320,7 @@ $M'$ decides $\bar{L}$. ∎
 > **Theorem:** If $L_1$ and $L_2$ are decidable, then $L_1 \cdot L_2$ is decidable.
 
 **Proof:** Construct $M$ on input $w$ (where $|w| = n$):
+
 1. For each split point $i = 0, 1, \ldots, n$:
    - Let $x = w[1..i]$ and $y = w[i+1..n]$
    - Run $M_1$ on $x$ and $M_2$ on $y$
@@ -320,6 +334,7 @@ There are finitely many splits ($n + 1$). Each check halts. ∎
 > **Theorem:** If $L$ is decidable, then $L^*$ is decidable.
 
 **Proof:** Construct $M$ on input $w$ (where $|w| = n$):
+
 1. If $w = \varepsilon$, accept (since $\varepsilon \in L^*$ always).
 2. For each $k = 1, 2, \ldots, n$:
    - For each way to partition $w$ into $k$ non-empty parts $w = w_1 w_2 \cdots w_k$:
@@ -333,13 +348,13 @@ There are finitely many partitions of a finite string. Each check halts. ∎
 
 ## Decidability vs Recognizability: Summary
 
-| Property | Decidable | Recognizable |
-|----------|-----------|-------------|
-| TM always halts | **Yes** | No (may loop) |
-| Accept members | Yes | Yes |
-| Reject non-members | **Yes (always)** | Maybe (or loop) |
-| Closed under complement | **Yes** | No |
-| $L$ decidable iff | both $L$ and $\bar{L}$ recognizable | — |
+| Property                | Decidable                           | Recognizable    |
+| ----------------------- | ----------------------------------- | --------------- |
+| TM always halts         | **Yes**                             | No (may loop)   |
+| Accept members          | Yes                                 | Yes             |
+| Reject non-members      | **Yes (always)**                    | Maybe (or loop) |
+| Closed under complement | **Yes**                             | No              |
+| $L$ decidable iff       | both $L$ and $\bar{L}$ recognizable | —               |
 
 ---
 
@@ -350,6 +365,7 @@ Let's summarize what we can decide:
 ### About Regular Languages: EVERYTHING
 
 Every natural property of regular languages is decidable:
+
 - Membership, emptiness, finiteness, equivalence, containment, universality, minimization, ...
 
 ### About CFLs: SOME THINGS
@@ -403,12 +419,14 @@ We construct a TM $D$ that decides $L$:
 **Step 1:** Convert $G$ to Chomsky Normal Form $G' = (V', \Sigma, R', S)$.
 
 This conversion is effective (algorithmic) and produces a grammar where:
+
 - Every rule is $A \to BC$ (two variables) or $A \to a$ (single terminal)
 - Possibly $S \to \varepsilon$ if $\varepsilon \in L$
 
 **Step 2:** Build TM $D$:
 
 $D$ = "On input $w$ (where $n = |w|$):
+
 1. If $n = 0$: check if $S \to \varepsilon$ is in $R'$. If yes, accept. Else reject.
 2. If $n > 0$: Run CYK:
    - Initialize table $T$: for each $i$, $T[i][i] = \{A \in V' \mid A \to w_i \in R'\}$
@@ -433,12 +451,14 @@ We've seen the decidable landscape — the problems we CAN solve. But the most f
 **What can't we decide?**
 
 In upcoming lessons, we will prove:
+
 - $A_{TM}$ is undecidable (diagonalization)
 - $HALT_{TM}$ is undecidable (reduction from $A_{TM}$)
 - Rice's theorem: ALL non-trivial semantic properties of TMs are undecidable
 - The Post Correspondence Problem is undecidable
 
 The key techniques:
+
 1. **Diagonalization** — self-referential contradiction
 2. **Reduction** — if solving problem B solves problem A, and A is undecidable, then B is undecidable
 
@@ -454,10 +474,10 @@ $$
 \{\langle A \rangle \mid A \text{ is a DFA and } L(A) \text{ is infinite}\}
 $$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Build TM $M$ on input $\langle A \rangle$:
+
 1. Let $n = |Q|$ (number of states in $A$)
 2. $L(A)$ is infinite iff $A$ accepts some string of length between $n$ and $2n - 1$ (pumping lemma: if $A$ accepts a string of length $\geq n$, it can be pumped to get infinitely many)
 3. Test all strings of length $n$ to $2n - 1$ using the $A_{DFA}$ algorithm
@@ -468,7 +488,7 @@ Alternative: Check if there's a cycle on any path from start state to an accept 
 
 Both approaches always halt. ∎
 
-</details>
+:::
 
 ### Exercise 2
 
@@ -478,12 +498,12 @@ $$
 \{\langle G \rangle \mid G \text{ is a CFG and } \varepsilon \in L(G)\}
 $$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes, decidable. This is a special case of $A_{CFG}$ with $w = \varepsilon$.
 
 Direct algorithm: Find all "nullable" variables (those that can derive $\varepsilon$):
+
 1. Mark $A$ as nullable if $A \to \varepsilon$ is a rule
 2. Mark $A$ as nullable if $A \to B_1 B_2 \cdots B_k$ where all $B_i$ are nullable
 3. Repeat until no change
@@ -491,19 +511,19 @@ Direct algorithm: Find all "nullable" variables (those that can derive $\varepsi
 
 Always terminates in $O(|G|)$ time. ∎
 
-</details>
+:::
 
 ### Exercise 3
 
 Prove that the decidable languages are closed under intersection by giving a complete TM construction.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $M_1$ decide $L_1$ and $M_2$ decide $L_2$.
 
 Construct $M$:
 $M$ = "On input $w$:
+
 1. Run $M_1$ on $w$. Save the result (accept/reject).
 2. Run $M_2$ on $w$. Save the result.
 3. If BOTH accepted, accept.
@@ -513,14 +533,13 @@ $M$ = "On input $w$:
 
 **Correct:** $M$ accepts $w$ iff $w \in L_1$ AND $w \in L_2$ iff $w \in L_1 \cap L_2$. ∎
 
-</details>
+:::
 
 ### Exercise 4
 
 Why can't we use the complement closure of decidable languages to prove $A_{TM}$ is decidable?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The argument would be: "Both $A_{TM}$ and $\overline{A_{TM}}$ are recognizable, so $A_{TM}$ is decidable."
 
@@ -528,7 +547,7 @@ But this fails because $\overline{A_{TM}}$ is NOT recognizable! We cannot assume
 
 The theorem says: IF both $L$ and $\bar{L}$ are recognizable, THEN $L$ is decidable. But for $A_{TM}$, the hypothesis fails — $\overline{A_{TM}}$ is not recognizable.
 
-</details>
+:::
 
 ### Exercise 5
 
@@ -538,10 +557,10 @@ $$
 \{\langle M \rangle \mid M \text{ is a DFA that accepts some string containing "01"}\}
 $$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Build TM $D$ on input $\langle M \rangle$:
+
 1. Construct DFA $A$ that accepts $\Sigma^* 01 \Sigma^*$ (all strings containing "01")
 2. Construct DFA $C$ for $L(M) \cap L(A)$ using the product construction
 3. Test if $L(C) = \emptyset$ using the emptiness algorithm
@@ -550,7 +569,7 @@ Build TM $D$ on input $\langle M \rangle$:
 
 Always halts (all operations on DFAs terminate). ∎
 
-</details>
+:::
 
 ---
 

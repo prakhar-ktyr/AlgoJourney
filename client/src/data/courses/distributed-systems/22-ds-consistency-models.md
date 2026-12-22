@@ -16,7 +16,7 @@ In a single-machine system, consistency is trivial: there is one copy of data, a
 - Can different readers see different values at the same time?
 - What ordering guarantees do operations have?
 
-The **CAP theorem** tells us we cannot have all three of Consistency, Availability, and Partition tolerance simultaneously. Consistency models formalize exactly *how much* consistency we are willing to sacrifice.
+The **CAP theorem** tells us we cannot have all three of Consistency, Availability, and Partition tolerance simultaneously. Consistency models formalize exactly _how much_ consistency we are willing to sacrifice.
 
 ---
 
@@ -60,11 +60,11 @@ $$
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Requires instantaneous propagation — physically impossible across distances |
-| Availability | Any network delay violates the model |
-| Scalability | Cannot be implemented in practice |
+| Aspect       | Impact                                                                      |
+| ------------ | --------------------------------------------------------------------------- |
+| Latency      | Requires instantaneous propagation — physically impossible across distances |
+| Availability | Any network delay violates the model                                        |
+| Scalability  | Cannot be implemented in practice                                           |
 
 ### Practical Status
 
@@ -111,11 +111,11 @@ Read may return 0 or 1 (either linearization order is valid).
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Requires coordination (consensus) — typically 1-2 RTTs |
-| Availability | Cannot be available during partitions (CAP) |
-| Scalability | Limited by coordination overhead |
+| Aspect        | Impact                                                                       |
+| ------------- | ---------------------------------------------------------------------------- |
+| Latency       | Requires coordination (consensus) — typically 1-2 RTTs                       |
+| Availability  | Cannot be available during partitions (CAP)                                  |
+| Scalability   | Limited by coordination overhead                                             |
 | Composability | Local property — combining linearizable objects yields a linearizable system |
 
 ### Real Systems
@@ -164,12 +164,12 @@ Invalid:
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Lower than linearizability — no real-time constraint |
-| Availability | Still requires global agreement on ordering |
+| Aspect        | Impact                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Latency       | Lower than linearizability — no real-time constraint                                              |
+| Availability  | Still requires global agreement on ordering                                                       |
 | Composability | **NOT** composable — combining sequentially consistent objects may not be sequentially consistent |
-| Hardware | Used in CPU memory models (with fences) |
+| Hardware      | Used in CPU memory models (with fences)                                                           |
 
 ### Real Systems
 
@@ -211,12 +211,12 @@ But if P1 also does Write(y, 7) concurrently, P3 may see it in any order relativ
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Can be implemented without synchronous coordination |
-| Availability | Can remain available during partitions |
-| Scalability | Requires tracking causal dependencies (vector clocks, version vectors) |
-| Complexity | Metadata overhead grows with number of writers |
+| Aspect       | Impact                                                                 |
+| ------------ | ---------------------------------------------------------------------- |
+| Latency      | Can be implemented without synchronous coordination                    |
+| Availability | Can remain available during partitions                                 |
+| Scalability  | Requires tracking causal dependencies (vector clocks, version vectors) |
+| Complexity   | Metadata overhead grows with number of writers                         |
 
 ### Tracking Causality
 
@@ -276,12 +276,12 @@ P4 sees: W(x,1) before W(x,2)  ✓
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Very low — no cross-process coordination |
-| Availability | Fully available during partitions |
-| Scalability | Excellent — each source maintains its own sequence |
-| Consistency | Weak — different observers may disagree on interleaving |
+| Aspect       | Impact                                                  |
+| ------------ | ------------------------------------------------------- |
+| Latency      | Very low — no cross-process coordination                |
+| Availability | Fully available during partitions                       |
+| Scalability  | Excellent — each source maintains its own sequence      |
+| Consistency  | Weak — different observers may disagree on interleaving |
 
 ### Real Systems
 
@@ -315,12 +315,12 @@ $$
 
 ### Trade-offs
 
-| Aspect | Impact |
-|--------|--------|
-| Latency | Minimal — writes are local, async propagation |
-| Availability | Maximum — always writable |
-| Scalability | Excellent — no coordination |
-| Conflicts | Must handle concurrent writes (LWW, CRDTs, application-level) |
+| Aspect       | Impact                                                        |
+| ------------ | ------------------------------------------------------------- |
+| Latency      | Minimal — writes are local, async propagation                 |
+| Availability | Maximum — always writable                                     |
+| Scalability  | Excellent — no coordination                                   |
+| Conflicts    | Must handle concurrent writes (LWW, CRDTs, application-level) |
 
 ### Conflict Resolution Strategies
 
@@ -328,7 +328,7 @@ $$
 1. Last-Writer-Wins (LWW):
    - Use timestamps to pick "latest" write
    - Simple but may lose updates
-   
+
 2. CRDTs (Conflict-free Replicated Data Types):
    - Mathematically guaranteed convergence
    - No coordination needed
@@ -351,41 +351,41 @@ $$
 
 ## Comparison Table
 
-| Model | Real-time Order | Global Order | Per-process Order | Causal Order | Convergence |
-|-------|:-:|:-:|:-:|:-:|:-:|
-| Strict | ✓ | ✓ | ✓ | ✓ | Immediate |
-| Linearizability | ✓ | ✓ | ✓ | ✓ | Immediate |
-| Sequential | ✗ | ✓ | ✓ | ✓ | Immediate |
-| Causal | ✗ | ✗ | ✓ | ✓ | Immediate (for causal) |
-| PRAM/FIFO | ✗ | ✗ | ✓ | ✗ | Eventual |
-| Eventual | ✗ | ✗ | ✗ | ✗ | Eventually |
+| Model           | Real-time Order | Global Order | Per-process Order | Causal Order |      Convergence       |
+| --------------- | :-------------: | :----------: | :---------------: | :----------: | :--------------------: |
+| Strict          |        ✓        |      ✓       |         ✓         |      ✓       |       Immediate        |
+| Linearizability |        ✓        |      ✓       |         ✓         |      ✓       |       Immediate        |
+| Sequential      |        ✗        |      ✓       |         ✓         |      ✓       |       Immediate        |
+| Causal          |        ✗        |      ✗       |         ✓         |      ✓       | Immediate (for causal) |
+| PRAM/FIFO       |        ✗        |      ✗       |         ✓         |      ✗       |        Eventual        |
+| Eventual        |        ✗        |      ✗       |         ✗         |      ✗       |       Eventually       |
 
 ### Performance vs. Consistency Trade-off
 
-| Model | Coordination Required | Typical Latency | Availability under Partitions |
-|-------|----------------------|-----------------|-------------------------------|
-| Linearizability | Consensus (Paxos/Raft) | 10-100ms | No |
-| Sequential | Total-order broadcast | 5-50ms | No |
-| Causal | Vector clocks / dependency tracking | 1-10ms | Yes |
-| PRAM | Per-source sequencing | <1ms | Yes |
-| Eventual | None | <1ms | Yes |
+| Model           | Coordination Required               | Typical Latency | Availability under Partitions |
+| --------------- | ----------------------------------- | --------------- | ----------------------------- |
+| Linearizability | Consensus (Paxos/Raft)              | 10-100ms        | No                            |
+| Sequential      | Total-order broadcast               | 5-50ms          | No                            |
+| Causal          | Vector clocks / dependency tracking | 1-10ms          | Yes                           |
+| PRAM            | Per-source sequencing               | <1ms            | Yes                           |
+| Eventual        | None                                | <1ms            | Yes                           |
 
 ---
 
 ## Database Consistency Mapping
 
-| Database | Default Model | Strongest Available |
-|----------|--------------|-------------------|
-| Spanner | External consistency (≈ linearizability) | Linearizable |
-| CockroachDB | Serializable | Linearizable reads |
-| etcd | Linearizable writes | Linearizable |
-| ZooKeeper | Sequential (reads), Linearizable (writes) | Linearizable (sync) |
-| MongoDB | Eventual | Causal (with sessions) |
-| Cassandra | Eventual | Linearizable (LWT) |
-| DynamoDB | Eventual | Strong (per-table) |
-| Redis | Eventual (replicas) | Linearizable (single node) |
-| Riak | Eventual | — |
-| CouchDB | Eventual | — |
+| Database    | Default Model                             | Strongest Available        |
+| ----------- | ----------------------------------------- | -------------------------- |
+| Spanner     | External consistency (≈ linearizability)  | Linearizable               |
+| CockroachDB | Serializable                              | Linearizable reads         |
+| etcd        | Linearizable writes                       | Linearizable               |
+| ZooKeeper   | Sequential (reads), Linearizable (writes) | Linearizable (sync)        |
+| MongoDB     | Eventual                                  | Causal (with sessions)     |
+| Cassandra   | Eventual                                  | Linearizable (LWT)         |
+| DynamoDB    | Eventual                                  | Strong (per-table)         |
+| Redis       | Eventual (replicas)                       | Linearizable (single node) |
+| Riak        | Eventual                                  | —                          |
+| CouchDB     | Eventual                                  | —                          |
 
 ---
 
@@ -401,11 +401,11 @@ All models discussed above (linearizability, sequential, causal, etc.) are data-
 
 Client-centric models define guarantees from an **individual client's perspective**, regardless of which replica it contacts:
 
-| Guarantee | Definition |
-|-----------|-----------|
-| **Read Your Writes** | A client always sees its own previous writes |
-| **Monotonic Reads** | Once a client reads value $v$, subsequent reads return $v$ or a newer value |
-| **Monotonic Writes** | A client's writes are applied in the order they were issued |
+| Guarantee               | Definition                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| **Read Your Writes**    | A client always sees its own previous writes                                                      |
+| **Monotonic Reads**     | Once a client reads value $v$, subsequent reads return $v$ or a newer value                       |
+| **Monotonic Writes**    | A client's writes are applied in the order they were issued                                       |
 | **Writes Follow Reads** | If a client reads $v$ and then writes $w$, the write is ordered after the write that produced $v$ |
 
 ### Session Guarantees in Practice
@@ -476,12 +476,12 @@ $$
 
 For geographically distributed systems:
 
-| Route | Min RTT | Linearizable Write |
-|-------|---------|-------------------|
-| Same datacenter | <1ms | ~2ms |
-| US East ↔ West | ~60ms | ~120ms |
-| US ↔ Europe | ~80ms | ~160ms |
-| US ↔ Asia | ~150ms | ~300ms |
+| Route           | Min RTT | Linearizable Write |
+| --------------- | ------- | ------------------ |
+| Same datacenter | <1ms    | ~2ms               |
+| US East ↔ West  | ~60ms   | ~120ms             |
+| US ↔ Europe     | ~80ms   | ~160ms             |
+| US ↔ Asia       | ~150ms  | ~300ms             |
 
 ---
 
@@ -510,7 +510,7 @@ For geographically distributed systems:
 Jepsen uses the **Knossos** checker (and later **Elle**) for linearizability verification:
 
 ```
-Given: History H = [invoke(write x=1), ok(write x=1), 
+Given: History H = [invoke(write x=1), ok(write x=1),
                     invoke(read x), ok(read x → 1)]
 
 Check: Does there exist a linearization?
@@ -521,15 +521,15 @@ Check: Does there exist a linearization?
 
 ### Notable Jepsen Findings
 
-| Database | Issue Found | Year |
-|----------|------------|------|
-| MongoDB | Stale reads under partitions | 2015 |
-| Cassandra | LWT could lose acknowledged writes | 2015 |
-| CockroachDB | Serialization anomalies | 2017 |
-| Redis (Sentinel) | Split-brain data loss | 2013 |
-| Elasticsearch | Acknowledged writes lost | 2014 |
-| etcd | Stale reads on leader election | 2020 |
-| PostgreSQL | Serializable isolation gaps | 2020 |
+| Database         | Issue Found                        | Year |
+| ---------------- | ---------------------------------- | ---- |
+| MongoDB          | Stale reads under partitions       | 2015 |
+| Cassandra        | LWT could lose acknowledged writes | 2015 |
+| CockroachDB      | Serialization anomalies            | 2017 |
+| Redis (Sentinel) | Split-brain data loss              | 2013 |
+| Elasticsearch    | Acknowledged writes lost           | 2014 |
+| etcd             | Stale reads on leader election     | 2020 |
+| PostgreSQL       | Serializable isolation gaps        | 2020 |
 
 ### Writing Your Own Consistency Tests
 
@@ -541,7 +541,7 @@ Check: Does there exist a linearization?
                 :concurrency 10
                 :generator (gen/mix [read-op write-op cas-op])
                 :nemesis (nemesis/partition-random-halves)
-                :checker (checker/linearizable 
+                :checker (checker/linearizable
                            {:model (model/register)})
                 :time-limit 60})]
     (is (:valid? (:results test)))))
@@ -567,26 +567,25 @@ P1: Write(x, 1) at t=0,  Write(y, 2) at t=5
 P2: Read(y) → 2 at t=3,  Read(x) → 0 at t=7
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 This history violates **linearizability** because P2 reads $y=2$ (written at $t=5$) at $t=3$ (before the write in real time — impossible). This history is actually **invalid under any model** if we assume real-time timestamps are accurate.
 
 If we relax to logical time: P2 sees P1's second write but not the first. This violates **PRAM** (P1's writes must be seen in order). It satisfies only **eventual consistency** (if we assume convergence will happen later).
 
-</details>
+:::
 
 ### Exercise 2: Design a Consistency Level
 
 A social media application has these requirements:
+
 - Users must always see their own posts immediately after posting
 - A user's followers should see posts in the order they were published
 - Users in different regions may see the global feed in different orders
 
 What consistency model fits each requirement?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Read Your Writes** (client-centric) — ensures the posting user sees their own content
 2. **PRAM/FIFO consistency** — per-source ordering preserves publication order from one author
@@ -594,7 +593,7 @@ What consistency model fits each requirement?
 
 A system like this could use **causal consistency** (which subsumes read-your-writes and PRAM) for the core, with eventual consistency for cross-region aggregation.
 
-</details>
+:::
 
 ### Exercise 3: Quorum Calculation
 
@@ -604,8 +603,7 @@ A system has $N = 5$ replicas. For linearizable reads and writes using quorum:
 2. If $W = 3$, what is the minimum $R$?
 3. What happens if a node fails with $R = 3, W = 3$?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. The condition for linearizability is $R + W > N$, so $R + W > 5$. Examples: $R=3, W=3$ or $R=2, W=4$.
 
@@ -613,7 +611,7 @@ A system has $N = 5$ replicas. For linearizable reads and writes using quorum:
 
 3. With $R=3, W=3, N=5$: one node failure means $N_{\text{live}}=4$. Both reads and writes still achieve quorum (3 out of 4 available). The system tolerates $f = N - \max(R, W) = 5 - 3 = 2$ failures.
 
-</details>
+:::
 
 ### Exercise 4: Vector Clock Ordering
 
@@ -626,8 +624,7 @@ Event C: [2, 1, 0]
 Event D: [0, 0, 1]
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Comparison rules: $VC_1 \leq VC_2$ iff every component of $VC_1 \leq$ corresponding component of $VC_2$.
 
@@ -638,7 +635,7 @@ Comparison rules: $VC_1 \leq VC_2$ iff every component of $VC_1 \leq$ correspond
 
 So $C$ is causally after both $A$ and $B$, while $D$ is concurrent with everything else.
 
-</details>
+:::
 
 ---
 

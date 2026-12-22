@@ -450,8 +450,7 @@ More generally:
 
 Design an LBA that recognizes $\{a^n b^n c^n \mid n \geq 1\}$. Describe the algorithm.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 LBA $M$ on input $w$:
 
@@ -466,14 +465,13 @@ LBA $M$ on input $w$:
 
 This uses only the input tape (no extra space beyond $n$ cells).
 
-</details>
+:::
 
 ### Exercise 2
 
 How many configurations does an LBA with 5 states, tape alphabet $\{a, b, c, \sqcup, X, Y\}$ have on input of length 10?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 $$
 C = |Q| \cdot n \cdot |\Gamma|^n = 5 \cdot 10 \cdot 6^{10} = 50 \cdot 60,\!466,\!176 = 3,\!023,\!308,\!800
@@ -481,14 +479,13 @@ $$
 
 About 3 billion configurations. The membership algorithm would need to explore this many possibilities in the worst case.
 
-</details>
+:::
 
 ### Exercise 3
 
 Prove that every context-free language is also context-sensitive.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 A CFG has rules of the form $A \to \alpha$ where $A$ is a variable and $\alpha \in (V \cup \Sigma)^*$.
 
@@ -501,27 +498,25 @@ The only problem is rules $A \to \varepsilon$ (which shrink the sentential form)
 
 Therefore every CFL (except possibly $\{\varepsilon\}$) has a CSG. ∎
 
-</details>
+:::
 
 ### Exercise 4
 
 Why is $A_{TM}$ not a context-sensitive language?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 All context-sensitive languages are decidable (because LBA membership is decidable). But $A_{TM}$ is undecidable. Therefore $A_{TM}$ is not context-sensitive.
 
 More precisely: CSL ⊂ Decidable ⊂ R.E., and $A_{TM} \in$ R.E. but $A_{TM} \notin$ Decidable, so $A_{TM} \notin$ CSL.
 
-</details>
+:::
 
 ### Exercise 5
 
 Is $\{a^p \mid p \text{ is prime}\}$ a context-sensitive language?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes! We can build an LBA that checks if the input length is prime:
 
@@ -535,7 +530,7 @@ On input $a^n$:
 
 The trial division can be done within $n$ tape cells (we only need to store the current divisor and perform the division check on the tape). Therefore this language is context-sensitive.
 
-</details>
+:::
 
 ---
 

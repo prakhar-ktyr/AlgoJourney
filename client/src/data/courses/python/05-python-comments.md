@@ -101,11 +101,11 @@ IDEs, auto-complete tooltips, and documentation generators (like Sphinx) all rea
 
 ### Docstrings vs. comments — when to use which
 
-| Use a **comment** (`#`)     | Use a **docstring** (`"""`)                 |
-| --------------------------- | ------------------------------------------- |
+| Use a **comment** (`#`)     | Use a **docstring** (`"""`)                  |
+| --------------------------- | -------------------------------------------- |
 | Explain _why_ code exists   | Describe _what_ a function/class/module does |
-| Internal notes for the team | Public-facing documentation for users       |
-| Ignored by Python entirely  | Stored at runtime and used by tools         |
+| Internal notes for the team | Public-facing documentation for users        |
+| Ignored by Python entirely  | Stored at runtime and used by tools          |
 
 ### Multi-line docstrings
 
@@ -129,6 +129,7 @@ def fetch(url, timeout=10):
 ```
 
 Structure:
+
 - **First line** — a short summary (fits on one line, ends with a period).
 - **Blank line** — separates the summary from the body.
 - **Body** — describes parameters, return values, side effects, or exceptions.
@@ -186,7 +187,7 @@ def fetch(url, timeout=10):
 
 Pick one style and stick with it across a project. For most new projects, **Google style** is the most readable choice.
 
-:::details Does the style change what print(__doc__) or help() shows?
+:::details Does the style change what `print(__doc__)` or `help()` shows?
 No. Python stores the docstring exactly as you typed it — it's just a plain string. `print(func.__doc__)` and `help(func)` always display the raw string verbatim, regardless of which style you chose. The formatting differences between Google, NumPy, and reST only matter to **external tools** — documentation generators like Sphinx, or IDE plugins — which parse the text to build nice-looking docs. At runtime, all three styles look identical to Python itself.
 :::
 

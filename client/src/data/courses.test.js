@@ -11,7 +11,7 @@ import {
   getCourseLanguages,
   filterLessonBody,
 } from "./courses";
-import { unevenTableRows } from "../test/unevenTableRows";
+import { markdownProblems } from "../test/markdownProblems";
 
 describe("courses loader", () => {
   it("registers the C course", () => {
@@ -46,13 +46,13 @@ describe("courses loader", () => {
     expect(hasCourse("not-a-real-course-xyz")).toBe(false);
   });
 
-  it("has as many cells in every table row as in its header", () => {
-    const uneven = Object.values(COURSES).flatMap((course) =>
+  it("contains only Markdown that the page can show", () => {
+    const problems = Object.values(COURSES).flatMap((course) =>
       course.lessons.flatMap((lesson) =>
-        unevenTableRows(lesson.body).map((row) => `${lesson.slug}: ${row}`),
+        markdownProblems(lesson.body).map((problem) => `${lesson.slug}: ${problem}`),
       ),
     );
-    expect(uneven).toEqual([]);
+    expect(problems).toEqual([]);
   });
 
   it("computes prev/next correctly", () => {

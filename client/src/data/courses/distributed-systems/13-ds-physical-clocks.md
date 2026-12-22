@@ -14,14 +14,14 @@ This lesson explores how physical clocks work, why they drift, and the algorithm
 
 Distributed systems rely on time for:
 
-| Purpose | Example |
-|---|---|
-| **Ordering events** | Did write A happen before write B? |
-| **Cache expiration** | Is this cached value still valid? |
-| **Lease management** | Has this lock expired? |
-| **Log correlation** | Merging logs from 50 servers |
-| **Consistency** | Snapshot isolation in databases |
-| **Security** | Certificate validity, token expiry |
+| Purpose              | Example                            |
+| -------------------- | ---------------------------------- |
+| **Ordering events**  | Did write A happen before write B? |
+| **Cache expiration** | Is this cached value still valid?  |
+| **Lease management** | Has this lock expired?             |
+| **Log correlation**  | Merging logs from 50 servers       |
+| **Consistency**      | Snapshot isolation in databases    |
+| **Security**         | Certificate validity, token expiry |
 
 If two nodes disagree on the current time by even a few milliseconds, a lock that one node thinks is still held might appear expired to another — causing **split-brain** scenarios and data corruption.
 
@@ -39,7 +39,7 @@ Most computers keep time using a **quartz crystal oscillator**. A small quartz c
 Drift rate (ρ):
   Typical quartz:  ρ ≈ 10⁻⁶  (1 ppm)
   Good quartz:     ρ ≈ 10⁻⁷  (0.1 ppm)
-  
+
 Time error after t seconds:
   error ≤ ρ × t
 ```
@@ -52,12 +52,12 @@ $$\text{error} \leq 10^{-6} \times 86400 = 0.0864 \text{ seconds} \approx 86 \te
 
 Atomic clocks measure time by observing the resonance frequency of atoms — typically **cesium-133** or **rubidium**.
 
-| Clock Type | Drift Rate | Error per Day |
-|---|---|---|
-| Quartz oscillator | $\sim 10^{-6}$ s/s | ~86 ms |
-| Rubidium atomic | $\sim 10^{-11}$ s/s | ~0.9 μs |
-| Cesium atomic | $\sim 10^{-13}$ s/s | ~0.009 μs |
-| Hydrogen maser | $\sim 10^{-15}$ s/s | ~0.00009 μs |
+| Clock Type        | Drift Rate          | Error per Day |
+| ----------------- | ------------------- | ------------- |
+| Quartz oscillator | $\sim 10^{-6}$ s/s  | ~86 ms        |
+| Rubidium atomic   | $\sim 10^{-11}$ s/s | ~0.9 μs       |
+| Cesium atomic     | $\sim 10^{-13}$ s/s | ~0.009 μs     |
+| Hydrogen maser    | $\sim 10^{-15}$ s/s | ~0.00009 μs   |
 
 Atomic clocks are expensive and large. Most servers don't have one — they rely on synchronization protocols to stay close to an authoritative time source.
 
@@ -81,7 +81,7 @@ $$\text{skew}(A, B, t) = C_A(t) - C_B(t)$$
 Timeline:  Real time →
   Node A:  |----*----|----*----|----*----|  (runs slightly fast)
   Node B:  |---*----|---*----|---*----|     (runs slightly slow)
-  
+
   At real time t₀: skew = C_A(t₀) - C_B(t₀) = +3ms
   At real time t₁: skew grows to +7ms (drift accumulates)
 ```
@@ -103,7 +103,7 @@ Client                          Time Server
   |                                  |
   |--- "What time is it?" --------->|  t₁ (client records send time)
   |                                  |
-  |<-- "It is T_server" ------------|  
+  |<-- "It is T_server" ------------|
   |                                  |
   t₂ (client records receive time)
 ```
@@ -189,12 +189,12 @@ Stratum 3:  Servers synchronized to Stratum 2
 Stratum 15: Maximum (Stratum 16 = unsynchronized)
 ```
 
-| Stratum | Typical Accuracy | Example |
-|---|---|---|
-| 0 | Reference | Atomic clock, GPS |
-| 1 | ~1 μs | National lab servers |
-| 2 | ~10 ms | ISP time servers |
-| 3 | ~100 ms | Corporate servers |
+| Stratum | Typical Accuracy | Example              |
+| ------- | ---------------- | -------------------- |
+| 0       | Reference        | Atomic clock, GPS    |
+| 1       | ~1 μs            | National lab servers |
+| 2       | ~10 ms           | ISP time servers     |
+| 3       | ~100 ms          | Corporate servers    |
 
 #### NTP Offset Calculation
 
@@ -222,12 +222,12 @@ The offset $\theta$ tells the client how much to adjust its clock. NTP applies c
 
 #### NTP Modes
 
-| Mode | Description |
-|---|---|
-| **Client/Server** | Client polls server periodically |
-| **Symmetric** | Peers synchronize with each other |
-| **Broadcast** | Server broadcasts time to LAN |
-| **Manycast** | Client discovers servers via multicast |
+| Mode              | Description                            |
+| ----------------- | -------------------------------------- |
+| **Client/Server** | Client polls server periodically       |
+| **Symmetric**     | Peers synchronize with each other      |
+| **Broadcast**     | Server broadcasts time to LAN          |
+| **Manycast**      | Client discovers servers via multicast |
 
 **Accuracy:** NTP achieves ~1 ms on LANs, ~10–100 ms over the Internet.
 
@@ -271,13 +271,13 @@ GPS time differs from UTC — GPS doesn't include leap seconds. As of 2024, GPS 
 
 PTP improves on NTP by using **hardware timestamping** — network interface cards (NICs) stamp packets at the physical layer, eliminating software-induced jitter.
 
-| Feature | NTP | PTP |
-|---|---|---|
-| Accuracy | ~1 ms (LAN) | ~10–100 ns (LAN) |
-| Timestamping | Software | Hardware |
-| Scope | Internet-wide | Local network |
-| Cost | Free | Requires PTP-capable hardware |
-| Standard | RFC 5905 | IEEE 1588 |
+| Feature      | NTP           | PTP                           |
+| ------------ | ------------- | ----------------------------- |
+| Accuracy     | ~1 ms (LAN)   | ~10–100 ns (LAN)              |
+| Timestamping | Software      | Hardware                      |
+| Scope        | Internet-wide | Local network                 |
+| Cost         | Free          | Requires PTP-capable hardware |
+| Standard     | RFC 5905      | IEEE 1588                     |
 
 **PTP Architecture:**
 
@@ -305,8 +305,8 @@ Google's **TrueTime** API, used in Cloud Spanner, takes a radically different ap
 const tt = TrueTime.now();
 // Returns: { earliest: t - ε, latest: t + ε }
 
-tt.earliest  // Guaranteed: actual time ≥ earliest
-tt.latest    // Guaranteed: actual time ≤ latest
+tt.earliest; // Guaranteed: actual time ≥ earliest
+tt.latest; // Guaranteed: actual time ≤ latest
 ```
 
 The uncertainty interval $\epsilon$ is typically 1–7 ms and depends on how recently the server synchronized with its time references.
@@ -356,7 +356,7 @@ Timestamp log:
   10:00:00.100 — Event A
   10:00:00.200 — Event B
   09:59:59.900 — Event C  ← Clock jumped backward!
-  
+
 Observed order: A, B, C
 Actual order:   A, B, C (but C appears to predate A!)
 ```
@@ -397,7 +397,7 @@ Returns the current date and time. Can jump forward or backward due to NTP adjus
 import time
 
 # Wall-clock time (can jump!)
-wall = time.time()  
+wall = time.time()
 # Returns: 1714838400.123456 (seconds since Unix epoch)
 
 # Human-readable
@@ -432,14 +432,14 @@ print(f"Operation took {elapsed:.3f} seconds")
 
 ### Comparison
 
-| Property | Wall-Clock | Monotonic |
-|---|---|---|
-| Can jump backward | Yes | No |
-| Affected by NTP | Yes | No |
-| Meaningful across machines | Somewhat | No |
-| Epoch-based | Yes (Unix epoch) | No (arbitrary origin) |
-| Use for durations | **No** | **Yes** |
-| Use for timestamps | **Yes** | **No** |
+| Property                   | Wall-Clock       | Monotonic             |
+| -------------------------- | ---------------- | --------------------- |
+| Can jump backward          | Yes              | No                    |
+| Affected by NTP            | Yes              | No                    |
+| Meaningful across machines | Somewhat         | No                    |
+| Epoch-based                | Yes (Unix epoch) | No (arbitrary origin) |
+| Use for durations          | **No**           | **Yes**               |
+| Use for timestamps         | **Yes**          | **No**                |
 
 ---
 
@@ -469,9 +469,9 @@ std::time::Instant             // Monotonic
 
 ```javascript
 // JavaScript / Node.js
-Date.now()                     // Wall-clock (milliseconds)
-performance.now()              // Monotonic (high-resolution)
-process.hrtime.bigint()        // Monotonic (nanoseconds, Node.js)
+Date.now(); // Wall-clock (milliseconds)
+performance.now(); // Monotonic (high-resolution)
+process.hrtime.bigint(); // Monotonic (nanoseconds, Node.js)
 ```
 
 **Rule of thumb:** If you're measuring "how long did this take?" → monotonic. If you're answering "when did this happen?" → wall-clock (but be aware of its limitations).
@@ -482,14 +482,14 @@ process.hrtime.bigint()        // Monotonic (nanoseconds, Node.js)
 
 Here's how major systems handle time:
 
-| System | Approach | Accuracy |
-|---|---|---|
-| **AWS** | NTP (Amazon Time Sync Service) | ~1 ms |
-| **Google Cloud** | TrueTime (GPS + atomic) | ~1–7 ms interval |
-| **CockroachDB** | NTP + hybrid logical clocks | ~100 ms max offset |
-| **YugabyteDB** | NTP + hybrid logical clocks | Configurable |
-| **Financial exchanges** | PTP (hardware timestamping) | ~1 μs |
-| **5G networks** | PTP + SyncE | ~1 μs |
+| System                  | Approach                       | Accuracy           |
+| ----------------------- | ------------------------------ | ------------------ |
+| **AWS**                 | NTP (Amazon Time Sync Service) | ~1 ms              |
+| **Google Cloud**        | TrueTime (GPS + atomic)        | ~1–7 ms interval   |
+| **CockroachDB**         | NTP + hybrid logical clocks    | ~100 ms max offset |
+| **YugabyteDB**          | NTP + hybrid logical clocks    | Configurable       |
+| **Financial exchanges** | PTP (hardware timestamping)    | ~1 μs              |
+| **5G networks**         | PTP + SyncE                    | ~1 μs              |
 
 ---
 
@@ -503,8 +503,7 @@ A client sends a time request at $t_1 = 100$ ms (local clock). The server's time
 2. What should the client set its clock to?
 3. What is the maximum error in this estimate?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. $\text{RTT} = t_2 - t_1 = 110 - 100 = 10$ ms
 
@@ -514,7 +513,7 @@ A client sends a time request at $t_1 = 100$ ms (local clock). The server's time
 
 The true time when the response arrives is somewhere between $T_s$ (if all delay is on the return path) and $T_s + \text{RTT}$ (if all delay is on the outgoing path). Our estimate of $T_s + \frac{\text{RTT}}{2}$ splits the difference.
 
-</details>
+:::
 
 ### Exercise 2: NTP Offset
 
@@ -527,8 +526,7 @@ An NTP client records these four timestamps:
 
 Calculate the round-trip delay and clock offset.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Round-trip delay:**
 
@@ -540,7 +538,7 @@ $$\theta = \frac{(t_2 - t_1) + (t_3 - t_4)}{2} = \frac{(1004 - 1000) + (1005 - 1
 
 The clocks are perfectly synchronized (offset = 0), with a network round-trip delay of 8 units.
 
-</details>
+:::
 
 ### Exercise 3: TrueTime Ordering
 
@@ -551,8 +549,7 @@ Two TrueTime readings:
 
 Can you determine which event happened first?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **No.** The intervals overlap ($[104, 106]$ is the overlap region).
 
@@ -562,7 +559,7 @@ Since $TT_1.\text{latest} \not< TT_2.\text{earliest}$, we cannot conclude $TT_1$
 
 Spanner would need to **commit-wait** to ensure non-overlapping intervals before establishing an ordering guarantee.
 
-</details>
+:::
 
 ### Exercise 4: Clock Bug
 
@@ -580,8 +577,7 @@ elapsed = time.time() - start
 print(f"Benchmark took {elapsed:.3f}s")
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **The `is_cache_valid` function is acceptable** — it needs wall-clock time for absolute time comparisons (though it's vulnerable to clock jumps).
 
@@ -596,7 +592,7 @@ elapsed = time.monotonic() - start
 print(f"Benchmark took {elapsed:.3f}s")
 ```
 
-</details>
+:::
 
 ---
 

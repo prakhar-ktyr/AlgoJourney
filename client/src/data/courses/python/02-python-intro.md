@@ -51,14 +51,15 @@ This means even if your computer has 8 CPU cores, a multithreaded Python program
 
 **When you need concurrent I/O** (e.g., fetching 100 web pages at once), you can use `threading` or `asyncio`. Neither gives you more CPU power, but both let you overlap the waiting time so your program finishes faster.
 
-| Scenario | Tool | Why |
-| --- | --- | --- |
-| Heavy math on all cores | `multiprocessing` | Bypasses the GIL with separate processes |
-| Many network requests at once | `asyncio` or `threading` | Overlaps I/O waits, one thread is fine |
-| Simple script, one thing at a time | Just write it normally | No concurrency needed |
+| Scenario                           | Tool                     | Why                                      |
+| ---------------------------------- | ------------------------ | ---------------------------------------- |
+| Heavy math on all cores            | `multiprocessing`        | Bypasses the GIL with separate processes |
+| Many network requests at once      | `asyncio` or `threading` | Overlaps I/O waits, one thread is fine   |
+| Simple script, one thing at a time | Just write it normally   | No concurrency needed                    |
 
 > [!NOTE]
 > Python 3.13 introduced an **optional free-threaded build** (no GIL). This is still experimental, but it signals that the GIL may become optional in the future.
+
 :::
 
 ## Python 2 vs Python 3
@@ -67,15 +68,15 @@ You may stumble on old tutorials that mention `print "hello"` (no parentheses) o
 
 ## Versions of Python you may hear about
 
-| Version | Year | Highlights                                                        |
-| ------- | ---- | ----------------------------------------------------------------- |
-| 3.6     | 2016 | f-strings, type hints standardized                                |
-| 3.8     | 2019 | walrus operator `:=`, positional-only params                      |
-| 3.9     | 2020 | dict union (`d1 \| d2`), built-in generic types `list[int]`      |
-| 3.10    | 2021 | structural pattern matching (`match`/`case`)                      |
-| 3.11    | 2022 | 10–60 % faster, much better tracebacks                            |
-| 3.12    | 2023 | per-interpreter GIL groundwork, f-string improvements             |
-| 3.13    | 2024 | optional free-threaded build, JIT preview                         |
+| Version | Year | Highlights                                                  |
+| ------- | ---- | ----------------------------------------------------------- |
+| 3.6     | 2016 | f-strings, type hints standardized                          |
+| 3.8     | 2019 | walrus operator `:=`, positional-only params                |
+| 3.9     | 2020 | dict union (`d1 \| d2`), built-in generic types `list[int]` |
+| 3.10    | 2021 | structural pattern matching (`match`/`case`)                |
+| 3.11    | 2022 | 10–60 % faster, much better tracebacks                      |
+| 3.12    | 2023 | per-interpreter GIL groundwork, f-string improvements       |
+| 3.13    | 2024 | optional free-threaded build, JIT preview                   |
 
 ## Implementations
 

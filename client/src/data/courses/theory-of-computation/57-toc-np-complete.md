@@ -30,6 +30,7 @@ Known NP-complete A  ──reduction──>  New problem B
 ### Problem Definition
 
 **CLIQUE:**
+
 - **Input:** An undirected graph $G = (V, E)$ and a positive integer $k$
 - **Question:** Does $G$ contain a **clique** of size $k$?
 
@@ -56,6 +57,7 @@ Vertices $\{1, 2, 3\}$ form a 3-clique (triangle) since all pairs are connected.
 **Certificate:** A set $S$ of $k$ vertices.
 
 **Verifier:**
+
 1. Check $|S| = k$ → $O(1)$
 2. For each pair $(u, v)$ in $S$, check $\{u, v\} \in E$ → $O(k^2)$ checks
 
@@ -80,6 +82,7 @@ $$V = \{v_i^j : 1 \leq j \leq m, 1 \leq i \leq 3\}$$
 Vertex $v_i^j$ represents the $i$-th literal in clause $C_j$.
 
 **Edges:** Connect $v_i^j$ to $v_k^l$ if and only if:
+
 1. $j \neq l$ (they are in **different** clauses), AND
 2. $l_i^j \neq \neg l_k^l$ (they are **not contradictory** — we don't connect $x$ to $\neg x$)
 
@@ -115,6 +118,7 @@ This is polynomial in the size of $\phi$. ✓
 ### Problem Definition
 
 **VERTEX-COVER:**
+
 - **Input:** An undirected graph $G = (V, E)$ and a positive integer $k$
 - **Question:** Does $G$ have a **vertex cover** of size $k$?
 
@@ -161,6 +165,7 @@ Take any $u, v \in V \setminus T$. If $\{u, v\} \notin E$, then $\{u, v\} \in \b
 ### Problem Definition
 
 **INDEPENDENT-SET:**
+
 - **Input:** An undirected graph $G = (V, E)$ and a positive integer $k$
 - **Question:** Does $G$ have an **independent set** of size $k$?
 
@@ -197,6 +202,7 @@ $G$ has $k$-independent-set $\iff$ $G$ has $(n-k)$-vertex-cover.
 ### Problem Definition
 
 **SUBSET-SUM:**
+
 - **Input:** A finite set $S = \{s_1, s_2, \ldots, s_n\}$ of positive integers and a target $t$
 - **Question:** Is there a subset $T \subseteq S$ such that $\sum_{s \in T} s = t$?
 
@@ -221,16 +227,19 @@ $G$ has $k$-independent-set $\iff$ $G$ has $(n-k)$-vertex-cover.
 **Numbers created:**
 
 For each variable $x_i$, create two numbers $y_i$ (for TRUE) and $z_i$ (for FALSE):
+
 - $y_i$ has digit 1 in position $i$, and digit 1 in position $n + j$ for each clause $C_j$ containing literal $x_i$
 - $z_i$ has digit 1 in position $i$, and digit 1 in position $n + j$ for each clause $C_j$ containing literal $\neg x_i$
 
 For each clause $C_j$, create two "slack" numbers $g_j$ and $h_j$:
+
 - $g_j$ has digit 1 only in position $n + j$
 - $h_j$ has digit 1 only in position $n + j$
 
 **Target $t$:** Digit 1 in positions $1, \ldots, n$ and digit 3 in positions $n+1, \ldots, n+m$.
 
 **Why it works:**
+
 - Exactly one of $y_i, z_i$ is chosen (corresponding to setting $x_i$ to T or F) — forced by target having 1 in variable positions
 - Each clause position must sum to 3: the literals contribute 1-3, and slack variables make up the difference
 
@@ -243,6 +252,7 @@ This construction ensures $\phi$ satisfiable $\iff$ subset sums to $t$. Numbers 
 ### Problem Definition
 
 **HAM-PATH:**
+
 - **Input:** A directed graph $G = (V, E)$ and vertices $s, t \in V$
 - **Question:** Is there a **Hamiltonian path** from $s$ to $t$ (a path visiting every vertex exactly once)?
 
@@ -275,6 +285,7 @@ The construction ensures a Hamiltonian path exists iff $\phi$ is satisfiable.
 ### Problem Definition
 
 **3-COLORING:**
+
 - **Input:** An undirected graph $G = (V, E)$
 - **Question:** Can the vertices be colored with 3 colors such that no two adjacent vertices share the same color?
 
@@ -306,18 +317,18 @@ The complete graph is 3-colorable iff $\phi$ is satisfiable.
 
 ## Summary Table of Classic NP-Complete Problems
 
-| Problem | Input | Question | Reduced from |
-|---------|-------|----------|-------------|
-| SAT | Boolean formula $\phi$ | Is $\phi$ satisfiable? | All of NP (Cook-Levin) |
-| 3SAT | 3-CNF formula | Is $\phi$ satisfiable? | SAT |
-| CLIQUE | Graph $G$, integer $k$ | Does $G$ have $k$-clique? | 3SAT |
-| VERTEX-COVER | Graph $G$, integer $k$ | Does $G$ have $k$-cover? | CLIQUE |
-| INDEPENDENT-SET | Graph $G$, integer $k$ | Does $G$ have $k$-ind-set? | CLIQUE |
-| SUBSET-SUM | Set $S$, target $t$ | Subset summing to $t$? | 3SAT |
-| HAM-PATH | Directed graph, $s, t$ | Ham. path from $s$ to $t$? | 3SAT |
-| 3-COLORING | Graph $G$ | Is $G$ 3-colorable? | 3SAT |
-| HAM-CYCLE | Graph $G$ | Hamiltonian cycle? | HAM-PATH |
-| TSP | Weighted graph, bound $k$ | Tour of cost $\leq k$? | HAM-CYCLE |
+| Problem         | Input                     | Question                   | Reduced from           |
+| --------------- | ------------------------- | -------------------------- | ---------------------- |
+| SAT             | Boolean formula $\phi$    | Is $\phi$ satisfiable?     | All of NP (Cook-Levin) |
+| 3SAT            | 3-CNF formula             | Is $\phi$ satisfiable?     | SAT                    |
+| CLIQUE          | Graph $G$, integer $k$    | Does $G$ have $k$-clique?  | 3SAT                   |
+| VERTEX-COVER    | Graph $G$, integer $k$    | Does $G$ have $k$-cover?   | CLIQUE                 |
+| INDEPENDENT-SET | Graph $G$, integer $k$    | Does $G$ have $k$-ind-set? | CLIQUE                 |
+| SUBSET-SUM      | Set $S$, target $t$       | Subset summing to $t$?     | 3SAT                   |
+| HAM-PATH        | Directed graph, $s, t$    | Ham. path from $s$ to $t$? | 3SAT                   |
+| 3-COLORING      | Graph $G$                 | Is $G$ 3-colorable?        | 3SAT                   |
+| HAM-CYCLE       | Graph $G$                 | Hamiltonian cycle?         | HAM-PATH               |
+| TSP             | Weighted graph, bound $k$ | Tour of cost $\leq k$?     | HAM-CYCLE              |
 
 ---
 
@@ -384,21 +395,21 @@ When you prove your problem is NP-complete:
 
 ### From 3SAT (Most Common Source)
 
-| Target Problem | Key Technique |
-|---------------|---------------|
-| CLIQUE | Vertices = literals, edges = non-contradictory pairs |
-| 3-COLORING | Gadgets: palette triangle + OR-gadget |
-| SUBSET-SUM | Number encoding with digit positions |
-| HAM-PATH | Diamond gadgets for variables |
+| Target Problem | Key Technique                                        |
+| -------------- | ---------------------------------------------------- |
+| CLIQUE         | Vertices = literals, edges = non-contradictory pairs |
+| 3-COLORING     | Gadgets: palette triangle + OR-gadget                |
+| SUBSET-SUM     | Number encoding with digit positions                 |
+| HAM-PATH       | Diamond gadgets for variables                        |
 
 ### Between Graph Problems
 
-| Reduction | Technique |
-|-----------|-----------|
-| CLIQUE → VERTEX-COVER | Complement graph |
-| CLIQUE → INDEPENDENT-SET | Complement graph |
-| HAM-PATH → HAM-CYCLE | Add extra vertex |
-| HAM-CYCLE → TSP | Weight 1 for edges, weight 2 for non-edges |
+| Reduction                | Technique                                  |
+| ------------------------ | ------------------------------------------ |
+| CLIQUE → VERTEX-COVER    | Complement graph                           |
+| CLIQUE → INDEPENDENT-SET | Complement graph                           |
+| HAM-PATH → HAM-CYCLE     | Add extra vertex                           |
+| HAM-CYCLE → TSP          | Weight 1 for edges, weight 2 for non-edges |
 
 ---
 
@@ -412,12 +423,12 @@ $$\phi = (x_1 \lor \neg x_2 \lor x_3) \land (\neg x_1 \lor x_2 \lor x_3)$$
 
 Construct the graph for the CLIQUE reduction and identify the 2-clique.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Vertices:** Group 1: $v_1^1(x_1)$, $v_2^1(\neg x_2)$, $v_3^1(x_3)$. Group 2: $v_1^2(\neg x_1)$, $v_2^2(x_2)$, $v_3^2(x_3)$.
 
 **Edges** (between groups, non-contradictory):
+
 - $v_1^1(x_1)$ — $v_2^2(x_2)$: different groups, not contradictory ✓
 - $v_1^1(x_1)$ — $v_3^2(x_3)$: ✓
 - $v_1^1(x_1)$ — $v_1^2(\neg x_1)$: contradictory! ✗
@@ -429,49 +440,51 @@ Construct the graph for the CLIQUE reduction and identify the 2-clique.
 - $v_3^1(x_3)$ — $v_3^2(x_3)$: same variable, same literal ✓
 
 Many 2-cliques exist, e.g., $\{v_3^1(x_3), v_3^2(x_3)\}$. This corresponds to setting $x_3 = T$, which satisfies both clauses.
-</details>
+
+:::
 
 ### Exercise 2: Complement Graph
 
 If $G$ has 5 vertices and 4 edges, how many edges does $\bar{G}$ have?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 A complete graph on 5 vertices has $\binom{5}{2} = 10$ edges. The complement has $10 - 4 = 6$ edges.
 
 In general, $|\bar{E}| = \binom{n}{2} - |E|$.
-</details>
+
+:::
 
 ### Exercise 3: Verify NP-Completeness Steps
 
 For the PARTITION problem (given a set $S$ of integers, can it be split into two subsets with equal sum?), outline the two steps needed to prove NP-completeness.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Step 1: PARTITION ∈ NP.**
 Certificate: one of the two subsets $T$. Verifier: check $\sum_{s \in T} s = \sum_{s \in S \setminus T} s$, i.e., $\sum_{s \in T} s = \frac{1}{2}\sum_{s \in S} s$. Polynomial time.
 
 **Step 2: Reduce SUBSET-SUM to PARTITION.**
 Given SUBSET-SUM instance $(S, t)$ with $\sum S = \sigma$:
+
 - Add two elements: $\sigma - 2t + 1$ and $1$ (or use another standard construction)
 - Or: add elements to make the total sum $2t$, then PARTITION = finding subset summing to $t$
 
 The standard reduction constructs a set whose total is $2t$ so that equal partition ↔ subset summing to $t$.
-</details>
+
+:::
 
 ### Exercise 4: Why Not Reduce the Other Way?
 
 Why can't we prove CLIQUE is NP-complete by reducing CLIQUE to 3SAT?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Reducing CLIQUE to 3SAT shows $\text{CLIQUE} \leq_P \text{3SAT}$, meaning "CLIQUE is no harder than 3SAT." This only tells us CLIQUE is in NP (which we already know). It does NOT show CLIQUE is NP-hard.
 
 To show CLIQUE is NP-hard, we need $\text{3SAT} \leq_P \text{CLIQUE}$: if you can solve CLIQUE, you can solve 3SAT (and hence all of NP).
-</details>
+
+:::
 
 ### Exercise 5: Dominating Set
 
@@ -479,33 +492,34 @@ To show CLIQUE is NP-hard, we need $\text{3SAT} \leq_P \text{CLIQUE}$: if you ca
 
 Prove DOMINATING-SET is in NP.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Certificate:** The set $D$.
 
 **Verifier:**
+
 1. Check $|D| \leq k$
 2. For each vertex $v \in V$: check if $v \in D$ or if there exists $u \in D$ with $\{u, v\} \in E$
 
 Time: $O(n \cdot k)$ which is $O(n^2)$. Polynomial. ✓
 
 Therefore DOMINATING-SET ∈ NP. (It is also NP-complete, via reduction from VERTEX-COVER, but the reduction is more involved.)
-</details>
+
+:::
 
 ### Exercise 6: Transitivity Application
 
 Given that 3SAT is NP-complete and 3SAT $\leq_P$ CLIQUE $\leq_P$ VERTEX-COVER, prove VERTEX-COVER is NP-hard.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 For any $A \in NP$: since 3SAT is NP-complete, $A \leq_P \text{3SAT}$.
 
 By transitivity: $A \leq_P \text{3SAT} \leq_P \text{CLIQUE} \leq_P \text{VERTEX-COVER}$.
 
 So $A \leq_P \text{VERTEX-COVER}$ for all $A \in NP$, meaning VERTEX-COVER is NP-hard. ∎
-</details>
+
+:::
 
 ---
 

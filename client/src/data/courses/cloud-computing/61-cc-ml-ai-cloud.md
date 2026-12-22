@@ -14,13 +14,13 @@ In this lesson, you'll explore AI/ML services across AWS, Azure, and GCP — fro
 
 Training ML models requires significant compute (GPUs/TPUs), large datasets, and specialized tooling. Cloud platforms solve these challenges:
 
-| Challenge | Cloud Solution |
-|-----------|---------------|
-| Expensive GPU hardware | Pay-per-use GPU/TPU instances |
-| Data storage at scale | Managed data lakes and warehouses |
-| Model serving infrastructure | Auto-scaling inference endpoints |
-| MLOps complexity | Managed pipelines and monitoring |
-| Talent shortage | Pre-built AI APIs (no ML expertise needed) |
+| Challenge                    | Cloud Solution                             |
+| ---------------------------- | ------------------------------------------ |
+| Expensive GPU hardware       | Pay-per-use GPU/TPU instances              |
+| Data storage at scale        | Managed data lakes and warehouses          |
+| Model serving infrastructure | Auto-scaling inference endpoints           |
+| MLOps complexity             | Managed pipelines and monitoring           |
+| Talent shortage              | Pre-built AI APIs (no ML expertise needed) |
 
 > **Key Insight:** You don't always need to train a custom model. Pre-built AI services cover common use cases like image recognition, text analysis, and language translation out of the box.
 
@@ -73,18 +73,18 @@ SageMaker is AWS's flagship ML platform for building, training, and deploying mo
 
 **Key Features:**
 
-| Feature | Description |
-|---------|-------------|
-| SageMaker Studio | Integrated IDE for ML development |
+| Feature             | Description                                              |
+| ------------------- | -------------------------------------------------------- |
+| SageMaker Studio    | Integrated IDE for ML development                        |
 | Built-in Algorithms | 17+ optimized algorithms (XGBoost, Linear Learner, etc.) |
-| Training Jobs | Managed compute for distributed training |
-| Endpoints | Real-time inference with auto-scaling |
-| Pipelines | CI/CD for ML workflows |
-| Feature Store | Centralized feature repository |
-| Model Monitor | Detect data drift and model degradation |
-| Ground Truth | Data labeling service |
-| Canvas | No-code ML for business analysts |
-| JumpStart | Pre-trained model hub (foundation models) |
+| Training Jobs       | Managed compute for distributed training                 |
+| Endpoints           | Real-time inference with auto-scaling                    |
+| Pipelines           | CI/CD for ML workflows                                   |
+| Feature Store       | Centralized feature repository                           |
+| Model Monitor       | Detect data drift and model degradation                  |
+| Ground Truth        | Data labeling service                                    |
+| Canvas              | No-code ML for business analysts                         |
+| JumpStart           | Pre-trained model hub (foundation models)                |
 
 **SageMaker Training Example (Python SDK):**
 
@@ -123,18 +123,18 @@ print(result)
 
 ### AWS Pre-Built AI Services
 
-| Service | Purpose | Example Use Case |
-|---------|---------|-----------------|
-| **Rekognition** | Image & video analysis | Face detection, content moderation |
-| **Comprehend** | Natural language processing | Sentiment analysis, entity extraction |
-| **Lex** | Conversational AI | Chatbots, voice assistants |
-| **Polly** | Text-to-speech | Audio narration, accessibility |
-| **Textract** | Document analysis | Extract text from scanned forms |
-| **Transcribe** | Speech-to-text | Meeting transcription, subtitles |
-| **Translate** | Language translation | Real-time multilingual support |
-| **Forecast** | Time-series forecasting | Demand planning, inventory |
-| **Personalize** | Recommendations | Product recommendations, content personalization |
-| **Kendra** | Intelligent search | Enterprise document search |
+| Service         | Purpose                     | Example Use Case                                 |
+| --------------- | --------------------------- | ------------------------------------------------ |
+| **Rekognition** | Image & video analysis      | Face detection, content moderation               |
+| **Comprehend**  | Natural language processing | Sentiment analysis, entity extraction            |
+| **Lex**         | Conversational AI           | Chatbots, voice assistants                       |
+| **Polly**       | Text-to-speech              | Audio narration, accessibility                   |
+| **Textract**    | Document analysis           | Extract text from scanned forms                  |
+| **Transcribe**  | Speech-to-text              | Meeting transcription, subtitles                 |
+| **Translate**   | Language translation        | Real-time multilingual support                   |
+| **Forecast**    | Time-series forecasting     | Demand planning, inventory                       |
+| **Personalize** | Recommendations             | Product recommendations, content personalization |
+| **Kendra**      | Intelligent search          | Enterprise document search                       |
 
 **Using Rekognition (Detect Labels):**
 
@@ -168,14 +168,14 @@ for label in response["Labels"]:
 
 Bedrock provides access to **foundation models** from leading AI companies via a single API:
 
-| Model Provider | Models Available |
-|---------------|-----------------|
-| Amazon | Titan Text, Titan Embeddings, Titan Image |
-| Anthropic | Claude family |
-| Meta | Llama family |
-| Mistral | Mistral, Mixtral |
-| Stability AI | Stable Diffusion |
-| Cohere | Command, Embed |
+| Model Provider | Models Available                          |
+| -------------- | ----------------------------------------- |
+| Amazon         | Titan Text, Titan Embeddings, Titan Image |
+| Anthropic      | Claude family                             |
+| Meta           | Llama family                              |
+| Mistral        | Mistral, Mixtral                          |
+| Stability AI   | Stable Diffusion                          |
+| Cohere         | Command, Embed                            |
 
 ```python
 import boto3
@@ -208,16 +208,16 @@ Azure ML is Microsoft's end-to-end ML platform, comparable to SageMaker.
 
 **Key Components:**
 
-| Component | Description |
-|-----------|-------------|
-| Designer | Drag-and-drop ML pipeline builder |
-| Automated ML | Auto-select algorithms and hyperparameters |
-| Notebooks | Integrated Jupyter environment |
-| Compute Clusters | Managed training compute |
-| Managed Endpoints | Model deployment with auto-scaling |
-| MLflow Integration | Open-source experiment tracking |
-| Responsible AI | Fairness, interpretability tools |
-| Data Labeling | Built-in annotation service |
+| Component          | Description                                |
+| ------------------ | ------------------------------------------ |
+| Designer           | Drag-and-drop ML pipeline builder          |
+| Automated ML       | Auto-select algorithms and hyperparameters |
+| Notebooks          | Integrated Jupyter environment             |
+| Compute Clusters   | Managed training compute                   |
+| Managed Endpoints  | Model deployment with auto-scaling         |
+| MLflow Integration | Open-source experiment tracking            |
+| Responsible AI     | Fairness, interpretability tools           |
+| Data Labeling      | Built-in annotation service                |
 
 **Azure ML Training (Python SDK v2):**
 
@@ -254,15 +254,15 @@ print(f"Job URL: {returned_job.studio_url}")
 
 ### Azure Cognitive Services (Azure AI Services)
 
-| Service | Purpose |
-|---------|---------|
-| **Computer Vision** | Image analysis, OCR, spatial analysis |
-| **Face API** | Face detection and recognition |
-| **Speech Service** | Speech-to-text, text-to-speech, translation |
-| **Language Service** | Sentiment, key phrases, entity recognition, QnA |
-| **Translator** | Text translation (100+ languages) |
-| **Document Intelligence** | Form and document extraction |
-| **Content Safety** | Content moderation |
+| Service                   | Purpose                                         |
+| ------------------------- | ----------------------------------------------- |
+| **Computer Vision**       | Image analysis, OCR, spatial analysis           |
+| **Face API**              | Face detection and recognition                  |
+| **Speech Service**        | Speech-to-text, text-to-speech, translation     |
+| **Language Service**      | Sentiment, key phrases, entity recognition, QnA |
+| **Translator**            | Text translation (100+ languages)               |
+| **Document Intelligence** | Form and document extraction                    |
+| **Content Safety**        | Content moderation                              |
 
 ### Azure OpenAI Service
 
@@ -301,16 +301,16 @@ Build conversational AI bots that integrate with Teams, Slack, web chat, and mor
 
 Vertex AI consolidates Google's ML services into a single platform:
 
-| Feature | Description |
-|---------|-------------|
-| AutoML | Train models without writing code |
-| Custom Training | Full control with TensorFlow, PyTorch, etc. |
-| Model Garden | 150+ foundation and open-source models |
-| Prediction | Online and batch prediction endpoints |
-| Pipelines | Kubeflow-based ML pipelines |
-| Feature Store | Managed feature engineering |
-| Experiments | Track and compare runs |
-| Model Monitoring | Drift detection and alerts |
+| Feature          | Description                                 |
+| ---------------- | ------------------------------------------- |
+| AutoML           | Train models without writing code           |
+| Custom Training  | Full control with TensorFlow, PyTorch, etc. |
+| Model Garden     | 150+ foundation and open-source models      |
+| Prediction       | Online and batch prediction endpoints       |
+| Pipelines        | Kubeflow-based ML pipelines                 |
+| Feature Store    | Managed feature engineering                 |
+| Experiments      | Track and compare runs                      |
+| Model Monitoring | Drift detection and alerts                  |
 
 **Vertex AI Training:**
 
@@ -341,15 +341,15 @@ model = job.run(
 
 ### GCP Pre-Built AI APIs
 
-| Service | Purpose |
-|---------|---------|
-| **Vision AI** | Image analysis, OCR, product search |
-| **Speech-to-Text** | Audio transcription (125+ languages) |
-| **Text-to-Speech** | Neural voice synthesis |
-| **Natural Language AI** | Entity, sentiment, syntax analysis |
-| **Translation AI** | Text translation and glossaries |
-| **Video Intelligence** | Video annotation and analysis |
-| **Document AI** | Document parsing and extraction |
+| Service                 | Purpose                              |
+| ----------------------- | ------------------------------------ |
+| **Vision AI**           | Image analysis, OCR, product search  |
+| **Speech-to-Text**      | Audio transcription (125+ languages) |
+| **Text-to-Speech**      | Neural voice synthesis               |
+| **Natural Language AI** | Entity, sentiment, syntax analysis   |
+| **Translation AI**      | Text translation and glossaries      |
+| **Video Intelligence**  | Video annotation and analysis        |
+| **Document AI**         | Document parsing and extraction      |
 
 ### Gemini (Generative AI)
 
@@ -390,22 +390,22 @@ MLOps applies DevOps principles to ML workflows:
 
 ### MLOps Maturity Levels
 
-| Level | Description | Automation |
-|-------|-------------|------------|
-| **0** | Manual process | No automation, notebook-driven |
-| **1** | ML Pipeline Automation | Automated training, manual deployment |
-| **2** | CI/CD Pipeline Automation | Automated training + deployment |
-| **3** | Full MLOps | Automated retraining, monitoring, rollback |
+| Level | Description               | Automation                                 |
+| ----- | ------------------------- | ------------------------------------------ |
+| **0** | Manual process            | No automation, notebook-driven             |
+| **1** | ML Pipeline Automation    | Automated training, manual deployment      |
+| **2** | CI/CD Pipeline Automation | Automated training + deployment            |
+| **3** | Full MLOps                | Automated retraining, monitoring, rollback |
 
 ### Model Monitoring
 
 After deployment, models degrade over time due to **data drift** and **concept drift**:
 
-| Drift Type | Description | Detection Method |
-|------------|-------------|------------------|
-| **Data Drift** | Input data distribution changes | Statistical tests (KS test, PSI) |
-| **Concept Drift** | Relationship between input and output changes | Monitor prediction accuracy |
-| **Feature Drift** | Individual feature distributions shift | Per-feature distribution monitoring |
+| Drift Type        | Description                                   | Detection Method                    |
+| ----------------- | --------------------------------------------- | ----------------------------------- |
+| **Data Drift**    | Input data distribution changes               | Statistical tests (KS test, PSI)    |
+| **Concept Drift** | Relationship between input and output changes | Monitor prediction accuracy         |
+| **Feature Drift** | Individual feature distributions shift        | Per-feature distribution monitoring |
 
 ```python
 # SageMaker Model Monitor example
@@ -504,14 +504,14 @@ print("Endpoint deleted.")
 
 ML can be **expensive**. Here's how to manage costs:
 
-| Strategy | Savings | Details |
-|----------|---------|---------|
-| **Spot/Preemptible Instances** | 60-90% | Use for fault-tolerant training jobs |
-| **Right-size Instances** | 20-50% | Start small, scale up only if needed |
-| **Auto-scaling Endpoints** | 30-60% | Scale to zero during low traffic |
-| **Serverless Inference** | Variable | Pay per request, no idle costs |
-| **Model Compilation** | 25-50% | SageMaker Neo, TensorRT reduce inference cost |
-| **Batch Transform** | 40-70% | Use batch instead of real-time for non-urgent predictions |
+| Strategy                       | Savings  | Details                                                   |
+| ------------------------------ | -------- | --------------------------------------------------------- |
+| **Spot/Preemptible Instances** | 60-90%   | Use for fault-tolerant training jobs                      |
+| **Right-size Instances**       | 20-50%   | Start small, scale up only if needed                      |
+| **Auto-scaling Endpoints**     | 30-60%   | Scale to zero during low traffic                          |
+| **Serverless Inference**       | Variable | Pay per request, no idle costs                            |
+| **Model Compilation**          | 25-50%   | SageMaker Neo, TensorRT reduce inference cost             |
+| **Batch Transform**            | 40-70%   | Use batch instead of real-time for non-urgent predictions |
 
 ### Cost Comparison (Approximate Monthly)
 
@@ -539,14 +539,14 @@ Hosting an inference endpoint (24/7):
 
 Generative AI is the fastest-growing category across all cloud providers:
 
-| Provider | Service | Key Models |
-|----------|---------|-----------|
-| **AWS** | Bedrock | Claude, Llama, Titan, Mistral |
-| **AWS** | SageMaker JumpStart | Open-source model hub |
-| **Azure** | Azure OpenAI Service | GPT-4o, DALL-E, Whisper |
-| **Azure** | Azure AI Studio | Model catalog + playground |
-| **GCP** | Vertex AI Model Garden | Gemini, PaLM, open-source models |
-| **GCP** | Gemini API | Direct Gemini access |
+| Provider  | Service                | Key Models                       |
+| --------- | ---------------------- | -------------------------------- |
+| **AWS**   | Bedrock                | Claude, Llama, Titan, Mistral    |
+| **AWS**   | SageMaker JumpStart    | Open-source model hub            |
+| **Azure** | Azure OpenAI Service   | GPT-4o, DALL-E, Whisper          |
+| **Azure** | Azure AI Studio        | Model catalog + playground       |
+| **GCP**   | Vertex AI Model Garden | Gemini, PaLM, open-source models |
+| **GCP**   | Gemini API             | Direct Gemini access             |
 
 ### Common Generative AI Patterns
 
@@ -579,17 +579,17 @@ Generative AI is the fastest-growing category across all cloud providers:
 
 ## Cross-Provider Comparison
 
-| Capability | AWS | Azure | GCP |
-|-----------|-----|-------|-----|
-| **ML Platform** | SageMaker | Azure ML | Vertex AI |
-| **AutoML** | SageMaker Autopilot | Automated ML | AutoML |
-| **Vision** | Rekognition | Computer Vision | Vision AI |
-| **Speech** | Transcribe / Polly | Speech Service | Speech-to-Text / TTS |
-| **NLP** | Comprehend | Language Service | Natural Language AI |
-| **Translation** | Translate | Translator | Translation AI |
-| **Chatbots** | Lex | Bot Service | Dialogflow |
-| **Gen AI** | Bedrock | Azure OpenAI | Gemini / Model Garden |
-| **MLOps** | SageMaker Pipelines | Azure ML Pipelines | Vertex Pipelines |
+| Capability      | AWS                 | Azure              | GCP                   |
+| --------------- | ------------------- | ------------------ | --------------------- |
+| **ML Platform** | SageMaker           | Azure ML           | Vertex AI             |
+| **AutoML**      | SageMaker Autopilot | Automated ML       | AutoML                |
+| **Vision**      | Rekognition         | Computer Vision    | Vision AI             |
+| **Speech**      | Transcribe / Polly  | Speech Service     | Speech-to-Text / TTS  |
+| **NLP**         | Comprehend          | Language Service   | Natural Language AI   |
+| **Translation** | Translate           | Translator         | Translation AI        |
+| **Chatbots**    | Lex                 | Bot Service        | Dialogflow            |
+| **Gen AI**      | Bedrock             | Azure OpenAI       | Gemini / Model Garden |
+| **MLOps**       | SageMaker Pipelines | Azure ML Pipelines | Vertex Pipelines      |
 
 ---
 
@@ -604,29 +604,28 @@ For each scenario, choose the most appropriate AI service and provider:
 3. A startup wants to build a multilingual customer support chatbot.
 4. A factory needs to detect defective products on an assembly line using cameras.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **Amazon Personalize** or **Vertex AI Recommendations** — managed recommendation engines.
 2. **Amazon Textract** or **Azure Document Intelligence** — specialized in handwritten form extraction.
 3. **Amazon Lex** + **Translate** or **Azure Bot Service** + **Translator** — conversational AI with translation.
 4. **Amazon Rekognition Custom Labels** or **Azure Custom Vision** — custom image classification for defect detection.
 
-</details>
+:::
 
 ### Exercise 2: Cost Optimization
 
 Your company runs 5 SageMaker inference endpoints 24/7, each on `ml.m5.xlarge` (~$0.269/hr). Monthly cost is approximately **$980 per endpoint × 5 = $4,900**.
 
 Traffic analysis shows:
+
 - 2 endpoints receive steady traffic
 - 2 endpoints have traffic only during business hours (8 AM – 6 PM)
 - 1 endpoint receives < 100 requests/day
 
 How would you optimize? What's the estimated savings?
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 - **2 steady endpoints:** Keep on-demand or use SageMaker Savings Plans (~36% savings → ~$1,254).
 - **2 business-hours endpoints:** Use auto-scaling with scheduled scaling (scale to 0 outside hours) → pay for ~10/24 hours (~58% savings → ~$823).
@@ -634,19 +633,19 @@ How would you optimize? What's the estimated savings?
 
 **Optimized total: ~$2,224/month** (vs. $4,900 = **55% savings**).
 
-</details>
+:::
 
 ### Exercise 3: MLOps Pipeline Design
 
 Design an MLOps pipeline for a fraud detection model that:
+
 - Retrains weekly on new transaction data
 - Must maintain >95% precision
 - Needs to handle concept drift (fraud patterns change)
 
 Sketch the pipeline stages and describe what happens at each stage.
 
-<details>
-<summary>View Answer</summary>
+:::details View Answer
 
 ```
 1. Data Ingestion (Weekly)
@@ -684,21 +683,21 @@ Sketch the pipeline stages and describe what happens at each stage.
    → Scheduled (weekly) + drift-triggered
 ```
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **Pre-built AI APIs** | Fastest path — no ML expertise needed, works for common tasks |
-| **Managed ML Platforms** | SageMaker, Azure ML, Vertex AI for custom model training |
-| **Generative AI** | Bedrock, Azure OpenAI, Gemini — foundation models via API |
-| **MLOps** | Automate the full lifecycle: train → deploy → monitor → retrain |
-| **Cost Management** | Use spot instances, auto-scaling, serverless inference to cut costs |
-| **Model Monitoring** | Watch for data drift and concept drift post-deployment |
-| **RAG Pattern** | Ground LLM responses in your own data without fine-tuning |
+| Concept                  | Summary                                                             |
+| ------------------------ | ------------------------------------------------------------------- |
+| **Pre-built AI APIs**    | Fastest path — no ML expertise needed, works for common tasks       |
+| **Managed ML Platforms** | SageMaker, Azure ML, Vertex AI for custom model training            |
+| **Generative AI**        | Bedrock, Azure OpenAI, Gemini — foundation models via API           |
+| **MLOps**                | Automate the full lifecycle: train → deploy → monitor → retrain     |
+| **Cost Management**      | Use spot instances, auto-scaling, serverless inference to cut costs |
+| **Model Monitoring**     | Watch for data drift and concept drift post-deployment              |
+| **RAG Pattern**          | Ground LLM responses in your own data without fine-tuning           |
 
 ---
 

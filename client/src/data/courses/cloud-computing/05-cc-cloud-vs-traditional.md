@@ -51,15 +51,15 @@ Cloud — Provider Owns It, You Rent It:
 
 ### Ownership Comparison
 
-| Aspect | Traditional IT | Cloud |
-|--------|---------------|-------|
-| **Servers** | You purchase and own | Provider owns; you rent capacity |
-| **Storage** | You buy SANs, NAS, drives | Provider manages; you pay per GB |
-| **Networking** | You buy routers, switches, cables | Software-defined, provider-managed |
-| **Physical space** | Your data center or server room | Provider's data centers |
-| **Power & cooling** | Your electricity bill | Included in cloud pricing |
-| **Physical security** | Your guards, cameras, locks | Provider's responsibility |
-| **Depreciation** | Assets depreciate (3-5 years) | No assets to depreciate |
+| Aspect                | Traditional IT                    | Cloud                              |
+| --------------------- | --------------------------------- | ---------------------------------- |
+| **Servers**           | You purchase and own              | Provider owns; you rent capacity   |
+| **Storage**           | You buy SANs, NAS, drives         | Provider manages; you pay per GB   |
+| **Networking**        | You buy routers, switches, cables | Software-defined, provider-managed |
+| **Physical space**    | Your data center or server room   | Provider's data centers            |
+| **Power & cooling**   | Your electricity bill             | Included in cloud pricing          |
+| **Physical security** | Your guards, cameras, locks       | Provider's responsibility          |
+| **Depreciation**      | Assets depreciate (3-5 years)     | No assets to depreciate            |
 
 ---
 
@@ -184,14 +184,14 @@ $0.20/hour
 
 ### Scaling Comparison
 
-| Factor | Traditional IT | Cloud |
-|--------|---------------|-------|
-| **Scale up time** | Weeks to months | Minutes |
-| **Scale down** | Sell/repurpose hardware (if possible) | Click a button or auto-scale |
-| **Maximum scale** | Limited by budget and space | Virtually unlimited |
-| **Cost of over-provisioning** | Pay for idle hardware forever | Pay only when running |
-| **Auto-scaling** | Manual process | Automatic, policy-based |
-| **Global scaling** | Build new data centers (months/years) | Deploy to new regions (hours) |
+| Factor                        | Traditional IT                        | Cloud                         |
+| ----------------------------- | ------------------------------------- | ----------------------------- |
+| **Scale up time**             | Weeks to months                       | Minutes                       |
+| **Scale down**                | Sell/repurpose hardware (if possible) | Click a button or auto-scale  |
+| **Maximum scale**             | Limited by budget and space           | Virtually unlimited           |
+| **Cost of over-provisioning** | Pay for idle hardware forever         | Pay only when running         |
+| **Auto-scaling**              | Manual process                        | Automatic, policy-based       |
+| **Global scaling**            | Build new data centers (months/years) | Deploy to new regions (hours) |
 
 ---
 
@@ -363,15 +363,15 @@ Testing: Anytime, on demand
 
 ### DR Comparison Table
 
-| DR Aspect | Traditional | Cloud |
-|-----------|------------|-------|
-| **Cost** | 80-100% duplication | 10-30% of primary |
-| **Recovery time (RTO)** | 4-24 hours | Minutes to 1 hour |
-| **Data loss (RPO)** | Hours (daily backups) | Seconds (real-time sync) |
-| **Failover** | Manual, error-prone | Automated or semi-automated |
-| **Testing** | Annual, disruptive | Any time, non-disruptive |
+| DR Aspect               | Traditional                     | Cloud                            |
+| ----------------------- | ------------------------------- | -------------------------------- |
+| **Cost**                | 80-100% duplication             | 10-30% of primary                |
+| **Recovery time (RTO)** | 4-24 hours                      | Minutes to 1 hour                |
+| **Data loss (RPO)**     | Hours (daily backups)           | Seconds (real-time sync)         |
+| **Failover**            | Manual, error-prone             | Automated or semi-automated      |
+| **Testing**             | Annual, disruptive              | Any time, non-disruptive         |
 | **Geographic distance** | Expensive to maintain far sites | Free to choose any global region |
-| **Complexity** | High — duplicate everything | Moderate — managed services help |
+| **Complexity**          | High — duplicate everything     | Moderate — managed services help |
 
 ---
 
@@ -424,16 +424,16 @@ Cloud Security — Zero Trust:
 
 ### Security Comparison
 
-| Security Aspect | Traditional | Cloud |
-|----------------|------------|-------|
-| **Physical security** | You manage (guards, cameras, badges) | Provider manages (world-class facilities) |
-| **Network security** | Hardware firewalls, IDS/IPS | Software-defined, security groups, WAF |
-| **Identity management** | Active Directory, on-prem | IAM, SSO, MFA (built-in) |
-| **Encryption** | You implement | Built-in, often automatic |
-| **Compliance certifications** | You obtain and maintain | Provider maintains many (SOC2, ISO, etc.) |
-| **Patch management** | Your responsibility, manual | Automated for managed services |
-| **DDoS protection** | Expensive dedicated appliances | Built-in (AWS Shield, Azure DDoS, etc.) |
-| **Audit logging** | You set up | Built-in (CloudTrail, Activity Log) |
+| Security Aspect               | Traditional                          | Cloud                                     |
+| ----------------------------- | ------------------------------------ | ----------------------------------------- |
+| **Physical security**         | You manage (guards, cameras, badges) | Provider manages (world-class facilities) |
+| **Network security**          | Hardware firewalls, IDS/IPS          | Software-defined, security groups, WAF    |
+| **Identity management**       | Active Directory, on-prem            | IAM, SSO, MFA (built-in)                  |
+| **Encryption**                | You implement                        | Built-in, often automatic                 |
+| **Compliance certifications** | You obtain and maintain              | Provider maintains many (SOC2, ISO, etc.) |
+| **Patch management**          | Your responsibility, manual          | Automated for managed services            |
+| **DDoS protection**           | Expensive dedicated appliances       | Built-in (AWS Shield, Azure DDoS, etc.)   |
+| **Audit logging**             | You set up                           | Built-in (CloudTrail, Activity Log)       |
 
 ---
 
@@ -522,41 +522,41 @@ Total Cost of Ownership:
 
 **Step 1: Define requirements**
 
-| Requirement | Specification |
-|-------------|--------------|
-| Web servers | 4 vCPU, 16 GB RAM each |
-| Database | PostgreSQL, 500 GB storage |
-| Availability | 99.9% uptime |
-| Backup | Daily, 30-day retention |
-| DR | Recovery within 4 hours |
-| Timeline | 3-year analysis |
+| Requirement  | Specification              |
+| ------------ | -------------------------- |
+| Web servers  | 4 vCPU, 16 GB RAM each     |
+| Database     | PostgreSQL, 500 GB storage |
+| Availability | 99.9% uptime               |
+| Backup       | Daily, 30-day retention    |
+| DR           | Recovery within 4 hours    |
+| Timeline     | 3-year analysis            |
 
 **Step 2: Calculate on-premises costs**
 
-| Category | Year 0 | Year 1 | Year 2 | Year 3 |
-|----------|--------|--------|--------|--------|
-| Hardware | $60,000 | $0 | $0 | $0 |
-| Software licenses | $15,000 | $5,000 | $5,000 | $5,000 |
-| Data center | $20,000 | $12,000 | $12,000 | $12,000 |
-| IT staff (1.5 FTEs) | $0 | $150,000 | $150,000 | $150,000 |
-| Maintenance | $0 | $8,000 | $8,000 | $8,000 |
-| DR infrastructure | $30,000 | $6,000 | $6,000 | $6,000 |
-| **Annual Total** | **$125,000** | **$181,000** | **$181,000** | **$181,000** |
-| **Cumulative** | **$125,000** | **$306,000** | **$487,000** | **$668,000** |
+| Category            | Year 0       | Year 1       | Year 2       | Year 3       |
+| ------------------- | ------------ | ------------ | ------------ | ------------ |
+| Hardware            | $60,000      | $0           | $0           | $0           |
+| Software licenses   | $15,000      | $5,000       | $5,000       | $5,000       |
+| Data center         | $20,000      | $12,000      | $12,000      | $12,000      |
+| IT staff (1.5 FTEs) | $0           | $150,000     | $150,000     | $150,000     |
+| Maintenance         | $0           | $8,000       | $8,000       | $8,000       |
+| DR infrastructure   | $30,000      | $6,000       | $6,000       | $6,000       |
+| **Annual Total**    | **$125,000** | **$181,000** | **$181,000** | **$181,000** |
+| **Cumulative**      | **$125,000** | **$306,000** | **$487,000** | **$668,000** |
 
 **Step 3: Calculate cloud costs**
 
-| Category | Year 0 | Year 1 | Year 2 | Year 3 |
-|----------|--------|--------|--------|--------|
-| Migration | $15,000 | $0 | $0 | $0 |
-| Compute (3-yr reserved) | $0 | $24,000 | $24,000 | $24,000 |
-| Database (managed) | $0 | $18,000 | $18,000 | $18,000 |
-| Storage & backup | $0 | $3,600 | $3,600 | $3,600 |
-| Networking & transfer | $0 | $6,000 | $6,000 | $6,000 |
-| IT staff (0.5 FTE) | $0 | $60,000 | $60,000 | $60,000 |
-| DR (cross-region) | $0 | $4,800 | $4,800 | $4,800 |
-| **Annual Total** | **$15,000** | **$116,400** | **$116,400** | **$116,400** |
-| **Cumulative** | **$15,000** | **$131,400** | **$247,800** | **$364,200** |
+| Category                | Year 0      | Year 1       | Year 2       | Year 3       |
+| ----------------------- | ----------- | ------------ | ------------ | ------------ |
+| Migration               | $15,000     | $0           | $0           | $0           |
+| Compute (3-yr reserved) | $0          | $24,000      | $24,000      | $24,000      |
+| Database (managed)      | $0          | $18,000      | $18,000      | $18,000      |
+| Storage & backup        | $0          | $3,600       | $3,600       | $3,600       |
+| Networking & transfer   | $0          | $6,000       | $6,000       | $6,000       |
+| IT staff (0.5 FTE)      | $0          | $60,000      | $60,000      | $60,000      |
+| DR (cross-region)       | $0          | $4,800       | $4,800       | $4,800       |
+| **Annual Total**        | **$15,000** | **$116,400** | **$116,400** | **$116,400** |
+| **Cumulative**          | **$15,000** | **$131,400** | **$247,800** | **$364,200** |
 
 **Result:** Cloud saves approximately **$303,800 (45%)** over 3 years in this scenario, primarily due to lower staffing needs and no hardware investment.
 
@@ -598,14 +598,14 @@ The 6 R's:
 
 ### Migration Complexity by Application Type
 
-| Application Type | Recommended Strategy | Complexity | Timeline |
-|-----------------|---------------------|-----------|----------|
-| Static website | Rehost or Replatform | Low | Days |
-| Simple web app | Rehost | Low-Medium | Weeks |
-| Database-backed app | Replatform | Medium | Weeks-Months |
-| Legacy enterprise app | Refactor or Retain | High | Months |
-| Custom hardware-dependent | Retain | N/A | N/A |
-| Commercial software | Repurchase | Low | Weeks |
+| Application Type          | Recommended Strategy | Complexity | Timeline     |
+| ------------------------- | -------------------- | ---------- | ------------ |
+| Static website            | Rehost or Replatform | Low        | Days         |
+| Simple web app            | Rehost               | Low-Medium | Weeks        |
+| Database-backed app       | Replatform           | Medium     | Weeks-Months |
+| Legacy enterprise app     | Refactor or Retain   | High       | Months       |
+| Custom hardware-dependent | Retain               | N/A        | N/A          |
+| Commercial software       | Repurchase           | Low        | Weeks        |
 
 ---
 
@@ -633,12 +633,12 @@ Hybrid Cloud Architecture:
 
 ### When to Use Hybrid
 
-| Scenario | Keep On-Prem | Put in Cloud |
-|----------|-------------|-------------|
-| Banking application | Customer financial data | Web portal, mobile app |
-| Hospital system | Patient medical records | Appointment scheduling, analytics |
-| Manufacturing | Production control systems | Supply chain analytics, ERP |
-| Government | Classified systems | Public-facing websites, email |
+| Scenario            | Keep On-Prem               | Put in Cloud                      |
+| ------------------- | -------------------------- | --------------------------------- |
+| Banking application | Customer financial data    | Web portal, mobile app            |
+| Hospital system     | Patient medical records    | Appointment scheduling, analytics |
+| Manufacturing       | Production control systems | Supply chain analytics, ERP       |
+| Government          | Classified systems         | Public-facing websites, email     |
 
 ---
 
@@ -650,25 +650,25 @@ Use this framework to decide whether cloud, on-premises, or hybrid is right for 
 
 Rate each factor 1-5 for your specific situation:
 
-| Factor | Favors On-Prem (1-2) | Neutral (3) | Favors Cloud (4-5) | Your Score |
-|--------|----------------------|-------------|--------------------|----|
-| **Workload variability** | Constant, predictable | Moderate variation | Highly variable, spiky | |
-| **Speed to market** | Not a priority | Somewhat important | Critical differentiator | |
-| **Existing infrastructure** | Large recent investment | Aging, needs refresh | Minimal/none | |
-| **Compliance requirements** | Strict data sovereignty | Standard regulations | Flexible requirements | |
-| **IT staff expertise** | Strong traditional IT team | Mixed skills | Cloud-skilled or small team | |
-| **Budget structure** | Prefers CapEx | Either works | Prefers OpEx | |
-| **Geographic reach** | Single location | Few locations | Global presence needed | |
-| **Innovation pace** | Stable, low change | Moderate changes | Rapid, frequent changes | |
+| Factor                      | Favors On-Prem (1-2)       | Neutral (3)          | Favors Cloud (4-5)          | Your Score |
+| --------------------------- | -------------------------- | -------------------- | --------------------------- | ---------- |
+| **Workload variability**    | Constant, predictable      | Moderate variation   | Highly variable, spiky      |            |
+| **Speed to market**         | Not a priority             | Somewhat important   | Critical differentiator     |            |
+| **Existing infrastructure** | Large recent investment    | Aging, needs refresh | Minimal/none                |            |
+| **Compliance requirements** | Strict data sovereignty    | Standard regulations | Flexible requirements       |            |
+| **IT staff expertise**      | Strong traditional IT team | Mixed skills         | Cloud-skilled or small team |            |
+| **Budget structure**        | Prefers CapEx              | Either works         | Prefers OpEx                |            |
+| **Geographic reach**        | Single location            | Few locations        | Global presence needed      |            |
+| **Innovation pace**         | Stable, low change         | Moderate changes     | Rapid, frequent changes     |            |
 
 ### Step 2: Interpret Your Score
 
-| Total Score | Recommendation |
-|-------------|---------------|
-| 8-16 | **On-premises** is likely the better fit |
-| 17-24 | **Hybrid** approach — mix of cloud and on-prem |
-| 25-32 | **Hybrid** leaning cloud — most workloads in cloud |
-| 33-40 | **Cloud-first** — cloud for nearly everything |
+| Total Score | Recommendation                                     |
+| ----------- | -------------------------------------------------- |
+| 8-16        | **On-premises** is likely the better fit           |
+| 17-24       | **Hybrid** approach — mix of cloud and on-prem     |
+| 25-32       | **Hybrid** leaning cloud — most workloads in cloud |
+| 33-40       | **Cloud-first** — cloud for nearly everything      |
 
 ### Step 3: Consider Deal-Breakers
 
@@ -687,6 +687,7 @@ Some factors override the scoring:
 ### Exercise 1: TCO Comparison
 
 A small company currently runs:
+
 - 2 physical servers (3 years old, need replacement soon)
 - 1 on-premises database server
 - 1 backup solution
@@ -697,20 +698,22 @@ Annual costs: power ($2,400), internet ($3,600), maintenance ($4,000).
 The servers need replacement at $15,000 each.
 
 **Task:** Calculate the 3-year TCO for:
+
 1. Replacing the servers with new hardware
 2. Migrating to cloud (estimate ~$800/month for equivalent cloud services)
 
 Which option is cheaper? What non-financial factors might influence the decision?
 
-<details>
-<summary><strong>Click to see the solution</strong></summary>
+:::details Click to see the solution
 
 **Option 1: Replace Hardware**
+
 - New servers: $30,000 (Year 0)
 - Annual operating: $60,000 (staff) + $2,400 (power) + $3,600 (internet) + $4,000 (maintenance) = $70,000/year
 - 3-Year Total: $30,000 + (3 × $70,000) = **$240,000**
 
 **Option 2: Migrate to Cloud**
+
 - Migration cost: ~$5,000 (Year 0)
 - Annual: $9,600 (cloud services) + $30,000 (staff, reduced role) + $3,600 (internet) = $43,200/year
 - 3-Year Total: $5,000 + (3 × $43,200) = **$134,600**
@@ -719,32 +722,31 @@ Cloud saves approximately **$105,400** over 3 years.
 
 Non-financial factors: scalability, no hardware to manage, automatic backups, but also vendor dependency and need for cloud skills.
 
-</details>
+:::
 
 ### Exercise 2: Migration Strategy
 
 For each application below, recommend a migration strategy (Rehost, Replatform, Repurchase, Refactor, Retire, or Retain) and explain your reasoning:
 
-| Application | Strategy | Reasoning |
-|-------------|----------|-----------|
-| Company blog (WordPress) | | |
-| Custom-built inventory system (Java, Oracle DB) | | |
-| On-premises Microsoft Exchange email | | |
-| Internal wiki that nobody uses anymore | | |
-| Real-time trading system (latency-critical) | | |
+| Application                                     | Strategy | Reasoning |
+| ----------------------------------------------- | -------- | --------- |
+| Company blog (WordPress)                        |          |           |
+| Custom-built inventory system (Java, Oracle DB) |          |           |
+| On-premises Microsoft Exchange email            |          |           |
+| Internal wiki that nobody uses anymore          |          |           |
+| Real-time trading system (latency-critical)     |          |           |
 
-<details>
-<summary><strong>Click to see suggested answers</strong></summary>
+:::details Click to see suggested answers
 
-| Application | Strategy | Reasoning |
-|-------------|----------|-----------|
-| Company blog (WordPress) | **Rehost** or **Replatform** | Easy to move to cloud VM or managed WordPress hosting |
-| Custom inventory system | **Replatform** | Move Java app to cloud VM, switch Oracle to managed PostgreSQL |
-| Microsoft Exchange | **Repurchase** | Replace with Microsoft 365 (SaaS) |
-| Internal wiki nobody uses | **Retire** | Just turn it off — archive the data |
-| Real-time trading system | **Retain** | Latency-critical, keep on-premises |
+| Application               | Strategy                     | Reasoning                                                      |
+| ------------------------- | ---------------------------- | -------------------------------------------------------------- |
+| Company blog (WordPress)  | **Rehost** or **Replatform** | Easy to move to cloud VM or managed WordPress hosting          |
+| Custom inventory system   | **Replatform**               | Move Java app to cloud VM, switch Oracle to managed PostgreSQL |
+| Microsoft Exchange        | **Repurchase**               | Replace with Microsoft 365 (SaaS)                              |
+| Internal wiki nobody uses | **Retire**                   | Just turn it off — archive the data                            |
+| Real-time trading system  | **Retain**                   | Latency-critical, keep on-premises                             |
 
-</details>
+:::
 
 ### Exercise 3: Decision Framework
 
@@ -756,23 +758,23 @@ Apply the decision framework from this lesson to your own situation (or a hypoth
 
 Here's the complete side-by-side reference:
 
-| Category | Traditional IT | Cloud Computing |
-|----------|---------------|-----------------|
-| **Ownership** | You own hardware | Provider owns; you rent |
-| **Cost model** | CapEx (large upfront) | OpEx (pay-as-you-go) |
-| **Scaling** | Weeks-months, manual | Minutes, automatic |
-| **Deployment** | Weeks | Minutes to hours |
-| **Maintenance** | Your team, 24/7 | Provider handles most |
-| **DR/Backup** | Expensive, complex | Built-in, affordable |
-| **Security** | Full control, full responsibility | Shared responsibility |
-| **Compliance** | You obtain certifications | Provider helps, you configure |
-| **Staffing** | Large IT team needed | Smaller, different skills |
-| **Global reach** | Build data centers globally | Deploy to any region |
-| **Innovation** | Limited by procurement | Experiment freely |
-| **Vendor dependency** | Hardware vendor | Cloud provider |
-| **Internet dependency** | Low | High |
-| **Latency** | Very low (local) | Variable (network-dependent) |
-| **Customization** | Full control | Limited to provider offerings |
+| Category                | Traditional IT                    | Cloud Computing               |
+| ----------------------- | --------------------------------- | ----------------------------- |
+| **Ownership**           | You own hardware                  | Provider owns; you rent       |
+| **Cost model**          | CapEx (large upfront)             | OpEx (pay-as-you-go)          |
+| **Scaling**             | Weeks-months, manual              | Minutes, automatic            |
+| **Deployment**          | Weeks                             | Minutes to hours              |
+| **Maintenance**         | Your team, 24/7                   | Provider handles most         |
+| **DR/Backup**           | Expensive, complex                | Built-in, affordable          |
+| **Security**            | Full control, full responsibility | Shared responsibility         |
+| **Compliance**          | You obtain certifications         | Provider helps, you configure |
+| **Staffing**            | Large IT team needed              | Smaller, different skills     |
+| **Global reach**        | Build data centers globally       | Deploy to any region          |
+| **Innovation**          | Limited by procurement            | Experiment freely             |
+| **Vendor dependency**   | Hardware vendor                   | Cloud provider                |
+| **Internet dependency** | Low                               | High                          |
+| **Latency**             | Very low (local)                  | Variable (network-dependent)  |
+| **Customization**       | Full control                      | Limited to provider offerings |
 
 ---
 

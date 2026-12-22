@@ -18,13 +18,13 @@ Source → [Lexer] → Tokens → [Parser] → AST → [Semantic Analyzer] → A
 
 ### What the Parser Cannot Check
 
-| Invalid Code | Problem | Why Parser Can't Catch |
-|-------------|---------|----------------------|
-| `int x; x = "hello";` | Type mismatch | Requires type information |
-| `y = 5;` (y undeclared) | Undeclared variable | Requires scope tracking |
-| `break;` (outside loop) | Invalid control flow | Requires context |
-| `f(1, 2, 3)` (f takes 2 args) | Argument count | Requires function signature |
-| `int x; int x;` | Duplicate declaration | Requires name tracking |
+| Invalid Code                  | Problem               | Why Parser Can't Catch      |
+| ----------------------------- | --------------------- | --------------------------- |
+| `int x; x = "hello";`         | Type mismatch         | Requires type information   |
+| `y = 5;` (y undeclared)       | Undeclared variable   | Requires scope tracking     |
+| `break;` (outside loop)       | Invalid control flow  | Requires context            |
+| `f(1, 2, 3)` (f takes 2 args) | Argument count        | Requires function signature |
+| `int x; int x;`               | Duplicate declaration | Requires name tracking      |
 
 These are all **context-sensitive** constraints — they depend on declarations and usage contexts, not just local syntax.
 
@@ -49,6 +49,7 @@ void g() {
 ```
 
 Name resolution involves:
+
 - Building a **symbol table** that maps names to declarations.
 - Handling **scopes** (block scope, function scope, global scope).
 - Detecting **undeclared** names and **duplicate** declarations.
@@ -69,6 +70,7 @@ int e = a / 0;       /* WARNING: division by zero */
 ```
 
 Type checking involves:
+
 - Computing the **type of each expression**.
 - Verifying **operator compatibility**.
 - Inserting **implicit conversions** (coercions).
@@ -93,6 +95,7 @@ void g() {
 ```
 
 Flow checking involves:
+
 - Ensuring **all paths return** a value (for non-void functions).
 - Ensuring `break`/`continue` are inside loops.
 - Detecting **unreachable code**.
@@ -106,25 +109,25 @@ Flow checking involves:
 
 Checked at **compile time**. No need to run the program.
 
-| Check | Example |
-|-------|---------|
-| Type compatibility | `int x = "hello";` → error |
-| Declaration before use | using undeclared `y` |
+| Check                       | Example                        |
+| --------------------------- | ------------------------------ |
+| Type compatibility          | `int x = "hello";` → error     |
+| Declaration before use      | using undeclared `y`           |
 | Correct number of arguments | `f(1)` when `f` takes 2 params |
-| Return type matches | `int f() { return "hi"; }` |
-| Access control | accessing `private` member |
+| Return type matches         | `int f() { return "hi"; }`     |
+| Access control              | accessing `private` member     |
 
 ### Dynamic Semantics
 
 Checked at **runtime**. Cannot be fully determined statically.
 
-| Check | Example |
-|-------|---------|
-| Array bounds | `a[i]` where `i >= length` |
+| Check            | Example                          |
+| ---------------- | -------------------------------- |
+| Array bounds     | `a[i]` where `i >= length`       |
 | Null dereference | `ptr->field` where `ptr == NULL` |
-| Division by zero | `a / b` where `b == 0` |
-| Integer overflow | `INT_MAX + 1` |
-| Stack overflow | Infinite recursion |
+| Division by zero | `a / b` where `b == 0`           |
+| Integer overflow | `INT_MAX + 1`                    |
+| Stack overflow   | Infinite recursion               |
 
 Some languages blur the line — Rust's borrow checker performs extensive static analysis that other languages leave to runtime.
 
@@ -223,6 +226,7 @@ Types form a **type language**:
 $$
 T ::= \text{int} \mid \text{float} \mid \text{bool} \mid \text{char} \mid \text{void}
 $$
+
 $$
 \mid T[] \mid T \times T \rightarrow T \mid \text{struct}\{f_1: T_1, \ldots, f_n: T_n\}
 $$
@@ -569,8 +573,7 @@ void f(int x) {
 }
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 Enter scope 0 (global):
@@ -594,7 +597,7 @@ Enter scope 1 (function f):
 Exit scope 1
 ```
 
-</details>
+:::
 
 ### Exercise 2: Type Checking
 
@@ -615,17 +618,16 @@ a > b        /* 5 */
 a && b       /* 6 */
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. `a + b` → `float` (int widened to float)
 2. `a + c` → `int` (char widened to int)
 3. `p + a` → `int*` (pointer arithmetic: pointer + integer = pointer)
-4. `*p + b` → `float` (*p is int, widened to float for addition)
+4. `*p + b` → `float` (\*p is int, widened to float for addition)
 5. `a > b` → `int` (in C, comparisons return int 0 or 1; `bool` in C++)
 6. `a && b` → `int` (logical AND; in C, any non-zero is truthy)
 
-</details>
+:::
 
 ### Exercise 3: Semantic Errors
 
@@ -648,21 +650,20 @@ int main() {
 }
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-| Line | Error |
-|------|-------|
-| `int x = 20;` | Duplicate declaration of 'x' in same scope |
-| `z = x + y;` | Undeclared identifier 'z' |
-| `z = x + y;` | 'y' used without initialization (warning) |
-| `x = "hello";` | Type mismatch: cannot assign char* to int |
-| `break;` | 'break' outside of loop or switch |
-| `undeclared` | Undeclared identifier 'undeclared' |
+| Line           | Error                                      |
+| -------------- | ------------------------------------------ |
+| `int x = 20;`  | Duplicate declaration of 'x' in same scope |
+| `z = x + y;`   | Undeclared identifier 'z'                  |
+| `z = x + y;`   | 'y' used without initialization (warning)  |
+| `x = "hello";` | Type mismatch: cannot assign char\* to int |
+| `break;`       | 'break' outside of loop or switch          |
+| `undeclared`   | Undeclared identifier 'undeclared'         |
 
 Total: 5 errors, 1 warning.
 
-</details>
+:::
 
 ### Exercise 4: Implicit Conversions
 
@@ -672,8 +673,7 @@ Show the annotated AST with implicit casts for:
 float result = 3 + 4.5 * 2;
 ```
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 VarDecl(result: float)
@@ -688,20 +688,20 @@ VarDecl(result: float)
 ```
 
 Evaluation:
+
 - `4.5 * 2` → int 2 is cast to float 2.0, result is float 9.0
 - `3 + 9.0` → int 3 is cast to float 3.0, result is float 12.0
 - `result = 12.0` → direct assignment (already float)
 
 $$3 + 4.5 \times 2 = 3 + 9.0 = 12.0$$
 
-</details>
+:::
 
 ### Exercise 5: Flow Checking
 
 Write a function that checks whether all paths through an `if` statement return a value:
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 def all_paths_return(node):
@@ -740,22 +740,22 @@ def check_function_returns(func_decl):
         error(func_decl, "not all code paths return a value")
 ```
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Semantic analysis | Checks meaning (context-sensitive constraints) |
-| Name resolution | Links uses to declarations via symbol table |
-| Type checking | Verifies operator and assignment compatibility |
-| Flow checking | Validates control flow (returns, break, reachability) |
-| Static semantics | Checked at compile time |
-| Dynamic semantics | Checked at runtime (bounds, null, overflow) |
-| Symbol table | Maps names to declarations with scope support |
-| Annotated AST | AST enriched with types, symbols, implicit casts |
-| Error type | Suppresses cascading errors in type checking |
+| Concept           | Key Point                                             |
+| ----------------- | ----------------------------------------------------- |
+| Semantic analysis | Checks meaning (context-sensitive constraints)        |
+| Name resolution   | Links uses to declarations via symbol table           |
+| Type checking     | Verifies operator and assignment compatibility        |
+| Flow checking     | Validates control flow (returns, break, reachability) |
+| Static semantics  | Checked at compile time                               |
+| Dynamic semantics | Checked at runtime (bounds, null, overflow)           |
+| Symbol table      | Maps names to declarations with scope support         |
+| Annotated AST     | AST enriched with types, symbols, implicit casts      |
+| Error type        | Suppresses cascading errors in type checking          |
 
 Semantic analysis transforms a syntactically valid AST into a **meaningful, verified** representation ready for code generation.

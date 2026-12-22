@@ -12,15 +12,15 @@ There are **three fundamental types** of cloud storage: **block**, **object**, a
 
 ## The Three Storage Types at a Glance
 
-| Feature | Block Storage | Object Storage | File Storage |
-|---------|--------------|----------------|--------------|
-| **Analogy** | A hard drive | A filing cabinet | A shared network folder |
-| **Access** | Attached to one instance | HTTP/HTTPS API | NFS or SMB protocol |
-| **Data unit** | Fixed-size blocks | Objects (files + metadata) | Files in directories |
-| **Performance** | Fastest (low latency) | Moderate (higher latency) | Moderate |
-| **Best for** | Databases, boot volumes | Media, backups, data lakes | Shared file access |
-| **Scalability** | Limited by volume size | Virtually unlimited | High, but with limits |
-| **Cost** | Highest per GB | Lowest per GB | Moderate |
+| Feature         | Block Storage            | Object Storage             | File Storage            |
+| --------------- | ------------------------ | -------------------------- | ----------------------- |
+| **Analogy**     | A hard drive             | A filing cabinet           | A shared network folder |
+| **Access**      | Attached to one instance | HTTP/HTTPS API             | NFS or SMB protocol     |
+| **Data unit**   | Fixed-size blocks        | Objects (files + metadata) | Files in directories    |
+| **Performance** | Fastest (low latency)    | Moderate (higher latency)  | Moderate                |
+| **Best for**    | Databases, boot volumes  | Media, backups, data lakes | Shared file access      |
+| **Scalability** | Limited by volume size   | Virtually unlimited        | High, but with limits   |
+| **Cost**        | Highest per GB           | Lowest per GB              | Moderate                |
 
 Let's explore each type in detail.
 
@@ -60,13 +60,13 @@ Think of it like a physical hard drive — the OS formats it with a file system 
 
 ### Block Storage Use Cases
 
-| Use Case | Why Block Storage? |
-|----------|--------------------|
-| **Boot volumes** | OS needs a formatted disk to boot from |
-| **Relational databases** | Low latency random I/O for reads and writes |
-| **Transaction processing** | Consistent sub-millisecond performance |
-| **High-performance apps** | IOPS-intensive workloads |
-| **Containers** | Persistent volumes for stateful containers |
+| Use Case                   | Why Block Storage?                          |
+| -------------------------- | ------------------------------------------- |
+| **Boot volumes**           | OS needs a formatted disk to boot from      |
+| **Relational databases**   | Low latency random I/O for reads and writes |
+| **Transaction processing** | Consistent sub-millisecond performance      |
+| **High-performance apps**  | IOPS-intensive workloads                    |
+| **Containers**             | Persistent volumes for stateful containers  |
 
 ### Cloud Block Storage Services
 
@@ -196,14 +196,14 @@ Accessed via HTTP:
 
 ### Object Storage Use Cases
 
-| Use Case | Why Object Storage? |
-|----------|---------------------|
-| **Media files** | Unlimited storage, HTTP delivery, CDN integration |
-| **Backups** | Cheap, durable (11 nines), lifecycle policies |
-| **Data lakes** | Store raw data at scale, query with Athena/BigQuery |
-| **Static websites** | Host HTML/CSS/JS directly from a bucket |
-| **Log storage** | Ingest massive log files, analyze with Athena |
-| **Machine learning** | Store training datasets, model artifacts |
+| Use Case             | Why Object Storage?                                 |
+| -------------------- | --------------------------------------------------- |
+| **Media files**      | Unlimited storage, HTTP delivery, CDN integration   |
+| **Backups**          | Cheap, durable (11 nines), lifecycle policies       |
+| **Data lakes**       | Store raw data at scale, query with Athena/BigQuery |
+| **Static websites**  | Host HTML/CSS/JS directly from a bucket             |
+| **Log storage**      | Ingest massive log files, analyze with Athena       |
+| **Machine learning** | Store training datasets, model artifacts            |
 
 ### Cloud Object Storage Services
 
@@ -315,14 +315,14 @@ Both servers see the same files simultaneously!
 
 ### File Storage Use Cases
 
-| Use Case | Why File Storage? |
-|----------|-------------------|
+| Use Case                    | Why File Storage?                                |
+| --------------------------- | ------------------------------------------------ |
 | **Shared application data** | Multiple servers need the same config or uploads |
-| **CMS content** | WordPress media library shared across instances |
-| **Home directories** | User home folders on shared infrastructure |
-| **Machine learning** | Training data shared across GPU instances |
-| **Legacy applications** | Apps that require a POSIX file system |
-| **Container storage** | Shared persistent volumes for Kubernetes pods |
+| **CMS content**             | WordPress media library shared across instances  |
+| **Home directories**        | User home folders on shared infrastructure       |
+| **Machine learning**        | Training data shared across GPU instances        |
+| **Legacy applications**     | Apps that require a POSIX file system            |
+| **Container storage**       | Shared persistent volumes for Kubernetes pods    |
 
 ### Cloud File Storage Services
 
@@ -434,21 +434,21 @@ What does your application need?
 
 ### Detailed Comparison Table
 
-| Criteria | Block | Object | File |
-|----------|-------|--------|------|
-| **Latency** | Sub-millisecond | Milliseconds | Low millisecond |
-| **Throughput** | Very high (GB/s) | High (GB/s) | Moderate |
-| **Max size** | 64 TB per volume | Unlimited | 100+ TB |
-| **Access pattern** | Random read/write | Sequential read, full write | Random read/write |
-| **Protocol** | iSCSI / NVMe | HTTP/HTTPS REST | NFS / SMB |
-| **Concurrent access** | Single instance* | Unlimited | Multiple instances |
-| **File system** | You manage (ext4, XFS) | No file system | Managed for you |
-| **Cost (per GB/mo)** | $0.08–$0.125 | $0.004–$0.023 | $0.025–$0.30 |
-| **Durability** | 99.999% | 99.999999999% (11 nines) | 99.999999999% |
-| **Snapshots** | Yes | Versioning | Yes |
-| **Encryption** | At rest + in transit | At rest + in transit | At rest + in transit |
+| Criteria              | Block                  | Object                      | File                 |
+| --------------------- | ---------------------- | --------------------------- | -------------------- |
+| **Latency**           | Sub-millisecond        | Milliseconds                | Low millisecond      |
+| **Throughput**        | Very high (GB/s)       | High (GB/s)                 | Moderate             |
+| **Max size**          | 64 TB per volume       | Unlimited                   | 100+ TB              |
+| **Access pattern**    | Random read/write      | Sequential read, full write | Random read/write    |
+| **Protocol**          | iSCSI / NVMe           | HTTP/HTTPS REST             | NFS / SMB            |
+| **Concurrent access** | Single instance\*      | Unlimited                   | Multiple instances   |
+| **File system**       | You manage (ext4, XFS) | No file system              | Managed for you      |
+| **Cost (per GB/mo)**  | $0.08–$0.125           | $0.004–$0.023               | $0.025–$0.30         |
+| **Durability**        | 99.999%                | 99.999999999% (11 nines)    | 99.999999999%        |
+| **Snapshots**         | Yes                    | Versioning                  | Yes                  |
+| **Encryption**        | At rest + in transit   | At rest + in transit        | At rest + in transit |
 
-> *Multi-attach is available for io2 EBS volumes and GCP PD in read-only mode, but with limitations.
+> \*Multi-attach is available for io2 EBS volumes and GCP PD in read-only mode, but with limitations.
 
 ---
 
@@ -608,13 +608,15 @@ Block Storage Lifecycle:
 {
   "PolicyType": "EBS_SNAPSHOT_MANAGEMENT",
   "ResourceTypes": ["VOLUME"],
-  "TargetTags": [{"Key": "Backup", "Value": "daily"}],
-  "Schedules": [{
-    "Name": "DailySnapshots",
-    "CreateRule": {"Interval": 24, "IntervalUnit": "HOURS"},
-    "RetainRule": {"Count": 30},
-    "CopyTags": true
-  }]
+  "TargetTags": [{ "Key": "Backup", "Value": "daily" }],
+  "Schedules": [
+    {
+      "Name": "DailySnapshots",
+      "CreateRule": { "Interval": 24, "IntervalUnit": "HOURS" },
+      "RetainRule": { "Count": 30 },
+      "CopyTags": true
+    }
+  ]
 }
 ```
 
@@ -624,13 +626,13 @@ Block Storage Lifecycle:
 
 Storing **1 TB** of data for one month across providers and storage types:
 
-| Storage Type | AWS | Azure | GCP |
-|-------------|-----|-------|-----|
-| **Block (SSD)** | $80 (gp3) | $73 (Premium SSD) | $68 (pd-ssd) |
-| **Block (HDD)** | $45 (st1) | $32 (Standard HDD) | $40 (pd-standard) |
-| **Object (Standard)** | $23 (S3) | $18 (Blob Hot) | $20 (Standard) |
-| **Object (Archive)** | $1 (Deep Archive) | $1 (Archive) | $1.20 (Archive) |
-| **File (Standard)** | $300 (EFS) | $60 (Azure Files) | $204 (Filestore) |
+| Storage Type          | AWS               | Azure              | GCP               |
+| --------------------- | ----------------- | ------------------ | ----------------- |
+| **Block (SSD)**       | $80 (gp3)         | $73 (Premium SSD)  | $68 (pd-ssd)      |
+| **Block (HDD)**       | $45 (st1)         | $32 (Standard HDD) | $40 (pd-standard) |
+| **Object (Standard)** | $23 (S3)          | $18 (Blob Hot)     | $20 (Standard)    |
+| **Object (Archive)**  | $1 (Deep Archive) | $1 (Archive)       | $1.20 (Archive)   |
+| **File (Standard)**   | $300 (EFS)        | $60 (Azure Files)  | $204 (Filestore)  |
 
 > Prices are approximate and vary by region. Always check the latest pricing.
 
@@ -650,8 +652,7 @@ For each workload, choose the best storage type and explain why:
 4. Archive of compliance documents accessed once per year
 5. Boot volume for an EC2 instance
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **Block Storage (io2/gp3)** — Databases need low-latency random I/O
 2. **Object Storage (S3 Standard)** — Unlimited scale, HTTP delivery, CDN-friendly
@@ -659,7 +660,7 @@ For each workload, choose the best storage type and explain why:
 4. **Object Storage (S3 Glacier Deep Archive)** — Cheapest option, accessed very rarely
 5. **Block Storage (gp3)** — Only block storage can be used as a boot volume
 
-</details>
+:::
 
 ### Exercise 2: Lifecycle Policy
 
@@ -671,8 +672,7 @@ Design a lifecycle policy for an e-commerce company's product images stored in S
 - Must be kept for 2 years for legal reasons
 - Can be deleted after 2 years
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 S3 Lifecycle Rule:
@@ -688,11 +688,12 @@ Estimated savings vs. keeping everything in Standard:
   - Days 60-730: ~83% cheaper (Glacier Instant)
 ```
 
-</details>
+:::
 
 ### Exercise 3: Architecture Design
 
 Your company is building a machine learning platform. It needs:
+
 - **Training data**: 50 TB of images, read by 8 GPU instances simultaneously
 - **Model artifacts**: 200 GB, accessed occasionally after training
 - **Active database**: 500 GB PostgreSQL with high IOPS
@@ -700,8 +701,7 @@ Your company is building a machine learning platform. It needs:
 
 Design the storage architecture specifying the type and service for each component.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```
 1. Training Data: File Storage (EFS or FSx for Lustre)
@@ -728,24 +728,24 @@ Design the storage architecture specifying the type and service for each compone
    - Cost: ~$10-15/month per TB (blended across tiers)
 ```
 
-</details>
+:::
 
 ---
 
 ## Key Takeaways
 
-| Concept | Remember |
-|---------|----------|
-| **Block storage** | Like a hard drive — fastest, for databases and boot volumes |
-| **Object storage** | HTTP-accessible, unlimited scale — cheapest per GB, for media and backups |
-| **File storage** | Shared file system — for multi-server access via NFS/SMB |
-| **Choose block** | When you need low latency, random I/O, or a formatted disk |
-| **Choose object** | When you need scale, HTTP access, or cheap archival |
-| **Choose file** | When multiple servers need the same files simultaneously |
-| **Lifecycle policies** | Automate data movement to cheaper tiers as it ages |
-| **Performance tiers** | Match the storage tier to your IOPS and throughput needs |
-| **Cost awareness** | Object archive can be 80x cheaper than block SSD |
-| **Durability** | Object storage wins at 11 nines; block and file are also very durable |
+| Concept                | Remember                                                                  |
+| ---------------------- | ------------------------------------------------------------------------- |
+| **Block storage**      | Like a hard drive — fastest, for databases and boot volumes               |
+| **Object storage**     | HTTP-accessible, unlimited scale — cheapest per GB, for media and backups |
+| **File storage**       | Shared file system — for multi-server access via NFS/SMB                  |
+| **Choose block**       | When you need low latency, random I/O, or a formatted disk                |
+| **Choose object**      | When you need scale, HTTP access, or cheap archival                       |
+| **Choose file**        | When multiple servers need the same files simultaneously                  |
+| **Lifecycle policies** | Automate data movement to cheaper tiers as it ages                        |
+| **Performance tiers**  | Match the storage tier to your IOPS and throughput needs                  |
+| **Cost awareness**     | Object archive can be 80x cheaper than block SSD                          |
+| **Durability**         | Object storage wins at 11 nines; block and file are also very durable     |
 
 ---
 

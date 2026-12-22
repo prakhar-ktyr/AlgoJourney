@@ -14,11 +14,11 @@ By the end, you'll know which provider fits different use cases, how their servi
 
 The public cloud market is dominated by three hyperscalers:
 
-| Provider | Market Share (2025 est.) | Founded | Data Center Regions |
-|----------|--------------------------|---------|---------------------|
-| AWS | ~31% | 2006 | 33+ |
-| Microsoft Azure | ~25% | 2010 | 60+ |
-| Google Cloud (GCP) | ~11% | 2008 | 40+ |
+| Provider           | Market Share (2025 est.) | Founded | Data Center Regions |
+| ------------------ | ------------------------ | ------- | ------------------- |
+| AWS                | ~31%                     | 2006    | 33+                 |
+| Microsoft Azure    | ~25%                     | 2010    | 60+                 |
+| Google Cloud (GCP) | ~11%                     | 2008    | 40+                 |
 
 ### Growth Trends
 
@@ -36,78 +36,78 @@ One of the biggest challenges when comparing cloud providers is that **they call
 
 ### Compute Services
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Virtual Machines | EC2 | Virtual Machines | Compute Engine |
-| Containers (Managed) | ECS / Fargate | Container Instances | Cloud Run |
-| Kubernetes | EKS | AKS | GKE |
-| Serverless Functions | Lambda | Azure Functions | Cloud Functions |
-| Batch Processing | AWS Batch | Azure Batch | Cloud Batch |
-| VM Auto Scaling | Auto Scaling Groups | VM Scale Sets | Managed Instance Groups |
+| Category             | AWS                 | Azure               | GCP                     |
+| -------------------- | ------------------- | ------------------- | ----------------------- |
+| Virtual Machines     | EC2                 | Virtual Machines    | Compute Engine          |
+| Containers (Managed) | ECS / Fargate       | Container Instances | Cloud Run               |
+| Kubernetes           | EKS                 | AKS                 | GKE                     |
+| Serverless Functions | Lambda              | Azure Functions     | Cloud Functions         |
+| Batch Processing     | AWS Batch           | Azure Batch         | Cloud Batch             |
+| VM Auto Scaling      | Auto Scaling Groups | VM Scale Sets       | Managed Instance Groups |
 
 ### Storage Services
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Object Storage | S3 | Blob Storage | Cloud Storage |
-| Block Storage | EBS | Managed Disks | Persistent Disk |
-| File Storage | EFS | Azure Files | Filestore |
-| Archive Storage | S3 Glacier | Archive Storage | Archive Storage |
-| Data Transfer | Snowball | Data Box | Transfer Appliance |
+| Category        | AWS        | Azure           | GCP                |
+| --------------- | ---------- | --------------- | ------------------ |
+| Object Storage  | S3         | Blob Storage    | Cloud Storage      |
+| Block Storage   | EBS        | Managed Disks   | Persistent Disk    |
+| File Storage    | EFS        | Azure Files     | Filestore          |
+| Archive Storage | S3 Glacier | Archive Storage | Archive Storage    |
+| Data Transfer   | Snowball   | Data Box        | Transfer Appliance |
 
 ### Database Services
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Relational (Managed) | RDS | Azure SQL Database | Cloud SQL |
-| NoSQL (Document) | DynamoDB | Cosmos DB | Firestore |
-| In-Memory Cache | ElastiCache | Azure Cache for Redis | Memorystore |
-| Data Warehouse | Redshift | Synapse Analytics | BigQuery |
-| Graph Database | Neptune | Cosmos DB (Gremlin API) | — (use Neo4j on GCE) |
-| Time Series | Timestream | Time Series Insights | — (use InfluxDB on GCE) |
+| Category             | AWS         | Azure                   | GCP                     |
+| -------------------- | ----------- | ----------------------- | ----------------------- |
+| Relational (Managed) | RDS         | Azure SQL Database      | Cloud SQL               |
+| NoSQL (Document)     | DynamoDB    | Cosmos DB               | Firestore               |
+| In-Memory Cache      | ElastiCache | Azure Cache for Redis   | Memorystore             |
+| Data Warehouse       | Redshift    | Synapse Analytics       | BigQuery                |
+| Graph Database       | Neptune     | Cosmos DB (Gremlin API) | — (use Neo4j on GCE)    |
+| Time Series          | Timestream  | Time Series Insights    | — (use InfluxDB on GCE) |
 
 ### Networking Services
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Virtual Network | VPC | VNet | VPC |
-| Load Balancer | ELB / ALB / NLB | Azure Load Balancer | Cloud Load Balancing |
-| CDN | CloudFront | Azure CDN / Front Door | Cloud CDN |
-| DNS | Route 53 | Azure DNS | Cloud DNS |
-| VPN Gateway | VPN Gateway | VPN Gateway | Cloud VPN |
-| Dedicated Connection | Direct Connect | ExpressRoute | Cloud Interconnect |
-| API Gateway | API Gateway | API Management | API Gateway / Apigee |
+| Category             | AWS             | Azure                  | GCP                  |
+| -------------------- | --------------- | ---------------------- | -------------------- |
+| Virtual Network      | VPC             | VNet                   | VPC                  |
+| Load Balancer        | ELB / ALB / NLB | Azure Load Balancer    | Cloud Load Balancing |
+| CDN                  | CloudFront      | Azure CDN / Front Door | Cloud CDN            |
+| DNS                  | Route 53        | Azure DNS              | Cloud DNS            |
+| VPN Gateway          | VPN Gateway     | VPN Gateway            | Cloud VPN            |
+| Dedicated Connection | Direct Connect  | ExpressRoute           | Cloud Interconnect   |
+| API Gateway          | API Gateway     | API Management         | API Gateway / Apigee |
 
 ### AI and Machine Learning
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| ML Platform | SageMaker | Azure ML | Vertex AI |
-| Pre-built AI APIs | Rekognition, Comprehend | Cognitive Services | Vision AI, Natural Language AI |
-| Speech Services | Transcribe / Polly | Speech Service | Speech-to-Text / Text-to-Speech |
-| Translation | Translate | Translator | Translation AI |
-| Chatbots | Lex | Bot Service | Dialogflow |
-| AutoML | SageMaker Autopilot | Automated ML | AutoML |
+| Category          | AWS                     | Azure              | GCP                             |
+| ----------------- | ----------------------- | ------------------ | ------------------------------- |
+| ML Platform       | SageMaker               | Azure ML           | Vertex AI                       |
+| Pre-built AI APIs | Rekognition, Comprehend | Cognitive Services | Vision AI, Natural Language AI  |
+| Speech Services   | Transcribe / Polly      | Speech Service     | Speech-to-Text / Text-to-Speech |
+| Translation       | Translate               | Translator         | Translation AI                  |
+| Chatbots          | Lex                     | Bot Service        | Dialogflow                      |
+| AutoML            | SageMaker Autopilot     | Automated ML       | AutoML                          |
 
 ### Serverless & Event-Driven
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Functions | Lambda | Azure Functions | Cloud Functions |
-| Event Bus | EventBridge | Event Grid | Eventarc |
-| Message Queue | SQS | Queue Storage / Service Bus | Cloud Tasks / Pub/Sub |
-| Pub/Sub Messaging | SNS | Service Bus Topics | Pub/Sub |
-| Workflow Orchestration | Step Functions | Logic Apps / Durable Functions | Workflows |
+| Category               | AWS            | Azure                          | GCP                   |
+| ---------------------- | -------------- | ------------------------------ | --------------------- |
+| Functions              | Lambda         | Azure Functions                | Cloud Functions       |
+| Event Bus              | EventBridge    | Event Grid                     | Eventarc              |
+| Message Queue          | SQS            | Queue Storage / Service Bus    | Cloud Tasks / Pub/Sub |
+| Pub/Sub Messaging      | SNS            | Service Bus Topics             | Pub/Sub               |
+| Workflow Orchestration | Step Functions | Logic Apps / Durable Functions | Workflows             |
 
 ### Monitoring & Operations
 
-| Category | AWS | Azure | GCP |
-|----------|-----|-------|-----|
-| Monitoring | CloudWatch | Azure Monitor | Cloud Monitoring |
-| Logging | CloudWatch Logs | Log Analytics | Cloud Logging |
-| Tracing | X-Ray | Application Insights | Cloud Trace |
-| Infrastructure as Code | CloudFormation | ARM / Bicep Templates | Deployment Manager / Terraform |
-| Cost Management | Cost Explorer | Cost Management | Cost Management |
+| Category               | AWS             | Azure                 | GCP                            |
+| ---------------------- | --------------- | --------------------- | ------------------------------ |
+| Monitoring             | CloudWatch      | Azure Monitor         | Cloud Monitoring               |
+| Logging                | CloudWatch Logs | Log Analytics         | Cloud Logging                  |
+| Tracing                | X-Ray           | Application Insights  | Cloud Trace                    |
+| Infrastructure as Code | CloudFormation  | ARM / Bicep Templates | Deployment Manager / Terraform |
+| Cost Management        | Cost Explorer   | Cost Management       | Cost Management                |
 
 ---
 
@@ -233,25 +233,26 @@ All three providers use a **pay-as-you-go** model, but pricing structures differ
 
 ### Pricing Models
 
-| Model | AWS | Azure | GCP |
-|-------|-----|-------|-----|
-| On-Demand | ✅ | ✅ | ✅ |
-| Reserved / Committed | Reserved Instances (1-3 yr) | Reserved VM Instances (1-3 yr) | Committed Use Discounts (1-3 yr) |
-| Spot / Preemptible | Spot Instances (up to 90% off) | Spot VMs | Spot VMs (up to 91% off) |
-| Sustained Use | ❌ | ❌ | ✅ (auto discounts for sustained usage) |
-| Free Tier | 12 months + always free | 12 months + always free | 90-day trial + always free |
+| Model                | AWS                            | Azure                          | GCP                                     |
+| -------------------- | ------------------------------ | ------------------------------ | --------------------------------------- |
+| On-Demand            | ✅                             | ✅                             | ✅                                      |
+| Reserved / Committed | Reserved Instances (1-3 yr)    | Reserved VM Instances (1-3 yr) | Committed Use Discounts (1-3 yr)        |
+| Spot / Preemptible   | Spot Instances (up to 90% off) | Spot VMs                       | Spot VMs (up to 91% off)                |
+| Sustained Use        | ❌                             | ❌                             | ✅ (auto discounts for sustained usage) |
+| Free Tier            | 12 months + always free        | 12 months + always free        | 90-day trial + always free              |
 
 ### Cost Comparison Example (General Purpose VM)
 
 Approximate monthly cost for a 4 vCPU, 16 GB RAM Linux VM (US region, on-demand):
 
-| Provider | Instance Type | Approx. Monthly Cost |
-|----------|---------------|----------------------|
-| AWS | m6i.xlarge | ~$140 |
-| Azure | Standard_D4s_v5 | ~$140 |
-| GCP | e2-standard-4 | ~$134 |
+| Provider | Instance Type   | Approx. Monthly Cost |
+| -------- | --------------- | -------------------- |
+| AWS      | m6i.xlarge      | ~$140                |
+| Azure    | Standard_D4s_v5 | ~$140                |
+| GCP      | e2-standard-4   | ~$134                |
 
 > **Tip:** Pricing changes frequently. Always use each provider's pricing calculator for accurate estimates:
+>
 > - AWS: [calculator.aws](https://calculator.aws/)
 > - Azure: [azure.microsoft.com/pricing/calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
 > - GCP: [cloud.google.com/products/calculator](https://cloud.google.com/products/calculator)
@@ -273,34 +274,34 @@ Certifications validate your cloud skills and are highly valued by employers.
 
 ### Entry-Level Certifications
 
-| Provider | Certification | Focus |
-|----------|---------------|-------|
-| AWS | Cloud Practitioner | General cloud concepts |
-| Azure | AZ-900: Azure Fundamentals | General cloud concepts |
-| GCP | Cloud Digital Leader | General cloud concepts |
+| Provider | Certification              | Focus                  |
+| -------- | -------------------------- | ---------------------- |
+| AWS      | Cloud Practitioner         | General cloud concepts |
+| Azure    | AZ-900: Azure Fundamentals | General cloud concepts |
+| GCP      | Cloud Digital Leader       | General cloud concepts |
 
 ### Associate-Level Certifications
 
-| Provider | Certification | Focus |
-|----------|---------------|-------|
-| AWS | Solutions Architect Associate | Architecture and design |
-| AWS | Developer Associate | Building applications |
-| AWS | SysOps Administrator Associate | Operations |
-| Azure | AZ-104: Azure Administrator | Administration |
-| Azure | AZ-204: Azure Developer | Development |
-| GCP | Associate Cloud Engineer | Engineering and operations |
+| Provider | Certification                  | Focus                      |
+| -------- | ------------------------------ | -------------------------- |
+| AWS      | Solutions Architect Associate  | Architecture and design    |
+| AWS      | Developer Associate            | Building applications      |
+| AWS      | SysOps Administrator Associate | Operations                 |
+| Azure    | AZ-104: Azure Administrator    | Administration             |
+| Azure    | AZ-204: Azure Developer        | Development                |
+| GCP      | Associate Cloud Engineer       | Engineering and operations |
 
 ### Professional-Level Certifications
 
-| Provider | Certification | Focus |
-|----------|---------------|-------|
-| AWS | Solutions Architect Professional | Advanced architecture |
-| AWS | DevOps Engineer Professional | CI/CD and automation |
-| Azure | AZ-305: Azure Solutions Architect | Advanced architecture |
-| Azure | AZ-400: Azure DevOps Engineer | CI/CD and automation |
-| GCP | Professional Cloud Architect | Advanced architecture |
-| GCP | Professional Data Engineer | Data pipelines |
-| GCP | Professional ML Engineer | Machine learning |
+| Provider | Certification                     | Focus                 |
+| -------- | --------------------------------- | --------------------- |
+| AWS      | Solutions Architect Professional  | Advanced architecture |
+| AWS      | DevOps Engineer Professional      | CI/CD and automation  |
+| Azure    | AZ-305: Azure Solutions Architect | Advanced architecture |
+| Azure    | AZ-400: Azure DevOps Engineer     | CI/CD and automation  |
+| GCP      | Professional Cloud Architect      | Advanced architecture |
+| GCP      | Professional Data Engineer        | Data pipelines        |
+| GCP      | Professional ML Engineer          | Machine learning      |
 
 > **Recommendation:** Start with any provider's fundamentals certification, then specialize in the platform your organization uses (or plans to adopt).
 
@@ -340,23 +341,23 @@ Many organizations use **more than one cloud provider**. This is called a **mult
 
 ### Why Go Multi-Cloud?
 
-| Reason | Description |
-|--------|-------------|
-| **Avoid vendor lock-in** | Reduce dependency on a single provider |
-| **Best-of-breed** | Use each provider's strongest services |
-| **Compliance** | Data residency requirements may span providers |
-| **Redundancy** | Business continuity across provider outages |
-| **M&A** | Merged organizations may already use different clouds |
+| Reason                   | Description                                           |
+| ------------------------ | ----------------------------------------------------- |
+| **Avoid vendor lock-in** | Reduce dependency on a single provider                |
+| **Best-of-breed**        | Use each provider's strongest services                |
+| **Compliance**           | Data residency requirements may span providers        |
+| **Redundancy**           | Business continuity across provider outages           |
+| **M&A**                  | Merged organizations may already use different clouds |
 
 ### Multi-Cloud Challenges
 
-| Challenge | Description |
-|-----------|-------------|
-| **Complexity** | Managing multiple consoles, APIs, and billing |
-| **Skill gaps** | Teams need expertise across providers |
-| **Networking** | Cross-cloud connectivity adds latency and cost |
-| **Security** | Consistent security policies across environments |
-| **Cost** | Harder to optimize spend across multiple providers |
+| Challenge      | Description                                        |
+| -------------- | -------------------------------------------------- |
+| **Complexity** | Managing multiple consoles, APIs, and billing      |
+| **Skill gaps** | Teams need expertise across providers              |
+| **Networking** | Cross-cloud connectivity adds latency and cost     |
+| **Security**   | Consistent security policies across environments   |
+| **Cost**       | Harder to optimize spend across multiple providers |
 
 ### Multi-Cloud Best Practices
 
@@ -431,21 +432,20 @@ For each AWS service below, name the equivalent in Azure and GCP:
 7. Amazon DynamoDB
 8. AWS CloudFormation
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
-| AWS | Azure | GCP |
-|-----|-------|-----|
-| S3 | Blob Storage | Cloud Storage |
-| Lambda | Azure Functions | Cloud Functions |
-| RDS | Azure SQL Database | Cloud SQL |
-| EKS | AKS | GKE |
-| CloudFront | Azure CDN / Front Door | Cloud CDN |
-| SageMaker | Azure ML | Vertex AI |
-| DynamoDB | Cosmos DB | Firestore |
-| CloudFormation | ARM / Bicep Templates | Deployment Manager |
+| AWS            | Azure                  | GCP                |
+| -------------- | ---------------------- | ------------------ |
+| S3             | Blob Storage           | Cloud Storage      |
+| Lambda         | Azure Functions        | Cloud Functions    |
+| RDS            | Azure SQL Database     | Cloud SQL          |
+| EKS            | AKS                    | GKE                |
+| CloudFront     | Azure CDN / Front Door | Cloud CDN          |
+| SageMaker      | Azure ML               | Vertex AI          |
+| DynamoDB       | Cosmos DB              | Firestore          |
+| CloudFormation | ARM / Bicep Templates  | Deployment Manager |
 
-</details>
+:::
 
 ### Exercise 2: Provider Recommendation
 
@@ -457,8 +457,7 @@ For each scenario, recommend a cloud provider and justify your choice:
 4. A research lab wants to train large language models using custom TPU hardware.
 5. A government agency requires FedRAMP High compliance and uses Active Directory.
 
-<details>
-<summary>View Answers</summary>
+:::details View Answers
 
 1. **Azure** — Deep Microsoft 365 integration, extensive HIPAA compliance certifications, Azure AD for identity management.
 2. **GCP** — BigQuery excels at petabyte-scale analytics, best price-performance for data workloads, native streaming with Dataflow.
@@ -466,7 +465,7 @@ For each scenario, recommend a cloud provider and justify your choice:
 4. **GCP** — Only provider offering TPU hardware, leading AI/ML platform with Vertex AI, TensorFlow integration.
 5. **Azure** — Strongest government cloud offering (Azure Government), native Active Directory integration, most compliance certifications.
 
-</details>
+:::
 
 ### Exercise 3: Cost Estimation
 
@@ -484,15 +483,15 @@ Compare the total across AWS, Azure, and GCP. Which is cheapest on-demand? Which
 
 ## Key Takeaways
 
-| Concept | Summary |
-|---------|---------|
-| **AWS** | Broadest service catalog, largest ecosystem, first-mover advantage |
-| **Azure** | Best for Microsoft-centric enterprises and hybrid cloud |
-| **GCP** | Leader in data analytics, AI/ML, and Kubernetes |
-| **Pricing** | All use pay-as-you-go; GCP has unique sustained-use discounts |
-| **Multi-cloud** | Reduces lock-in but increases complexity; use IaC and containers |
-| **Certifications** | Start with fundamentals, then specialize in your organization's provider |
-| **No "best" provider** | The right choice depends on your workload, team, and business needs |
+| Concept                | Summary                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| **AWS**                | Broadest service catalog, largest ecosystem, first-mover advantage       |
+| **Azure**              | Best for Microsoft-centric enterprises and hybrid cloud                  |
+| **GCP**                | Leader in data analytics, AI/ML, and Kubernetes                          |
+| **Pricing**            | All use pay-as-you-go; GCP has unique sustained-use discounts            |
+| **Multi-cloud**        | Reduces lock-in but increases complexity; use IaC and containers         |
+| **Certifications**     | Start with fundamentals, then specialize in your organization's provider |
+| **No "best" provider** | The right choice depends on your workload, team, and business needs      |
 
 ---
 
