@@ -110,6 +110,7 @@ cd client && npm run test:e2e:ui              # interactive UI (local dev)
 - `client/e2e/reader-mode.spec.js` — tests theme switching, toolbar interactions
 - `client/e2e/tooltip-term.spec.js` — tests hover/click popover behavior
 - `client/e2e/os-course.spec.js` — tests course navigation flow
+- `client/e2e/inline-code.spec.js` — tests that inline code keeps its spaces
 
 ## Constraints
 

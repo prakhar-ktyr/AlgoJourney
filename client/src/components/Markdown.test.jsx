@@ -46,6 +46,16 @@ describe("Markdown", () => {
     expect(container.textContent).not.toContain("$$");
   });
 
+  it("keeps indentation and repeated spaces in inline code", () => {
+    const { container } = render(<Markdown source={"Compare `    if x:` with `a   b`."} />);
+    const spans = [...container.querySelectorAll("code")];
+    expect(spans.map((code) => code.textContent)).toEqual(["    if x:", "a   b"]);
+    // The spaces are always in the DOM. This class stops the browser from collapsing them on screen.
+    for (const code of spans) expect(code).toHaveClass("whitespace-pre-wrap");
+    // Indentation can't be separated from the word it indents by a line break.
+    expect(spans[0].querySelector(".whitespace-pre").textContent).toBe("    if");
+  });
+
   it("renders --- as a horizontal rule, not literal text", () => {
     const { container } = render(
       <Markdown source={["Before the break.", "", "---", "", "After the break."].join("\n")} />,

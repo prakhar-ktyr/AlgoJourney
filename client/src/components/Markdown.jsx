@@ -431,9 +431,7 @@ function splitTableRow(line) {
   if (s.startsWith("|")) s = s.slice(1);
   if (s.endsWith("|")) s = s.slice(0, -1);
   // Handle escaped pipes: split on unescaped | only, then restore \| → |
-  return s
-    .split(/(?<!\\)\|/)
-    .map((c) => c.trim().replace(/\\\|/g, "|"));
+  return s.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
 }
 
 /** Parse a separator row into per-column alignments: 'left' | 'center' | 'right'. */
@@ -577,12 +575,16 @@ function renderInline(text) {
 
   return nodes.map((n, idx) => {
     if (n.type === "code") {
+      // Keep repeated spaces, which the browser would otherwise collapse. Indentation also has to stay
+      // on the same line as the code it indents: a narrow table cell would break right after it.
+      const [, indented, rest] = n.value.match(/^( +\S+)?([\s\S]*)$/);
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-gray-800/80 text-indigo-200 text-[0.875em] font-mono"
+          className="px-1.5 py-0.5 rounded bg-gray-800/80 text-indigo-200 text-[0.875em] font-mono whitespace-pre-wrap"
         >
-          {n.value}
+          {indented && <span className="whitespace-pre">{indented}</span>}
+          {rest}
         </code>
       );
     }
