@@ -20,7 +20,7 @@ A B
 A B C
 ```
 
-`nLetterTriangle` prints the triangle and returns nothing. N is at most 20, so the last row ends with T and the alphabet never runs out. There are at most 210 letters, and any straightforward loop is fast enough.
+`nLetterTriangle` prints the triangle and returns nothing. N is at most 20, so the letters go no further than T and the alphabet never runs out. There are at most 210 letters, and any straightforward loop is fast enough.
 
 ## Concepts
 
