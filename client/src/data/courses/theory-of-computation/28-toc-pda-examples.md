@@ -15,6 +15,7 @@ Before diving into examples, here are key strategies for designing PDAs:
 ### Strategy 1: Push-Then-Pop
 
 For languages like $\{a^n b^n\}$ where one part "matches" another:
+
 - **Push** symbols during the first part
 - **Pop** and match during the second part
 - **Accept** when the stack returns to its initial state
@@ -22,6 +23,7 @@ For languages like $\{a^n b^n\}$ where one part "matches" another:
 ### Strategy 2: Track Difference
 
 For languages where you need to count the difference between two types of symbols:
+
 - Push when one type exceeds the other
 - Pop when the balance shifts back
 - The stack height represents the absolute difference
@@ -29,12 +31,14 @@ For languages where you need to count the difference between two types of symbol
 ### Strategy 3: Non-Deterministic Guessing
 
 For languages where you don't know when to switch phases:
+
 - Use $\varepsilon$-transitions to "guess" transition points
 - The non-determinism handles all possibilities simultaneously
 
 ### Strategy 4: Multiple Phases
 
 For complex languages, break the recognition into phases:
+
 - Phase 1: Process first part of input
 - Phase 2: Transition (possibly non-deterministic)
 - Phase 3: Process second part
@@ -52,9 +56,10 @@ We need the number of $a$'s to equal the sum of $b$'s and $c$'s. Input has the f
 
 ### PDA Design
 
-$P = (\{q_0, q_1, q_2, q_3\}, \{a, b, c\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_3\})$
+$$P = (\{q_0, q_1, q_2, q_3\}, \{a, b, c\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_3\})$$
 
 States:
+
 - $q_0$: reading $a$'s (pushing phase)
 - $q_1$: reading $b$'s (first popping phase)
 - $q_2$: reading $c$'s (second popping phase)
@@ -62,18 +67,18 @@ States:
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | Push first $a$ |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | Push more $a$'s |
-| $q_0$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | Switch to $b$'s, pop |
-| $q_0$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Skip $b$'s, go to $c$'s |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_3$ | $Z_0$ | Accept $\varepsilon$ (0 = 0 + 0) |
-| $q_1$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | Pop for each $b$ |
-| $q_1$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Switch to $c$'s, pop |
-| $q_1$ | $\varepsilon$ | $Z_0$ | $q_3$ | $Z_0$ | No $c$'s, accept |
-| $q_2$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Pop for each $c$ |
-| $q_2$ | $\varepsilon$ | $Z_0$ | $q_3$ | $Z_0$ | Done, accept |
+| State | Input         | Stack Top | Next State | Push          | Comment                          |
+| ----- | ------------- | --------- | ---------- | ------------- | -------------------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | Push first $a$                   |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | Push more $a$'s                  |
+| $q_0$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | Switch to $b$'s, pop             |
+| $q_0$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Skip $b$'s, go to $c$'s          |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_3$      | $Z_0$         | Accept $\varepsilon$ (0 = 0 + 0) |
+| $q_1$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | Pop for each $b$                 |
+| $q_1$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Switch to $c$'s, pop             |
+| $q_1$ | $\varepsilon$ | $Z_0$     | $q_3$      | $Z_0$         | No $c$'s, accept                 |
+| $q_2$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Pop for each $c$                 |
+| $q_2$ | $\varepsilon$ | $Z_0$     | $q_3$      | $Z_0$         | Done, accept                     |
 
 ### Trace on Input $aaabbc$ ($i=3, j=2, k=1$, so $3 = 2+1$ ✓)
 
@@ -99,25 +104,26 @@ This language contains all strings over $\{a, b\}$ with equal numbers of $a$'s a
 Valid strings: $\varepsilon$, $ab$, $ba$, $aabb$, $abba$, $baba$, $abab$, ...
 
 **Strategy:** Use the stack to track the "excess" of one symbol over the other.
+
 - If we've seen more $a$'s than $b$'s, stack contains $A$'s (representing the excess)
 - If we've seen more $b$'s than $a$'s, stack contains $B$'s (representing the excess)
 - Accept when stack is empty (equal counts)
 
 ### PDA Design
 
-$P = (\{q_0, q_f\}, \{a, b\}, \{A, B, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+$$P = (\{q_0, q_f\}, \{a, b\}, \{A, B, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | First $a$, excess = 1 |
-| $q_0$ | $b$ | $Z_0$ | $q_0$ | $BZ_0$ | First $b$, excess = 1 |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | More $a$ excess |
-| $q_0$ | $b$ | $B$ | $q_0$ | $BB$ | More $b$ excess |
-| $q_0$ | $a$ | $B$ | $q_0$ | $\varepsilon$ | $a$ cancels one $b$ excess |
-| $q_0$ | $b$ | $A$ | $q_0$ | $\varepsilon$ | $b$ cancels one $a$ excess |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Balanced! Accept |
+| State | Input         | Stack Top | Next State | Push          | Comment                    |
+| ----- | ------------- | --------- | ---------- | ------------- | -------------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | First $a$, excess = 1      |
+| $q_0$ | $b$           | $Z_0$     | $q_0$      | $BZ_0$        | First $b$, excess = 1      |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | More $a$ excess            |
+| $q_0$ | $b$           | $B$       | $q_0$      | $BB$          | More $b$ excess            |
+| $q_0$ | $a$           | $B$       | $q_0$      | $\varepsilon$ | $a$ cancels one $b$ excess |
+| $q_0$ | $b$           | $A$       | $q_0$      | $\varepsilon$ | $b$ cancels one $a$ excess |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Balanced! Accept           |
 
 ### Trace on Input $abba$
 
@@ -151,24 +157,25 @@ We need: for every $a$, there are between 1 and 2 $b$'s. So each $a$ "accounts f
 
 ### PDA Design
 
-$P = (\{q_0, q_1, q_2\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_2\})$
+$$P = (\{q_0, q_1, q_2\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_2\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | Push 1 for $a$ (guess: 1 $b$ will match) |
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AAZ_0$ | Push 2 for $a$ (guess: 2 $b$'s will match) |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | Push 1 more |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AAA$ | Push 2 more |
-| $q_0$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | Switch to $b$'s |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_2$ | $Z_0$ | Accept $\varepsilon$ |
-| $q_1$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | Pop for each $b$ |
-| $q_1$ | $\varepsilon$ | $Z_0$ | $q_2$ | $Z_0$ | All matched, accept |
+| State | Input         | Stack Top | Next State | Push          | Comment                                    |
+| ----- | ------------- | --------- | ---------- | ------------- | ------------------------------------------ |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | Push 1 for $a$ (guess: 1 $b$ will match)   |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AAZ_0$       | Push 2 for $a$ (guess: 2 $b$'s will match) |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | Push 1 more                                |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AAA$         | Push 2 more                                |
+| $q_0$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | Switch to $b$'s                            |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_2$      | $Z_0$         | Accept $\varepsilon$                       |
+| $q_1$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | Pop for each $b$                           |
+| $q_1$ | $\varepsilon$ | $Z_0$     | $q_2$      | $Z_0$         | All matched, accept                        |
 
 ### Non-Determinism Explanation
 
 For input $a^3 b^4$, we need to verify $3 \leq 4 \leq 6$. The PDA might push:
+
 - $a_1$: push 2 (accounting for 2 $b$'s)
 - $a_2$: push 1 (accounting for 1 $b$)
 - $a_3$: push 1 (accounting for 1 $b$)
@@ -189,23 +196,23 @@ Invalid: `(]`, `([)]`, `(()`
 
 ### PDA Design
 
-$P = (\{q_0, q_f\}, \{(, ), [, ]\}, \{L, R, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+$$P = (\{q_0, q_f\}, \{(, ), [, ]\}, \{L, R, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 where $L$ = left paren marker, $R$ = left bracket marker.
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $($ | $Z_0$ | $q_0$ | $LZ_0$ | Push for $( $ |
-| $q_0$ | $($ | $L$ | $q_0$ | $LL$ | Push for $( $ |
-| $q_0$ | $($ | $R$ | $q_0$ | $LR$ | Push for $( $ |
-| $q_0$ | $[$ | $Z_0$ | $q_0$ | $RZ_0$ | Push for $[$ |
-| $q_0$ | $[$ | $L$ | $q_0$ | $RL$ | Push for $[$ |
-| $q_0$ | $[$ | $R$ | $q_0$ | $RR$ | Push for $[$ |
-| $q_0$ | $)$ | $L$ | $q_0$ | $\varepsilon$ | Match $)$ with $($ |
-| $q_0$ | $]$ | $R$ | $q_0$ | $\varepsilon$ | Match $]$ with $[$ |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | All matched, accept |
+| State | Input         | Stack Top | Next State | Push          | Comment             |
+| ----- | ------------- | --------- | ---------- | ------------- | ------------------- |
+| $q_0$ | $($           | $Z_0$     | $q_0$      | $LZ_0$        | Push for $($        |
+| $q_0$ | $($           | $L$       | $q_0$      | $LL$          | Push for $($        |
+| $q_0$ | $($           | $R$       | $q_0$      | $LR$          | Push for $($        |
+| $q_0$ | $[$           | $Z_0$     | $q_0$      | $RZ_0$        | Push for $[$        |
+| $q_0$ | $[$           | $L$       | $q_0$      | $RL$          | Push for $[$        |
+| $q_0$ | $[$           | $R$       | $q_0$      | $RR$          | Push for $[$        |
+| $q_0$ | $)$           | $L$       | $q_0$      | $\varepsilon$ | Match $)$ with $($  |
+| $q_0$ | $]$           | $R$       | $q_0$      | $\varepsilon$ | Match $]$ with $[$  |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | All matched, accept |
 
 ### Key Point: Mismatches Cause Rejection
 
@@ -237,17 +244,17 @@ At every point during reading, we must have seen at least as many $a$'s as $b$'s
 
 ### PDA Design
 
-$P = (\{q_0, q_f\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+$$P = (\{q_0, q_f\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | $a$ increases excess |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | $a$ increases excess |
-| $q_0$ | $b$ | $A$ | $q_0$ | $\varepsilon$ | $b$ decreases excess (OK) |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Accept (at zero or end) |
-| $q_0$ | $\varepsilon$ | $A$ | $q_f$ | $A$ | Accept (excess $a$'s OK) |
+| State | Input         | Stack Top | Next State | Push          | Comment                   |
+| ----- | ------------- | --------- | ---------- | ------------- | ------------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | $a$ increases excess      |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | $a$ increases excess      |
+| $q_0$ | $b$           | $A$       | $q_0$      | $\varepsilon$ | $b$ decreases excess (OK) |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Accept (at zero or end)   |
+| $q_0$ | $\varepsilon$ | $A$       | $q_f$      | $A$           | Accept (excess $a$'s OK)  |
 
 ### Why $b$ with $Z_0$ Rejects
 
@@ -283,24 +290,27 @@ This generates $L = \{a^n b^m \mid n \leq m \leq 2n\}$ (same as Example 3!).
 ### CFG-to-PDA Construction (Top-Down Parsing)
 
 Using the standard construction:
+
 - Single working state $q$
 - Push $S$ initially
 - If top is a variable, non-deterministically replace with a rule's RHS
 - If top is a terminal, match with input
 
-**PDA:** $P = (\{q_0, q, q_f\}, \{a, b\}, \{S, a, b, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+**PDA:**
+
+$$P = (\{q_0, q, q_f\}, \{a, b\}, \{S, a, b, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q$ | $SZ_0$ | Initialize: push $S$ |
-| $q$ | $\varepsilon$ | $S$ | $q$ | $aSb$ | Apply $S \to aSb$ |
-| $q$ | $\varepsilon$ | $S$ | $q$ | $aSbb$ | Apply $S \to aSbb$ |
-| $q$ | $\varepsilon$ | $S$ | $q$ | $\varepsilon$ | Apply $S \to \varepsilon$ |
-| $q$ | $a$ | $a$ | $q$ | $\varepsilon$ | Match terminal $a$ |
-| $q$ | $b$ | $b$ | $q$ | $\varepsilon$ | Match terminal $b$ |
-| $q$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Stack empty, accept |
+| State | Input         | Stack Top | Next State | Push          | Comment                   |
+| ----- | ------------- | --------- | ---------- | ------------- | ------------------------- |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q$        | $SZ_0$        | Initialize: push $S$      |
+| $q$   | $\varepsilon$ | $S$       | $q$        | $aSb$         | Apply $S \to aSb$         |
+| $q$   | $\varepsilon$ | $S$       | $q$        | $aSbb$        | Apply $S \to aSbb$        |
+| $q$   | $\varepsilon$ | $S$       | $q$        | $\varepsilon$ | Apply $S \to \varepsilon$ |
+| $q$   | $a$           | $a$       | $q$        | $\varepsilon$ | Match terminal $a$        |
+| $q$   | $b$           | $b$       | $q$        | $\varepsilon$ | Match terminal $b$        |
+| $q$   | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Stack empty, accept       |
 
 ### Trace on Input $aabbb$ (Using $S \to aSbb$ then $S \to aSb$)
 
@@ -365,11 +375,11 @@ When designing a PDA, verify:
 
 ## Comparing PDA Design Approaches
 
-| Approach | When to Use | Advantage | Disadvantage |
-|----------|-------------|-----------|--------------|
-| Direct design | Simple languages | Intuitive, efficient | Hard for complex languages |
-| From CFG | When grammar is known | Mechanical, always works | Large PDA, many $\varepsilon$-moves |
-| Composition | Combining simpler PDAs | Modular | May need more states |
+| Approach      | When to Use            | Advantage                | Disadvantage                        |
+| ------------- | ---------------------- | ------------------------ | ----------------------------------- |
+| Direct design | Simple languages       | Intuitive, efficient     | Hard for complex languages          |
+| From CFG      | When grammar is known  | Mechanical, always works | Large PDA, many $\varepsilon$-moves |
+| Composition   | Combining simpler PDAs | Modular                  | May need more states                |
 
 ### Direct Design Tips
 
@@ -381,6 +391,7 @@ When designing a PDA, verify:
 ### From CFG (Top-Down Simulation)
 
 Given any CFG $G = (V, \Sigma, R, S)$:
+
 1. Single working state $q$
 2. Push start symbol
 3. If top is variable $A$: non-deterministically expand using rules
@@ -401,21 +412,21 @@ Alternative approach: push ONE marker for each $a$, then pop TWO markers for eac
 
 ### PDA Design
 
-$P = (\{q_0, q_1, q_2, q_f\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+$$P = (\{q_0, q_1, q_2, q_f\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | Push for each $a$ |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | Push for each $a$ |
-| $q_0$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | First pop for $b$ |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | No $b$'s, accept (0 ≥ 0) |
-| $q_0$ | $\varepsilon$ | $A$ | $q_f$ | $A$ | No $b$'s, excess $a$'s OK |
-| $q_1$ | $\varepsilon$ | $A$ | $q_2$ | $\varepsilon$ | Second pop for same $b$ |
-| $q_2$ | $b$ | $A$ | $q_1$ | $\varepsilon$ | First pop for next $b$ |
-| $q_2$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Done, accept |
-| $q_2$ | $\varepsilon$ | $A$ | $q_f$ | $A$ | Excess $a$'s OK |
+| State | Input         | Stack Top | Next State | Push          | Comment                   |
+| ----- | ------------- | --------- | ---------- | ------------- | ------------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | Push for each $a$         |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | Push for each $a$         |
+| $q_0$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | First pop for $b$         |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | No $b$'s, accept (0 ≥ 0)  |
+| $q_0$ | $\varepsilon$ | $A$       | $q_f$      | $A$           | No $b$'s, excess $a$'s OK |
+| $q_1$ | $\varepsilon$ | $A$       | $q_2$      | $\varepsilon$ | Second pop for same $b$   |
+| $q_2$ | $b$           | $A$       | $q_1$      | $\varepsilon$ | First pop for next $b$    |
+| $q_2$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Done, accept              |
+| $q_2$ | $\varepsilon$ | $A$       | $q_f$      | $A$           | Excess $a$'s OK           |
 
 ### Trace on Input $aaaabb$ ($m=4, n=2$, need $4 \geq 2 \times 2 = 4$ ✓)
 
@@ -488,28 +499,28 @@ The key insight is that PDAs use the stack creatively: counting, matching, and c
 
 ## Quick Reference: PDA Design Patterns
 
-| Language Pattern | Stack Strategy | States Needed |
-|-----------------|----------------|---------------|
-| $a^n b^n$ | Push $a$'s, pop for $b$'s | 3 (push, pop, accept) |
-| $a^n b^{2n}$ | Push $a$'s, pop 2 per $b$ (or push 2 per $a$) | 3-4 |
-| Equal symbols (any order) | Track excess: push/cancel | 2-3 |
-| $ww^R$ (palindromes) | Push first half, pop second | 3 + non-determinism |
-| Nested matching ($a^n b^m c^n$) | Push, pass-through, pop | 4 |
-| $i \leq j \leq 2i$ | Non-deterministic push count | 3 + non-determinism |
-| No prefix violation | Push for excess, dead-end on violation | 2-3 |
+| Language Pattern                | Stack Strategy                                | States Needed         |
+| ------------------------------- | --------------------------------------------- | --------------------- |
+| $a^n b^n$                       | Push $a$'s, pop for $b$'s                     | 3 (push, pop, accept) |
+| $a^n b^{2n}$                    | Push $a$'s, pop 2 per $b$ (or push 2 per $a$) | 3-4                   |
+| Equal symbols (any order)       | Track excess: push/cancel                     | 2-3                   |
+| $ww^R$ (palindromes)            | Push first half, pop second                   | 3 + non-determinism   |
+| Nested matching ($a^n b^m c^n$) | Push, pass-through, pop                       | 4                     |
+| $i \leq j \leq 2i$              | Non-deterministic push count                  | 3 + non-determinism   |
+| No prefix violation             | Push for excess, dead-end on violation        | 2-3                   |
 
 ---
 
 ## Key Formulas
 
-| Concept | Formal Notation |
-|---------|----------------|
-| PDA transition | $\delta(q, a, X) \ni (p, \gamma)$ |
-| Push $Y$ on top | Pop $X$, push $YX$: $\delta(q, a, X) = \{(p, YX)\}$ |
-| Just pop | $\delta(q, a, X) = \{(p, \varepsilon)\}$ |
-| Leave stack unchanged | Pop $X$, push $X$ back: $\delta(q, a, X) = \{(p, X)\}$ |
+| Concept                 | Formal Notation                                                    |
+| ----------------------- | ------------------------------------------------------------------ |
+| PDA transition          | $\delta(q, a, X) \ni (p, \gamma)$                                  |
+| Push $Y$ on top         | Pop $X$, push $YX$: $\delta(q, a, X) = \{(p, YX)\}$                |
+| Just pop                | $\delta(q, a, X) = \{(p, \varepsilon)\}$                           |
+| Leave stack unchanged   | Pop $X$, push $X$ back: $\delta(q, a, X) = \{(p, X)\}$             |
 | Non-deterministic guess | $\delta(q, \varepsilon, X) \ni (p, X)$ alongside other transitions |
 
 ---
 
-*Next lesson: We prove the fundamental equivalence between PDAs and context-free grammars!*
+_Next lesson: We prove the fundamental equivalence between PDAs and context-free grammars!_

@@ -17,7 +17,7 @@ So far in this course, we've studied **computability**:
 
 Now we enter **complexity theory**:
 
-- Among solvable problems, which ones can be solved *efficiently*?
+- Among solvable problems, which ones can be solved _efficiently_?
 - What does "efficient" even mean?
 
 ---
@@ -210,6 +210,7 @@ A polynomial of a polynomial is still a polynomial. So **polynomial time** is th
 ### Single-Tape TM: $O(n^2)$
 
 **Algorithm**:
+
 1. Scan to verify the input has form $0^* 1^*$ — $O(n)$
 2. Repeatedly cross off one $0$ and one $1$:
    - Scan right to find uncrossed $0$, cross it off
@@ -223,25 +224,41 @@ $$
 \text{Total: } O(n) \times O(n/2) = O(n^2)
 $$
 
-### Two-Tape TM: $O(n \log n)$
+### Faster Single-Tape TM: $O(n \log n)$
 
 **Algorithm**:
-1. Copy input to tape 2
-2. Use tape 2 to count: scan and halve the $0$s and $1$s alternately
-3. Count-based approach achieves $O(n \log n)$
 
-Actually, an even simpler two-tape approach:
+1. Scan to verify the input has form $0^* 1^*$ — $O(n)$
+2. Repeat while there are uncrossed $0$s and uncrossed $1$s:
+   - Reject if the total number of uncrossed symbols is odd
+   - Cross off every other $0$ and every other $1$, starting with the first of each
+3. Accept if everything is crossed off; reject otherwise
+
+Each pass takes $O(n)$ time and leaves at most half of the $0$s, so there are only $O(\log n)$ passes.
+
+$$
+\text{Total: } O(n) \times O(\log n) = O(n \log n)
+$$
+
+### Two-Tape TM: $O(n)$
+
+**Algorithm**:
+
 1. Copy all $0$s to tape 2 — $O(n)$
 2. Scan $1$s on tape 1, simultaneously scan tape 2 backward — $O(n)$
-3. Both tapes should end at the same time
+3. Accept if both run out at the same time
 
-This gives $O(n)$ on a two-tape TM!
+A second tape removes the need to run back and forth, so linear time is enough.
 
 ---
 
 ## Example 2: PATH Problem
 
-**Language**: $PATH = \{\langle G, s, t \rangle \mid G \text{ is a directed graph with a path from } s \text{ to } t\}$
+**Language**:
+
+$$
+PATH = \{\langle G, s, t \rangle \mid G \text{ is a directed graph with a path from } s \text{ to } t\}
+$$
 
 ### Algorithm: Breadth-First Search
 
@@ -290,20 +307,20 @@ $$
 \text{Polynomial time} \quad \text{vs.} \quad \text{Exponential time}
 $$
 
-| Polynomial | Exponential |
-|---|---|
+| Polynomial                     | Exponential                 |
+| ------------------------------ | --------------------------- |
 | $O(n)$, $O(n^2)$, $O(n^{100})$ | $O(2^n)$, $O(n!)$, $O(n^n)$ |
-| Scales reasonably | Blows up catastrophically |
-| "Tractable" | "Intractable" |
+| Scales reasonably              | Blows up catastrophically   |
+| "Tractable"                    | "Intractable"               |
 
 ### Growth Comparison
 
-| $n$ | $n^2$ | $n^3$ | $2^n$ | $n!$ |
-|---|---|---|---|---|
-| 10 | 100 | 1,000 | 1,024 | 3,628,800 |
-| 20 | 400 | 8,000 | 1,048,576 | $\approx 2.4 \times 10^{18}$ |
-| 50 | 2,500 | 125,000 | $\approx 10^{15}$ | $\approx 3 \times 10^{64}$ |
-| 100 | 10,000 | 1,000,000 | $\approx 10^{30}$ | $\approx 10^{158}$ |
+| $n$ | $n^2$  | $n^3$     | $2^n$             | $n!$                         |
+| --- | ------ | --------- | ----------------- | ---------------------------- |
+| 10  | 100    | 1,000     | 1,024             | 3,628,800                    |
+| 20  | 400    | 8,000     | 1,048,576         | $\approx 2.4 \times 10^{18}$ |
+| 50  | 2,500  | 125,000   | $\approx 10^{15}$ | $\approx 3 \times 10^{64}$   |
+| 100 | 10,000 | 1,000,000 | $\approx 10^{30}$ | $\approx 10^{158}$           |
 
 At $n = 100$, even $n^3$ is manageable, but $2^n$ exceeds the number of atoms in the universe!
 
@@ -372,17 +389,17 @@ The relationship between $\text{TIME}$ and $\text{NTIME}$ is one of the great op
 
 ## Common Time Complexities
 
-| Name | Notation | Example |
-|---|---|---|
-| Constant | $O(1)$ | Array access |
-| Logarithmic | $O(\log n)$ | Binary search |
-| Linear | $O(n)$ | Finding max in list |
-| Log-linear | $O(n \log n)$ | Merge sort |
-| Quadratic | $O(n^2)$ | Bubble sort |
-| Cubic | $O(n^3)$ | Matrix multiplication (naive) |
-| Polynomial | $O(n^k)$ | Many graph algorithms |
-| Exponential | $O(2^n)$ | Brute-force subset enumeration |
-| Factorial | $O(n!)$ | Brute-force permutations |
+| Name        | Notation      | Example                        |
+| ----------- | ------------- | ------------------------------ |
+| Constant    | $O(1)$        | Array access                   |
+| Logarithmic | $O(\log n)$   | Binary search                  |
+| Linear      | $O(n)$        | Finding max in list            |
+| Log-linear  | $O(n \log n)$ | Merge sort                     |
+| Quadratic   | $O(n^2)$      | Bubble sort                    |
+| Cubic       | $O(n^3)$      | Matrix multiplication (naive)  |
+| Polynomial  | $O(n^k)$      | Many graph algorithms          |
+| Exponential | $O(2^n)$      | Brute-force subset enumeration |
+| Factorial   | $O(n!)$       | Brute-force permutations       |
 
 ---
 
@@ -400,16 +417,16 @@ Complexity theory operates entirely within the decidable languages. We're refini
 
 ## Summary Table
 
-| Concept | Description |
-|---|---|
-| Time complexity $f(n)$ | Max steps on inputs of length $n$ |
-| $O(g(n))$ | Upper bound on growth rate |
-| $\Omega(g(n))$ | Lower bound on growth rate |
-| $\Theta(g(n))$ | Tight bound (both upper and lower) |
-| $\text{TIME}(f(n))$ | Class of languages decidable in $O(f(n))$ time |
-| Linear speedup | Constants don't matter: $\text{TIME}(cf(n)) = \text{TIME}(f(n))$ |
-| Multi-tape simulation | Multi-tape $t(n) \to$ single-tape $O(t(n)^2)$ |
-| Cobham's Thesis | Efficient $\equiv$ polynomial time |
+| Concept                | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| Time complexity $f(n)$ | Max steps on inputs of length $n$                                |
+| $O(g(n))$              | Upper bound on growth rate                                       |
+| $\Omega(g(n))$         | Lower bound on growth rate                                       |
+| $\Theta(g(n))$         | Tight bound (both upper and lower)                               |
+| $\text{TIME}(f(n))$    | Class of languages decidable in $O(f(n))$ time                   |
+| Linear speedup         | Constants don't matter: $\text{TIME}(cf(n)) = \text{TIME}(f(n))$ |
+| Multi-tape simulation  | Multi-tape $t(n) \to$ single-tape $O(t(n)^2)$                    |
+| Cobham's Thesis        | Efficient $\equiv$ polynomial time                               |
 
 ---
 

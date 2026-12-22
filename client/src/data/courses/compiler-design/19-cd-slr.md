@@ -15,6 +15,7 @@ Recall that LR(0) reduces on **all** terminals when a state has a complete item.
 **Example:** State $I_2 = \{E \rightarrow T \bullet,\ T \rightarrow T \bullet * F\}$
 
 LR(0) says:
+
 - Reduce $E \rightarrow T$ on every terminal (including `*`)
 - Shift on `*`
 
@@ -27,6 +28,7 @@ This is a conflict! But intuitively, we should only reduce $E \rightarrow T$ whe
 **SLR rule:** Only reduce $A \rightarrow \alpha$ when the lookahead token is in $\text{FOLLOW}(A)$.
 
 This is sound because:
+
 - If we're about to reduce to $A$, whatever follows must be something that can legitimately follow $A$ in some derivation
 - $\text{FOLLOW}(A)$ captures exactly those terminals
 
@@ -52,13 +54,14 @@ $$
 \end{aligned}
 $$
 
-Wait — $* \in \text{FOLLOW}(T)$? Let's check:
+Where does the `*` in FOLLOW($T$) come from?
+
 - From $E \rightarrow T$, everything in FOLLOW($E$) is in FOLLOW($T$): $\{+, ), \$\}$
 - From $T \rightarrow T * F$, the `*` follows $T$ directly
 
-So FOLLOW($T$) = $\{+, *, ), \$\}$
+So FOLLOW($T$) = $\{+, *, ), \$\}$.
 
-But actually for reducing $E \rightarrow T$, we use FOLLOW($E$) = $\{+, ), \$\}$, which does NOT contain `*`!
+State $I_2$ reduces $E \rightarrow T$, though, so what matters there is FOLLOW($E$) = $\{+, ), \$\}$. That set does **not** contain `*`!
 
 ---
 
@@ -66,14 +69,14 @@ But actually for reducing $E \rightarrow T$, we use FOLLOW($E$) = $\{+, ), \$\}$
 
 Back to state $I_2 = \{E \rightarrow T \bullet,\ T \rightarrow T \bullet * F\}$:
 
-| Terminal | LR(0) Action | SLR Action |
-|----------|---|---|
-| `+` | r2/shift conflict | reduce (+ ∈ FOLLOW(E)) |
-| `*` | r2/shift conflict | **shift** (* ∉ FOLLOW(E), but shift item exists) |
-| `)` | reduce | reduce (+ ∈ FOLLOW(E)) |
-| `$` | reduce | reduce ($ ∈ FOLLOW(E)) |
-| `id` | reduce | — (no action needed) |
-| `(` | reduce | — (no action needed) |
+| Terminal | LR(0) Action      | SLR Action                                         |
+| -------- | ----------------- | -------------------------------------------------- |
+| `+`      | reduce            | reduce (`+` ∈ FOLLOW(E))                           |
+| `*`      | r2/shift conflict | **shift** (`*` ∉ FOLLOW(E), but shift item exists) |
+| `)`      | reduce            | reduce (`)` ∈ FOLLOW(E))                           |
+| `$`      | reduce            | reduce (`$` ∈ FOLLOW(E))                           |
+| `id`     | reduce            | — (no action needed)                               |
+| `(`      | reduce            | — (no action needed)                               |
 
 The conflict is resolved! When we see `*` in state $I_2$, we shift (because `*` is not in FOLLOW($E$), so we shouldn't reduce $E \rightarrow T$).
 
@@ -108,40 +111,40 @@ Using our expression grammar and the 12 states from the LR(0) automaton:
 
 ### ACTION Table
 
-| State | id | + | * | ( | ) | $ |
-|-------|------|------|------|------|------|------|
-| 0 | s5 | | | s4 | | |
-| 1 | | s6 | | | | acc |
-| 2 | | r2 | s7 | | r2 | r2 |
-| 3 | | r4 | r4 | | r4 | r4 |
-| 4 | s5 | | | s4 | | |
-| 5 | | r6 | r6 | | r6 | r6 |
-| 6 | s5 | | | s4 | | |
-| 7 | s5 | | | s4 | | |
-| 8 | | s6 | | | s11 | |
-| 9 | | r1 | s7 | | r1 | r1 |
-| 10 | | r3 | r3 | | r3 | r3 |
-| 11 | | r5 | r5 | | r5 | r5 |
+| State | id  | +   | \*  | (   | )   | $   |
+| ----- | --- | --- | --- | --- | --- | --- |
+| 0     | s5  |     |     | s4  |     |     |
+| 1     |     | s6  |     |     |     | acc |
+| 2     |     | r2  | s7  |     | r2  | r2  |
+| 3     |     | r4  | r4  |     | r4  | r4  |
+| 4     | s5  |     |     | s4  |     |     |
+| 5     |     | r6  | r6  |     | r6  | r6  |
+| 6     | s5  |     |     | s4  |     |     |
+| 7     | s5  |     |     | s4  |     |     |
+| 8     |     | s6  |     |     | s11 |     |
+| 9     |     | r1  | s7  |     | r1  | r1  |
+| 10    |     | r3  | r3  |     | r3  | r3  |
+| 11    |     | r5  | r5  |     | r5  | r5  |
 
 ### GOTO Table
 
-| State | E | T | F |
-|-------|---|---|---|
-| 0 | 1 | 2 | 3 |
-| 4 | 8 | 2 | 3 |
-| 6 | | 9 | 3 |
-| 7 | | | 10 |
+| State | E   | T   | F   |
+| ----- | --- | --- | --- |
+| 0     | 1   | 2   | 3   |
+| 4     | 8   | 2   | 3   |
+| 6     |     | 9   | 3   |
+| 7     |     |     | 10  |
 
 ### Productions for Reference
 
-| Number | Production |
-|--------|-----------|
-| 1 | $E \rightarrow E + T$ |
-| 2 | $E \rightarrow T$ |
-| 3 | $T \rightarrow T * F$ |
-| 4 | $T \rightarrow F$ |
-| 5 | $F \rightarrow ( E )$ |
-| 6 | $F \rightarrow \text{id}$ |
+| Number | Production                |
+| ------ | ------------------------- |
+| 1      | $E \rightarrow E + T$     |
+| 2      | $E \rightarrow T$         |
+| 3      | $T \rightarrow T * F$     |
+| 4      | $T \rightarrow F$         |
+| 5      | $F \rightarrow ( E )$     |
+| 6      | $F \rightarrow \text{id}$ |
 
 **No conflicts!** This grammar is SLR(1).
 
@@ -151,26 +154,27 @@ Using our expression grammar and the 12 states from the LR(0) automaton:
 
 Let's trace the complete parse step by step:
 
-| Step | State Stack | Symbol Stack | Input | Action |
-|------|-------------|--------------|-------|--------|
-| 1 | 0 | $ | id + id * id $ | shift 5 |
-| 2 | 0 5 | $ id | + id * id $ | reduce F→id (GOTO[0,F]=3) |
-| 3 | 0 3 | $ F | + id * id $ | reduce T→F (GOTO[0,T]=2) |
-| 4 | 0 2 | $ T | + id * id $ | reduce E→T (GOTO[0,E]=1) |
-| 5 | 0 1 | $ E | + id * id $ | shift 6 |
-| 6 | 0 1 6 | $ E + | id * id $ | shift 5 |
-| 7 | 0 1 6 5 | $ E + id | * id $ | reduce F→id (GOTO[6,F]=3) |
-| 8 | 0 1 6 3 | $ E + F | * id $ | reduce T→F (GOTO[6,T]=9) |
-| 9 | 0 1 6 9 | $ E + T | * id $ | shift 7 |
-| 10 | 0 1 6 9 7 | $ E + T * | id $ | shift 5 |
-| 11 | 0 1 6 9 7 5 | $ E + T * id | $ | reduce F→id (GOTO[7,F]=10) |
-| 12 | 0 1 6 9 7 10 | $ E + T * F | $ | reduce T→T*F (GOTO[6,T]=9) |
-| 13 | 0 1 6 9 | $ E + T | $ | reduce E→E+T (GOTO[0,E]=1) |
-| 14 | 0 1 | $ E | $ | accept ✓ |
+| Step | State Stack  | Symbol Stack  | Input           | Action                      |
+| ---- | ------------ | ------------- | --------------- | --------------------------- |
+| 1    | 0            | $             | id + id \* id $ | shift 5                     |
+| 2    | 0 5          | $ id          | + id \* id $    | reduce F→id (GOTO[0,F]=3)   |
+| 3    | 0 3          | $ F           | + id \* id $    | reduce T→F (GOTO[0,T]=2)    |
+| 4    | 0 2          | $ T           | + id \* id $    | reduce E→T (GOTO[0,E]=1)    |
+| 5    | 0 1          | $ E           | + id \* id $    | shift 6                     |
+| 6    | 0 1 6        | $ E +         | id \* id $      | shift 5                     |
+| 7    | 0 1 6 5      | $ E + id      | \* id $         | reduce F→id (GOTO[6,F]=3)   |
+| 8    | 0 1 6 3      | $ E + F       | \* id $         | reduce T→F (GOTO[6,T]=9)    |
+| 9    | 0 1 6 9      | $ E + T       | \* id $         | shift 7                     |
+| 10   | 0 1 6 9 7    | $ E + T \*    | id $            | shift 5                     |
+| 11   | 0 1 6 9 7 5  | $ E + T \* id | $               | reduce F→id (GOTO[7,F]=10)  |
+| 12   | 0 1 6 9 7 10 | $ E + T \* F  | $               | reduce T→T\*F (GOTO[6,T]=9) |
+| 13   | 0 1 6 9      | $ E + T       | $               | reduce E→E+T (GOTO[0,E]=1)  |
+| 14   | 0 1          | $ E           | $               | accept ✓                    |
 
 ### Understanding the Reduce Step
 
 At step 9, state 9 has items $\{E \rightarrow E + T \bullet,\ T \rightarrow T \bullet * F\}$:
+
 - Lookahead is `*`
 - `*` ∈ FOLLOW(T) but `*` ∉ FOLLOW(E)
 - The shift item $T \rightarrow T \bullet * F$ says shift on `*`
@@ -312,11 +316,13 @@ State containing: $\{S \rightarrow L \bullet = R,\ R \rightarrow L \bullet\}$
 - Shift on `=` (from first item)
 - Reduce $R \rightarrow L$ when lookahead ∈ FOLLOW($R$)
 
-But FOLLOW($R$) = $\{=, \$\}$ (since $L = R$ has `=` following things that can be $R$... actually let's compute carefully):
+But FOLLOW($R$) = $\{=, \$\}$:
 
-FOLLOW($R$): From $S \rightarrow L = R$, we get $ ∈ FOLLOW(R). From $L \rightarrow * R$, whatever follows $L$ follows $R$. FOLLOW($L$) includes `=` (from $S \rightarrow L = R$). So `=` ∈ FOLLOW($R$).
+- From $S \rightarrow L = R$, whatever follows $S$ follows $R$, so `$` ∈ FOLLOW($R$).
+- From $S \rightarrow L = R$, `=` ∈ FOLLOW($L$). From $L \rightarrow * R$, whatever follows $L$ also follows $R$, so `=` ∈ FOLLOW($R$).
 
 Now in our state:
+
 - Shift on `=` (from $S \rightarrow L \bullet = R$)
 - Reduce $R \rightarrow L$ on `=` (because `=` ∈ FOLLOW($R$))
 
@@ -326,13 +332,13 @@ Now in our state:
 
 ## SLR vs LR(0) Comparison
 
-| Aspect | LR(0) | SLR(1) |
-|--------|-------|--------|
-| Automaton | Same | Same |
-| Reduce condition | All terminals | Only FOLLOW(A) |
-| Table size | Same | Same |
-| Power | Very limited | Handles most expression grammars |
-| Conflicts | Many | Fewer (FOLLOW resolves them) |
+| Aspect           | LR(0)         | SLR(1)                           |
+| ---------------- | ------------- | -------------------------------- |
+| Automaton        | Same          | Same                             |
+| Reduce condition | All terminals | Only FOLLOW(A)                   |
+| Table size       | Same          | Same                             |
+| Power            | Very limited  | Handles most expression grammars |
+| Conflicts        | Many          | Fewer (FOLLOW resolves them)     |
 
 The hierarchy:
 
@@ -345,10 +351,10 @@ $$\text{LR}(0) \subset \text{SLR}(1) \subset \text{LALR}(1) \subset \text{CLR}(1
 A grammar $G$ is **SLR(1)** if and only if for every state $I_i$ in the canonical collection:
 
 1. For any item $A \rightarrow \alpha \bullet a \beta$ in $I_i$ and any complete item $B \rightarrow \gamma \bullet$ in $I_i$:
-$$a \notin \text{FOLLOW}(B)$$
+   $$a \notin \text{FOLLOW}(B)$$
 
 2. For any two complete items $A \rightarrow \alpha \bullet$ and $B \rightarrow \beta \bullet$ in $I_i$:
-$$\text{FOLLOW}(A) \cap \text{FOLLOW}(B) = \emptyset$$
+   $$\text{FOLLOW}(A) \cap \text{FOLLOW}(B) = \emptyset$$
 
 If either condition is violated, the grammar is not SLR(1).
 
@@ -393,15 +399,15 @@ No conflicts — this grammar IS SLR(1).
 
 ### Parse Table
 
-| State | a | b | c | d | $ | S | A |
-|-------|---|---|---|---|---|---|---|
-| 0 | | s3 | | s4 | | 1 | 2 |
-| 1 | | | | | acc | | |
-| 2 | s5 | | s6 | | | | |
-| 3 | | | | | r2 | | |
-| 4 | r4 | | r4 | | | | |
-| 5 | | | | | r1 | | |
-| 6 | r3 | | r3 | | | | |
+| State | a   | b   | c   | d   | $   | S   | A   |
+| ----- | --- | --- | --- | --- | --- | --- | --- |
+| 0     |     | s3  |     | s4  |     | 1   | 2   |
+| 1     |     |     |     |     | acc |     |     |
+| 2     | s5  |     | s6  |     |     |     |     |
+| 3     |     |     |     |     | r2  |     |     |
+| 4     | r4  |     | r4  |     |     |     |     |
+| 5     |     |     |     |     | r1  |     |     |
+| 6     | r3  |     | r3  |     |     |     |     |
 
 ---
 
@@ -476,6 +482,7 @@ Rewrite the non-SLR grammar from Exercise 3 to make it SLR(1). Verify your answe
 ### Exercise 5: Implementation
 
 Extend the Python SLR parser to:
+
 1. Build the parse table automatically from a grammar
 2. Report whether the grammar is SLR(1)
 3. List all conflicts if it isn't
@@ -484,14 +491,14 @@ Extend the Python SLR parser to:
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| SLR improvement | Reduce only when lookahead ∈ FOLLOW(LHS) |
-| Same automaton | LR(0) states, just smarter reduce decisions |
-| Resolves precedence | `*` not in FOLLOW(E), so shift wins |
-| Limitation | FOLLOW is global — may still have false conflicts |
-| Not SLR | When FOLLOW sets overlap in a state with multiple reduces/shifts |
-| Next step | LALR uses per-state lookaheads for even more power |
+| Concept             | Key Point                                                        |
+| ------------------- | ---------------------------------------------------------------- |
+| SLR improvement     | Reduce only when lookahead ∈ FOLLOW(LHS)                         |
+| Same automaton      | LR(0) states, just smarter reduce decisions                      |
+| Resolves precedence | `*` not in FOLLOW(E), so shift wins                              |
+| Limitation          | FOLLOW is global — may still have false conflicts                |
+| Not SLR             | When FOLLOW sets overlap in a state with multiple reduces/shifts |
+| Next step           | LALR uses per-state lookaheads for even more power               |
 
 ---
 

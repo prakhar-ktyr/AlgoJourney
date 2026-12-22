@@ -113,9 +113,9 @@ Network: $s \to a$ (cap 10), $s \to b$ (cap 10), $a \to b$ (cap 2), $a \to t$ (c
 
 **Iteration 2:** BFS finds $s \to b \to t$, bottleneck = min(10, 8) = 8. Flow = 12.
 
-**Iteration 3:** BFS finds $s \to a \to b \to t$ (since $a \to t$ is saturated, we go through $b$). But $b \to t$ has residual 0. Actually, the path uses remaining capacity. Bottleneck = min(6, 2, 0) — no valid path. Done!
+**Iteration 3:** Now $a \to t$ and $b \to t$ have no capacity left. BFS from $s$ still reaches $a$ and $b$, but not $t$, so there is no augmenting path. Done: max flow = 12.
 
-Wait — let's recalculate. After iteration 2: $b \to t$ has residual $8 - 8 = 0$. BFS finds no path. Max flow = 12.
+**Check with a cut:** the vertices BFS reached give the cut $S = \{s, a, b\}$, $T = \{t\}$. Its capacity is $c(a,t) + c(b,t) = 4 + 8 = 12$, the same as the flow, just as the theorem says.
 
 ## Bipartite Matching as Max-Flow
 
@@ -133,6 +133,7 @@ $$\text{Maximum Matching} = \text{Max Flow in augmented network}$$
 ### Example
 
 Workers $L = \{w_1, w_2, w_3\}$ can do jobs $R = \{j_1, j_2, j_3\}$:
+
 - $w_1$ can do $j_1, j_2$
 - $w_2$ can do $j_2, j_3$
 - $w_3$ can do $j_1$
@@ -156,6 +157,7 @@ Hall's theorem characterizes when a **perfect matching** exists in a bipartite g
 ### Example Verification
 
 With the workers/jobs example above:
+
 - $N(\{w_1\}) = \{j_1, j_2\}$, $|N| = 2 \ge 1$ ✓
 - $N(\{w_2\}) = \{j_2, j_3\}$, $|N| = 2 \ge 1$ ✓
 - $N(\{w_3\}) = \{j_1\}$, $|N| = 1 \ge 1$ ✓
@@ -182,7 +184,7 @@ Route data packets from server to client through a network. Edge capacities repr
 
 ### Sports Elimination
 
-Determine if a team can still win the league. Model remaining games as a flow network — if max-flow saturates all game-edges, the team is eliminated.
+Determine if a team can still win the league. Model remaining games as a flow network — if max-flow can't saturate all game-edges, the team is eliminated.
 
 ### Image Segmentation
 
@@ -500,9 +502,7 @@ print("Maximum Flow:", mf.edmonds_karp(0, 5))  # Output: 23
 class MaxFlow {
   constructor(vertices) {
     this.V = vertices;
-    this.capacity = Array.from({ length: vertices }, () =>
-      new Array(vertices).fill(0)
-    );
+    this.capacity = Array.from({ length: vertices }, () => new Array(vertices).fill(0));
     this.adj = Array.from({ length: vertices }, () => []);
   }
 
@@ -569,12 +569,12 @@ console.log("Maximum Flow:", mf.edmondsKarp(0, 5)); // Output: 23
 
 ## Complexity Summary
 
-| Algorithm | Time Complexity | Notes |
-|-----------|----------------|-------|
-| Ford-Fulkerson (DFS) | $O(E \cdot \|f^*\|)$ | Depends on max flow value |
-| Edmonds-Karp (BFS) | $O(VE^2)$ | Polynomial, independent of capacities |
-| Dinic's Algorithm | $O(V^2 E)$ | Faster in practice |
-| Push-Relabel | $O(V^2 E)$ or $O(V^3)$ | Best for dense graphs |
+| Algorithm            | Time Complexity        | Notes                                 |
+| -------------------- | ---------------------- | ------------------------------------- |
+| Ford-Fulkerson (DFS) | $O(E \cdot \|f^*\|)$   | Depends on max flow value             |
+| Edmonds-Karp (BFS)   | $O(VE^2)$              | Polynomial, independent of capacities |
+| Dinic's Algorithm    | $O(V^2 E)$             | Faster in practice                    |
+| Push-Relabel         | $O(V^2 E)$ or $O(V^3)$ | Best for dense graphs                 |
 
 ## Key Takeaways
 

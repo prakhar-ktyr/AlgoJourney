@@ -326,6 +326,7 @@ These are not authored in markdown but affect how lessons are presented:
 
 ## Tips for Authors
 
+- Work out the answer before you write it down. When a check shows a mistake, correct the text itself; never add "Wait, let's redo this" below it
 - Keep paragraphs short (3-5 sentences)
 - Use headings to create scannable structure
 - Put the "what" and "why" in the main flow; put the "deep how" in collapsible blocks

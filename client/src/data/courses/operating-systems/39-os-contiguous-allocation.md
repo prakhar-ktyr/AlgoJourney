@@ -434,7 +434,7 @@ Draw the memory state after each step using First Fit. Is there external fragmen
 | After Release A | `[Free:200][B:300][C:100][Free:424]` |
 | After Load D (First Fit) | `[D:150][Free:50][B:300][C:100][Free:424]` |
 
-After step 3: Free = 50 + 424 = 474 KB. A 400 KB process could fit in the 424 KB hole but not in a single block larger than 474 KB. There is **mild external fragmentation** (50 KB hole likely too small to be useful).
+After step 3: Free = 50 + 424 = 474 KB, split over two holes. A 400 KB process still fits in the 424 KB hole, but a 450 KB process doesn't, even though 474 KB are free in total. That's **external fragmentation**, though a mild case (the 50 KB hole is likely too small to be useful).
 :::
 
 **Exercise 2:** Given holes of sizes [300, 600, 350, 200, 750, 125] KB, allocate a 365 KB process using (a) First Fit, (b) Best Fit, (c) Worst Fit. Show the remaining hole sizes.
@@ -443,11 +443,8 @@ After step 3: Free = 50 + 424 = 474 KB. A 400 KB process could fit in the 424 KB
 **(a) First Fit:** Scan from beginning. 300? No. 600? Yes! Allocate 365 from 600.
 Remaining: [300, 235, 350, 200, 750, 125]
 
-**(b) Best Fit:** Smallest hole ≥ 365. Candidates: 600, 750. Smallest = 600. Allocate 365 from 600.
+**(b) Best Fit:** Smallest hole ≥ 365. Candidates: 600 (235 left over) and 750 (385 left over). 350 is too small. Smallest = 600. Allocate 365 from 600.
 Remaining: [300, 235, 350, 200, 750, 125] (same as First Fit in this case!)
-
-Actually, let me re-check. Candidates: 600 (235 left), 350 (too small, 350<365), 750 (385 left). Smallest adequate = 600.
-Remaining: [300, 235, 350, 200, 750, 125]
 
 **(c) Worst Fit:** Largest hole = 750. Allocate 365 from 750.
 Remaining: [300, 600, 350, 200, 385, 125]

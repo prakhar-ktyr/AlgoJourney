@@ -11,6 +11,7 @@ In this lesson, you'll learn the key **circuit identities** — rules that let y
 ## Why Simplify Circuits?
 
 Real quantum hardware has:
+
 - **Limited coherence time** — fewer gates means less decoherence
 - **Gate errors** — each gate introduces noise, so fewer gates = less error
 - **Limited connectivity** — qubits aren't all connected, requiring extra SWAP gates
@@ -74,14 +75,14 @@ Two gates **commute** if the order doesn't matter: $AB = BA$.
 
 ### Which Gates Commute?
 
-| Gate A | Gate B | Commute? | Reason |
-|--------|--------|----------|--------|
-| $R_z(\theta)$ | $R_z(\phi)$ | ✅ Yes | Same axis |
-| $R_x(\theta)$ | $R_x(\phi)$ | ✅ Yes | Same axis |
-| $R_z(\theta)$ | $R_x(\phi)$ | ❌ No | Different axes |
-| $Z$ | $\text{CNOT}$ (control) | ✅ Yes | Z on control commutes |
-| $X$ | $\text{CNOT}$ (target) | ✅ Yes | X on target commutes |
-| $X$ | $\text{CNOT}$ (control) | ❌ No | X on control does not commute |
+| Gate A        | Gate B                  | Commute? | Reason                        |
+| ------------- | ----------------------- | -------- | ----------------------------- |
+| $R_z(\theta)$ | $R_z(\phi)$             | ✅ Yes   | Same axis                     |
+| $R_x(\theta)$ | $R_x(\phi)$             | ✅ Yes   | Same axis                     |
+| $R_z(\theta)$ | $R_x(\phi)$             | ❌ No    | Different axes                |
+| $Z$           | $\text{CNOT}$ (control) | ✅ Yes   | Z on control commutes         |
+| $X$           | $\text{CNOT}$ (target)  | ✅ Yes   | X on target commutes          |
+| $X$           | $\text{CNOT}$ (control) | ❌ No    | X on control does not commute |
 
 ### General Rule
 
@@ -127,10 +128,12 @@ When optimizing, you often need to move single-qubit gates past CNOT controls or
 ### Rules for Moving Past CNOT
 
 **Past the control wire:**
+
 - $Z$, $S$, $T$, $R_z(\theta)$ pass freely (they commute with the control)
 - $X$, $R_x(\theta)$ do NOT pass freely
 
 **Past the target wire:**
+
 - $X$, $R_x(\theta)$ pass freely
 - $Z$, $R_z(\theta)$ do NOT pass freely
 
@@ -155,14 +158,16 @@ q2: ─────────H─           q2: ─H─
 
 ### 2. Use Commutation to Reorder
 
-If gates commute, reorder them to enable cancellations:
+If gates commute, reorder them to enable cancellations. $Z$ commutes with the control of a CNOT, so these two $Z$ gates can move next to each other, where $ZZ = I$:
 
 ```
-Before: ─Z─H─Z─H─    (depth 4)
-After reordering: ─Z─Z─H─H─ = ─I─I─ = ───── (depth 0!)
+Before (depth 3):          After (depth 1):
+q0: ─Z──●──Z─             q0: ─●─
+        │           →          │
+q1: ────X────             q1: ─X─
 ```
 
-> Wait — does Z commute with H? No! So this particular reordering is invalid. Always verify commutation before reordering.
+> **Always check that the gates commute first.** $Z$ and $H$ don't, so `─Z─H─Z─H─` can't be reordered to `─Z─Z─H─H─`. The second circuit does nothing, but the first one applies $Z$ and then $X$, because $HZH = X$.
 
 ### 3. Gate Decomposition Alternatives
 
@@ -239,12 +244,12 @@ print(f"Optimized gates: {optimized.size()}, depth: {optimized.depth()}")
 
 ### Optimization Levels
 
-| Level | Description | Speed | Quality |
-|-------|-------------|-------|---------|
-| 0 | No optimization, just map to hardware | Fastest | Lowest |
-| 1 | Light optimization (default) | Fast | Good |
-| 2 | Medium optimization | Medium | Better |
-| 3 | Heavy optimization (explores many options) | Slowest | Best |
+| Level | Description                                | Speed   | Quality |
+| ----- | ------------------------------------------ | ------- | ------- |
+| 0     | No optimization, just map to hardware      | Fastest | Lowest  |
+| 1     | Light optimization (default)               | Fast    | Good    |
+| 2     | Medium optimization                        | Medium  | Better  |
+| 3     | Heavy optimization (explores many options) | Slowest | Best    |
 
 ```python
 # Compare all optimization levels
@@ -305,16 +310,16 @@ print(f"Gates: {optimized.size()}, Depth: {optimized.depth()}")
 
 ## Summary of Key Identities
 
-| Identity | Equation |
-|----------|----------|
-| X self-inverse | $XX = I$ |
-| H self-inverse | $HH = I$ |
-| Z self-inverse | $ZZ = I$ |
-| CNOT self-inverse | $\text{CNOT}^2 = I$ |
-| T squared | $TT = S$ |
-| S squared | $SS = Z$ |
-| Rotation merge | $R_z(\alpha)R_z(\beta) = R_z(\alpha+\beta)$ |
-| CNOT reversal | $(H{\otimes}H)\text{CNOT}_{01}(H{\otimes}H) = \text{CNOT}_{10}$ |
+| Identity          | Equation                                                        |
+| ----------------- | --------------------------------------------------------------- |
+| X self-inverse    | $XX = I$                                                        |
+| H self-inverse    | $HH = I$                                                        |
+| Z self-inverse    | $ZZ = I$                                                        |
+| CNOT self-inverse | $\text{CNOT}^2 = I$                                             |
+| T squared         | $TT = S$                                                        |
+| S squared         | $SS = Z$                                                        |
+| Rotation merge    | $R_z(\alpha)R_z(\beta) = R_z(\alpha+\beta)$                     |
+| CNOT reversal     | $(H{\otimes}H)\text{CNOT}_{01}(H{\otimes}H) = \text{CNOT}_{10}$ |
 
 ---
 
@@ -343,4 +348,4 @@ print(f"Gates: {optimized.size()}, Depth: {optimized.depth()}")
 
 ## Next Lesson
 
-In the next lesson, [Introduction to Quantum Algorithms](/courses/quantum-computing/intro-quantum-algorithms), you'll learn what makes an algorithm "quantum," the role of superposition and interference in achieving speedups, and get an overview of the major quantum algorithms.
+In the next lesson, [Introduction to Quantum Algorithms](/tutorials/quantum-computing/qc-intro-quantum-algorithms), you'll learn what makes an algorithm "quantum," the role of superposition and interference in achieving speedups, and get an overview of the major quantum algorithms.

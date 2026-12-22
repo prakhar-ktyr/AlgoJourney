@@ -14,12 +14,12 @@ A **regular expression** (regex) is a pattern that describes a set of strings �
 
 Think of regular expressions as a "formula language" for sets of strings:
 
-| Regex | Language Described |
-|-------|-------------------|
-| $0$ | $\{0\}$ — just the string "0" |
-| $01$ | $\{01\}$ — just the string "01" |
-| $0 \cup 1$ | $\{0, 1\}$ — either "0" or "1" |
-| $0^*$ | $\{\varepsilon, 0, 00, 000, \ldots\}$ — any number of 0s |
+| Regex      | Language Described                                       |
+| ---------- | -------------------------------------------------------- |
+| $0$        | $\{0\}$ — just the string "0"                            |
+| $01$       | $\{01\}$ — just the string "01"                          |
+| $0 \cup 1$ | $\{0, 1\}$ — either "0" or "1"                           |
+| $0^*$      | $\{\varepsilon, 0, 00, 000, \ldots\}$ — any number of 0s |
 
 Regular expressions are used everywhere: text editors, compilers, search engines, input validation, and more. But before we get to practical usage, let's understand the formal mathematical definition.
 
@@ -90,11 +90,11 @@ Not as $(01)^* \cup 1$ or $0(1^* \cup 1)$.
 
 This is analogous to arithmetic where exponentiation binds tighter than multiplication, which binds tighter than addition.
 
-| Regex | Arithmetic analogy |
-|-------|--------------------|
-| Star $R^*$ | Exponentiation $x^n$ |
+| Regex                   | Arithmetic analogy         |
+| ----------------------- | -------------------------- |
+| Star $R^*$              | Exponentiation $x^n$       |
 | Concatenation $R_1 R_2$ | Multiplication $x \cdot y$ |
-| Union $R_1 \cup R_2$ | Addition $x + y$ |
+| Union $R_1 \cup R_2$    | Addition $x + y$           |
 
 ---
 
@@ -106,14 +106,14 @@ $$L : \text{Regex} \to \mathcal{P}(\Sigma^*)$$
 
 We define $L(R)$ recursively following the structure of $R$:
 
-| Expression $R$ | Language $L(R)$ |
-|----------------|-----------------|
-| $\emptyset$ | $\{\}$ (empty set) |
-| $\varepsilon$ | $\{\varepsilon\}$ |
-| $a$ (for $a \in \Sigma$) | $\{a\}$ |
-| $R_1 \cup R_2$ | $L(R_1) \cup L(R_2)$ |
-| $R_1 R_2$ | $\{xy \mid x \in L(R_1), y \in L(R_2)\}$ |
-| $R_1^*$ | $\bigcup_{i=0}^{\infty} L(R_1)^i$ |
+| Expression $R$           | Language $L(R)$                          |
+| ------------------------ | ---------------------------------------- |
+| $\emptyset$              | $\{\}$ (empty set)                       |
+| $\varepsilon$            | $\{\varepsilon\}$                        |
+| $a$ (for $a \in \Sigma$) | $\{a\}$                                  |
+| $R_1 \cup R_2$           | $L(R_1) \cup L(R_2)$                     |
+| $R_1 R_2$                | $\{xy \mid x \in L(R_1), y \in L(R_2)\}$ |
+| $R_1^*$                  | $\bigcup_{i=0}^{\infty} L(R_1)^i$        |
 
 ---
 
@@ -231,15 +231,15 @@ The formal definition above uses only three operations: union, concatenation, an
 
 ### Common Extensions
 
-| Shorthand | Meaning | Formal equivalent |
-|-----------|---------|-------------------|
-| $R^+$ | One or more | $R \cdot R^*$ |
-| $R?$ | Zero or one | $R \cup \varepsilon$ |
-| $[abc]$ | Character class | $a \cup b \cup c$ |
-| $[a\text{-}z]$ | Range | $a \cup b \cup \cdots \cup z$ |
-| $.$ (dot) | Any single character | Union of all symbols in $\Sigma$ |
-| $R\{n\}$ | Exactly $n$ copies | $\underbrace{RR \cdots R}_{n}$ |
-| $R\{m,n\}$ | Between $m$ and $n$ copies | $R^m \cup R^{m+1} \cup \cdots \cup R^n$ |
+| Shorthand      | Meaning                    | Formal equivalent                       |
+| -------------- | -------------------------- | --------------------------------------- |
+| $R^+$          | One or more                | $R \cdot R^*$                           |
+| $R?$           | Zero or one                | $R \cup \varepsilon$                    |
+| $[abc]$        | Character class            | $a \cup b \cup c$                       |
+| $[a\text{-}z]$ | Range                      | $a \cup b \cup \cdots \cup z$           |
+| $.$ (dot)      | Any single character       | Union of all symbols in $\Sigma$        |
+| $R\{n\}$       | Exactly $n$ copies         | $\underbrace{RR \cdots R}_{n}$          |
+| $R\{m,n\}$     | Between $m$ and $n$ copies | $R^m \cup R^{m+1} \cup \cdots \cup R^n$ |
 
 ### Backreferences: Beyond Regular!
 
@@ -268,6 +268,7 @@ The equivalence is proven by showing conversions between all representations:
 3. **DFA → Regex**: State elimination (Lesson 18)
 
 This means:
+
 - Any language you can describe with a regex, you can recognize with a DFA
 - Any language a DFA recognizes, you can write a regex for
 - They are equally expressive
@@ -301,6 +302,7 @@ Start with a simple part of the pattern and extend it.
 Sometimes it's easier to describe what the language does NOT contain, then negate.
 
 Since regular languages are closed under complement, you can:
+
 1. Write a DFA for the complement
 2. Swap accept/reject
 3. Convert back to regex
@@ -320,6 +322,7 @@ When you encounter a complex regex, break it down by applying the definition rec
 Let's analyze piece by piece:
 
 **First alternative:** $1(01)^*(0 \cup \varepsilon)$
+
 - Start with 1
 - Followed by zero or more repetitions of "01"
 - End with 0 or nothing
@@ -327,6 +330,7 @@ Let's analyze piece by piece:
 This generates: $\{1, 10, 101, 1010, 10101, 101010, \ldots\}$ — strings starting with 1 that alternate.
 
 **Second alternative:** $0(10)^*(1 \cup \varepsilon)$
+
 - Start with 0
 - Followed by zero or more repetitions of "10"
 - End with 1 or nothing
@@ -341,15 +345,13 @@ This generates: $\{0, 01, 010, 0101, 01010, 010101, \ldots\}$ — strings starti
 - Concatenation: even-length 0s followed by even-length 1s
 - Outer star: repeat that pattern any number of times
 
-This generates all binary strings where both the total number of 0s and total number of 1s are even? No — that's not quite right because the repetitions can interleave.
+This generates the strings in which **every run of identical symbols has even length**. It's the same language as the simpler $(00 \cup 11)^*$.
 
-Actually, each "round" contributes an even number of 0s and an even number of 1s. The outer star repeats this. So the total is: all strings where both the count of 0s and count of 1s are even.
+- $001100$ is in the language: $(00)(11) \cdot (00)$ ✓
+- $\varepsilon$ is too, from zero repetitions of the outer star ✓
+- $0$ isn't: its only run has length 1 ✗
 
-Wait — what about $0011 00$? That has 4 zeros (even) and 2 ones (even), and we can decompose as $(00)(11) \cdot (00)(\varepsilon)$. ✓
-
-What about $\varepsilon$? Yes, from zero repetitions of the outer star.
-
-What about $0$? We'd need an odd number of 0s from $(00)^*$, but that only gives even counts. So "0" is NOT in the language. Correct — $0$ has one 0 (odd), so it shouldn't be.
+> **Careful:** this is not the same as "an even number of 0s and an even number of 1s". $0110$ has two of each, but it isn't in the language, because its 0s come in runs of length 1.
 
 ---
 
@@ -365,19 +367,20 @@ Think: after seeing a 0, the next symbol MUST be 1. So the allowed patterns are:
 
 Regex: $(1 \cup 01)^*$
 
-Verify: "1101" → $1 \cdot 1 \cdot 01$ ✓. "10" → starts with "10" but the 0 isn't followed by 1 at the end... wait: $1 \cdot 0$... the 0 isn't followed by anything. So "10" should NOT match.
+It generates $\varepsilon$, 1, 01, 11, 011, 101, 111, 0101 and so on. Two checks:
 
-$(1 \cup 01)^*$ generates: $\varepsilon$, 1, 01, 11, 011, 101, 111, 0101, ... Let's check "10": can we split as $(1)(0?)$... no, we can only pick "1" or "01" at each step. "10" would require picking "1" then "0", but "0" alone isn't an option. ✓ Correct!
+- "1101" is generated: $1 \cdot 1 \cdot 01$ ✓
+- "10" isn't. It would have to start with the block $1$, and the 0 that's left is neither $1$ nor $01$. That's what we want, because this 0 isn't followed by a 1 ✓
 
 ### Strategy 6: Regex for "At Least / At Most / Exactly"
 
-| Requirement | Pattern |
-|-------------|---------|
-| At least one $a$ | $\Sigma^* a \Sigma^*$ |
-| At least two $a$'s | $\Sigma^* a \Sigma^* a \Sigma^*$ |
-| At most one $a$ | $b^* (a \cup \varepsilon) b^*$ (for $\Sigma = \{a,b\}$) |
-| Exactly one $a$ | $b^* a b^*$ |
-| No $a$ at all | $b^*$ |
+| Requirement        | Pattern                                                 |
+| ------------------ | ------------------------------------------------------- |
+| At least one $a$   | $\Sigma^* a \Sigma^*$                                   |
+| At least two $a$'s | $\Sigma^* a \Sigma^* a \Sigma^*$                        |
+| At most one $a$    | $b^* (a \cup \varepsilon) b^*$ (for $\Sigma = \{a,b\}$) |
+| Exactly one $a$    | $b^* a b^*$                                             |
+| No $a$ at all      | $b^*$                                                   |
 
 ---
 
@@ -483,6 +486,7 @@ What is the language of $(0^* 1^* 2^*)^*$ over $\Sigma = \{0, 1, 2\}$?
 $L = \Sigma^*$ — ALL strings over $\{0, 1, 2\}$.
 
 **Why?** The inner expression $0^* 1^* 2^*$ already generates every single-character string:
+
 - $0$: $0^1 1^0 2^0$
 - $1$: $0^0 1^1 2^0$
 - $2$: $0^0 1^0 2^1$
@@ -493,14 +497,14 @@ And also $\varepsilon$. Since $(0^* 1^* 2^*)^*$ is the star of a language contai
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Regular expression | Algebraic notation for regular languages |
-| Three operations | Union ($\cup$), concatenation ($\cdot$), Kleene star ($^*$) |
-| Base cases | $\emptyset$, $\varepsilon$, single symbols |
-| Precedence | Star > Concat > Union |
-| Equivalence | Regex = NFA = DFA (same language class) |
-| Practical regex | Add shortcuts ($+$, $?$, character classes) and backreferences |
-| Backreferences | Go beyond regular languages! |
+| Concept            | Key Point                                                      |
+| ------------------ | -------------------------------------------------------------- |
+| Regular expression | Algebraic notation for regular languages                       |
+| Three operations   | Union ($\cup$), concatenation ($\cdot$), Kleene star ($^*$)    |
+| Base cases         | $\emptyset$, $\varepsilon$, single symbols                     |
+| Precedence         | Star > Concat > Union                                          |
+| Equivalence        | Regex = NFA = DFA (same language class)                        |
+| Practical regex    | Add shortcuts ($+$, $?$, character classes) and backreferences |
+| Backreferences     | Go beyond regular languages!                                   |
 
 In the next lesson, we'll see how to systematically convert any regular expression into an NFA using **Thompson's Construction**.

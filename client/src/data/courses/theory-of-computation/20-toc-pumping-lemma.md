@@ -225,37 +225,11 @@ So $x = 0^a$, $y = 0^b$ (with $b \geq 1$), $z = 0^{p-a-b} 1 0^p 1$.
 
 $$xy^2z = 0^a \cdot 0^{2b} \cdot 0^{p-a-b} 1 0^p 1 = 0^{p+b} 1 0^p 1$$
 
-For this to be in $L$, it must equal $uu$ for some $u$. The total length is $2p + 2 + b$ (odd... wait, let's check: $b \geq 1$ so length is $2p + 2 + b$).
+Suppose this string were in $L$, so that it equals $uu$ for some $u$. It ends in 1, so $u$ ends in 1. It contains exactly two 1s, so each $u$ contains exactly one. That makes $u$ a block of 0s followed by a single 1, and both blocks of 0s must have the same length. But the first block has $p + b$ zeros, the second has $p$, and $b \geq 1$.
 
-If $b$ is odd, the length is odd, so it can't be $ww$ (which requires even length). ✓
+So $xy^2z \notin L$.
 
-If $b$ is even, the string has length $2p + 2 + b$, so each half has length $p + 1 + b/2$. The first half is $0^{p+1+b/2}\ldots$ but let's look at this differently.
-
-Actually, let's use $i = 0$ instead. $xy^0z = 0^{p-b} 1 0^p 1$. For this to be $uu$: length is $2p + 2 - b$. Each half has length $p + 1 - b/2$...
-
-Let's restart with a cleaner choice.
-
-**Better Step 3:** Choose $w = 0^p 10^p 1$.
-
-**Step 5 (revised):** Choose $i = 0$. Then $xy^0z = 0^{p-b} 1 0^p 1$.
-
-The length is $2(p-b) + 2 + 2b - b = 2p + 2 - b$. The string has its first "1" at position $p - b + 1$ and second "1" at position $2p - b + 2$.
-
-For $xy^0z$ to equal $uu$, the midpoint is at position $p + 1 - b/2$. But the first "1" is at position $p - b + 1$. The second "1" is at position $2p - b + 2$. For the string to be $uu$, both halves must be identical, which requires 1s at symmetric positions. Since $b \geq 1$, the 1s are no longer at the positions required for doubling.
-
-Alternatively, a cleaner approach:
-
-**Cleaner Step 3:** Choose $w = 0^p 1^p 0^p 1^p$ (so $w = (0^p 1^p)(0^p 1^p) \in L$).
-
-With $|xy| \leq p$, we have $y = 0^b$ within the first block of 0s. Pumping gives $0^{p+b}1^p 0^p 1^p$ for $i=2$, which has length $2(2p) + b$. If odd length, not in $L$.
-
-The cleanest proof uses a different string:
-
-**Cleanest approach:** Choose $w = 0^p 1 0^p 1$. Length $= 2p + 2 \geq p$. And $w = (0^p 1)(0^p 1) \in L$.
-
-$y = 0^b$ ($b \geq 1$). Pump $i = 2$: $xy^2z = 0^{p+b} 1 0^p 1$. Length $= 2p + 2 + b$.
-
-If $2p + 2 + b$ is odd, can't be in $L$. If even, each half has length $p + 1 + b/2$. First half: $0^{p+b} 1 0^{b/2 - b + ...}$ — the two halves differ (first half has more leading zeros), so it's not in $L$. $\square$
+**Step 6:** This contradicts the Pumping Lemma. Therefore, $L = \{ww \mid w \in \{0,1\}^*\}$ is **not regular**. $\square$
 
 ---
 
@@ -297,7 +271,9 @@ Therefore $p^2 + b$ is NOT a perfect square, meaning $0^{p^2 + b} \notin L$.
 
 ---
 
-## Example 4: $L = \{w \in \{0,1\}^* \mid w \text{ has equal number of 0s and 1s}\}$
+## Example 4: Equal Numbers of 0s and 1s
+
+$$L = \{w \in \{0,1\}^* \mid w \text{ has equal numbers of 0s and 1s}\}$$
 
 ### Proof
 
@@ -415,15 +391,13 @@ Prove $L = \{0^m 1^n \mid m \neq n\}$ is not regular.
 
 **Solution:**
 
-Assume $L$ is regular. Then $\bar{L}$ is regular (closure under complement).
+Assume $L$ is regular. Then $\bar{L}$ is regular (closure under complement), and so is $\bar{L} \cap 0^*1^*$ (closure under intersection).
 
-$\bar{L} = \{w \in \{0,1\}^* \mid w \notin L\} = \{0^n 1^n \mid n \geq 0\} \cup \{w \mid w \notin 0^*1^*\}$
+$\bar{L}$ contains two kinds of strings: those that aren't of the form $0^*1^*$ at all, and those of the form $0^m 1^n$ with $m = n$. The intersection keeps only the second kind:
 
-Wait — this is complicated. Let's use a different approach.
+$$\bar{L} \cap 0^*1^* = \{0^n 1^n \mid n \geq 0\}$$
 
-$\bar{L} \cap 0^*1^* = \{0^n 1^n \mid n \geq 0\}$
-
-If $L$ is regular → $\bar{L}$ is regular → $\bar{L} \cap 0^*1^*$ is regular. But $\{0^n 1^n\}$ is not regular. Contradiction! $\square$
+But $\{0^n 1^n \mid n \geq 0\}$ is not regular. Contradiction! $\square$
 
 ### Exercise 2
 
@@ -497,13 +471,11 @@ Choose $w = 0^p 1^p$ ($p \leq p \leq 2p$ ✓).
 
 $y = 0^b$ ($b \geq 1$, within first $p$ characters).
 
-Pump $i = 3$: $|xy^3z|$: we have $0^{p + 2b} 1^p$.
+Pump $i = 2$: $xy^2z = 0^{p+b} 1^p$.
 
-Need $p + 2b \leq p \leq 2(p + 2b)$. The first condition $p + 2b \leq p$ fails since $b \geq 1$ gives $p + 2b > p$.
+To be in $L$, the string would need $n \leq m$, which here means $p + b \leq p$. That's false, because $b \geq 1$.
 
-Wait — the condition is on 0s vs 1s. We have $n = p + 2b$ zeros and $m = p$ ones. Need $n \leq m$, i.e., $p + 2b \leq p$, which fails.
-
-So $xy^3z \notin L$. Contradiction! $\square$
+So $xy^2z \notin L$. Contradiction! $\square$
 
 ---
 

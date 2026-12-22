@@ -109,32 +109,19 @@ Final state: $q_{even} \notin F$ → **Reject** ✗
 
 This is correct: $abba$ has 2 $a$'s (even), so it should be rejected.
 
-### Trace: $w = aba$
+### Trace: $w = aaba$
 
-| Step | State      | Remaining Input | Action                   |
-| ---- | ---------- | --------------- | ------------------------ |
-| 0    | $q_{even}$ | $aba$           | Read $a$                 |
-| 1    | $q_{odd}$  | $ba$            | Read $b$                 |
-| 2    | $q_{odd}$  | $a$             | Read $a$                 |
-| 3    | $q_{even}$ | $\varepsilon$   | — wait, this has 2 $a$'s |
+| Step | State      | Remaining Input | Action   |
+| ---- | ---------- | --------------- | -------- |
+| 0    | $q_{even}$ | $aaba$          | Read $a$ |
+| 1    | $q_{odd}$  | $aba$           | Read $a$ |
+| 2    | $q_{even}$ | $ba$            | Read $b$ |
+| 3    | $q_{even}$ | $a$             | Read $a$ |
+| 4    | $q_{odd}$  | $\varepsilon$   | Done     |
 
-Hmm — let's recount. $w = aba$ has $a$'s at positions 1 and 3, so 2 $a$'s. Let's try $w = aab$:
+Final state: $q_{odd} \in F$ → **Accept** ✓
 
-| Step | State      | Remaining Input |
-| ---- | ---------- | --------------- |
-| 0    | $q_{even}$ | $aab$           |
-| 1    | $q_{odd}$  | $ab$            |
-| 2    | $q_{even}$ | $b$             |
-| 3    | $q_{even}$ | $\varepsilon$   |
-
-Result: Reject (2 $a$'s = even). Now $w = a$:
-
-| Step | State      | Remaining Input |
-| ---- | ---------- | --------------- |
-| 0    | $q_{even}$ | $a$             |
-| 1    | $q_{odd}$  | $\varepsilon$   |
-
-Result: **Accept** ✓ (1 $a$ = odd).
+This is correct: $aaba$ has 3 $a$'s (odd), so it should be accepted.
 
 ---
 
@@ -212,7 +199,9 @@ Final state: $q_0 \notin F$ → **Reject** ✓ (no "101" in "1100")
 
 ## Example 3: Binary Numbers Divisible by 4
 
-**Language:** $L = \{w \in \{0, 1\}^+ \mid w \text{ represents a binary number divisible by 4}\}$
+**Language:**
+
+$$L = \{w \in \{0, 1\}^+ \mid w \text{ represents a binary number divisible by 4}\}$$
 
 (We use $\{0,1\}^+$ to exclude the empty string, though we could include it if $\varepsilon$ represents 0.)
 
@@ -301,7 +290,7 @@ This technique works for any modulus $m$. To build a DFA checking divisibility b
 
 ## Example 4: Every $a$ Immediately Followed by $b$
 
-**Language:** $L = \{w \in \{a, b\}^* \mid \text{every } a \text{ in } w \text{ is immediately followed by } b\}$
+**Language:** $L = \{w \in \{a, b\}^* \mid \text{every } a \text{ in } w \text{ is immediately } \allowbreak \text{followed by } b\}$
 
 Examples:
 
@@ -377,7 +366,7 @@ Reject ✗ (first $a$ not followed by $b$)
 
 ## Example 5: Same First and Last Symbol
 
-**Language:** $L = \{w \in \{a, b\}^+ \mid w \text{ starts and ends with the same symbol}\}$
+**Language:** $L = \{w \in \{a, b\}^+ \mid w \text{ starts and ends } \allowbreak \text{with the same symbol}\}$
 
 Note: We require $|w| \geq 1$. Single-character strings are in $L$ (start = end).
 

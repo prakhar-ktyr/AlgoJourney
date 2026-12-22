@@ -51,6 +51,7 @@ For each DFA state $S \subseteq Q$ and each symbol $a \in \Sigma$:
 $$\delta_D(S, a) = \text{ECLOSE}\left(\bigcup_{q \in S} \delta_N(q, a)\right)$$
 
 In words: from the set $S$, reading symbol $a$:
+
 1. For each state $q$ in $S$, find where the NFA goes on $a$: $\delta_N(q, a)$
 2. Take the union of all these results
 3. Take the $\varepsilon$-closure of the union
@@ -119,10 +120,10 @@ This bound is tight: there exist $n$-state NFAs whose minimal equivalent DFA has
 $N = (\{q_0, q_1, q_2\}, \{0, 1\}, \delta_N, q_0, \{q_2\})$
 
 | State | $\delta_N(\cdot, 0)$ | $\delta_N(\cdot, 1)$ |
-|---|---|---|
-| $q_0$ | $\{q_0, q_1\}$ | $\{q_0\}$ |
-| $q_1$ | $\emptyset$ | $\{q_2\}$ |
-| $q_2$ | $\emptyset$ | $\emptyset$ |
+| ----- | -------------------- | -------------------- |
+| $q_0$ | $\{q_0, q_1\}$       | $\{q_0\}$            |
+| $q_1$ | $\emptyset$          | $\{q_2\}$            |
+| $q_2$ | $\emptyset$          | $\emptyset$          |
 
 No $\varepsilon$-transitions, so $\text{ECLOSE}(q) = \{q\}$ for all $q$.
 
@@ -164,19 +165,19 @@ $F' = \{S \mid S \cap \{q_2\} \neq \emptyset\} = \{\{q_0, q_2\}\}$
 
 ### Result: Complete DFA
 
-| DFA State | Meaning | Read 0 | Read 1 | Accept? |
-|---|---|---|---|---|
-| $\{q_0\}$ | No progress toward "01" | $\{q_0, q_1\}$ | $\{q_0\}$ | No |
-| $\{q_0, q_1\}$ | Just saw a 0 | $\{q_0, q_1\}$ | $\{q_0, q_2\}$ | No |
-| $\{q_0, q_2\}$ | Just saw "01" | $\{q_0, q_1\}$ | $\{q_0\}$ | **Yes** |
+| DFA State      | Meaning                 | Read 0         | Read 1         | Accept? |
+| -------------- | ----------------------- | -------------- | -------------- | ------- |
+| $\{q_0\}$      | No progress toward "01" | $\{q_0, q_1\}$ | $\{q_0\}$      | No      |
+| $\{q_0, q_1\}$ | Just saw a 0            | $\{q_0, q_1\}$ | $\{q_0, q_2\}$ | No      |
+| $\{q_0, q_2\}$ | Just saw "01"           | $\{q_0, q_1\}$ | $\{q_0\}$      | **Yes** |
 
 Let's rename for clarity: $A = \{q_0\}$, $B = \{q_0, q_1\}$, $C = \{q_0, q_2\}$
 
-| State | Read 0 | Read 1 | Accept? |
-|---|---|---|---|
-| $A$ (start) | $B$ | $A$ | No |
-| $B$ | $B$ | $C$ | No |
-| $C$ | $B$ | $A$ | **Yes** |
+| State       | Read 0 | Read 1 | Accept? |
+| ----------- | ------ | ------ | ------- |
+| $A$ (start) | $B$    | $A$    | No      |
+| $B$         | $B$    | $C$    | No      |
+| $C$         | $B$    | $A$    | **Yes** |
 
 ### Verification: $w = 1001$
 
@@ -195,10 +196,10 @@ The NFA had 3 states; the DFA also has 3 reachable states (out of $2^3 = 8$ poss
 $N = (\{q_0, q_1, q_2\}, \{a, b\}, \delta_N, q_0, \{q_2\})$
 
 | State | $\delta_N(\cdot, a)$ | $\delta_N(\cdot, b)$ | $\delta_N(\cdot, \varepsilon)$ |
-|---|---|---|---|
-| $q_0$ | $\{q_0\}$ | $\emptyset$ | $\{q_1\}$ |
-| $q_1$ | $\emptyset$ | $\{q_1, q_2\}$ | $\emptyset$ |
-| $q_2$ | $\{q_2\}$ | $\emptyset$ | $\emptyset$ |
+| ----- | -------------------- | -------------------- | ------------------------------ |
+| $q_0$ | $\{q_0\}$            | $\emptyset$          | $\{q_1\}$                      |
+| $q_1$ | $\emptyset$          | $\{q_1, q_2\}$       | $\emptyset$                    |
+| $q_2$ | $\{q_2\}$            | $\emptyset$          | $\emptyset$                    |
 
 ### Step 0: Compute $\varepsilon$-Closures
 
@@ -266,21 +267,22 @@ $$F' = \{S \mid S \cap \{q_2\} \neq \emptyset\} = \{\{q_1, q_2\}, \{q_2\}\}$$
 
 ### Result
 
-| DFA State | Read $a$ | Read $b$ | Accept? |
-|---|---|---|---|
-| $\{q_0, q_1\}$ (start) | $\{q_0, q_1\}$ | $\{q_1, q_2\}$ | No |
-| $\{q_1, q_2\}$ | $\{q_2\}$ | $\{q_1, q_2\}$ | **Yes** |
-| $\{q_2\}$ | $\{q_2\}$ | $\emptyset$ | **Yes** |
-| $\emptyset$ | $\emptyset$ | $\emptyset$ | No |
+| DFA State              | Read $a$       | Read $b$       | Accept? |
+| ---------------------- | -------------- | -------------- | ------- |
+| $\{q_0, q_1\}$ (start) | $\{q_0, q_1\}$ | $\{q_1, q_2\}$ | No      |
+| $\{q_1, q_2\}$         | $\{q_2\}$      | $\{q_1, q_2\}$ | **Yes** |
+| $\{q_2\}$              | $\{q_2\}$      | $\emptyset$    | **Yes** |
+| $\emptyset$            | $\emptyset$    | $\emptyset$    | No      |
 
 Renamed: $A = \{q_0, q_1\}$, $B = \{q_1, q_2\}$, $C = \{q_2\}$, $D = \emptyset$
 
-The DFA has 4 reachable states (out of $2^3 = 8$). The language: strings of the form $a^*b^+a^*$ that contain at least one $b$ (from the NFA's structure, it accepts $a^*b(a|b)^*$ ... let's verify):
+The DFA has 4 reachable states (out of $2^3 = 8$). The language is $a^*b^+a^*$: some $a$'s, at least one $b$, then some more $a$'s. A few checks:
 
 - $w = b$: $A \xrightarrow{b} B$ → Accept ✓
 - $w = ab$: $A \xrightarrow{a} A \xrightarrow{b} B$ → Accept ✓
 - $w = ba$: $A \xrightarrow{b} B \xrightarrow{a} C$ → Accept ✓
 - $w = a$: $A \xrightarrow{a} A$ → Reject ✓
+- $w = bab$: $A \xrightarrow{b} B \xrightarrow{a} C \xrightarrow{b} D$ → Reject ✓
 
 ---
 
@@ -292,12 +294,12 @@ Consider the NFA for "$n$-th symbol from the end is 1" over $\Sigma = \{0, 1\}$.
 
 **States:** $q_0, q_1, q_2, q_3$
 
-| State | Read 0 | Read 1 |
-|---|---|---|
-| $q_0$ | $\{q_0\}$ | $\{q_0, q_1\}$ |
-| $q_1$ | $\{q_2\}$ | $\{q_2\}$ |
-| $q_2$ | $\{q_3\}$ | $\{q_3\}$ |
-| $q_3$ | $\emptyset$ | $\emptyset$ |
+| State | Read 0      | Read 1         |
+| ----- | ----------- | -------------- |
+| $q_0$ | $\{q_0\}$   | $\{q_0, q_1\}$ |
+| $q_1$ | $\{q_2\}$   | $\{q_2\}$      |
+| $q_2$ | $\{q_3\}$   | $\{q_3\}$      |
+| $q_3$ | $\emptyset$ | $\emptyset$    |
 
 Start: $q_0$, Accept: $\{q_3\}$
 
@@ -310,6 +312,7 @@ The DFA must distinguish between all possible combinations of the last 3 symbols
 ### General Result
 
 For the language "the $n$-th-from-last symbol is 1":
+
 - NFA: $n + 1$ states
 - Minimal DFA: $2^n$ states
 
@@ -360,13 +363,13 @@ For the worst-case NFAs (like the "n-th from end" example), all $2^n$ subsets ar
 
 ## Summary of the Process
 
-| Step | Action |
-|---|---|
-| 1 | Compute $\varepsilon$-closures for all NFA states |
-| 2 | Set DFA start = ECLOSE(NFA start) |
-| 3 | For each new DFA state $S$ and each symbol $a$: compute $\delta_D(S, a)$ |
-| 4 | Repeat until no new states are discovered |
-| 5 | Mark DFA states containing NFA accept states as accepting |
+| Step | Action                                                                   |
+| ---- | ------------------------------------------------------------------------ |
+| 1    | Compute $\varepsilon$-closures for all NFA states                        |
+| 2    | Set DFA start = ECLOSE(NFA start)                                        |
+| 3    | For each new DFA state $S$ and each symbol $a$: compute $\delta_D(S, a)$ |
+| 4    | Repeat until no new states are discovered                                |
+| 5    | Mark DFA states containing NFA accept states as accepting                |
 
 ---
 
@@ -375,6 +378,7 @@ For the worst-case NFAs (like the "n-th from end" example), all $2^n$ subsets ar
 ### Exercise 1
 
 Convert this NFA to a DFA:
+
 - States: $\{q_0, q_1, q_2\}$, Alphabet: $\{a, b\}$
 - Start: $q_0$, Accept: $\{q_2\}$
 - $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \{q_0\}$
@@ -393,11 +397,12 @@ From $\{q_0, q_2\}$: on $a$ → $\{q_0, q_1\}$, on $b$ → $\{q_0\}$
 
 Accept states: $\{q_0, q_2\}$
 
-DFA has 3 reachable states. Language: strings containing "ab" as substring.
+DFA has 3 reachable states. Language: strings ending in "ab".
 
 ### Exercise 2
 
 Convert this NFA with $\varepsilon$-transitions to a DFA:
+
 - States: $\{q_0, q_1, q_2\}$
 - $\delta(q_0, \varepsilon) = \{q_1\}$, $\delta(q_0, a) = \{q_0\}$
 - $\delta(q_1, b) = \{q_2\}$, $\delta(q_2, a) = \{q_2\}$, $\delta(q_2, b) = \{q_2\}$
@@ -421,25 +426,24 @@ Give an example of a 2-state NFA whose equivalent DFA requires 4 states.
 
 **Solution:**
 
-NFA with states $\{q_0, q_1\}$, alphabet $\{a, b\}$, start $q_0$, accept $\{q_1\}$:
-- $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \emptyset$
-- $\delta(q_1, a) = \emptyset$, $\delta(q_1, b) = \{q_0\}$
+NFA with states $\{q_0, q_1\}$, alphabet $\{a, b\}$, start $q_0$, accept $\{q_0\}$:
 
-DFA states (all reachable):
-- $\{q_0\}$ (start): on $a$ → $\{q_0, q_1\}$, on $b$ → $\emptyset$
-- $\{q_0, q_1\}$: on $a$ → $\{q_0, q_1\}$, on $b$ → $\{q_0\}$
+- $\delta(q_0, a) = \{q_1\}$, $\delta(q_0, b) = \emptyset$
+- $\delta(q_1, a) = \{q_0, q_1\}$, $\delta(q_1, b) = \emptyset$
+
+DFA states (all 4 subsets are reachable):
+
+- $\{q_0\}$ (start, accept): on $a$ → $\{q_1\}$, on $b$ → $\emptyset$
+- $\{q_1\}$: on $a$ → $\{q_0, q_1\}$, on $b$ → $\emptyset$
+- $\{q_0, q_1\}$ (accept): on $a$ → $\{q_0, q_1\}$, on $b$ → $\emptyset$
 - $\emptyset$: on $a$ → $\emptyset$, on $b$ → $\emptyset$
-- $\{q_1\}$: this state is NOT reachable in this example.
 
-Hmm — let's try: $\delta(q_0, a) = \{q_1\}$, $\delta(q_0, b) = \{q_0\}$, $\delta(q_1, a) = \{q_0\}$, $\delta(q_1, b) = \{q_1\}$. Start $q_0$, accept $\{q_0\}$.
+The language is $\{a^n \mid n \neq 1\}$, and no smaller DFA recognizes it, because no two of these states can be merged:
 
-DFA: $\{q_0\}$: $a \to \{q_1\}$, $b \to \{q_0\}$. $\{q_1\}$: $a \to \{q_0\}$, $b \to \{q_1\}$. Only 2 DFA states — same as NFA.
+- The accepting states $\{q_0\}$ and $\{q_0, q_1\}$ behave differently on $a$: the first moves to $\{q_1\}$ (reject), the second stays where it is (accept).
+- The rejecting states $\{q_1\}$ and $\emptyset$ do too: the first moves to $\{q_0, q_1\}$ (accept), the second stays where it is (reject).
 
-Better example: $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \emptyset$, $\delta(q_1, a) = \emptyset$, $\delta(q_1, b) = \{q_0, q_1\}$. Start $q_0$, accept $\{q_1\}$.
-
-DFA: $\{q_0\}$: $a \to \{q_0, q_1\}$, $b \to \emptyset$. $\{q_0, q_1\}$: $a \to \{q_0, q_1\}$, $b \to \{q_0, q_1\}$. $\emptyset$: $a \to \emptyset$, $b \to \emptyset$. Only 3 reachable.
-
-The key insight: getting all 4 subsets reachable with only 2 NFA states requires careful design. One working example uses the language "second-to-last symbol is $a$" restricted to short strings — but the classic exponential example uses the "n-th from end" pattern.
+So 2 NFA states can need $2^2 = 4$ DFA states.
 
 ### Exercise 4
 
@@ -456,6 +460,7 @@ An NFA has 5 states. What is the maximum number of states the equivalent DFA cou
 ### Exercise 6
 
 Apply the subset construction to this NFA and determine the number of reachable DFA states:
+
 - States: $\{q_0, q_1, q_2, q_3\}$, Alphabet: $\{0, 1\}$
 - Start: $q_0$, Accept: $\{q_3\}$
 - $\delta(q_0, 0) = \{q_0\}$, $\delta(q_0, 1) = \{q_0, q_1\}$
@@ -485,6 +490,7 @@ Reachable states: 8 = $2^3$ (as expected for the "3rd from end" pattern with a 4
 ### Mistake 1: Forgetting $\varepsilon$-Closure
 
 When the NFA has $\varepsilon$-transitions, you **must** take the $\varepsilon$-closure at two points:
+
 1. The start state: $q_0' = \text{ECLOSE}(q_0)$, not just $\{q_0\}$
 2. After each transition: take ECLOSE of the result
 

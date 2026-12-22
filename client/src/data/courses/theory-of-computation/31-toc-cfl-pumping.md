@@ -382,28 +382,27 @@ The CFL version has **two** pumpable sections because parse trees can repeat a v
 
 ### Exercise 1
 
-Prove that $L = \{a^n b^n c^m d^m \mid n \neq m\}$ is not context-free.
+Is $L = \{a^n b^n c^m d^m \mid n, m \geq 0\}$ context-free? Prove your answer.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
-This one is tricky! Actually, this language **IS** context-free. Be careful — not every language that "looks hard" is non-CFL.
+Yes. It looks as if it needs two counters, but the two matches come one after the other. So $L$ is the concatenation of two context-free languages:
 
-Grammar: $S \to AB \mid CD$ where:
+$$S \to AB$$
+$$A \to aAb \mid \varepsilon$$
+$$B \to cBd \mid \varepsilon$$
 
-- $A$ generates strings with more $a^n b^n$ than $c^m d^m$ ($n > m$)
-- And so on...
+A PDA works too: its stack is empty again after the $b$'s, so it can use it a second time for the $c$'s and $d$'s.
 
-The lesson: always try to build a grammar before trying to apply the Pumping Lemma!
+The lesson: not every language that "looks hard" is non-CFL. Always try to build a grammar before trying to apply the Pumping Lemma!
 
-</details>
+:::
 
 ### Exercise 2
 
 Prove that $L = \{a^i b^j c^k \mid i < j < k\}$ is not context-free.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Assume $L$ is CFL. Let $p$ be the pumping length.
 
@@ -411,26 +410,23 @@ Choose $w = a^p b^{p+1} c^{p+2} \in L$.
 
 Consider any decomposition $w = uvxyz$ with $|vy| > 0$ and $|vxy| \leq p$.
 
-Since $|vxy| \leq p$, the substring $vxy$ can span at most two of the three blocks.
+The block of $b$'s is longer than $p$, so $vxy$ can't touch both the $a$'s and the $c$'s. That leaves two cases.
 
-**Case 1:** $vxy$ is within $a^p$.
-Pumping down ($i=0$): $uxz = a^{p-k} b^{p+1} c^{p+2}$. Still in $L$ (since $p - k < p + 1 < p + 2$). Try pumping up ($i = p+3$): count of $a$'s becomes $p + (p+2)k \geq p + p + 2 > p + 1$. Need $a$-count $< p+1$, but now it exceeds $p+1$. So $uv^{p+3}xy^{p+3}z \notin L$. ✗
+**Case 1:** $vxy$ contains no $c$.
+Pump up ($i = 2$). There are still $p + 2$ $c$'s, so a string in $L$ could have at most $p + 1$ $b$'s and at most $p$ $a$'s, which makes $2p + 1$ together. But $uv^2xy^2z$ has $2p + 1 + |vy|$ of them, which is too many. So $uv^2xy^2z \notin L$. ✗
 
-**Case 2:** $vxy$ spans the $a$-$b$ boundary.
-Pumping up increases $a$-count and/or $b$-count. If $a$-count $\geq$ $b$-count, we leave $L$. Pumping down decreases $a$-count and/or $b$-count. We need careful analysis, but some pump value breaks the strict ordering. ✗
+**Case 2:** $vxy$ contains a $c$, and therefore no $a$.
+Pump down ($i = 0$). There are still $p$ $a$'s, so a string in $L$ would need at least $p + 1$ $b$'s and at least $p + 2$ $c$'s, which makes $2p + 3$ together. But $uxz$ has $2p + 3 - |vy|$ of them, which is too few. So $uxz \notin L$. ✗
 
-**Cases 3-5:** Similar analysis for other positions.
+Both cases give a contradiction. $L$ is not context-free. ∎
 
-In all cases, we find a contradiction. $L$ is not context-free. ∎
-
-</details>
+:::
 
 ### Exercise 3
 
-Prove that $L = \{a^n b^m a^n \mid n, m \geq 0\}$ is not context-free.
+Prove that $L = \{a^n b^n a^n \mid n \geq 0\}$ is not context-free.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Assume $L$ is CFL. Let $p$ be the pumping length.
 
@@ -438,35 +434,21 @@ Choose $w = a^p b^p a^p \in L$.
 
 Consider any decomposition $w = uvxyz$ with $|vy| > 0$ and $|vxy| \leq p$.
 
-Since $|vxy| \leq p$, the portion $vxy$ is confined to a window of size $p$. It can be in:
+The two blocks of $a$'s are $p$ symbols apart, so $vxy$ can't touch both of them. One block of $a$'s stays complete, whatever we pump.
 
-**Case 1:** Within first $a^p$ block.
-Pumping down: $uxz = a^{p-k} b^p a^p$. The two $a$-blocks must be equal, but $p - k \neq p$. So $uxz \notin L$. ✗
-
-**Case 2:** Spanning first $a$-$b$ boundary.
-Pumping changes $a$-count in first block and/or $b$-count. Either the first $a$-block count $\neq$ third $a$-block count, or the structure is destroyed. ✗
-
-**Case 3:** Within $b^p$ block.
-Pumping changes $b$-count only — still have $a^p b^{p \pm k} a^p \in L$. Wait — this is valid! $L$ allows any $m$. So pumping within $b$ doesn't help.
-
-But we can choose $i = 0$: $uxz = a^p b^{p-k} a^p$ which IS in $L$. This case doesn't give a contradiction directly.
-
-**Fix:** Choose $w = a^p b a^p$ instead. Now $|vxy| \leq p$ and the middle is short, so $vxy$ must include $a$'s from at least one side. Any pump changes the $a$-counts asymmetrically. ✗
-
-Actually, let's use $w = a^p b^p a^p$ and note that if $vxy$ is entirely in the $b$-block, pumping is fine. But for the other cases, pumping breaks the $a$-block equality. Since we need ALL decompositions to fail, and this one doesn't... we need a better string.
-
-Choose $w = a^p b a^p$. Now $|vxy| \leq p$, and $vxy$ must touch at least one $a$-block. Pumping will change the count of one $a$-block without equally changing the other. ✗
+Pump down ($i = 0$). $uxz$ has fewer than $3p$ symbols, so if it were in $L$, it would be $a^n b^n a^n$ with $n < p$. But it still starts or ends with $p$ $a$'s. So $uxz \notin L$. ✗
 
 Therefore $L$ is not context-free. ∎
 
-</details>
+**Compare:** if the number of $b$'s is free, the language **is** context-free. $\{a^n b^m a^n \mid n, m \geq 0\}$ has the grammar $S \to aSa \mid B$, $B \to bB \mid \varepsilon$. There, only the two blocks of $a$'s have to match, and one stack is enough for that.
+
+:::
 
 ### Exercise 4
 
 Is $L = \{a^n b^n \mid n \geq 0\} \cup \{a^n b^{2n} \mid n \geq 0\}$ context-free?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes! $L$ is context-free because it's the union of two CFLs:
 
@@ -477,7 +459,7 @@ CFLs are closed under union, so $L = L_1 \cup L_2$ is CFL.
 
 Grammar: $S \to S_1 \mid S_2$, $S_1 \to aS_1 b \mid \varepsilon$, $S_2 \to aS_2 bb \mid \varepsilon$
 
-</details>
+:::
 
 ---
 

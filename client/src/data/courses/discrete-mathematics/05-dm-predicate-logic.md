@@ -38,6 +38,7 @@ Predicates can have multiple variables:
 The **domain of discourse** (or simply **domain**) is the set of all possible values that a variable can take. It's the "universe" we're talking about.
 
 **Examples:**
+
 - Domain = integers: $P(x)$: "$x > 5$" — could be true for 6, 7, 8, ...
 - Domain = students in a class: $P(x)$: "$x$ passed the exam"
 - Domain = real numbers: $Q(x)$: "$x^2 \geq 0$" — always true!
@@ -155,12 +156,12 @@ These are VERY different statements! The first is much easier to satisfy.
 
 Let $G(x, y)$ mean "$x > y$". Domain: positive integers.
 
-| Statement | English | Truth Value |
-|-----------|---------|-------------|
-| $\forall x \, \forall y \, G(x, y)$ | Every number is greater than every number | False |
-| $\forall x \, \exists y \, G(x, y)$ | For every number, there's a smaller one | False ($x=1$ has no smaller positive integer) |
-| $\exists x \, \forall y \, G(x, y)$ | Some number is greater than all numbers | False (no largest positive integer... wait, domain is infinite) |
-| $\exists x \, \exists y \, G(x, y)$ | Some number is greater than some number | True ($2 > 1$) |
+| Statement                           | English                                   | Truth Value                                    |
+| ----------------------------------- | ----------------------------------------- | ---------------------------------------------- |
+| $\forall x \, \forall y \, G(x, y)$ | Every number is greater than every number | False                                          |
+| $\forall x \, \exists y \, G(x, y)$ | For every number, there's a smaller one   | False ($x=1$ has no smaller positive integer)  |
+| $\exists x \, \forall y \, G(x, y)$ | Some number is greater than all numbers   | False (whatever $x$ is, $y = x + 1$ is larger) |
+| $\exists x \, \exists y \, G(x, y)$ | Some number is greater than some number   | True ($2 > 1$)                                 |
 
 > **Key Rule:** $\forall x \, \exists y$ means "$y$ can depend on $x$" (different $y$ for each $x$). $\exists y \, \forall x$ means "one fixed $y$ works for ALL $x$."
 
@@ -240,11 +241,11 @@ This is a crucial skill. Let's work through it systematically.
 
 ### Common English Phrases → Logic
 
-| English | Logic |
-|---------|-------|
-| All X are Y | $\forall x \, (X(x) \to Y(x))$ |
-| Some X are Y | $\exists x \, (X(x) \land Y(x))$ |
-| No X are Y | $\forall x \, (X(x) \to \neg Y(x))$ |
+| English         | Logic                                 |
+| --------------- | ------------------------------------- |
+| All X are Y     | $\forall x \, (X(x) \to Y(x))$        |
+| Some X are Y    | $\exists x \, (X(x) \land Y(x))$      |
+| No X are Y      | $\forall x \, (X(x) \to \neg Y(x))$   |
 | Not all X are Y | $\exists x \, (X(x) \land \neg Y(x))$ |
 
 > **Warning:** "All X are Y" uses $\to$ (implication), NOT $\land$! "All dogs are cute" = $\forall x \, (\text{Dog}(x) \to \text{Cute}(x))$. Using $\land$ would mean "everything is a cute dog," which is wrong!
@@ -559,41 +560,38 @@ function existsUnique(domain, predicate) {
 
 // Nested: ∀x ∃y P(x, y)
 function forAllExists(domain, predicate) {
-  return domain.every(x => domain.some(y => predicate(x, y)));
+  return domain.every((x) => domain.some((y) => predicate(x, y)));
 }
 
 // Nested: ∃y ∀x P(x, y)
 function existsForAll(domain, predicate) {
-  return domain.some(y => domain.every(x => predicate(x, y)));
+  return domain.some((y) => domain.every((x) => predicate(x, y)));
 }
 
 // --- Demonstrations ---
 const numbers = Array.from({ length: 10 }, (_, i) => i + 1); // [1..10]
 
 // ∀x (x > 0): All numbers are positive
-console.log(`All positive: ${forAll(numbers, x => x > 0)}`);
+console.log(`All positive: ${forAll(numbers, (x) => x > 0)}`);
 
 // ∃x (x % 2 === 0): Some number is even
-console.log(`Some even: ${exists(numbers, x => x % 2 === 0)}`);
+console.log(`Some even: ${exists(numbers, (x) => x % 2 === 0)}`);
 
 // ∃!x (x² === 9): Exactly one x where x² = 9
-console.log(`Unique sqrt of 9: ${existsUnique(numbers, x => x * x === 9)}`);
+console.log(`Unique sqrt of 9: ${existsUnique(numbers, (x) => x * x === 9)}`);
 
 // ∀x ∃y (x + y === 11): For every x, there's a y that sums to 11
-console.log(`Every x has partner summing to 11: ${
-  forAllExists(numbers, (x, y) => x + y === 11)}`);
+console.log(`Every x has partner summing to 11: ${forAllExists(numbers, (x, y) => x + y === 11)}`);
 
 // ∃y ∀x (x + y > 0): Some y makes all sums positive
-console.log(`Exists y, all x+y > 0: ${
-  existsForAll(numbers, (x, y) => x + y > 0)}`);
+console.log(`Exists y, all x+y > 0: ${existsForAll(numbers, (x, y) => x + y > 0)}`);
 
 // Demonstrate negation: ¬∀x P(x) ≡ ∃x ¬P(x)
 console.log("\n--- Negation Demo ---");
-const P = x => x < 8;
+const P = (x) => x < 8;
 console.log(`∀x (x < 8): ${forAll(numbers, P)}`);
-console.log(`∃x ¬(x < 8): ${exists(numbers, x => !P(x))}`);
-console.log(`¬∀x P(x) ≡ ∃x ¬P(x): ${
-  (!forAll(numbers, P)) === exists(numbers, x => !P(x))}`);
+console.log(`∃x ¬(x < 8): ${exists(numbers, (x) => !P(x))}`);
+console.log(`¬∀x P(x) ≡ ∃x ¬P(x): ${!forAll(numbers, P) === exists(numbers, (x) => !P(x))}`);
 ```
 
 ---
@@ -608,8 +606,7 @@ Let the domain be all integers. Translate to predicate logic:
 2. "There is no largest integer"
 3. "Between any two distinct integers, there's another number" (false for integers, but think about it!)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Let $S(x, y)$ mean "$y$ is the successor of $x$" (i.e., $y = x + 1$), and $G(x, y)$ mean "$x > y$".
 
@@ -619,7 +616,7 @@ Let $S(x, y)$ mean "$y$ is the successor of $x$" (i.e., $y = x + 1$), and $G(x, 
 
 3. $\forall x \, \forall y \, (x \neq y \to \exists z \, ((x < z \land z < y) \lor (y < z \land z < x)))$ — **False** for integers! Between 1 and 2, there's no integer. (This IS true for real numbers — that's "density.")
 
-</details>
+:::
 
 ### Problem 2
 
@@ -628,8 +625,7 @@ Negate each statement and express in English:
 1. $\forall x \, \exists y \, (x + y = 0)$ — "Every number has an additive inverse"
 2. $\exists x \, \forall y \, (x \cdot y = y)$ — "There exists a multiplicative identity"
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. $\neg[\forall x \, \exists y \, (x + y = 0)] \equiv \exists x \, \forall y \, (x + y \neq 0)$
 
@@ -643,7 +639,7 @@ Negate each statement and express in English:
 
    Note: This negation is **false** because $x = 1$ satisfies the original ($1 \cdot y = y$ for all $y$).
 
-</details>
+:::
 
 ### Problem 3
 
@@ -654,8 +650,7 @@ Let $F(x, y)$ mean "$x$ is a friend of $y$". Domain: all people. Translate:
 3. "There's someone who has no friends at all"
 4. "If Alice is friends with Bob, then Bob is friends with Alice" (friendship is symmetric)
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. $\forall x \, \exists y \, F(x, y)$
 
@@ -667,7 +662,7 @@ Let $F(x, y)$ mean "$x$ is a friend of $y$". Domain: all people. Translate:
 4. $\forall x \, \forall y \, (F(x, y) \to F(y, x))$
    (Note: We could write $F(\text{Alice}, \text{Bob}) \to F(\text{Bob}, \text{Alice})$ for the specific case, but the general symmetric property is the standard formulation.)
 
-</details>
+:::
 
 ### Problem 4
 
@@ -678,8 +673,7 @@ Determine the truth value (domain: positive integers):
 3. $\forall x \, \forall y \, (x \leq y \lor y \leq x)$ — "Any two numbers are comparable"
 4. $\exists! x \, (x \cdot x = x)$ — "There's exactly one number that squared equals itself"
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. **True** — For any positive integer $x$, we can take $y = 2x$ which is also a positive integer.
 
@@ -689,18 +683,18 @@ Determine the truth value (domain: positive integers):
 
 4. **True** — In positive integers, only $x = 1$ satisfies $x^2 = x$ (since $1^2 = 1$). (Note: if domain were all integers, $x = 0$ would also work, making it false.)
 
-</details>
+:::
 
 ---
 
 ## Common Mistakes to Avoid
 
-| Mistake | Why it's Wrong | Correct Form |
-|---------|---------------|--------------|
-| $\forall x \, (S(x) \land H(x))$ for "all students are happy" | Says EVERYTHING is a happy student | $\forall x \, (S(x) \to H(x))$ |
-| $\exists x \, (S(x) \to H(x))$ for "some student is happy" | Vacuously true for any non-student | $\exists x \, (S(x) \land H(x))$ |
-| Treating $\forall x \exists y$ same as $\exists y \forall x$ | Order changes meaning drastically | Analyze each case separately |
-| Negating $\forall x P(x)$ as $\forall x \neg P(x)$ | This says NOTHING satisfies P | $\exists x \, \neg P(x)$ |
+| Mistake                                                       | Why it's Wrong                     | Correct Form                     |
+| ------------------------------------------------------------- | ---------------------------------- | -------------------------------- |
+| $\forall x \, (S(x) \land H(x))$ for "all students are happy" | Says EVERYTHING is a happy student | $\forall x \, (S(x) \to H(x))$   |
+| $\exists x \, (S(x) \to H(x))$ for "some student is happy"    | Vacuously true for any non-student | $\exists x \, (S(x) \land H(x))$ |
+| Treating $\forall x \exists y$ same as $\exists y \forall x$  | Order changes meaning drastically  | Analyze each case separately     |
+| Negating $\forall x P(x)$ as $\forall x \neg P(x)$            | This says NOTHING satisfies P      | $\exists x \, \neg P(x)$         |
 
 ---
 

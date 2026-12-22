@@ -70,6 +70,7 @@ If $A \leq_m B$ and $B$ is decidable, then $A$ is decidable.
 **Proof:** Let $D_B$ decide $B$ and $f$ be the reduction function.
 
 Build decider $D_A$ for $A$:
+
 - On input $w$: compute $f(w)$, then run $D_B(f(w))$, output whatever $D_B$ outputs.
 
 Since $w \in A \iff f(w) \in B$, and $D_B$ correctly decides membership in $B$, $D_A$ correctly decides membership in $A$. ∎
@@ -118,6 +119,7 @@ $$A \leq_m B \text{ means: } A \text{ reduces TO } B$$
 ### Common Mistake
 
 To prove $B$ undecidable:
+
 - ✓ Correct: Reduce known undecidable $A$ TO $B$ (show $A \leq_m B$)
 - ✗ Wrong: Reduce $B$ to known undecidable $A$ (this shows $B \leq_m A$, which only means $A$ is hard)
 
@@ -132,6 +134,7 @@ We want to show $A_{TM}$ reduces to $HALT_{TM}$.
 **Reduction function $f$:**
 
 On input $\langle M, w \rangle$:
+
 1. Construct $M'$:
    - $M'$ on input $x$: simulate $M$ on $x$
    - If $M$ accepts → accept (halt)
@@ -159,6 +162,7 @@ We reduce $A_{TM}$ to $\overline{E_{TM}} = \{\langle M \rangle \mid L(M) \neq \e
 **Reduction function $f$:**
 
 On input $\langle M, w \rangle$:
+
 1. Construct $M'$:
    - $M'$ on input $x$: ignore $x$, simulate $M$ on $w$
    - If $M$ accepts $w$ → accept
@@ -181,34 +185,31 @@ We reduce $A_{TM}$ to $EQ_{TM} = \{\langle M_1, M_2 \rangle \mid L(M_1) = L(M_2)
 **Reduction function $f$:**
 
 On input $\langle M, w \rangle$:
-1. Construct $M_1$: $M_1$ rejects all inputs (so $L(M_1) = \emptyset$)
+
+1. Construct $M_1$: $M_1$ accepts all inputs (so $L(M_1) = \Sigma^*$)
 2. Construct $M_2$:
-   - $M_2$ on input $x$: simulate $M$ on $w$
+   - $M_2$ on input $x$: ignore $x$, simulate $M$ on $w$
    - If $M$ accepts $w$ → accept $x$
    - (Otherwise loop)
 3. Output $\langle M_1, M_2 \rangle$
 
-Wait — let's check the direction. We need:
+**Correctness:**
 
-$\langle M, w \rangle \in A_{TM} \iff \langle M_1, M_2 \rangle \in EQ_{TM}$?
+- If $M$ accepts $w$: $L(M_2) = \Sigma^* = L(M_1)$ → $\langle M_1, M_2 \rangle \in EQ_{TM}$ ✓
+- If $M$ doesn't accept $w$: $L(M_2) = \emptyset \neq L(M_1)$ → $\langle M_1, M_2 \rangle \notin EQ_{TM}$ ✓
 
-- If $M$ accepts $w$: $L(M_2) = \Sigma^*$, $L(M_1) = \emptyset$. These are NOT equal. So $\langle M_1, M_2 \rangle \notin EQ_{TM}$.
+Therefore $A_{TM} \leq_m EQ_{TM}$, so $EQ_{TM}$ is undecidable. ∎
 
-That's the wrong direction! Let's fix it:
+### The Direction Depends on $M_1$
 
-**Better approach:** Reduce $A_{TM}$ to $\overline{EQ_{TM}}$.
+Now let $M_1$ **reject** all inputs instead (so $L(M_1) = \emptyset$), and leave $M_2$ as it is. The two cases swap:
 
-Or alternatively, reduce $\overline{A_{TM}}$ to $EQ_{TM}$:
+- If $M$ accepts $w$: $L(M_2) = \Sigma^* \neq L(M_1)$ → $\langle M_1, M_2 \rangle \notin EQ_{TM}$
+- If $M$ doesn't accept $w$: $L(M_2) = \emptyset = L(M_1)$ → $\langle M_1, M_2 \rangle \in EQ_{TM}$
 
-On input $\langle M, w \rangle$:
-1. Construct $M_1$: rejects everything ($L(M_1) = \emptyset$)
-2. Construct $M_2$: ignores input, simulates $M$ on $w$, accepts if $M$ accepts
-3. Output $\langle M_1, M_2 \rangle$
+This is no longer a reduction from $A_{TM}$, but one from its complement: $\overline{A_{TM}} \leq_m EQ_{TM}$. That tells us something new. Since $\overline{A_{TM}}$ is not recognizable, $EQ_{TM}$ is not even recognizable.
 
-- If $M$ doesn't accept $w$: $L(M_2) = \emptyset = L(M_1)$ → $\langle M_1, M_2 \rangle \in EQ_{TM}$ ✓
-- If $M$ accepts $w$: $L(M_2) = \Sigma^* \neq \emptyset = L(M_1)$ → $\langle M_1, M_2 \rangle \notin EQ_{TM}$ ✓
-
-So $\overline{A_{TM}} \leq_m EQ_{TM}$. Since $\overline{A_{TM}}$ is not recognizable, $EQ_{TM}$ is not recognizable. ∎
+So always check which case maps to a "yes" before you draw a conclusion from a reduction.
 
 ---
 
@@ -231,6 +232,7 @@ Building reductions is a creative process. Here's a systematic approach:
 Most reductions from $A_{TM}$ use this template:
 
 **$M'$ on input $x$:**
+
 1. [Optional: check some structural property of $x$]
 2. Simulate $M$ on $w$
 3. If $M$ accepts: [do something that gives $M'$ the desired property]
@@ -238,12 +240,12 @@ Most reductions from $A_{TM}$ use this template:
 
 ### Common Patterns
 
-| Target Language | $M'$ if $M$ accepts $w$ | $M'$ if $M$ doesn't |
-|----------------|--------------------------|---------------------|
-| $L(M') = \emptyset$? | $L(M') \neq \emptyset$ | $L(M') = \emptyset$ |
-| $L(M')$ regular? | $L(M')$ is regular | $L(M')$ not regular |
-| $L(M') = \Sigma^*$? | $L(M') = \Sigma^*$ | $L(M') \neq \Sigma^*$ |
-| $L(M')$ finite? | $L(M')$ infinite | $L(M')$ finite |
+| Target Language      | $M'$ if $M$ accepts $w$ | $M'$ if $M$ doesn't   |
+| -------------------- | ----------------------- | --------------------- |
+| $L(M') = \emptyset$? | $L(M') \neq \emptyset$  | $L(M') = \emptyset$   |
+| $L(M')$ regular?     | $L(M')$ is regular      | $L(M')$ not regular   |
+| $L(M') = \Sigma^*$?  | $L(M') = \Sigma^*$      | $L(M') \neq \Sigma^*$ |
+| $L(M')$ finite?      | $L(M')$ infinite        | $L(M')$ finite        |
 
 ---
 
@@ -251,12 +253,12 @@ Most reductions from $A_{TM}$ use this template:
 
 ### What $\leq_m$ Preserves
 
-| If $A \leq_m B$ and... | Then... |
-|------------------------|---------|
-| $B$ is decidable | $A$ is decidable |
-| $B$ is recognizable | $A$ is recognizable |
-| $A$ is undecidable | $B$ is undecidable |
-| $A$ is unrecognizable | $B$ is unrecognizable |
+| If $A \leq_m B$ and... | Then...               |
+| ---------------------- | --------------------- |
+| $B$ is decidable       | $A$ is decidable      |
+| $B$ is recognizable    | $A$ is recognizable   |
+| $A$ is undecidable     | $B$ is undecidable    |
+| $A$ is unrecognizable  | $B$ is unrecognizable |
 
 ### What $\leq_m$ Does NOT Tell You
 
@@ -270,6 +272,7 @@ If $A \leq_m B$ via function $f$, then $\overline{A} \leq_m \overline{B}$ via th
 **Proof:** $w \in \overline{A} \iff w \notin A \iff f(w) \notin B \iff f(w) \in \overline{B}$ ✓
 
 This is useful! It means:
+
 - If $A \leq_m B$ and $\overline{A}$ is not recognizable → $\overline{B}$ is not recognizable
 
 ---
@@ -286,12 +289,12 @@ An **oracle** for $B$ is a magical black box that instantly answers "is $x \in B
 
 ### Key Differences from Mapping Reductions
 
-| Property | Mapping ($\leq_m$) | Turing ($\leq_T$) |
-|----------|--------------------|--------------------|
-| Calls to oracle | Exactly 1 (implicit) | Any number |
-| Can negate oracle answer | No | Yes |
-| Preserves recognizability | Yes | Not necessarily |
-| Power | Weaker | Stronger |
+| Property                  | Mapping ($\leq_m$)   | Turing ($\leq_T$) |
+| ------------------------- | -------------------- | ----------------- |
+| Calls to oracle           | Exactly 1 (implicit) | Any number        |
+| Can negate oracle answer  | No                   | Yes               |
+| Preserves recognizability | Yes                  | Not necessarily   |
+| Power                     | Weaker               | Stronger          |
 
 ### Example
 
@@ -355,6 +358,7 @@ The function $f$ must be computable! You can't use a reduction function that its
 ### Pitfall 3: Only Checking One Direction
 
 You must verify BOTH:
+
 - $w \in A \implies f(w) \in B$
 - $w \notin A \implies f(w) \notin B$
 
@@ -363,7 +367,8 @@ Students often prove only one direction and assume the other.
 ### Pitfall 4: Confusing the TM and Its Language
 
 When constructing $M'$ in a reduction, remember:
-- $M'$ is a TM we're *building* (its description is the output of $f$)
+
+- $M'$ is a TM we're _building_ (its description is the output of $f$)
 - $L(M')$ is determined by $M'$'s behavior, which depends on whether $M$ accepts $w$
 - We never actually RUN $M'$ during the reduction — we just OUTPUT its description
 
@@ -375,7 +380,7 @@ When constructing $M'$ in a reduction, remember:
 
 Prove that $\{\langle M \rangle \mid M \text{ accepts } \epsilon\}$ is undecidable.
 
-*Hint: Reduce from $A_{TM}$. Given $\langle M, w \rangle$, construct $M'$ that ignores its input...*
+_Hint:_ Reduce from $A_{TM}$. Given $\langle M, w \rangle$, construct $M'$ that ignores its input...
 
 ### Exercise 2: To $\leq_m$ or Not to $\leq_m$?
 
@@ -389,13 +394,13 @@ c) $A = EQ_{TM}$, $B = A_{TM}$
 
 ### Exercise 3: Transitivity Application
 
-Given that $A_{TM} \leq_m HALT_{TM}$ and $HALT_{TM} \leq_m E_{TM}$, what can you conclude about $A_{TM}$ and $E_{TM}$?
+Given that $A_{TM} \leq_m HALT_{TM}$ and $HALT_{TM} \leq_m \overline{E_{TM}}$, what can you conclude about $A_{TM}$ and $\overline{E_{TM}}$?
 
 ### Exercise 4: Build a Reduction
 
 Prove undecidable: $\{\langle M \rangle \mid |L(M)| = 5\}$ (the language of $M$ contains exactly 5 strings).
 
-*Hint: Reduce from $A_{TM}$. Make $L(M')$ be either a 5-element set or $\emptyset$ depending on whether $M$ accepts $w$.*
+_Hint:_ Reduce from $A_{TM}$. Make $L(M')$ be either a 5-element set or $\emptyset$ depending on whether $M$ accepts $w$.
 
 ### Exercise 5: Complement Trick
 
@@ -405,13 +410,13 @@ Given $A_{TM} \leq_m HALT_{TM}$, what can you conclude about $\overline{A_{TM}}$
 
 Give an example where $A \leq_T B$ but $A \not\leq_m B$. Explain why the mapping reduction fails.
 
-*Hint: Consider $A_{TM}$ and $\overline{A_{TM}}$.*
+_Hint:_ Consider $A_{TM}$ and $\overline{A_{TM}}$.
 
 ### Exercise 7: Multiple Reductions
 
 Show that $E_{TM} \leq_m EQ_{TM}$ by constructing an explicit reduction function.
 
-*Hint: Compare $M$ with a TM that rejects everything.*
+_Hint:_ Compare $M$ with a TM that rejects everything.
 
 ### Exercise 8: Decidable Reductions
 
@@ -424,6 +429,7 @@ Is this useful for proving anything? Why or why not?
 ## Advanced Topic: Completeness
 
 A language $B$ is **complete** for a class $\mathcal{C}$ (under $\leq_m$ reductions) if:
+
 1. $B \in \mathcal{C}$
 2. For every $A \in \mathcal{C}$: $A \leq_m B$
 
@@ -484,14 +490,14 @@ This is useful when you need $L(M')$ to be infinite vs. finite.
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| $A \leq_m B$ | Computable $f$ with $w \in A \iff f(w) \in B$ |
-| Direction | Reduce FROM known undecidable TO target |
-| Decidability | Flows down ($B$ decidable → $A$ decidable) |
-| Undecidability | Flows up ($A$ undecidable → $B$ undecidable) |
-| Transitivity | $A \leq_m B \leq_m C \implies A \leq_m C$ |
-| Gadget method | Construct $M'$ whose language depends on $M$ accepting $w$ |
+| Concept        | Key Point                                                  |
+| -------------- | ---------------------------------------------------------- |
+| $A \leq_m B$   | Computable $f$ with $w \in A \iff f(w) \in B$              |
+| Direction      | Reduce FROM known undecidable TO target                    |
+| Decidability   | Flows down ($B$ decidable → $A$ decidable)                 |
+| Undecidability | Flows up ($A$ undecidable → $B$ undecidable)               |
+| Transitivity   | $A \leq_m B \leq_m C \implies A \leq_m C$                  |
+| Gadget method  | Construct $M'$ whose language depends on $M$ accepting $w$ |
 
 ---
 

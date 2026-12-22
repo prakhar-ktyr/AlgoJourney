@@ -4,7 +4,7 @@ title: Encodings and Language of Turing Machines
 
 # Encodings and Language of Turing Machines
 
-In this lesson, we learn how to represent computational objects — Turing machines, DFAs, grammars, graphs — as **strings**. This encoding is what allows us to ask questions *about* machines using the language framework of Turing machines.
+In this lesson, we learn how to represent computational objects — Turing machines, DFAs, grammars, graphs — as **strings**. This encoding is what allows us to ask questions _about_ machines using the language framework of Turing machines.
 
 ---
 
@@ -24,14 +24,14 @@ To phrase these as language membership problems, we need to **encode** the objec
 
 We use angle brackets $\langle \cdot \rangle$ to denote the encoding of an object as a string:
 
-| Notation | Meaning |
-|----------|---------|
-| $\langle M \rangle$ | Encoding of Turing machine $M$ |
-| $\langle M, w \rangle$ | Encoding of TM $M$ together with string $w$ |
-| $\langle G \rangle$ | Encoding of grammar $G$ |
-| $\langle A \rangle$ | Encoding of DFA/NFA $A$ |
-| $\langle G, w \rangle$ | Encoding of grammar $G$ with string $w$ |
-| $\langle G_1, G_2 \rangle$ | Encoding of two objects together |
+| Notation                   | Meaning                                     |
+| -------------------------- | ------------------------------------------- |
+| $\langle M \rangle$        | Encoding of Turing machine $M$              |
+| $\langle M, w \rangle$     | Encoding of TM $M$ together with string $w$ |
+| $\langle G \rangle$        | Encoding of grammar $G$                     |
+| $\langle A \rangle$        | Encoding of DFA/NFA $A$                     |
+| $\langle G, w \rangle$     | Encoding of grammar $G$ with string $w$     |
+| $\langle G_1, G_2 \rangle$ | Encoding of two objects together            |
 
 ### The Encoding Alphabet
 
@@ -47,10 +47,10 @@ A Turing machine $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{accept}, q_{reject})$ 
 2. **Input alphabet** $\Sigma$ (often implicit: $\{0, 1\}$)
 3. **Tape alphabet** $\Gamma$ (symbols numbered)
 4. **Transition function** $\delta$ as a list of tuples:
-$$
-(q_i, a) \to (q_j, b, D)
-$$
-where $D \in \{L, R\}$
+   $$
+   (q_i, a) \to (q_j, b, D)
+   $$
+   where $D \in \{L, R\}$
 5. **Start state** $q_0$ (always state 0 by convention)
 6. **Accept state** $q_{accept}$ and **reject state** $q_{reject}$
 
@@ -63,6 +63,7 @@ $$
 $$
 
 The exact format doesn't matter as long as it's:
+
 - **Effective**: a TM can decode it
 - **Unambiguous**: each string encodes at most one machine
 - **Verifiable**: a TM can check if a string is a valid encoding
@@ -135,12 +136,12 @@ The key insight of computability theory:
 
 ### Decision Problems → Languages
 
-| Problem (informal) | Language (formal) |
-|--------------------|-------------------|
-| "Does DFA $A$ accept string $w$?" | $A_{DFA} = \{\langle A, w \rangle \mid A \text{ accepts } w\}$ |
-| "Does TM $M$ accept string $w$?" | $A_{TM} = \{\langle M, w \rangle \mid M \text{ accepts } w\}$ |
-| "Is $L(M)$ empty?" | $E_{TM} = \{\langle M \rangle \mid L(M) = \emptyset\}$ |
-| "Does TM $M$ halt on $w$?" | $HALT_{TM} = \{\langle M, w \rangle \mid M \text{ halts on } w\}$ |
+| Problem (informal)                | Language (formal)                                                 |
+| --------------------------------- | ----------------------------------------------------------------- |
+| "Does DFA $A$ accept string $w$?" | $A_{DFA} = \{\langle A, w \rangle \mid A \text{ accepts } w\}$    |
+| "Does TM $M$ accept string $w$?"  | $A_{TM} = \{\langle M, w \rangle \mid M \text{ accepts } w\}$     |
+| "Is $L(M)$ empty?"                | $E_{TM} = \{\langle M \rangle \mid L(M) = \emptyset\}$            |
+| "Does TM $M$ halt on $w$?"        | $HALT_{TM} = \{\langle M, w \rangle \mid M \text{ halts on } w\}$ |
 
 ### Optimization → Decision
 
@@ -206,22 +207,22 @@ $$
 ALL_{TM} = \{\langle M \rangle \mid L(M) = \Sigma^*\}
 $$
 
-- **Status:** Co-recognizable but NOT recognizable (and NOT decidable)
+- **Status:** Neither recognizable NOR co-recognizable
 - "Does $M$ accept everything?" — very hard to determine
 
 ---
 
 ## Summary of TM Language Classifications
 
-| Language | Decidable? | Recognizable? | Co-recognizable? |
-|----------|-----------|---------------|-------------------|
-| $A_{TM}$ | No | **Yes** | No |
-| $HALT_{TM}$ | No | **Yes** | No |
-| $\overline{A_{TM}}$ | No | No | **Yes** |
-| $E_{TM}$ | No | No | **Yes** |
-| $\overline{E_{TM}}$ | No | **Yes** | No |
-| $EQ_{TM}$ | No | No | No |
-| $ALL_{TM}$ | No | No | **Yes** |
+| Language            | Decidable? | Recognizable? | Co-recognizable? |
+| ------------------- | ---------- | ------------- | ---------------- |
+| $A_{TM}$            | No         | **Yes**       | No               |
+| $HALT_{TM}$         | No         | **Yes**       | No               |
+| $\overline{A_{TM}}$ | No         | No            | **Yes**          |
+| $E_{TM}$            | No         | No            | **Yes**          |
+| $\overline{E_{TM}}$ | No         | **Yes**       | No               |
+| $EQ_{TM}$           | No         | No            | No               |
+| $ALL_{TM}$          | No         | No            | No               |
 
 ---
 
@@ -297,6 +298,7 @@ Then $D \neq L_i$ for any $i$ (they differ on $s_i$). Contradiction! ∎
 $$
 |\{\text{recognizable languages}\}| \leq |\{\text{TMs}\}| = \aleph_0
 $$
+
 $$
 |\{\text{all languages}\}| = 2^{\aleph_0} > \aleph_0
 $$
@@ -391,26 +393,26 @@ $$
 
 Is this language decidable? Why?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes, this is decidable. A decider simply:
+
 1. Checks if the input is a valid TM encoding
 2. Counts the number of states in the encoding
 3. Accepts if the count is 7, rejects otherwise
 
 This always halts because it only examines the static structure of the encoding — it never simulates $M$.
 
-</details>
+:::
 
 ### Exercise 2
 
 Prove that $A_{TM}$ is recognizable by describing a recognizer.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Build TM $U$ (universal TM) on input $\langle M, w \rangle$:
+
 1. Check that $\langle M, w \rangle$ is a valid encoding. If not, reject.
 2. Simulate $M$ on input $w$, step by step.
 3. If $M$ enters $q_{accept}$, accept.
@@ -418,25 +420,23 @@ Build TM $U$ (universal TM) on input $\langle M, w \rangle$:
 
 If $M$ loops on $w$, then $U$ also loops. This is acceptable for a recognizer.
 
-</details>
+:::
 
 ### Exercise 3
 
 Why can't we use the same approach to show $A_{TM}$ is decidable?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The simulation in Exercise 2 may never terminate if $M$ loops on $w$. A decider must halt on ALL inputs. We cannot add a step like "if $M$ loops, reject" because detecting infinite loops is itself undecidable (the halting problem).
 
-</details>
+:::
 
 ### Exercise 4
 
 How many TMs are there with exactly $n$ states over alphabet $\Sigma = \{0, 1\}$ and tape alphabet $\Gamma = \{0, 1, \sqcup\}$?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 The transition function maps $(Q \setminus \{q_{accept}, q_{reject}\}) \times \Gamma$ to $Q \times \Gamma \times \{L, R\}$.
 
@@ -448,7 +448,7 @@ Total: $(6n)^{3(n-2)}$
 
 This grows fast but is always finite for fixed $n$, confirming that TMs are countable.
 
-</details>
+:::
 
 ### Exercise 5
 
@@ -460,14 +460,15 @@ $$
 
 Is this language decidable?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Encoding:** Represent $G = (V, E)$ as:
+
 - Number of vertices $|V|$
 - Adjacency list or edge list
 
 **Decidability:** Yes! Build TM $M$ on input $\langle G \rangle$:
+
 1. Check valid graph encoding
 2. Run BFS from vertex 1
 3. If all vertices are reached → accept
@@ -475,7 +476,7 @@ Is this language decidable?
 
 Always halts in $O(|V| + |E|)$ steps.
 
-</details>
+:::
 
 ---
 
@@ -492,6 +493,7 @@ U(\langle M, w \rangle) = M(w)
 $$
 
 On input $\langle M, w \rangle$:
+
 1. Decode $M$'s description
 2. Simulate $M$ on $w$ step-by-step
 3. If $M$ accepts, $U$ accepts. If $M$ rejects, $U$ rejects.
@@ -499,6 +501,7 @@ On input $\langle M, w \rangle$:
 ### Why $U$ Exists
 
 $U$ works because:
+
 - $\langle M \rangle$ encodes all information needed to simulate $M$
 - The simulation is mechanical: read state, read tape symbol, look up transition, update
 - Each step of $M$ takes a bounded number of steps for $U$ to simulate

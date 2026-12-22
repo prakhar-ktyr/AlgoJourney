@@ -69,54 +69,34 @@ Each pass halves the count. If we always get even counts until we reach 1, the o
 
 **States:**
 
-- $q_0$: Start of a new pass; check if only one $a$ remains
-- $q_1$: Scan right, crossing off every other $a$ (this is the "odd position" state)
-- $q_2$: Scan right, passing over an $a$ without crossing it (this is the "even position" state)
-- $q_3$: Scan left to return to beginning
+- $q_0$: Start of a new pass; find the first $a$ that's left and cross it off
+- $q_1$: Exactly one $a$ seen in this pass
+- $q_2$: An even number of $a$'s seen in this pass; cross off the next one
+- $q_3$: An odd number of $a$'s seen in this pass, 3 or more; keep the next one
+- $q_4$: Scan left to return to beginning
 - $q_{accept}$: String length is a power of 2
 - $q_{reject}$: String length is not a power of 2
 
 ### Transition Table
 
-| State | Read     | Write    | Move | Next         | Comment                        |
-| ----- | -------- | -------- | ---- | ------------ | ------------------------------ |
-| $q_0$ | $a$      | $X$      | $R$  | $q_1$        | Mark first $a$, start pass     |
-| $q_0$ | $X$      | $X$      | $R$  | $q_0$        | Skip crossed-off               |
-| $q_0$ | $\sqcup$ | $\sqcup$ | —    | $q_{reject}$ | Empty string (length 0)        |
-| $q_1$ | $a$      | $a$      | $R$  | $q_2$        | Skip (don't cross off)         |
-| $q_1$ | $X$      | $X$      | $R$  | $q_1$        | Skip crossed-off               |
-| $q_1$ | $\sqcup$ | $\sqcup$ | —    | $q_{accept}$ | Only one $a$ was left → accept |
-| $q_2$ | $a$      | $X$      | $R$  | $q_1$        | Cross off every other $a$      |
-| $q_2$ | $X$      | $X$      | $R$  | $q_2$        | Skip crossed-off               |
-| $q_2$ | $\sqcup$ | $\sqcup$ | $L$  | $q_3$        | End of string, go back         |
-| $q_3$ | $a, X$   | same     | $L$  | $q_3$        | Scan left                      |
-| $q_3$ | $\sqcup$ | $\sqcup$ | $R$  | $q_0$        | Back at start, new pass        |
+| State | Read     | Write    | Move | Next         | Comment                         |
+| ----- | -------- | -------- | ---- | ------------ | ------------------------------- |
+| $q_0$ | $a$      | $X$      | $R$  | $q_1$        | Cross off the first $a$         |
+| $q_0$ | $X$      | $X$      | $R$  | $q_0$        | Skip crossed-off                |
+| $q_0$ | $\sqcup$ | $\sqcup$ | —    | $q_{reject}$ | Empty string (length 0)         |
+| $q_1$ | $a$      | $a$      | $R$  | $q_2$        | Keep the second $a$             |
+| $q_1$ | $X$      | $X$      | $R$  | $q_1$        | Skip crossed-off                |
+| $q_1$ | $\sqcup$ | $\sqcup$ | —    | $q_{accept}$ | Only one $a$ was left → accept  |
+| $q_2$ | $a$      | $X$      | $R$  | $q_3$        | Cross off the 3rd, 5th, ... $a$ |
+| $q_2$ | $X$      | $X$      | $R$  | $q_2$        | Skip crossed-off                |
+| $q_2$ | $\sqcup$ | $\sqcup$ | $L$  | $q_4$        | Even count → go back            |
+| $q_3$ | $a$      | $a$      | $R$  | $q_2$        | Keep the 4th, 6th, ... $a$      |
+| $q_3$ | $X$      | $X$      | $R$  | $q_3$        | Skip crossed-off                |
+| $q_3$ | $\sqcup$ | $\sqcup$ | —    | $q_{reject}$ | Odd count greater than 1        |
+| $q_4$ | $a, X$   | same     | $L$  | $q_4$        | Scan left                       |
+| $q_4$ | $\sqcup$ | $\sqcup$ | $R$  | $q_0$        | Back at start, new pass         |
 
-Wait — we need to handle the case where the count is odd (and > 1). In state $q_1$, if we reach $\sqcup$ and we already crossed off at least one $a$ in this pass (meaning we're in $q_1$ after having been in $q_2$), that means odd count. Let me refine:
-
-Actually, the key insight: if we end a pass in state $q_1$ (expecting to see another $a$ to skip), the count was odd. If we end in state $q_2$ after having crossed off at least 2, the count was even but not 1. Let me adjust:
-
-- $q_1$ after crossing first: if $\sqcup$ → only 1 $a$ remaining (accept if this is the only surviving one from original)
-
-Let me simplify with a clean version:
-
-**Refined states:**
-
-- $q_0$: Start pass, skip $X$'s to find first $a$
-- $q_1$: Found first $a$ (crossed it off). Now alternate skipping/crossing.
-- $q_2$: "Even position" — next $a$ should be crossed off
-- $q_3$: "Odd position" — next $a$ should be kept
-- $q_4$: Return to start
-
-Actually, let me use the classic textbook version:
-
-**Algorithm (Sipser's version):**
-
-1. Sweep left to right, crossing off every other $a$.
-2. If in step 1 the tape had exactly one $a$: accept.
-3. If in step 1 the tape had an odd number of $a$'s greater than 1: reject.
-4. Return head to left end.
-5. Go to step 1.
+**Why $q_1$ and $q_3$ are separate states:** both mean that the pass has seen an odd number of $a$'s. But at the end of the string, $q_1$ means there was only one $a$ (accept), while $q_3$ means there were 3 or more (reject). A machine with one state for both would accept $aaa$.
 
 ### Trace on Input $aaaa$ (Accept)
 
@@ -136,28 +116,31 @@ Actually, let me use the classic textbook version:
 
 **Pass 1:** Start with $aaa$ (3 $a$'s)
 
-- Cross off positions 1 and 3: $XaX$ → wait, that leaves 1 remaining but we crossed off 2, meaning the original count was odd (3). Since $3 > 1$ and odd → **Reject!** ✗
+- Cross off positions 1 and 3: $XaX$
+- The pass has seen 3 $a$'s, an odd number greater than 1, so it ends in $q_3$ → **Reject!** ✗
 
 ($3$ is not a power of 2.)
 
 ### Detailed Configuration Trace ($aaaa$)
 
-| Step | Configuration           | Note                           |
-| ---- | ----------------------- | ------------------------------ |
-| 0    | $q_0 \, aaaa$           | Start pass 1                   |
-| 1    | $X \, q_1 \, aaa$       | Cross first $a$                |
-| 2    | $Xa \, q_2 \, aa$       | Skip one (keep)                |
-| 3    | $XaX \, q_1 \, a$       | Cross one                      |
-| 4    | $XaXa \, q_2 \, \sqcup$ | Skip one (keep); end of string |
-| 5    | (scan left to start)    | Return to beginning            |
-| 6    | $q_0 \, XaXa$           | Start pass 2                   |
-| 7    | $X \, q_0 \, aXa$       | Skip $X$                       |
-| 8    | $XX \, q_1 \, Xa$       | Cross $a$, skip $X$            |
-| 9    | $XXX \, q_1 \, a$       | (skipped $X$)                  |
-| 10   | $XXXa \, q_2 \, \sqcup$ | Keep this $a$; end             |
-| 11   | (scan left)             | Return                         |
-| 12   | $q_0 \, XXXa$           | Pass 3: find only 1 $a$        |
-| 13   | Accept!                 | ✓                              |
+| Step | Configuration           | Note                               |
+| ---- | ----------------------- | ---------------------------------- |
+| 0    | $q_0 \, aaaa$           | Start pass 1                       |
+| 1    | $X \, q_1 \, aaa$       | Cross off the 1st $a$              |
+| 2    | $Xa \, q_2 \, aa$       | Keep the 2nd                       |
+| 3    | $XaX \, q_3 \, a$       | Cross off the 3rd                  |
+| 4    | $XaXa \, q_2 \, \sqcup$ | Keep the 4th; end of string        |
+| 5    | (scan left in $q_4$)    | Even count, so return to beginning |
+| 6    | $q_0 \, XaXa$           | Start pass 2                       |
+| 7    | $X \, q_0 \, aXa$       | Skip $X$                           |
+| 8    | $XX \, q_1 \, Xa$       | Cross off the 1st $a$ that's left  |
+| 9    | $XXX \, q_1 \, a$       | Skip $X$                           |
+| 10   | $XXXa \, q_2 \, \sqcup$ | Keep the 2nd; end of string        |
+| 11   | (scan left in $q_4$)    | Even count, so return to beginning |
+| 12   | $q_0 \, XXXa$           | Start pass 3                       |
+| 13   | $XXX \, q_0 \, a$       | Skip the $X$'s                     |
+| 14   | $XXXX \, q_1 \, \sqcup$ | Cross off the only $a$ left; end   |
+| 15   | $q_{accept}$            | Only one $a$ was left → Accept! ✓  |
 
 ---
 
@@ -199,7 +182,7 @@ Examples: $\varepsilon$, $a$, $b$, $aa$, $aba$, $abba$, $abcba$, ...
 | $q_0$    | $b$      | Write $X$, R | $q_b$        |
 | $q_0$    | $X$      | R            | $q_0$        |
 | $q_0$    | $\sqcup$ | —            | $q_{accept}$ |
-| $q_a$    | $a,b$    | R            | $q_a$        |
+| $q_a$    | $a,b,X$  | R            | $q_a$        |
 | $q_a$    | $\sqcup$ | L            | $q_{a2}$     |
 | $q_{a2}$ | $X$      | L            | $q_{a2}$     |
 | $q_{a2}$ | $a$      | Write $X$, L | $q_3$        |
@@ -301,13 +284,7 @@ This is a TM that **computes a function** rather than deciding a language. Input
 
 ### Algorithm
 
-1. Find the $0$ separator.
-2. Replace it with $1$ (this adds the two blocks together, but we have one extra $1$).
-3. Go to the rightmost $1$ and erase it (replace with $\sqcup$).
-
-Wait, that gives $m + n + 1 - 1 = m + n$. But simpler:
-
-1. Replace the $0$ with $1$.
+1. Find the $0$ separator and replace it with $1$. The tape now holds $1^{m+n+1}$, one $1$ too many.
 2. Move to the far right end of the $1$'s.
 3. Replace the last $1$ with $\sqcup$.
 4. Halt (tape now contains $1^{m+n}$).
@@ -502,8 +479,7 @@ Process the input in several sweeps, each pass doing one simple task.
 
 Design a TM (high-level) for $L = \{a^n b^{2n} \mid n \geq 0\}$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Algorithm:**
 
@@ -515,14 +491,13 @@ Design a TM (high-level) for $L = \{a^n b^{2n} \mid n \geq 0\}$.
 
 This always halts and correctly decides $L$.
 
-</details>
+:::
 
 ### Exercise 2
 
 Design a TM for $L = \{w \in \{0,1\}^* \mid w \text{ has equal numbers of 0's and 1's}\}$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Algorithm:**
 
@@ -534,7 +509,7 @@ Design a TM for $L = \{w \in \{0,1\}^* \mid w \text{ has equal numbers of 0's an
 
 This repeatedly pairs up $0$'s and $1$'s. If they exhaust simultaneously, accept.
 
-</details>
+:::
 
 ### Exercise 3
 
@@ -547,8 +522,7 @@ $M$: On input $w$:
 3. If they were the same, go to step 1 with the remaining string.
 4. If they were different, reject.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Yes, $M$ is a decider. On each iteration, the string gets shorter by 2 (or 1 if odd length). Since the string is finite, the process must terminate. The machine either:
 
@@ -558,14 +532,13 @@ Yes, $M$ is a decider. On each iteration, the string gets shorter by 2 (or 1 if 
 
 It never loops. So $M$ is a decider for the palindrome language.
 
-</details>
+:::
 
 ### Exercise 4
 
 Design a TM that takes input $1^n$ and outputs $1^{n^2}$ (squares a unary number).
 
-<details>
-<summary>Hint</summary>
+:::details Hint
 
 Use the identity $n^2 = 1 + 3 + 5 + \cdots + (2n-1)$.
 
@@ -573,7 +546,7 @@ Or: copy $n$ copies of $n$ (using the copy subroutine $n$ times). Place $n$ copi
 
 High-level: For each $a$ in the input, append $n$ ones to the output area. This requires counting the input length and using it repeatedly.
 
-</details>
+:::
 
 ---
 

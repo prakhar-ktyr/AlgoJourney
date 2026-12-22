@@ -102,12 +102,14 @@ Update the transition from $q_i$ to $q_j$:
 $$\boxed{R_{ij}' = R_{ij} \cup R_{ir}(R_{rr})^* R_{rj}}$$
 
 Where:
+
 - $R_{ij}$ = current label from $q_i$ to $q_j$ (direct path)
 - $R_{ir}$ = label from $q_i$ to $q_r$
 - $R_{rr}$ = label from $q_r$ to itself (self-loop)
 - $R_{rj}$ = label from $q_r$ to $q_j$
 
 **Intuition:** The new label accounts for:
+
 - The **direct path** from $q_i$ to $q_j$ (the old $R_{ij}$), OR
 - Going from $q_i$ to $q_r$ (via $R_{ir}$), looping at $q_r$ any number of times (via $(R_{rr})^*$), then going from $q_r$ to $q_j$ (via $R_{rj}$)
 
@@ -126,6 +128,7 @@ $$L(M) = L(R_{q_s, q_a})$$
 Consider a DFA over $\Sigma = \{a, b\}$ that accepts strings ending in $b$:
 
 **DFA:**
+
 - States: $\{q_1, q_2\}$
 - Start: $q_1$
 - Accept: $\{q_2\}$
@@ -140,6 +143,7 @@ Consider a DFA over $\Sigma = \{a, b\}$ that accepts strings ending in $b$:
 Add new start $q_s$ and new accept $q_a$:
 
 Transitions:
+
 - $q_s \xrightarrow{\varepsilon} q_1$
 - $q_1 \xrightarrow{a} q_1$ (self-loop)
 - $q_1 \xrightarrow{b} q_2$
@@ -181,6 +185,7 @@ $$R_{2,a}' = R_{2,a} \cup R_{2,q_1}(R_{q_1,q_1})^* R_{q_1,a}$$
 $$= \varepsilon \cup a \cdot a^* \cdot \emptyset = \varepsilon$$
 
 After eliminating $q_1$, the GNFA has:
+
 - $q_s \xrightarrow{a^* b} q_2$
 - $q_2 \xrightarrow{a^* b} q_2$ (self-loop)
 - $q_2 \xrightarrow{\varepsilon} q_a$
@@ -249,6 +254,7 @@ $$R_{E,E}' = 1 \cup 0 \cdot 1^* \cdot 0 = 1 \cup 01^*0$$
 $$R_{E,a}' = \varepsilon \cup 0 \cdot 1^* \cdot \emptyset = \varepsilon$$
 
 After eliminating $q_O$:
+
 - $q_s \xrightarrow{\varepsilon} q_E$
 - $q_E \xrightarrow{1 \cup 01^*0} q_E$ (self-loop)
 - $q_E \xrightarrow{\varepsilon} q_a$
@@ -265,6 +271,7 @@ $$R_{s,a}' = \emptyset \cup \varepsilon \cdot (1 \cup 01^*0)^* \cdot \varepsilon
 $$\boxed{(1 \cup 01^*0)^*}$$
 
 **Verification:**
+
 - $\varepsilon$: zero 0s (even) ✓
 - "11": zero 0s ✓
 - "00": two 0s (even) ✓
@@ -281,12 +288,12 @@ $$R_{ij}' = R_{ij} \cup R_{ir}(R_{rr})^* R_{rj}$$
 
 This captures **all paths** from $q_i$ to $q_j$ that may pass through $q_r$:
 
-| Component | Meaning |
-|-----------|---------|
-| $R_{ij}$ | Direct path from $q_i$ to $q_j$ (not through $q_r$) |
-| $R_{ir}$ | Path from $q_i$ into $q_r$ |
-| $(R_{rr})^*$ | Looping at $q_r$ zero or more times |
-| $R_{rj}$ | Path from $q_r$ out to $q_j$ |
+| Component    | Meaning                                             |
+| ------------ | --------------------------------------------------- |
+| $R_{ij}$     | Direct path from $q_i$ to $q_j$ (not through $q_r$) |
+| $R_{ir}$     | Path from $q_i$ into $q_r$                          |
+| $(R_{rr})^*$ | Looping at $q_r$ zero or more times                 |
+| $R_{rj}$     | Path from $q_r$ out to $q_j$                        |
 
 The union combines the direct path with the "detour through $q_r$" path.
 
@@ -327,17 +334,17 @@ After state elimination, the regex is often "ugly." Here are simplification tech
 
 ### Common Simplifications
 
-| Before | After | Rule |
-|--------|-------|------|
-| $R \cup \emptyset$ | $R$ | $\emptyset$ is identity for union |
-| $\emptyset R$ or $R\emptyset$ | $\emptyset$ | $\emptyset$ annihilates |
-| $R\varepsilon$ or $\varepsilon R$ | $R$ | $\varepsilon$ is identity for concat |
-| $\emptyset^*$ | $\varepsilon$ | Star of empty is $\varepsilon$ |
-| $\varepsilon^*$ | $\varepsilon$ | Star of $\varepsilon$ is $\varepsilon$ |
-| $(R^*)^*$ | $R^*$ | Double star |
-| $RR^*$ | $R^+$ | One or more |
-| $R^* R^*$ | $R^*$ | Combining stars |
-| $\varepsilon \cup RR^*$ | $R^*$ | Definition of star |
+| Before                            | After         | Rule                                   |
+| --------------------------------- | ------------- | -------------------------------------- |
+| $R \cup \emptyset$                | $R$           | $\emptyset$ is identity for union      |
+| $\emptyset R$ or $R\emptyset$     | $\emptyset$   | $\emptyset$ annihilates                |
+| $R\varepsilon$ or $\varepsilon R$ | $R$           | $\varepsilon$ is identity for concat   |
+| $\emptyset^*$                     | $\varepsilon$ | Star of empty is $\varepsilon$         |
+| $\varepsilon^*$                   | $\varepsilon$ | Star of $\varepsilon$ is $\varepsilon$ |
+| $(R^*)^*$                         | $R^*$         | Double star                            |
+| $RR^*$                            | $R^+$         | One or more                            |
+| $R^* R^*$                         | $R^*$         | Combining stars                        |
+| $\varepsilon \cup RR^*$           | $R^*$         | Definition of star                     |
 
 ### Factoring
 
@@ -356,11 +363,13 @@ If $R = TS \cup US$, then $R = (T \cup U)S$ (right factoring).
 We prove by induction on the number of states eliminated that the GNFA at each step accepts the same language as the original DFA.
 
 **Base case:** After converting to GNFA (no eliminations yet), the GNFA accepts the same language as the DFA. This follows because:
+
 - The new start reaches the old start via $\varepsilon$
 - The old accept states reach the new accept via $\varepsilon$
 - All other transitions preserve their meaning
 
 **Inductive step:** Eliminating state $q_r$ preserves the language because:
+
 - Any accepting path through $q_r$ is captured by the formula $R_{ir}(R_{rr})^*R_{rj}$
 - Any accepting path not through $q_r$ is captured by the original $R_{ij}$
 - The union covers all possible paths
@@ -399,6 +408,7 @@ Let's work through a more complex example with 3 internal states.
 ### Convert to GNFA
 
 Add $q_s$ and $q_a$:
+
 - $q_s \xrightarrow{\varepsilon} q_0$
 - $q_0 \xrightarrow{b} q_0$, $q_0 \xrightarrow{a} q_1$
 - $q_1 \xrightarrow{a} q_1$, $q_1 \xrightarrow{b} q_2$
@@ -413,11 +423,7 @@ For pair $(q_s, q_2)$: $R_{s,2}' = \emptyset \cup \varepsilon \cdot b^* \cdot \e
 
 For pair $(q_s, q_a)$: $R_{s,a}' = \emptyset \cup \varepsilon \cdot b^* \cdot \emptyset = \emptyset$
 
-For pair $(q_1, q_1)$: $R_{1,1}' = a \cup \emptyset \cdot b^* \cdot a = a$ (no path from $q_1$ to $q_0$... wait)
-
-Actually, $q_1$ has no transition to $q_0$ in the original DFA. So $R_{1,0} = \emptyset$.
-
-$R_{1,1}' = a \cup \emptyset \cdot b^* \cdot a = a$
+For pair $(q_1, q_1)$: $q_1$ has no transition to $q_0$, so $R_{1,0} = \emptyset$ and $R_{1,1}' = a \cup \emptyset \cdot b^* \cdot a = a$
 
 For pair $(q_1, q_2)$: $R_{1,2}' = b \cup \emptyset \cdot b^* \cdot \emptyset = b$
 
@@ -430,6 +436,7 @@ For pair $(q_2, q_2)$: $R_{2,2}' = (a \cup b) \cup \emptyset \cdot b^* \cdot \em
 For pair $(q_2, q_a)$: $R_{2,a}' = \varepsilon \cup \emptyset \cdot b^* \cdot \emptyset = \varepsilon$
 
 After eliminating $q_0$:
+
 - $q_s \xrightarrow{b^* a} q_1$
 - $q_1 \xrightarrow{a} q_1$ (self-loop)
 - $q_1 \xrightarrow{b} q_2$
@@ -447,6 +454,7 @@ For pair $(q_2, q_2)$: (no path from $q_2$ to $q_1$): $R_{2,2}' = (a \cup b) \cu
 For pair $(q_2, q_a)$: $R_{2,a}' = \varepsilon \cup \emptyset = \varepsilon$
 
 After eliminating $q_1$:
+
 - $q_s \xrightarrow{b^* a^+ b} q_2$
 - $q_2 \xrightarrow{a \cup b} q_2$ (self-loop)
 - $q_2 \xrightarrow{\varepsilon} q_a$
@@ -459,11 +467,9 @@ $R_{s,a}' = \emptyset \cup (b^* a^+ b) \cdot (a \cup b)^* \cdot \varepsilon = b^
 
 $$\boxed{b^* a^+ b (a \cup b)^*}$$
 
-**Simplification:** $a^+ b = a a^* b$, so this is $b^* a a^* b (a \cup b)^*$.
+Since $a^+ = a a^*$, this can also be written as $b^* a a^* b (a \cup b)^*$.
 
-We can rewrite: $b^* a (a \cup b)^*$ — wait, no. We need at least one $a$ followed by a $b$. Let's verify: $(a \cup b)^* ab (a \cup b)^*$ is the standard regex for "contains ab."
-
-Our answer $b^* a^+ b (a \cup b)^*$ says: some leading $b$'s, then one or more $a$'s, then a $b$, then anything. This is equivalent to $(a \cup b)^* ab (a \cup b)^*$ — both describe strings containing "ab." ✓
+**Check:** the standard regex for "contains ab" is $(a \cup b)^* ab (a \cup b)^*$, and ours describes the same strings. Take a string that contains "ab" and look at the first $b$ that comes right after an $a$. Everything before it is some $b$'s followed by at least one $a$, which is $b^* a^+$. Then comes the $b$ itself, and after that anything: $(a \cup b)^*$. ✓
 
 ---
 
@@ -473,10 +479,10 @@ Our answer $b^* a^+ b (a \cup b)^*$ says: some leading $b$'s, then one or more $
 
 Convert the following DFA to a regex. $\Sigma = \{0, 1\}$, states $\{A, B\}$, start $A$, accept $\{B\}$:
 
-| | 0 | 1 |
-|---|---|---|
-| A | B | A |
-| B | A | B |
+|     | 0   | 1   |
+| --- | --- | --- |
+| A   | B   | A   |
+| B   | A   | B   |
 
 (Accepts strings with an odd number of 0s.)
 
@@ -494,10 +500,10 @@ $$R = 1^* 0 \cdot (1 \cup 01^*0)^* \cdot \varepsilon = 1^* 0 (1 \cup 01^*0)^*$$
 
 ### Exercise 2
 
-Convert this DFA to regex. $\Sigma = \{a, b\}$, states $\{q_0, q_1, q_2\}$, start $q_0$, accept $\{q_0\}$:
+Convert this DFA to regex. $\Sigma = \{a, b\}$, states $\{q_0, q_1, q_2\}$, start $q_0$, accept $\{q_0, q_1\}$:
 
-| | a | b |
-|---|---|---|
+|       | a     | b     |
+| ----- | ----- | ----- |
 | $q_0$ | $q_1$ | $q_0$ |
 | $q_1$ | $q_2$ | $q_0$ |
 | $q_2$ | $q_2$ | $q_2$ |
@@ -506,23 +512,22 @@ Convert this DFA to regex. $\Sigma = \{a, b\}$, states $\{q_0, q_1, q_2\}$, star
 
 **Solution:**
 
-After converting to GNFA and eliminating $q_2$ first (it's a dead/trap state — eliminating it essentially removes paths through it since $q_2$ has no path to accept):
+$q_2$ is a trap state: no path leads from it to an accept state. So eliminating it first adds nothing to the other labels. What's left of the GNFA is:
 
-$R_{q_1, q_a}$: $\emptyset \cup (a \cup b)(a \cup b)^* \emptyset = \emptyset$
+- $q_s \xrightarrow{\varepsilon} q_0$
+- $q_0 \xrightarrow{b} q_0$, $q_0 \xrightarrow{a} q_1$, $q_0 \xrightarrow{\varepsilon} q_a$
+- $q_1 \xrightarrow{b} q_0$, $q_1 \xrightarrow{\varepsilon} q_a$
 
-So after eliminating $q_2$, the transition from $q_1$ to $q_a$ is still $\emptyset$, and $q_1$'s self-loop remains only through what doesn't go to $q_2$.
+Eliminate $q_1$. It has no self-loop, so $(R_{1,1})^* = \emptyset^* = \varepsilon$:
 
-After eliminating $q_1$:
+- $R_{0,0}' = b \cup a \cdot \varepsilon \cdot b = b \cup ab$
+- $R_{0,a}' = \varepsilon \cup a \cdot \varepsilon \cdot \varepsilon = \varepsilon \cup a$
 
-- $R_{q_0, q_0}$ (self-loop) = $b \cup a \cdot \emptyset^* \cdot \emptyset \cdot ... $
+Eliminate $q_0$:
 
-Since $q_1 \to q_a$ is $\emptyset$, we simplify. The result is:
+$$R = \varepsilon \cdot (b \cup ab)^* \cdot (\varepsilon \cup a) = (b \cup ab)^* (a \cup \varepsilon)$$
 
-$$b^*(ab)^*(a \cup \varepsilon) \text{ — wait, let's be more careful.}$$
-
-Actually, the language is "strings not containing 'aa'." A cleaner approach gives:
-
-$$(b \cup ab)^* (a \cup \varepsilon)$$
+This matches the language: every $a$ is followed by a $b$, except possibly one at the very end, so "aa" never appears.
 
 ### Exercise 3
 
@@ -534,15 +539,15 @@ Why might different elimination orders give different-looking (but equivalent) r
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| GNFA | NFA with regex-labeled transitions |
+| Concept           | Key Point                                            |
+| ----------------- | ---------------------------------------------------- |
+| GNFA              | NFA with regex-labeled transitions                   |
 | State elimination | Remove states one by one, updating transition labels |
-| Core formula | $R_{ij}' = R_{ij} \cup R_{ir}(R_{rr})^*R_{rj}$ |
-| Phase 1 | DFA → GNFA (add new start/accept) |
-| Phase 2 | Eliminate all intermediate states |
-| Phase 3 | Read regex from remaining transition |
-| Order | Doesn't affect correctness, may affect simplicity |
-| Complexity | Result regex can be exponential in DFA size |
+| Core formula      | $R_{ij}' = R_{ij} \cup R_{ir}(R_{rr})^*R_{rj}$       |
+| Phase 1           | DFA → GNFA (add new start/accept)                    |
+| Phase 2           | Eliminate all intermediate states                    |
+| Phase 3           | Read regex from remaining transition                 |
+| Order             | Doesn't affect correctness, may affect simplicity    |
+| Complexity        | Result regex can be exponential in DFA size          |
 
 This completes the equivalence proof! We now know that DFA, NFA, and regex all describe exactly the regular languages. Next, we'll explore the **closure and decision properties** of regular languages.

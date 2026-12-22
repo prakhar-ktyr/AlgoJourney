@@ -69,36 +69,18 @@ But with an oracle for $A_{TM}$ itself, we can decide many problems that were pr
 
 **Example**: Decide $E_{TM} = \{\langle M \rangle \mid L(M) = \emptyset\}$ using an $A_{TM}$-oracle.
 
-**Construction of** $D^{A_{TM}}$:
+Asking "is $\langle M, w \rangle \in A_{TM}$?" for one string $w$ after another doesn't work. There are infinitely many strings, so if $L(M)$ is empty, the machine keeps asking forever and never accepts.
 
-1. On input $\langle M \rangle$
-2. For each string $w \in \Sigma^*$ (enumerate them):
-   - Query the oracle: "Is $\langle M, w \rangle \in A_{TM}$?"
-   - If oracle says YES: **reject** (language is not empty)
-3. If all queries return NO: **accept** (language is empty)
+The trick is to pack all those questions into **a single query**.
 
-Wait — step 3 never terminates if we enumerate infinitely many strings!
+**Construction of** $D^{A_{TM}}$ on input $\langle M \rangle$:
 
-**Better approach**: Use dovetailing:
+1. Build a TM $N$ that ignores its own input and runs $M$ on all strings $w \in \Sigma^*$, interleaved (dovetailing). As soon as $M$ accepts one of them, $N$ accepts.
+2. Query the oracle: "Is $\langle N, \varepsilon \rangle \in A_{TM}$?"
+3. If the oracle says YES: **reject** ($M$ accepts some string, so $L(M) \neq \emptyset$)
+4. If the oracle says NO: **accept** ($M$ accepts no string, so $L(M) = \emptyset$)
 
-1. On input $\langle M \rangle$
-2. For $i = 1, 2, 3, \ldots$:
-   - For each $w$ with $|w| \leq i$:
-     - Query oracle: "Does $M$ accept $w$?"
-     - If YES: reject
-3. Accept if no $w$ is ever accepted
-
-Actually, with an oracle, we don't need dovetailing. We can query:
-
-"Does there exist $w$ such that $M$ accepts $w$?"
-
-But that's not a single membership query. Instead, we use:
-
-$$
-D^{A_{TM}}(\langle M \rangle): \text{ Reject if } \exists w: \text{oracle says } \langle M, w \rangle \in A_{TM}
-$$
-
-This requires checking all $w$ — still an issue. The key insight: $E_{TM}$ is decidable relative to $A_{TM}$ because we can systematically check.
+$D$ never runs $N$. It only writes down $N$'s description and asks one question about it, so $D$ always halts.
 
 ---
 
@@ -160,11 +142,11 @@ Languages in the same Turing degree are "equally hard" — each can be used to d
 
 ### Important Degrees
 
-| Degree | Name | Contains |
-|---|---|---|
-| $\mathbf{0}$ | The zero degree | All decidable languages |
-| $\mathbf{0'}$ | Zero-jump | $A_{TM}$, $\overline{A_{TM}}$, $E_{TM}$, $HALT$ |
-| $\mathbf{0''}$ | Double-jump | $TOT = \{\langle M \rangle \mid M \text{ halts on all inputs}\}$ |
+| Degree         | Name            | Contains                                                         |
+| -------------- | --------------- | ---------------------------------------------------------------- |
+| $\mathbf{0}$   | The zero degree | All decidable languages                                          |
+| $\mathbf{0'}$  | Zero-jump       | $A_{TM}$, $\overline{A_{TM}}$, $E_{TM}$, $HALT$                  |
+| $\mathbf{0''}$ | Double-jump     | $TOT = \{\langle M \rangle \mid M \text{ halts on all inputs}\}$ |
 
 ---
 
@@ -291,32 +273,16 @@ Why: $\langle M, w \rangle \in \overline{A_{TM}} \iff \forall t \, (M \text{ doe
 ### $\Sigma^0_2$
 
 $$
-TOT = \{\langle M \rangle \mid M \text{ halts on every input}\}
-$$
-
-Why: $\langle M \rangle \in TOT \iff \forall w \, \exists t \, (M \text{ halts on } w \text{ in } t \text{ steps})$
-
-Wait — this has $\forall \exists$, so it's $\Pi^0_2$. Let me reconsider.
-
-Actually: $TOT \in \Pi^0_2$ because the pattern is $\forall w \, \exists t$.
-
-A $\Sigma^0_2$ example:
-
-$$
-INF = \{\langle M \rangle \mid L(M) \text{ is infinite}\}
-$$
-
-Why: $\langle M \rangle \in INF \iff \forall n \, \exists w \, (|w| > n \text{ and } M \text{ accepts } w)$
-
-Hmm, that's also $\forall \exists = \Pi^0_2$. Let me reconsider.
-
-$$
 FIN = \{\langle M \rangle \mid L(M) \text{ is finite}\}
 $$
 
-$\langle M \rangle \in FIN \iff \exists n \, \forall w \, (|w| > n \implies M \text{ does not accept } w)$
+Why: some length $n$ is a limit for everything that $M$ accepts.
 
-This is $\Sigma^0_2$: pattern $\exists \forall$.
+$$
+\langle M \rangle \in FIN \iff \exists n \, \forall w \, \forall t \, (|w| > n \implies M \text{ does not accept } w \text{ in } t \text{ steps})
+$$
+
+The pattern is $\exists \forall$. (Neighbouring quantifiers of the same kind count as one.)
 
 ### $\Pi^0_2$
 
@@ -324,7 +290,19 @@ $$
 TOT = \{\langle M \rangle \mid M \text{ halts on all inputs}\}
 $$
 
-Pattern: $\forall w \, \exists t \, (M(w) \text{ halts in } t \text{ steps})$
+Why: $\langle M \rangle \in TOT \iff \forall w \, \exists t \, (M \text{ halts on } w \text{ in } t \text{ steps})$
+
+$$
+INF = \{\langle M \rangle \mid L(M) \text{ is infinite}\}
+$$
+
+Why: for every length $n$, $M$ accepts something longer.
+
+$$
+\langle M \rangle \in INF \iff \forall n \, \exists w \, \exists t \, (|w| > n \text{ and } M \text{ accepts } w \text{ in } t \text{ steps})
+$$
+
+Both have the pattern $\forall \exists$. $INF$ is the complement of $FIN$, and taking the complement always turns $\Sigma^0_n$ into $\Pi^0_n$, because every $\exists$ becomes a $\forall$ and the other way round.
 
 ---
 
@@ -346,12 +324,12 @@ $$
 
 Each level of the arithmetical hierarchy corresponds exactly to a level in the jump hierarchy:
 
-| Hierarchy Level | Oracle Needed | Jump Degree |
-|---|---|---|
-| $\Sigma^0_1 / \Pi^0_1$ | $\emptyset^{(0)} = \emptyset$ (no oracle) | $\mathbf{0}$ |
-| $\Sigma^0_2 / \Pi^0_2$ | $\emptyset^{(1)} = A_{TM}$ | $\mathbf{0'}$ |
-| $\Sigma^0_3 / \Pi^0_3$ | $\emptyset^{(2)}$ | $\mathbf{0''}$ |
-| $\Sigma^0_n / \Pi^0_n$ | $\emptyset^{(n-1)}$ | $\mathbf{0}^{(n-1)}$ |
+| Hierarchy Level        | Oracle Needed                             | Jump Degree          |
+| ---------------------- | ----------------------------------------- | -------------------- |
+| $\Sigma^0_1 / \Pi^0_1$ | $\emptyset^{(0)} = \emptyset$ (no oracle) | $\mathbf{0}$         |
+| $\Sigma^0_2 / \Pi^0_2$ | $\emptyset^{(1)} = A_{TM}$                | $\mathbf{0'}$        |
+| $\Sigma^0_3 / \Pi^0_3$ | $\emptyset^{(2)}$                         | $\mathbf{0''}$       |
+| $\Sigma^0_n / \Pi^0_n$ | $\emptyset^{(n-1)}$                       | $\mathbf{0}^{(n-1)}$ |
 
 ---
 
@@ -418,15 +396,15 @@ The structure of Turing degrees is incredibly rich and complex!
 
 ## Summary Table
 
-| Concept | Definition |
-|---|---|
-| Oracle TM | TM with instant membership queries to language $O$ |
-| $A \leq_T B$ | $A$ decidable with oracle for $B$ |
-| Turing degree | Equivalence class under $\equiv_T$ |
-| Jump $A'$ | Halting problem relativized to $A$ |
-| $\Sigma^0_n$ | $\exists\forall\exists\cdots$ ($n$ quantifiers, starts with $\exists$) |
-| $\Pi^0_n$ | $\forall\exists\forall\cdots$ ($n$ quantifiers, starts with $\forall$) |
-| Post's Theorem | $\Sigma^0_n$ = recognizable with oracle $\emptyset^{(n-1)}$ |
+| Concept        | Definition                                                             |
+| -------------- | ---------------------------------------------------------------------- |
+| Oracle TM      | TM with instant membership queries to language $O$                     |
+| $A \leq_T B$   | $A$ decidable with oracle for $B$                                      |
+| Turing degree  | Equivalence class under $\equiv_T$                                     |
+| Jump $A'$      | Halting problem relativized to $A$                                     |
+| $\Sigma^0_n$   | $\exists\forall\exists\cdots$ ($n$ quantifiers, starts with $\exists$) |
+| $\Pi^0_n$      | $\forall\exists\forall\cdots$ ($n$ quantifiers, starts with $\forall$) |
+| Post's Theorem | $\Sigma^0_n$ = recognizable with oracle $\emptyset^{(n-1)}$            |
 
 ---
 
@@ -448,22 +426,22 @@ The structure of Turing degrees is incredibly rich and complex!
 Describe an oracle TM $M^{A_{TM}}$ that decides:
 
 $$
-REGULAR_{TM} = \{\langle M \rangle \mid L(M) \text{ is regular}\}
+HALT = \{\langle M, w \rangle \mid M \text{ halts on } w\}
 $$
 
-*Hint*: Can you enumerate all DFAs and check language equivalence using the oracle?
+_Hint_: Can you change $M$ so that it accepts whenever it halts?
 
 ### Exercise 2: Turing Reduction
 
-Show that $E_{TM} \leq_T A_{TM}$.
+Show that $A_{TM} \leq_T E_{TM}$.
 
-Describe the oracle TM that decides $E_{TM}$ using the $A_{TM}$ oracle.
+Together with the example at the start of this lesson, this shows that $A_{TM}$ and $E_{TM}$ have the same Turing degree.
 
 ### Exercise 3: Not Mapping Reducible
 
 Give an example of languages $A, B$ where $A \leq_T B$ but $A \not\leq_m B$.
 
-*Hint*: Consider $A_{TM}$ and $\overline{A_{TM}}$.
+_Hint_: Consider $A_{TM}$ and $\overline{A_{TM}}$.
 
 ### Exercise 4: Hierarchy Classification
 
@@ -479,7 +457,7 @@ c) $\{\langle M \rangle \mid L(M) \text{ is decidable}\}$
 
 Prove that $A \leq_T A'$ for any language $A$.
 
-*Hint*: How can a machine with oracle $A'$ simulate oracle $A$?
+_Hint_: How can a machine with oracle $A'$ simulate oracle $A$?
 
 ### Exercise 6: Quantifier Counting
 
@@ -499,4 +477,4 @@ Explain intuitively why incomparable Turing degrees exist. Why can't all undecid
 
 ## What's Next?
 
-In the next lesson, we shift from **computability** to **complexity**. We'll ask: among decidable problems, which ones can be solved *efficiently*? This leads us to **Time Complexity** and the foundations of the P vs NP question.
+In the next lesson, we shift from **computability** to **complexity**. We'll ask: among decidable problems, which ones can be solved _efficiently_? This leads us to **Time Complexity** and the foundations of the P vs NP question.

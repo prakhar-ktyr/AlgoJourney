@@ -28,12 +28,12 @@ $$G = (V, \Sigma, R, S)$$
 
 where:
 
-| Component | Description |
-|-----------|-------------|
-| $V$ | A finite set of **variables** (non-terminals) |
-| $\Sigma$ | A finite set of **terminals** (alphabet), where $V \cap \Sigma = \emptyset$ |
-| $R$ | A finite set of **production rules** of the form $A \to \alpha$ where $A \in V$ and $\alpha \in (V \cup \Sigma)^*$ |
-| $S$ | The **start variable**, $S \in V$ |
+| Component | Description                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| $V$       | A finite set of **variables** (non-terminals)                                                                      |
+| $\Sigma$  | A finite set of **terminals** (alphabet), where $V \cap \Sigma = \emptyset$                                        |
+| $R$       | A finite set of **production rules** of the form $A \to \alpha$ where $A \in V$ and $\alpha \in (V \cup \Sigma)^*$ |
+| $S$       | The **start variable**, $S \in V$                                                                                  |
 
 The key restriction that makes a grammar "context-free" is that the left-hand side of every rule is a **single variable**. The variable can be replaced regardless of the surrounding context.
 
@@ -54,9 +54,8 @@ $$S \to aSb \mid \varepsilon$$
 **How it works:**
 
 - $S \Rightarrow \varepsilon$ (when $n = 0$)
-- $S \Rightarrow aSb \Rightarrow aabb$ (when $n = 2$, applying $S \to aSb$ then $S \to \varepsilon$... wait, let's be careful)
-- $S \Rightarrow aSb \Rightarrow ab$ (apply $S \to \varepsilon$ inside)
-- $S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aabb$ (apply $S \to \varepsilon$ inside)
+- $S \Rightarrow aSb \Rightarrow ab$ (when $n = 1$: apply $S \to aSb$ once, then $S \to \varepsilon$)
+- $S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aabb$ (when $n = 2$: apply $S \to aSb$ twice, then $S \to \varepsilon$)
 
 Each application of $S \to aSb$ adds one $a$ on the left and one $b$ on the right, guaranteeing equal counts.
 
@@ -292,15 +291,15 @@ For languages involving counting:
 
 ## Conventions and Notation
 
-| Symbol | Meaning |
-|--------|---------|
-| $A, B, C, \ldots, S$ | Variables (uppercase) |
-| $a, b, c, \ldots$ | Terminals (lowercase) |
-| $\alpha, \beta, \gamma$ | Strings in $(V \cup \Sigma)^*$ |
-| $u, v, w, x, y, z$ | Strings in $\Sigma^*$ (terminal strings) |
-| $\varepsilon$ | Empty string |
-| $\Rightarrow$ | Derives in one step |
-| $\Rightarrow^*$ | Derives in zero or more steps |
+| Symbol                  | Meaning                                  |
+| ----------------------- | ---------------------------------------- |
+| $A, B, C, \ldots, S$    | Variables (uppercase)                    |
+| $a, b, c, \ldots$       | Terminals (lowercase)                    |
+| $\alpha, \beta, \gamma$ | Strings in $(V \cup \Sigma)^*$           |
+| $u, v, w, x, y, z$      | Strings in $\Sigma^*$ (terminal strings) |
+| $\varepsilon$           | Empty string                             |
+| $\Rightarrow$           | Derives in one step                      |
+| $\Rightarrow^*$         | Derives in zero or more steps            |
 
 ---
 
@@ -420,17 +419,17 @@ c) Proving that your grammar generates exactly $L$ (sketch the induction)
 
 Context-free languages are closed under several operations:
 
-| Operation | Closed? | Construction |
-|-----------|---------|--------------|
-| Union | ✓ | $S \to S_1 \mid S_2$ |
-| Concatenation | ✓ | $S \to S_1 S_2$ |
-| Kleene star | ✓ | $S \to SS_1 \mid \varepsilon$ |
-| Intersection | ✗ | $\{a^n b^n c^m\} \cap \{a^m b^n c^n\} = \{a^n b^n c^n\}$ (not CFL) |
-| Complement | ✗ | By De Morgan: if closed under $\cap$ and $\cup$, would imply $\cap$ closure |
-| Intersection with regular | ✓ | Product construction (PDA $\times$ DFA) |
-| Homomorphism | ✓ | Replace terminals in grammar |
-| Inverse homomorphism | ✓ | PDA construction |
-| Reversal | ✓ | Reverse all rule RHS |
+| Operation                 | Closed? | Construction                                                                |
+| ------------------------- | ------- | --------------------------------------------------------------------------- |
+| Union                     | ✓       | $S \to S_1 \mid S_2$                                                        |
+| Concatenation             | ✓       | $S \to S_1 S_2$                                                             |
+| Kleene star               | ✓       | $S \to SS_1 \mid \varepsilon$                                               |
+| Intersection              | ✗       | $\{a^n b^n c^m\} \cap \{a^m b^n c^n\} = \{a^n b^n c^n\}$ (not CFL)          |
+| Complement                | ✗       | By De Morgan: if closed under $\cap$ and $\cup$, would imply $\cap$ closure |
+| Intersection with regular | ✓       | Product construction (PDA $\times$ DFA)                                     |
+| Homomorphism              | ✓       | Replace terminals in grammar                                                |
+| Inverse homomorphism      | ✓       | PDA construction                                                            |
+| Reversal                  | ✓       | Reverse all rule RHS                                                        |
 
 ### Union Construction
 
@@ -457,6 +456,7 @@ A fundamental theorem in formal language theory:
 $$L \text{ is context-free} \iff L \text{ is recognized by some PDA}$$
 
 This means:
+
 - For every CFG, we can build an equivalent Pushdown Automaton
 - For every PDA, we can build an equivalent CFG
 
@@ -502,16 +502,16 @@ $$D \to \langle t \rangle D \langle /t \rangle \mid \text{text} \mid DD$$
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| CFG definition | $G = (V, \Sigma, R, S)$ with rules $A \to \alpha$ |
-| Derivation | Sequence of rule applications from $S$ to a terminal string |
-| Parse tree | Tree representation of a derivation |
-| Leftmost derivation | Always expand leftmost variable |
-| CFL | Language generated by some CFG |
-| Regular $\subset$ CFL | Every regular language has a CFG |
-| Closure | CFLs closed under $\cup$, concatenation, $*$, but NOT $\cap$ or complement |
-| CFG $\equiv$ PDA | Context-free languages are exactly the PDA-recognizable languages |
+| Concept               | Key Point                                                                  |
+| --------------------- | -------------------------------------------------------------------------- |
+| CFG definition        | $G = (V, \Sigma, R, S)$ with rules $A \to \alpha$                          |
+| Derivation            | Sequence of rule applications from $S$ to a terminal string                |
+| Parse tree            | Tree representation of a derivation                                        |
+| Leftmost derivation   | Always expand leftmost variable                                            |
+| CFL                   | Language generated by some CFG                                             |
+| Regular $\subset$ CFL | Every regular language has a CFG                                           |
+| Closure               | CFLs closed under $\cup$, concatenation, $*$, but NOT $\cap$ or complement |
+| CFG $\equiv$ PDA      | Context-free languages are exactly the PDA-recognizable languages          |
 
 ---
 

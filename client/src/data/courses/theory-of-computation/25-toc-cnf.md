@@ -213,7 +213,7 @@ $$F \to (E) \mid id$$
 
 **Unit productions:** $E \to T$ and $T \to F$ are unit productions!
 
-Unit pairs: $(E, E), (T, T), (F, F), (E, T), (T, F), (E, F)$
+Unit pairs: $(E, E), (T, T), (F, F)$, $(E, T), (T, F), (E, F)$
 
 Non-unit rules:
 
@@ -231,9 +231,9 @@ $$F \to (E) \mid id$$
 
 ### Step 2: TERM
 
-Terminals appearing in rules of length $\geq 2$: $+, *, (, ), id$
+Terminals appearing in rules of length $\geq 2$: $+, *, (, )$
 
-Wait — $id$ is a terminal (a token). Let's treat it as a single terminal symbol.
+$id$ is a single terminal (a token). It only appears on its own, in $F \to id$, and CNF allows rules of that form, so it doesn't need a new variable.
 
 Introduce: $T_+ \to +$, $T_* \to *$, $T_( \to ($, $T_) \to )$
 

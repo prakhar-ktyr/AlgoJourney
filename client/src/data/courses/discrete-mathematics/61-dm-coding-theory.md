@@ -17,10 +17,10 @@ Without coding theory, we'd have no way to detect or fix such errors.
 
 ## Error Detection vs Error Correction
 
-| Capability | What it does | Example |
-|------------|-------------|---------|
-| **Error detection** | Identifies that an error occurred | Parity bit, checksums |
-| **Error correction** | Identifies and fixes errors | Hamming codes, Reed-Solomon |
+| Capability           | What it does                      | Example                     |
+| -------------------- | --------------------------------- | --------------------------- |
+| **Error detection**  | Identifies that an error occurred | Parity bit, checksums       |
+| **Error correction** | Identifies and fixes errors       | Hamming codes, Reed-Solomon |
 
 **Trade-off:** More redundancy → more errors correctable, but lower data rate.
 
@@ -53,16 +53,16 @@ The simplest error-detecting code: add one parity bit.
 
 Add a bit so the total number of 1s is even:
 
-| Data | Parity bit | Codeword |
-|------|-----------|----------|
-| `000` | `0` | `0000` |
-| `001` | `1` | `0011` |
-| `010` | `1` | `0101` |
-| `011` | `0` | `0110` |
-| `100` | `1` | `1001` |
-| `101` | `0` | `1010` |
-| `110` | `0` | `1100` |
-| `111` | `1` | `1111` |
+| Data  | Parity bit | Codeword |
+| ----- | ---------- | -------- |
+| `000` | `0`        | `0000`   |
+| `001` | `1`        | `0011`   |
+| `010` | `1`        | `0101`   |
+| `011` | `0`        | `0110`   |
+| `100` | `1`        | `1001`   |
+| `101` | `0`        | `1010`   |
+| `110` | `0`        | `1100`   |
+| `111` | `1`        | `1111`   |
 
 ### Properties
 
@@ -81,9 +81,9 @@ The simplest error-correcting code: repeat each bit multiple times.
 ### Triple Repetition Code
 
 | Data bit | Codeword |
-|----------|----------|
-| `0` | `000` |
-| `1` | `111` |
+| -------- | -------- |
+| `0`      | `000`    |
+| `1`      | `111`    |
 
 - Minimum distance: $d_{\min} = 3$
 - Corrects: 1-bit errors (majority vote)
@@ -111,9 +111,9 @@ Encodes 4 data bits into 7 bits (3 parity bits added). Rate: $4/7 \approx 0.57$.
 
 Positions are numbered 1–7. Parity bits occupy positions that are powers of 2:
 
-| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|----------|---|---|---|---|---|---|---|
-| Type | $p_1$ | $p_2$ | $d_1$ | $p_3$ | $d_2$ | $d_3$ | $d_4$ |
+| Position | 1     | 2     | 3     | 4     | 5     | 6     | 7     |
+| -------- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| Type     | $p_1$ | $p_2$ | $d_1$ | $p_3$ | $d_2$ | $d_3$ | $d_4$ |
 
 #### Parity Rules
 
@@ -129,9 +129,10 @@ Each parity bit is set so the XOR (parity) of its group is 0.
 
 Data: $d_1 d_2 d_3 d_4 = 1011$
 
-Positions: _ _ 1 _ 0 1 1
+Positions: \_ _ 1 _ 0 1 1
 
 Calculate parity bits:
+
 - $p_1$: positions 1, 3, 5, 7 → $p_1 \oplus 1 \oplus 0 \oplus 1 = 0$ → $p_1 = 0$
 - $p_2$: positions 2, 3, 6, 7 → $p_2 \oplus 1 \oplus 1 \oplus 1 = 0$ → $p_2 = 1$
 - $p_3$: positions 4, 5, 6, 7 → $p_3 \oplus 0 \oplus 1 \oplus 1 = 0$ → $p_3 = 0$
@@ -157,6 +158,7 @@ $$s_2 = r_2 \oplus r_3 \oplus r_6 \oplus r_7$$
 $$s_3 = r_4 \oplus r_5 \oplus r_6 \oplus r_7$$
 
 The syndrome $s = (s_3 s_2 s_1)_2$ gives the position of the error:
+
 - $s = 000$: no error
 - $s = 001$: error in position 1
 - $s = 010$: error in position 2
@@ -169,6 +171,7 @@ The syndrome $s = (s_3 s_2 s_1)_2$ gives the position of the error:
 Sent: `0110011` → Received: `0110111` (bit 5 flipped)
 
 Syndrome:
+
 - $s_1 = 0 \oplus 1 \oplus 1 \oplus 1 = 1$
 - $s_2 = 1 \oplus 1 \oplus 1 \oplus 1 = 0$
 - $s_3 = 0 \oplus 1 \oplus 1 \oplus 1 = 1$
@@ -185,15 +188,11 @@ The generator matrix maps data words to codewords:
 
 $$\mathbf{c} = \mathbf{d} \cdot G$$
 
-For the $(7,4)$ Hamming code:
-
-$$G = \begin{pmatrix} 1 & 1 & 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 & 0 & 0 \\ 1 & 1 & 0 & 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 & 0 & 0 & 1 \end{pmatrix}$$
-
-Wait — let's use systematic form. The $(7,4)$ Hamming code in systematic form:
+For the $(7,4)$ Hamming code in **systematic form**, where the 4 data bits come first and the 3 parity bits last:
 
 $$G = \begin{pmatrix} 1 & 0 & 0 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 & 1 & 1 & 1 \end{pmatrix}$$
 
-Data bits appear directly; parity bits are computed from them.
+Data bits appear directly; parity bits are computed from them. They are the same parity bits as before, only in a different place: the data word $1011$ becomes $1011\,010$, with $p_1 p_2 p_3 = 010$ as in the encoding example.
 
 ### Parity-Check Matrix $H$
 
@@ -210,6 +209,7 @@ The syndrome is $\mathbf{s} = H \cdot \mathbf{r}^T$ where $\mathbf{r}$ is the re
 ### Parameters $[n, k, d]$
 
 A linear code is described by:
+
 - $n$: block length (codeword bits)
 - $k$: dimension (data bits)
 - $d$: minimum distance
@@ -243,6 +243,7 @@ Compact discs use two layers of Reed-Solomon codes (**Cross-Interleaved Reed-Sol
 ### Space Communication
 
 NASA's deep-space probes use powerful codes:
+
 - Voyager: convolutional codes
 - Mars rovers: turbo codes and LDPC codes
 - Achieving near-Shannon-limit performance over billions of kilometers.
@@ -414,15 +415,15 @@ print(f"Valid:        {check_parity(double_err)} (undetected!)")
 
 ```javascript
 function calculateParity(data) {
-    return data.reduce((p, bit) => p ^ bit, 0);
+  return data.reduce((p, bit) => p ^ bit, 0);
 }
 
 function encodeParity(data) {
-    return [...data, calculateParity(data)];
+  return [...data, calculateParity(data)];
 }
 
 function checkParity(received) {
-    return received.reduce((p, bit) => p ^ bit, 0) === 0;
+  return received.reduce((p, bit) => p ^ bit, 0) === 0;
 }
 
 // Demo
@@ -652,26 +653,26 @@ for err_pos in range(7):
 
 ```javascript
 function hammingEncode(data) {
-    const [d1, d2, d3, d4] = data;
-    const p1 = d1 ^ d2 ^ d4;
-    const p2 = d1 ^ d3 ^ d4;
-    const p3 = d2 ^ d3 ^ d4;
-    return [p1, p2, d1, p3, d2, d3, d4];
+  const [d1, d2, d3, d4] = data;
+  const p1 = d1 ^ d2 ^ d4;
+  const p2 = d1 ^ d3 ^ d4;
+  const p3 = d2 ^ d3 ^ d4;
+  return [p1, p2, d1, p3, d2, d3, d4];
 }
 
 function hammingDecode(received) {
-    const r = [...received];
-    const s1 = r[0] ^ r[2] ^ r[4] ^ r[6];
-    const s2 = r[1] ^ r[2] ^ r[5] ^ r[6];
-    const s3 = r[3] ^ r[4] ^ r[5] ^ r[6];
-    const errorPos = s1 + s2 * 2 + s3 * 4;
+  const r = [...received];
+  const s1 = r[0] ^ r[2] ^ r[4] ^ r[6];
+  const s2 = r[1] ^ r[2] ^ r[5] ^ r[6];
+  const s3 = r[3] ^ r[4] ^ r[5] ^ r[6];
+  const errorPos = s1 + s2 * 2 + s3 * 4;
 
-    if (errorPos > 0) {
-        r[errorPos - 1] ^= 1;
-    }
+  if (errorPos > 0) {
+    r[errorPos - 1] ^= 1;
+  }
 
-    const data = [r[2], r[4], r[5], r[6]];
-    return { data, errorPos };
+  const data = [r[2], r[4], r[5], r[6]];
+  return { data, errorPos };
 }
 
 // Demo
@@ -683,14 +684,16 @@ console.log(`Encoded: ${encoded.join("")}`);
 
 // Test error correction at every position
 for (let pos = 0; pos < 7; pos++) {
-    const received = [...encoded];
-    received[pos] ^= 1;
-    const { data: decoded, errorPos } = hammingDecode(received);
-    const correct = decoded.join("") === data.join("");
-    console.log(`  Error at pos ${pos + 1}: ` +
-                `received=${received.join("")} → ` +
-                `syndrome=${errorPos} → ` +
-                `decoded=${decoded.join("")} ${correct ? "✓" : "✗"}`);
+  const received = [...encoded];
+  received[pos] ^= 1;
+  const { data: decoded, errorPos } = hammingDecode(received);
+  const correct = decoded.join("") === data.join("");
+  console.log(
+    `  Error at pos ${pos + 1}: ` +
+      `received=${received.join("")} → ` +
+      `syndrome=${errorPos} → ` +
+      `decoded=${decoded.join("")} ${correct ? "✓" : "✗"}`,
+  );
 }
 ```
 
@@ -745,13 +748,13 @@ class HammingCodeDemo {
 
 ## Comparing Code Parameters
 
-| Code | $[n, k, d]$ | Rate $k/n$ | Corrects | Detects |
-|------|-------------|------------|----------|---------|
-| Parity | $[n+1, n, 2]$ | $n/(n+1)$ | 0 | 1 |
-| Triple repetition | $[3, 1, 3]$ | $1/3$ | 1 | 2 |
-| Hamming $(7,4)$ | $[7, 4, 3]$ | $4/7$ | 1 | 2 |
-| Hamming $(15,11)$ | $[15, 11, 3]$ | $11/15$ | 1 | 2 |
-| Golay | $[23, 12, 7]$ | $12/23$ | 3 | 6 |
+| Code              | $[n, k, d]$   | Rate $k/n$ | Corrects | Detects |
+| ----------------- | ------------- | ---------- | -------- | ------- |
+| Parity            | $[n+1, n, 2]$ | $n/(n+1)$  | 0        | 1       |
+| Triple repetition | $[3, 1, 3]$   | $1/3$      | 1        | 2       |
+| Hamming $(7,4)$   | $[7, 4, 3]$   | $4/7$      | 1        | 2       |
+| Hamming $(15,11)$ | $[15, 11, 3]$ | $11/15$    | 1        | 2       |
+| Golay             | $[23, 12, 7]$ | $12/23$    | 3        | 6       |
 
 Hamming codes are optimal single-error-correcting codes: they achieve the **Hamming bound** (sphere-packing bound) with equality.
 
@@ -766,6 +769,7 @@ Codes meeting this bound are called **perfect codes**. The Hamming codes and the
 ## Shannon's Channel Coding Theorem
 
 Claude Shannon (1948) proved that for any noisy channel, there exists a rate $C$ (channel capacity) such that:
+
 - For any rate $R < C$, there exist codes achieving arbitrarily low error probability.
 - For $R > C$, reliable communication is impossible.
 

@@ -14,10 +14,10 @@ What if a proof isn't just a static document, but a **conversation**? Interactiv
 
 An interactive proof system consists of two parties:
 
-| Party | Power | Role |
-|-------|-------|------|
-| **Prover** ($P$) | Computationally unbounded | Tries to convince Verifier |
-| **Verifier** ($V$) | Polynomial-time, randomized | Decides accept/reject |
+| Party              | Power                       | Role                       |
+| ------------------ | --------------------------- | -------------------------- |
+| **Prover** ($P$)   | Computationally unbounded   | Tries to convince Verifier |
+| **Verifier** ($V$) | Polynomial-time, randomized | Decides accept/reject      |
 
 They exchange **messages** over multiple **rounds**:
 
@@ -129,6 +129,7 @@ After $k$ rounds: $\Pr[\text{cheating prover passes all}] = (1/2)^k$
 Graph Non-Isomorphism is believed to NOT be in NP (no short certificate for non-isomorphism is known). Yet it has an interactive proof!
 
 This demonstrates that $IP$ is likely **strictly more powerful** than $NP$:
+
 - NP: static proof, no randomness
 - IP: dynamic interaction + verifier randomness
 
@@ -164,11 +165,11 @@ Remarkably, the Verifier can check the Prover's claimed count!
 
 ### Converting Logic to Algebra
 
-| Boolean | Arithmetic over $\mathbb{F}$ |
-|---------|------------------------------|
-| $x \wedge y$ | $x \cdot y$ |
-| $x \vee y$ | $1 - (1-x)(1-y) = x + y - xy$ |
-| $\neg x$ | $1 - x$ |
+| Boolean      | Arithmetic over $\mathbb{F}$  |
+| ------------ | ----------------------------- |
+| $x \wedge y$ | $x \cdot y$                   |
+| $x \vee y$   | $1 - (1-x)(1-y) = x + y - xy$ |
+| $\neg x$     | $1 - x$                       |
 
 For $x, y \in \{0, 1\}$, these give the same truth values!
 
@@ -181,6 +182,7 @@ Arithmetization: $\hat{\phi}(x_1, x_2) = 1 - (1 - x_1)(1 - (1-x_2)) = 1 - (1-x_1
 $$= 1 - x_2 + x_1 x_2$$
 
 Verify:
+
 - $\hat{\phi}(0,0) = 1 - 0 + 0 = 1$ ✓ ($\text{TRUE} \vee \text{TRUE}$)
 - $\hat{\phi}(0,1) = 1 - 1 + 0 = 0$ ✓ ($\text{FALSE} \vee \text{FALSE}$)
 - $\hat{\phi}(1,0) = 1 - 0 + 0 = 1$ ✓ ($\text{TRUE} \vee \text{TRUE}$)
@@ -221,6 +223,7 @@ This is one of the most surprising results in complexity theory:
 **$IP \subseteq PSPACE$** (easier direction):
 
 The Verifier is polynomial-time and the proof has polynomially many rounds. We can try all possible Prover strategies in PSPACE:
+
 - For each Verifier message: compute optimal Prover response
 - The optimal strategy maximizes acceptance probability
 - Computing this requires PSPACE (game tree search)
@@ -228,6 +231,7 @@ The Verifier is polynomial-time and the proof has polynomially many rounds. We c
 **$PSPACE \subseteq IP$** (harder direction):
 
 Show that TQBF (the PSPACE-complete problem) has an interactive proof:
+
 1. Arithmetize the quantified Boolean formula
 2. Convert $\forall$ and $\exists$ quantifiers to products and sums over $\{0,1\}$
 3. Apply sum-check protocol (with modifications for quantifiers)
@@ -243,11 +247,11 @@ $$NP \subseteq IP = PSPACE$$
 
 Interactive proofs are **exponentially** more powerful than static NP certificates!
 
-| System | Power |
-|--------|-------|
-| NP (static proof) | $NP$ |
-| IP (interactive + random) | $PSPACE$ |
-| MIP (multi-prover) | $NEXP$ (and more!) |
+| System                    | Power              |
+| ------------------------- | ------------------ |
+| NP (static proof)         | $NP$               |
+| IP (interactive + random) | $PSPACE$           |
+| MIP (multi-prover)        | $NEXP$ (and more!) |
 
 ---
 
@@ -260,6 +264,7 @@ Interactive proofs convince the Verifier that $x \in L$. But what if the Prover 
 ### Definition (Informal)
 
 A **zero-knowledge proof** for $L$ is an interactive proof where:
+
 - The Verifier learns that $x \in L$
 - The Verifier learns **nothing else** — anything they could compute after the proof, they could compute without it
 
@@ -281,13 +286,14 @@ The simulator produces output indistinguishable from the real interaction, witho
 Repeat k times:
 1. Prover: Pick random permutation σ, send H = σ(G_0) to Verifier
 2. Verifier: Pick random bit b ∈ {0, 1}, send b to Prover
-3. Prover: 
+3. Prover:
    - If b = 0: send σ (showing H ≅ G_0)
    - If b = 1: send σ ∘ π⁻¹ (showing H ≅ G_1)
 4. Verifier: Check that the permutation maps G_b to H
 ```
 
 **Why zero-knowledge**: A simulator can fake transcripts:
+
 1. Pick random $b$, random permutation $\tau$
 2. Set $H = \tau(G_b)$
 3. Transcript $(H, b, \tau)$ looks identical to real interaction!
@@ -296,12 +302,12 @@ Repeat k times:
 
 ### Applications of Zero-Knowledge
 
-| Domain | Application |
-|--------|-------------|
-| Cryptography | Authentication without revealing password |
-| Blockchain | Private transactions (Zcash, zk-rollups) |
-| Voting | Proof of valid vote without revealing choice |
-| Identity | Prove age > 18 without revealing birthdate |
+| Domain       | Application                                  |
+| ------------ | -------------------------------------------- |
+| Cryptography | Authentication without revealing password    |
+| Blockchain   | Private transactions (Zcash, zk-rollups)     |
+| Voting       | Proof of valid vote without revealing choice |
+| Identity     | Prove age > 18 without revealing birthdate   |
 
 ---
 
@@ -310,6 +316,7 @@ Repeat k times:
 **zk-SNARK** = Zero-Knowledge Succinct Non-Interactive Argument of Knowledge
 
 Properties:
+
 - **Succinct**: proof is tiny (constant size, ~hundreds of bytes)
 - **Non-interactive**: single message from Prover to Verifier
 - **Zero-knowledge**: reveals nothing beyond truth of statement
@@ -331,6 +338,7 @@ Trade-off: Require a "trusted setup" or use newer constructions (zk-STARKs).
 ### Definition
 
 $PCP(r(n), q(n))$ = class of languages with proofs where Verifier:
+
 - Uses $r(n)$ random bits
 - Reads $q(n)$ bits of the proof
 - Decides accept/reject
@@ -340,6 +348,7 @@ $PCP(r(n), q(n))$ = class of languages with proofs where Verifier:
 $$NP = PCP(O(\log n), O(1))$$
 
 **Translation**: Every NP proof can be rewritten into a special format such that:
+
 - The Verifier uses $O(\log n)$ random bits
 - Reads only $O(1)$ proof bits (say, 3 bits!)
 - If $w \in L$: $\exists$ proof that Verifier accepts with probability 1
@@ -354,6 +363,7 @@ A polynomial-length proof verified by reading just **3 bits**! The randomness is
 The PCP theorem implies:
 
 **Gap-producing reductions**: Can transform SAT instances so that:
+
 - Satisfiable → at least $(1-\varepsilon)$ fraction of clauses satisfiable
 - Unsatisfiable → at most $s$ fraction satisfiable
 
@@ -386,7 +396,7 @@ Even more powerful than single-prover IP!
 
 The key: Verifier can "cross-examine" the provers (ask them the same question independently, check for consistency).
 
-### MIP* (Entangled Provers)
+### MIP\* (Entangled Provers)
 
 If provers share quantum entanglement:
 
@@ -410,12 +420,11 @@ $$MA: \quad P \xrightarrow{m} V \xrightarrow{\text{random check}}$$
 
 ### Key Results
 
-- $AM = IP$ with only 2 rounds! (Goldwasser-Sipser)
+- **Public coins are enough** (Goldwasser-Sipser): any interactive proof with $k$ rounds can be turned into one with public coins and 2 more rounds, so $IP[k] \subseteq AM[k+2]$.
 
-Actually: for any constant $k$:
+- **Constant rounds collapse to two** (Babai-Moran): for any constant $k \geq 2$:
+
 $$AM[k] = AM[2] = AM$$
-
-Constant rounds of interaction can be collapsed to just TWO rounds!
 
 - $NP \subseteq MA \subseteq AM \subseteq \Pi_2^P$
 - If $coNP \subseteq AM$, then polynomial hierarchy collapses
@@ -424,15 +433,15 @@ Constant rounds of interaction can be collapsed to just TWO rounds!
 
 ## Summary of Proof System Power
 
-| Proof System | Power | Key Feature |
-|-------------|-------|-------------|
-| NP | NP | Static certificate |
-| MA | $\supseteq$ NP | Prover first, then random check |
-| AM | $\supseteq$ MA | Random challenge, then proof |
-| IP | PSPACE | Multiple rounds + randomness |
-| MIP | NEXP | Multiple non-communicating provers |
-| MIP* | RE | Entangled provers (quantum) |
-| PCP | NP | Constant query bits |
+| Proof System | Power          | Key Feature                        |
+| ------------ | -------------- | ---------------------------------- |
+| NP           | NP             | Static certificate                 |
+| MA           | $\supseteq$ NP | Prover first, then random check    |
+| AM           | $\supseteq$ MA | Random challenge, then proof       |
+| IP           | PSPACE         | Multiple rounds + randomness       |
+| MIP          | NEXP           | Multiple non-communicating provers |
+| MIP\*        | RE             | Entangled provers (quantum)        |
+| PCP          | NP             | Constant query bits                |
 
 ---
 
@@ -441,6 +450,7 @@ Constant rounds of interaction can be collapsed to just TWO rounds!
 ### Verified Computation
 
 Weak client delegates computation to powerful server:
+
 1. Server computes result
 2. Server provides interactive proof of correctness
 3. Client verifies (much cheaper than computing!)
@@ -456,6 +466,7 @@ Weak client delegates computation to powerful server:
 ### Complexity-Theoretic Significance
 
 Interactive proofs changed our understanding of:
+
 - The nature of "proof" and "knowledge"
 - What can be verified efficiently
 - The power of randomness in verification
@@ -466,26 +477,33 @@ Interactive proofs changed our understanding of:
 ## Exercises
 
 ### Exercise 1: IP vs NP
+
 Explain why the GNI protocol cannot be converted into a standard NP certificate.
 
 ### Exercise 2: Soundness
+
 In the GNI protocol with 20 rounds, what is the maximum probability that a cheating prover convinces the verifier when $G_0 \cong G_1$?
 
 ### Exercise 3: Arithmetization
+
 Arithmetize the formula $\phi(x_1, x_2, x_3) = (x_1 \vee x_2) \wedge (\neg x_1 \vee x_3)$ and compute $\sum_{x \in \{0,1\}^3} \hat{\phi}(x)$.
 
 ### Exercise 4: Zero-Knowledge Simulation
+
 For the Graph Isomorphism ZK protocol, explain why a simulator that doesn't know $\pi$ can still produce valid-looking transcripts.
 
 ### Exercise 5: PCP
+
 If $NP = PCP(O(\log n), O(1))$ and the verifier uses 10 random bits and queries 3 proof bits, what is the maximum proof length the verifier can access?
 
-*Hint*: With 10 random bits, there are $2^{10}$ possible query patterns.
+_Hint_: With 10 random bits, there are $2^{10}$ possible query patterns.
 
 ### Exercise 6: IP = PSPACE Direction
+
 Prove that $IP \subseteq PSPACE$ by showing how to compute the optimal prover strategy.
 
 ### Exercise 7: Multi-Prover Advantage
+
 Explain intuitively why two non-communicating provers are more powerful than one: what "cheating strategy" does separation prevent?
 
 ---

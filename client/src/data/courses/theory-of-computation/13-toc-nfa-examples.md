@@ -67,7 +67,7 @@ The NFA needs to "know" when it's reading the second-to-last symbol. But it does
 
 Final: $\{q_0\}$ — no accept state → **Reject** ✗
 
-Wait — let's check. "0100": second-to-last is 0, not 1. Correct!
+This is correct: the second-to-last symbol of $0100$ is 0, not 1.
 
 ### Trace: $w = 0110$
 
@@ -91,7 +91,9 @@ An equivalent DFA must track the last two symbols at all times, requiring **at l
 
 ## Example 2: Contains "aab" OR "bba"
 
-**Language:** $L = \{w \in \{a, b\}^* \mid w \text{ contains "aab" or "bba" as a substring}\}$
+**Language:**
+
+$$L = \{w \in \{a, b\}^* \mid w \text{ contains "aab" or "bba" as a substring}\}$$
 
 ### NFA Design
 
@@ -293,7 +295,7 @@ $|Q_1| + |Q_2|$ states (no new states needed, just new transitions).
 
 ### Construction
 
-$$N = (Q_1 \cup \{q_0\}, \Sigma, \delta, q_0, \{q_0\})$$
+$$N = (Q_1 \cup \{q_0\}, \Sigma, \delta, q_0, F_1 \cup \{q_0\})$$
 
 where $q_0$ is a **new** start state (also an accept state), and:
 
@@ -306,25 +308,26 @@ All other transitions remain as in $N_1$.
 ### Diagram
 
 ```
-                    ε (loop back)
-                ┌──────────────────┐
-                ▼                  │
-→ ((q₀)) --ε-→ [N₁: s₁ → ... → F₁]
+                      ε (loop back)
+                    ┌─────────────┐
+                    ▼             │
+→ ((q₀)) --ε-→ [N₁: s₁ → ... → ((F₁))]
 ```
 
 ### Why It Works
 
 - $q_0$ is accepting (handles $\varepsilon \in L^*$).
 - $q_0 \xrightarrow{\varepsilon} s_1$: can start matching one copy of $L$.
+- The accept states of $N_1$ stay accepting: the string may end after any complete copy.
 - From any accept state of $N_1$, $\varepsilon$-transition back to $s_1$: can start matching another copy.
 - This allows matching $\varepsilon$, or one copy of $L$, or two copies, etc.
 
 ### Why We Need a New Start State
 
-We can't just make $s_1$ accepting (to handle $\varepsilon$), because that might accept strings not in $L^*$. Consider $L = \{ab\}$:
+We can't just make $s_1$ accepting (to handle $\varepsilon$), because the NFA may come back to $s_1$ in the middle of a copy. Consider $L = \{a^n b \mid n \geq 0\}$, where $s_1$ loops on $a$ and moves to the accept state on $b$:
 
-- If we made $s_1$ accepting, the NFA might accept "a" (reach $s_1$ accepting, even though only "ab" is in $L$).
-- A separate $q_0$ that's accepting avoids this problem.
+- If we made $s_1$ accepting, the NFA would accept "a", but every non-empty string in $L^*$ ends in $b$.
+- A separate $q_0$ that no transition leads back to avoids this problem.
 
 ### State Count
 
@@ -342,11 +345,11 @@ These three constructions prove:
 > 2. **Concatenation** ($L_1 \cdot L_2$)
 > 3. **Kleene star** ($L^*$)
 
-| Operation       | Construction                                                              | New States              | New Accept States |
-| --------------- | ------------------------------------------------------------------------- | ----------------------- | ----------------- |
-| $L_1 \cup L_2$  | New start → $\varepsilon$ → both                                          | $\|Q_1\| + \|Q_2\| + 1$ | $F_1 \cup F_2$    |
-| $L_1 \cdot L_2$ | $\varepsilon$ from $F_1$ to $s_2$                                         | $\|Q_1\| + \|Q_2\|$     | $F_2$             |
-| $L^*$           | New start (accept) → $\varepsilon$ → $s_1$; $F_1$ → $\varepsilon$ → $s_1$ | $\|Q_1\| + 1$           | $\{q_0\}$         |
+| Operation       | Construction                                                              | New States              | New Accept States  |
+| --------------- | ------------------------------------------------------------------------- | ----------------------- | ------------------ |
+| $L_1 \cup L_2$  | New start → $\varepsilon$ → both                                          | $\|Q_1\| + \|Q_2\| + 1$ | $F_1 \cup F_2$     |
+| $L_1 \cdot L_2$ | $\varepsilon$ from $F_1$ to $s_2$                                         | $\|Q_1\| + \|Q_2\|$     | $F_2$              |
+| $L^*$           | New start (accept) → $\varepsilon$ → $s_1$; $F_1$ → $\varepsilon$ → $s_1$ | $\|Q_1\| + 1$           | $F_1 \cup \{q_0\}$ |
 
 These are exactly the operations used to build **regular expressions**, which is why regular expressions and finite automata define the same class of languages.
 
@@ -398,7 +401,7 @@ String "aab": $x = "aa"$ (ends in $a$), $y = "b"$ (starts with $b$). Correct!
 
 - New start: $q_0$ (accepting)
 - Added: $\delta(q_0, \varepsilon) = \{s_0\}$, $\delta(s_2, \varepsilon) = \{s_0\}$
-- Accept: $\{q_0\}$
+- Accept: $\{q_0, s_2\}$ (the new start state and the accept state of $N_1$)
 
 ### Trace: $w = abab$
 
@@ -410,19 +413,9 @@ String "aab": $x = "aa"$ (ends in $a$), $y = "b"$ (starts with $b$). Correct!
 | 3    | $\{s_2, s_0\}$ | $a$    | $\delta(s_2,a) \cup \delta(s_0,a) = \emptyset \cup \{s_1\}$ | $\{s_1\}$                          |
 | 4    | $\{s_1\}$      | $b$    | $\{s_2\}$                                                   | ECLOSE($\{s_2\}$) = $\{s_2, s_0\}$ |
 
-Final: $\{s_2, s_0\}$. Is $q_0$ in this set? No. But wait — is $q_0 \in F$? We need $q_0$ in the current states to accept.
+Final: $\{s_2, s_0\}$ contains the accept state $s_2$ → **Accept** ✓
 
-Hmm, let me reconsider. The accept state is $\{q_0\}$, but $q_0$ only appears at initialization. Once we leave via $\varepsilon$ and start reading, $q_0$ can't be reached again unless there's a path back.
-
-We should add: $\delta(s_2, \varepsilon) = \{s_0\}$ — but should it also go back to $q_0$?
-
-Actually, let's reconsider the standard construction: $\delta(s_2, \varepsilon) = \{s_0\}$ (loop back to the start of $N_1$). But the accept set should include states that indicate "we've completed a valid number of repetitions." The clean way: make accept states $\{q_0\} \cup F_1$ where $F_1$'s states get $\varepsilon$-transitions back to $s_0$.
-
-The standard construction sets accept states as $\{q_0\}$ only (for $\varepsilon$), but also adds $F_1$ to the accept set (since after completing any copy, we should accept). Let me use the variant where $F = \{q_0\} \cup F_1$:
-
-With $F = \{q_0, s_2\}$:
-
-- Final states $\{s_2, s_0\}$: $s_2 \in F$ → **Accept** ✓
+The trace also shows why $aba$ is rejected: after three symbols the only active state is $s_1$, in the middle of a copy, and it isn't accepting.
 
 ---
 
@@ -484,7 +477,7 @@ Step 4 — Kleene star $(ab \cup ba)^*$: new start $q_0$ (accepting), $\delta(q_
 
 How many states does your NFA from Exercise 4 have? How many would a DFA need?
 
-**Solution:** The NFA has 8 states. An equivalent DFA (after subset construction and minimization) needs 5 states: one tracking each possible position within the repetition cycle (start, after-a, after-ab/after-ba, after-b, dead).
+**Solution:** The NFA has 8 states. An equivalent DFA (after subset construction and minimization) needs only 4 states: start (also reached after every complete $ab$ or $ba$), after $a$, after $b$, and dead.
 
 ---
 

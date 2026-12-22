@@ -55,15 +55,15 @@ $$P = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$$
 
 where:
 
-| Symbol | Meaning |
-|--------|---------|
-| $Q$ | Finite set of states |
-| $\Sigma$ | Input alphabet |
-| $\Gamma$ | Stack alphabet |
-| $\delta$ | Transition function |
-| $q_0 \in Q$ | Start state |
-| $Z_0 \in \Gamma$ | Initial stack symbol |
-| $F \subseteq Q$ | Set of accept (final) states |
+| Symbol           | Meaning                      |
+| ---------------- | ---------------------------- |
+| $Q$              | Finite set of states         |
+| $\Sigma$         | Input alphabet               |
+| $\Gamma$         | Stack alphabet               |
+| $\delta$         | Transition function          |
+| $q_0 \in Q$      | Start state                  |
+| $Z_0 \in \Gamma$ | Initial stack symbol         |
+| $F \subseteq Q$  | Set of accept (final) states |
 
 ### The Transition Function
 
@@ -74,6 +74,7 @@ $$\delta: Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}(Q
 This means: given a state, an input symbol (or $\varepsilon$), and the top of the stack, the PDA can transition to a new state and replace the stack top with a string of stack symbols.
 
 **Reading $\delta(q, a, X) \ni (p, \gamma)$:**
+
 - Current state: $q$
 - Input symbol read: $a$ (or $\varepsilon$ for no input consumed)
 - Stack top (popped): $X$
@@ -94,12 +95,12 @@ At each step, the PDA:
 
 ### Special Cases of Stack Operations
 
-| Push String $\gamma$ | Effect |
-|----------------------|--------|
-| $\varepsilon$ | Pop only (stack shrinks by 1) |
-| $X$ | Stack unchanged (pop $X$, push $X$ back) |
-| $YX$ | Push $Y$ on top of $X$ (stack grows by 1) |
-| $YZX$ | Push $Y$, $Z$ on top (stack grows by 2) |
+| Push String $\gamma$ | Effect                                    |
+| -------------------- | ----------------------------------------- |
+| $\varepsilon$        | Pop only (stack shrinks by 1)             |
+| $X$                  | Stack unchanged (pop $X$, push $X$ back)  |
+| $YX$                 | Push $Y$ on top of $X$ (stack grows by 1) |
+| $YZX$                | Push $Y$, $Z$ on top (stack grows by 2)   |
 
 **Convention:** When we write "push $YX$", we mean $Y$ is the new top and $X$ is below it.
 
@@ -112,6 +113,7 @@ A **configuration** (or instantaneous description, ID) captures the complete sta
 $$(q, w, \gamma)$$
 
 where:
+
 - $q$ = current state
 - $w$ = remaining input to be read
 - $\gamma$ = current stack contents (leftmost = top)
@@ -137,6 +139,7 @@ There are two equivalent ways a PDA can accept a string:
 $$L(P) = \{w \in \Sigma^* \mid (q_0, w, Z_0) \vdash^* (q_f, \varepsilon, \gamma) \text{ for some } q_f \in F, \gamma \in \Gamma^*\}$$
 
 The PDA accepts $w$ if:
+
 - It starts in $q_0$ with $Z_0$ on the stack
 - After reading all of $w$, it reaches some final state $q_f \in F$
 - The stack contents don't matter
@@ -146,6 +149,7 @@ The PDA accepts $w$ if:
 $$N(P) = \{w \in \Sigma^* \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon) \text{ for some } q \in Q\}$$
 
 The PDA accepts $w$ if:
+
 - It starts in $q_0$ with $Z_0$ on the stack
 - After reading all of $w$, the stack is completely empty
 - The state doesn't matter (no final states needed)
@@ -155,11 +159,13 @@ The PDA accepts $w$ if:
 **Theorem:** For every PDA $P_1$ that accepts by final state, there exists a PDA $P_2$ that accepts the same language by empty stack, and vice versa.
 
 **Proof sketch (final state → empty stack):**
+
 - Add a new state $q_e$ (the "emptying" state)
 - From any final state, add $\varepsilon$-transitions to $q_e$
 - In $q_e$, pop everything off the stack
 
 **Proof sketch (empty stack → final state):**
+
 - Add a new bottom marker $X_0$ below $Z_0$
 - Add a new start state that pushes $Z_0$ on top of $X_0$
 - Add a new final state $q_f$
@@ -186,13 +192,13 @@ $P = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$ where:
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push |
-|-------|-------|-----------|------------|------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ |
-| $q_0$ | $b$ | $A$ | $q_1$ | $\varepsilon$ |
-| $q_1$ | $b$ | $A$ | $q_1$ | $\varepsilon$ |
-| $q_1$ | $\varepsilon$ | $Z_0$ | $q_2$ | $Z_0$ |
+| State | Input         | Stack Top | Next State | Push          |
+| ----- | ------------- | --------- | ---------- | ------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          |
+| $q_0$ | $b$           | $A$       | $q_1$      | $\varepsilon$ |
+| $q_1$ | $b$           | $A$       | $q_1$      | $\varepsilon$ |
+| $q_1$ | $\varepsilon$ | $Z_0$     | $q_2$      | $Z_0$         |
 
 ### Trace on Input $aabb$
 
@@ -235,18 +241,18 @@ $P = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$ where:
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | Push in first half |
-| $q_0$ | $b$ | $Z_0$ | $q_0$ | $BZ_0$ | Push in first half |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | Push in first half |
-| $q_0$ | $a$ | $B$ | $q_0$ | $AB$ | Push in first half |
-| $q_0$ | $b$ | $A$ | $q_0$ | $BA$ | Push in first half |
-| $q_0$ | $b$ | $B$ | $q_0$ | $BB$ | Push in first half |
-| $q_0$ | $\varepsilon$ | any | $q_1$ | same | **Guess middle!** |
-| $q_1$ | $a$ | $A$ | $q_1$ | $\varepsilon$ | Match in second half |
-| $q_1$ | $b$ | $B$ | $q_1$ | $\varepsilon$ | Match in second half |
-| $q_1$ | $\varepsilon$ | $Z_0$ | $q_2$ | $Z_0$ | Accept |
+| State | Input         | Stack Top | Next State | Push          | Comment              |
+| ----- | ------------- | --------- | ---------- | ------------- | -------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | Push in first half   |
+| $q_0$ | $b$           | $Z_0$     | $q_0$      | $BZ_0$        | Push in first half   |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | Push in first half   |
+| $q_0$ | $a$           | $B$       | $q_0$      | $AB$          | Push in first half   |
+| $q_0$ | $b$           | $A$       | $q_0$      | $BA$          | Push in first half   |
+| $q_0$ | $b$           | $B$       | $q_0$      | $BB$          | Push in first half   |
+| $q_0$ | $\varepsilon$ | any       | $q_1$      | same          | **Guess middle!**    |
+| $q_1$ | $a$           | $A$       | $q_1$      | $\varepsilon$ | Match in second half |
+| $q_1$ | $b$           | $B$       | $q_1$      | $\varepsilon$ | Match in second half |
+| $q_1$ | $\varepsilon$ | $Z_0$     | $q_2$      | $Z_0$         | Accept               |
 
 ### Key Insight: Non-Determinism
 
@@ -268,11 +274,11 @@ $$\vdash (q_2,\; \varepsilon,\; Z_0) \quad \text{[accept!]}$$
 
 ### Key Difference
 
-| Feature | DPDA | NPDA |
-|---------|------|------|
-| Transitions | At most one choice | Multiple choices |
-| Power | Recognizes DCFLs | Recognizes all CFLs |
-| Equivalent? | **NO!** DPDA $\subsetneq$ NPDA | — |
+| Feature     | DPDA                           | NPDA                |
+| ----------- | ------------------------------ | ------------------- |
+| Transitions | At most one choice             | Multiple choices    |
+| Power       | Recognizes DCFLs               | Recognizes all CFLs |
+| Equivalent? | **NO!** DPDA $\subsetneq$ NPDA | —                   |
 
 ### DPDA $\neq$ NPDA (Unlike DFA = NFA!)
 
@@ -285,6 +291,7 @@ $$\text{DCFL} \subsetneq \text{CFL}$$
 ### Languages Recognized by DPDAs
 
 DPDAs recognize **deterministic context-free languages (DCFLs)**, which include:
+
 - All regular languages
 - $\{a^n b^n \mid n \geq 0\}$
 - Most programming language grammars
@@ -302,6 +309,7 @@ $$q \xrightarrow{a,\; X \;/\; \gamma} p$$
 meaning: in state $q$, reading $a$, with $X$ on top, go to $p$ and replace $X$ with $\gamma$.
 
 Notation:
+
 - $a, X / \gamma$: read $a$, pop $X$, push $\gamma$
 - $\varepsilon, X / \gamma$: don't read input, pop $X$, push $\gamma$
 - $a, X / \varepsilon$: read $a$, pop $X$, push nothing (net: just pop)
@@ -313,29 +321,24 @@ Notation:
 
 ### Language: Matched Parentheses
 
-$L = \{w \in \{(, )\}^* \mid w \text{ is a balanced sequence of parentheses}\}$
+$L = \{w \in \{(, )\}^* \mid w \text{ has balanced parentheses}\}$
 
 **PDA Design:**
-- Push $($ for every $($
-- Pop for every $)$
-- Accept if stack is back to initial marker
+
+- Push a symbol $L$ (for "left parenthesis") for every $($
+- Pop an $L$ for every $)$
+- Accept if the stack is back to the initial marker
 
 Transitions:
-- $\delta(q_0, (, Z_0) = \{(q_0, (Z_0)\}$ — push first $($
-- $\delta(q_0, (, () = \{(q_0, (()\}$ — push subsequent $($
-- $\delta(q_0, ), () = \{(q_0, \varepsilon)\}$ — pop matching $($... wait, this needs care
-- $\delta(q_0, \varepsilon, Z_0) = \{(q_f, Z_0)\}$ — accept when done
 
-Let me redo this cleanly:
+| State | Input         | Stack Top | Next State | Push          |
+| ----- | ------------- | --------- | ---------- | ------------- |
+| $q_0$ | $($           | $Z_0$     | $q_0$      | $LZ_0$        |
+| $q_0$ | $($           | $L$       | $q_0$      | $LL$          |
+| $q_0$ | $)$           | $L$       | $q_0$      | $\varepsilon$ |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         |
 
-| State | Input | Stack Top | Next State | Push |
-|-------|-------|-----------|------------|------|
-| $q_0$ | $($ | $Z_0$ | $q_0$ | $LZ_0$ |
-| $q_0$ | $($ | $L$ | $q_0$ | $LL$ |
-| $q_0$ | $)$ | $L$ | $q_0$ | $\varepsilon$ |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ |
-
-where $L$ represents a left parenthesis on the stack.
+There is no transition for reading $)$ with $Z_0$ on top. So a $)$ that has nothing to match makes the PDA reject.
 
 ---
 
@@ -410,24 +413,24 @@ This language requires $a$'s and $c$'s to match, with any number of $b$'s in bet
 
 ### PDA Design
 
-$P = (\{q_0, q_1, q_2, q_f\}, \{a, b, c\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$
+$$P = (\{q_0, q_1, q_2, q_f\}, \{a, b, c\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_f\})$$
 
 ### Transitions
 
-| State | Input | Stack Top | Next State | Push | Comment |
-|-------|-------|-----------|------------|------|---------|
-| $q_0$ | $a$ | $Z_0$ | $q_0$ | $AZ_0$ | Push for $a$ |
-| $q_0$ | $a$ | $A$ | $q_0$ | $AA$ | Push for $a$ |
-| $q_0$ | $b$ | $A$ | $q_1$ | $A$ | Switch to $b$'s (keep stack) |
-| $q_0$ | $b$ | $Z_0$ | $q_1$ | $Z_0$ | $b$'s with no $a$'s |
-| $q_0$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Skip $b$'s, pop for $c$ |
-| $q_0$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Accept (zero $a$'s and $c$'s) |
-| $q_1$ | $b$ | $A$ | $q_1$ | $A$ | More $b$'s (stack unchanged) |
-| $q_1$ | $b$ | $Z_0$ | $q_1$ | $Z_0$ | More $b$'s (no $a$'s case) |
-| $q_1$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Switch to $c$'s, pop |
-| $q_1$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | No $c$'s needed (n=0) |
-| $q_2$ | $c$ | $A$ | $q_2$ | $\varepsilon$ | Pop for each $c$ |
-| $q_2$ | $\varepsilon$ | $Z_0$ | $q_f$ | $Z_0$ | Done, accept |
+| State | Input         | Stack Top | Next State | Push          | Comment                       |
+| ----- | ------------- | --------- | ---------- | ------------- | ----------------------------- |
+| $q_0$ | $a$           | $Z_0$     | $q_0$      | $AZ_0$        | Push for $a$                  |
+| $q_0$ | $a$           | $A$       | $q_0$      | $AA$          | Push for $a$                  |
+| $q_0$ | $b$           | $A$       | $q_1$      | $A$           | Switch to $b$'s (keep stack)  |
+| $q_0$ | $b$           | $Z_0$     | $q_1$      | $Z_0$         | $b$'s with no $a$'s           |
+| $q_0$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Skip $b$'s, pop for $c$       |
+| $q_0$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Accept (zero $a$'s and $c$'s) |
+| $q_1$ | $b$           | $A$       | $q_1$      | $A$           | More $b$'s (stack unchanged)  |
+| $q_1$ | $b$           | $Z_0$     | $q_1$      | $Z_0$         | More $b$'s (no $a$'s case)    |
+| $q_1$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Switch to $c$'s, pop          |
+| $q_1$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | No $c$'s needed (n=0)         |
+| $q_2$ | $c$           | $A$       | $q_2$      | $\varepsilon$ | Pop for each $c$              |
+| $q_2$ | $\varepsilon$ | $Z_0$     | $q_f$      | $Z_0$         | Done, accept                  |
 
 ### Trace on Input $aabbbcc$
 
@@ -466,6 +469,7 @@ $$L = \{a^i b^j \mid i > j \geq 0\}$$
 ### Exercise 3
 
 Consider the PDA with transitions:
+
 - $\delta(q_0, a, Z_0) = \{(q_0, AZ_0)\}$
 - $\delta(q_0, a, A) = \{(q_0, AA)\}$
 - $\delta(q_0, b, A) = \{(q_1, \varepsilon)\}$
@@ -481,6 +485,7 @@ Explain why the language $\{a^n b^n c^n \mid n \geq 0\}$ cannot be recognized by
 ### Exercise 5
 
 Convert the following PDA (acceptance by final state) to one that accepts by empty stack:
+
 - States: $\{q_0, q_1, q_f\}$, start: $q_0$, final: $\{q_f\}$
 - $\delta(q_0, a, Z_0) = \{(q_0, AZ_0)\}$
 - $\delta(q_0, b, A) = \{(q_1, \varepsilon)\}$
@@ -513,14 +518,14 @@ In this lesson, you learned:
 
 ## Key Formulas
 
-| Concept | Definition |
-|---------|-----------|
-| PDA | $(Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$ |
-| Transition | $\delta: Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}(Q \times \Gamma^*)$ |
-| Configuration | $(q, w, \gamma) \in Q \times \Sigma^* \times \Gamma^*$ |
-| Accept (final state) | $(q_0, w, Z_0) \vdash^* (q_f, \varepsilon, \gamma)$ |
-| Accept (empty stack) | $(q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)$ |
+| Concept              | Definition                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| PDA                  | $(Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)$                                                        |
+| Transition           | $\delta: Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}(Q \times \Gamma^*)$ |
+| Configuration        | $(q, w, \gamma) \in Q \times \Sigma^* \times \Gamma^*$                                            |
+| Accept (final state) | $(q_0, w, Z_0) \vdash^* (q_f, \varepsilon, \gamma)$                                               |
+| Accept (empty stack) | $(q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)$                                            |
 
 ---
 
-*Next lesson: We'll practice PDA design with many more examples and learn systematic strategies!*
+_Next lesson: We'll practice PDA design with many more examples and learn systematic strategies!_

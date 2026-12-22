@@ -16,13 +16,13 @@ A **DFA** is a 5-tuple:
 
 $$M = (Q, \Sigma, \delta, q_0, F)$$
 
-| Component | Name | Description |
-|---|---|---|
-| $Q$ | States | A **finite** set of states |
-| $\Sigma$ | Input alphabet | A **finite** set of input symbols |
-| $\delta$ | Transition function | $\delta : Q \times \Sigma \to Q$ |
-| $q_0$ | Start state | $q_0 \in Q$ (where computation begins) |
-| $F$ | Accept states | $F \subseteq Q$ (final/accepting states) |
+| Component | Name                | Description                              |
+| --------- | ------------------- | ---------------------------------------- |
+| $Q$       | States              | A **finite** set of states               |
+| $\Sigma$  | Input alphabet      | A **finite** set of input symbols        |
+| $\delta$  | Transition function | $\delta : Q \times \Sigma \to Q$         |
+| $q_0$     | Start state         | $q_0 \in Q$ (where computation begins)   |
+| $F$       | Accept states       | $F \subseteq Q$ (final/accepting states) |
 
 ### Key Properties
 
@@ -119,10 +119,10 @@ A table with rows for states and columns for input symbols. Entry at row $q$, co
 
 **Example:** DFA for strings over $\{0, 1\}$ with even number of 0s:
 
-| State | 0 | 1 |
-|---|---|---|
+| State        | 0     | 1     |
+| ------------ | ----- | ----- |
 | $\to$ $*q_0$ | $q_1$ | $q_0$ |
-| $q_1$ | $q_0$ | $q_1$ |
+| $q_1$        | $q_0$ | $q_1$ |
 
 Notation: $\to$ marks start state, $*$ marks accept states.
 
@@ -164,34 +164,34 @@ $$M = (\{q_0, q_1, q_2\}, \{0, 1\}, \delta, q_0, \{q_2\})$$
 
 ### Transition Table
 
-| State | 0 | 1 |
-|---|---|---|
+| State     | 0     | 1     |
+| --------- | ----- | ----- |
 | $\to q_0$ | $q_1$ | $q_0$ |
-| $q_1$ | $q_1$ | $q_2$ |
-| $*q_2$ | $q_1$ | $q_0$ |
+| $q_1$     | $q_1$ | $q_2$ |
+| $*q_2$    | $q_1$ | $q_0$ |
 
 ### Trace Computation
 
 Input: $w = 1001$
 
 | Symbol read | Current state | Next state |
-|---|---|---|
-| — | $q_0$ | — |
-| $1$ | $q_0$ | $q_0$ |
-| $0$ | $q_0$ | $q_1$ |
-| $0$ | $q_1$ | $q_1$ |
-| $1$ | $q_1$ | $q_2$ |
+| ----------- | ------------- | ---------- |
+| —           | $q_0$         | —          |
+| $1$         | $q_0$         | $q_0$      |
+| $0$         | $q_0$         | $q_1$      |
+| $0$         | $q_1$         | $q_1$      |
+| $1$         | $q_1$         | $q_2$      |
 
 Final state: $q_2 \in F$ → **Accept** ✓ (string ends in "01")
 
 Input: $w = 010$
 
 | Symbol read | Current state | Next state |
-|---|---|---|
-| — | $q_0$ | — |
-| $0$ | $q_0$ | $q_1$ |
-| $1$ | $q_1$ | $q_2$ |
-| $0$ | $q_2$ | $q_1$ |
+| ----------- | ------------- | ---------- |
+| —           | $q_0$         | —          |
+| $0$         | $q_0$         | $q_1$      |
+| $1$         | $q_1$         | $q_2$      |
+| $0$         | $q_2$         | $q_1$      |
 
 Final state: $q_1 \notin F$ → **Reject** ✓ (string ends in "10", not "01")
 
@@ -206,6 +206,7 @@ Final state: $q_1 \notin F$ → **Reject** ✓ (string ends in "10", not "01")
 ### Strategy
 
 Track the **parity** of 0s seen so far:
+
 - $q_0$ (even): even number of 0s seen (including zero)
 - $q_1$ (odd): odd number of 0s seen
 
@@ -215,16 +216,17 @@ $$M = (\{q_0, q_1\}, \{0, 1\}, \delta, q_0, \{q_0\})$$
 
 ### Transition Table
 
-| State | 0 | 1 |
-|---|---|---|
+| State      | 0     | 1     |
+| ---------- | ----- | ----- |
 | $\to *q_0$ | $q_1$ | $q_0$ |
-| $q_1$ | $q_0$ | $q_1$ |
+| $q_1$      | $q_0$ | $q_1$ |
 
 ### Key Insight
 
 Reading a $1$ doesn't change the parity of 0s, so we stay in the same state. Reading a $0$ flips the parity, so we switch states.
 
 **Verification:**
+
 - $\varepsilon$: start and stay in $q_0$ → Accept ✓ (0 zeros = even)
 - $1$: $q_0 \to q_0$ → Accept ✓ (0 zeros)
 - $0$: $q_0 \to q_1$ → Reject ✓ (1 zero = odd)
@@ -240,6 +242,7 @@ Reading a $1$ doesn't change the parity of 0s, so we stay in the same state. Rea
 ### Strategy
 
 Track progress towards seeing "aba":
+
 - $q_0$: Haven't started matching (or match was broken)
 - $q_1$: Just saw "$a$" (first character of "aba")
 - $q_2$: Saw "$ab$" (first two characters)
@@ -247,12 +250,12 @@ Track progress towards seeing "aba":
 
 ### Transition Table
 
-| State | $a$ | $b$ |
-|---|---|---|
+| State     | $a$   | $b$   |
+| --------- | ----- | ----- |
 | $\to q_0$ | $q_1$ | $q_0$ |
-| $q_1$ | $q_1$ | $q_2$ |
-| $q_2$ | $q_3$ | $q_0$ |
-| $*q_3$ | $q_3$ | $q_3$ |
+| $q_1$     | $q_1$ | $q_2$ |
+| $q_2$     | $q_3$ | $q_0$ |
+| $*q_3$    | $q_3$ | $q_3$ |
 
 ### Explanation of Tricky Transitions
 
@@ -264,7 +267,9 @@ Track progress towards seeing "aba":
 
 ## Example 4: Binary Numbers Divisible by 3
 
-**Design a DFA** for $L = \{w \in \{0, 1\}^* \mid w \text{ represents a binary number divisible by 3}\}$.
+**Design a DFA** for this language:
+
+$$L = \{w \in \{0, 1\}^* \mid w \text{ represents a binary number divisible by 3}\}$$
 
 (Reading left to right. Leading zeros are allowed. Empty string represents $0$.)
 
@@ -279,23 +284,24 @@ States represent remainders $\{0, 1, 2\}$:
 
 ### Transition Table
 
-| State (remainder) | 0 | 1 |
-|---|---|---|
+| State (remainder)  | 0     | 1     |
+| ------------------ | ----- | ----- |
 | $\to *q_0$ (rem 0) | $q_0$ | $q_1$ |
-| $q_1$ (rem 1) | $q_2$ | $q_0$ |
-| $q_2$ (rem 2) | $q_1$ | $q_2$ |
+| $q_1$ (rem 1)      | $q_2$ | $q_0$ |
+| $q_2$ (rem 2)      | $q_1$ | $q_2$ |
 
 ### Derivation of Transitions
 
 From state $q_r$ (current remainder is $r$):
+
 - Read $0$: new remainder = $(2r + 0) \mod 3 = 2r \mod 3$
 - Read $1$: new remainder = $(2r + 1) \mod 3$
 
 | $r$ | $2r \mod 3$ (read 0) | $(2r+1) \mod 3$ (read 1) |
-|---|---|---|
-| 0 | 0 | 1 |
-| 1 | 2 | 0 |
-| 2 | 1 | 2 |
+| --- | -------------------- | ------------------------ |
+| 0   | 0                    | 1                        |
+| 1   | 2                    | 0                        |
+| 2   | 1                    | 2                        |
 
 ### Verification
 
@@ -321,11 +327,11 @@ Since $\delta$ must be a **total function** (defined for every state-symbol pair
 
 DFA for $L = \{ab\}$ (only the string "$ab$"):
 
-| State | $a$ | $b$ |
-|---|---|---|
-| $\to q_0$ | $q_1$ | $q_{dead}$ |
-| $q_1$ | $q_{dead}$ | $q_2$ |
-| $*q_2$ | $q_{dead}$ | $q_{dead}$ |
+| State      | $a$        | $b$        |
+| ---------- | ---------- | ---------- |
+| $\to q_0$  | $q_1$      | $q_{dead}$ |
+| $q_1$      | $q_{dead}$ | $q_2$      |
+| $*q_2$     | $q_{dead}$ | $q_{dead}$ |
 | $q_{dead}$ | $q_{dead}$ | $q_{dead}$ |
 
 $q_{dead}$ is the dead state — once you're there, you can never reach an accept state.
@@ -357,11 +363,13 @@ Each state encodes a distinct "situation" or piece of information. The number of
 **What to track:** Have we just seen a $0$ that hasn't been followed by $1$ yet?
 
 **States:**
+
 - $q_0$: Normal state (no pending 0)
 - $q_1$: Just read a $0$ (waiting for $1$ to follow)
 - $q_{dead}$: Violation detected (0 not followed by 1)
 
 **Transitions:**
+
 - From $q_0$: read $0$ → $q_1$; read $1$ → $q_0$
 - From $q_1$: read $1$ → $q_0$; read $0$ → $q_{dead}$ (violation: 0 followed by 0)
 - From $q_{dead}$: read anything → $q_{dead}$
@@ -410,6 +418,7 @@ If two states lead to the same future behavior for all possible remaining inputs
 ### Mistake 4: Confusing "Has Seen" with "Ends With"
 
 "Contains 01" vs "ends with 01" require different DFAs:
+
 - "Contains 01": once found, stay in accept state forever
 - "Ends with 01": might leave the accept state if more input comes
 
@@ -425,18 +434,17 @@ If you have a state with two different transitions on the same symbol, that's an
 
 Design a DFA for $L = \{w \in \{0, 1\}^* \mid w \text{ has length divisible by 3}\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 Track $|w| \mod 3$:
 
 States: $\{q_0, q_1, q_2\}$ representing remainder $0, 1, 2$.
 
-| State | 0 | 1 |
-|---|---|---|
+| State      | 0     | 1     |
+| ---------- | ----- | ----- |
 | $\to *q_0$ | $q_1$ | $q_1$ |
-| $q_1$ | $q_2$ | $q_2$ |
-| $q_2$ | $q_0$ | $q_0$ |
+| $q_1$      | $q_2$ | $q_2$ |
+| $q_2$      | $q_0$ | $q_0$ |
 
 Both $0$ and $1$ simply increment the length counter (mod 3).
 
@@ -444,36 +452,35 @@ Accept state: $q_0$ (length $\equiv 0 \pmod{3}$).
 
 Note: $\varepsilon$ is accepted ($|\varepsilon| = 0$, which is divisible by 3). ✓
 
-</details>
+:::
 
 ### Exercise 2
 
 Design a DFA for $L = \{w \in \{a, b\}^* \mid w \text{ starts with } a \text{ and ends with } b\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 States:
+
 - $q_0$: start (nothing read yet)
 - $q_1$: started with $a$, last symbol is $a$
 - $q_2$: started with $a$, last symbol is $b$ (accept)
 - $q_{dead}$: started with $b$ (can never accept)
 
-| State | $a$ | $b$ |
-|---|---|---|
-| $\to q_0$ | $q_1$ | $q_{dead}$ |
-| $q_1$ | $q_1$ | $q_2$ |
-| $*q_2$ | $q_1$ | $q_2$ |
+| State      | $a$        | $b$        |
+| ---------- | ---------- | ---------- |
+| $\to q_0$  | $q_1$      | $q_{dead}$ |
+| $q_1$      | $q_1$      | $q_2$      |
+| $*q_2$     | $q_1$      | $q_2$      |
 | $q_{dead}$ | $q_{dead}$ | $q_{dead}$ |
 
-</details>
+:::
 
 ### Exercise 3
 
 Design a DFA for $L = \{w \in \{0, 1\}^* \mid w \text{ does NOT contain "11"}\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 Track whether we just saw a $1$:
 
@@ -481,31 +488,30 @@ Track whether we just saw a $1$:
 - $q_1$: the last symbol was $1$
 - $q_{dead}$: "11" has been found (reject forever)
 
-| State | 0 | 1 |
-|---|---|---|
-| $\to *q_0$ | $q_0$ | $q_1$ |
-| $*q_1$ | $q_0$ | $q_{dead}$ |
+| State      | 0          | 1          |
+| ---------- | ---------- | ---------- |
+| $\to *q_0$ | $q_0$      | $q_1$      |
+| $*q_1$     | $q_0$      | $q_{dead}$ |
 | $q_{dead}$ | $q_{dead}$ | $q_{dead}$ |
 
 Accept states: $\{q_0, q_1\}$ — accept as long as "11" has NOT appeared.
 
-</details>
+:::
 
 ### Exercise 4
 
 Give the formal 5-tuple definition of a DFA that accepts all binary strings representing even numbers (in standard binary notation, with possible leading zeros). The string "0" represents $0$ (even).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 A binary number is even iff its last digit is $0$.
 
 $$M = (\{q_0, q_1\}, \{0, 1\}, \delta, q_0, \{q_0\})$$
 
-| State | 0 | 1 |
-|---|---|---|
+| State      | 0     | 1     |
+| ---------- | ----- | ----- |
 | $\to *q_0$ | $q_0$ | $q_1$ |
-| $q_1$ | $q_0$ | $q_1$ |
+| $q_1$      | $q_0$ | $q_1$ |
 
 - $q_0$: last symbol read was $0$ (or nothing yet — $\varepsilon$ represents $0$)
 - $q_1$: last symbol read was $1$
@@ -513,20 +519,15 @@ $$M = (\{q_0, q_1\}, \{0, 1\}, \delta, q_0, \{q_0\})$$
 
 Note: $\varepsilon$ is accepted (representing 0, which is even). If you want to require at least one digit, make the start state non-accepting and add another accept state.
 
-</details>
+:::
 
 ### Exercise 5
 
 How many states does a DFA need to recognize $L = \{w \in \{0,1\}^* \mid \text{the 3rd symbol from the right is 1}\}$? Construct it.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
-We need to remember the last 3 symbols. Since each can be $0$ or $1$, we need $2^3 = 8$ states (plus potentially a few states for strings shorter than 3).
-
-States encode the last 3 symbols seen (or fewer if the string is short). Let states be $q_{xyz}$ where $xyz$ are the last 3 symbols.
-
-Actually, the cleanest approach: $8$ states representing all possible 3-bit windows.
+We need to remember the last 3 symbols. Each of them can be $0$ or $1$, so that takes $2^3 = 8$ states, one for each 3-bit window: $q_{xyz}$ means that the last 3 symbols were $xyz$.
 
 States: $\{q_{000}, q_{001}, q_{010}, q_{011}, q_{100}, q_{101}, q_{110}, q_{111}\}$
 
@@ -538,14 +539,13 @@ Start state: $q_{000}$ (assuming we haven't read anything; for strings of length
 
 This DFA has **8 states** (and this is minimal for this language).
 
-</details>
+:::
 
 ### Exercise 6
 
 Prove that $L(M) = \{w \in \{0,1\}^* \mid w \text{ has even number of 0s}\}$ for the DFA $M = (\{q_0, q_1\}, \{0,1\}, \delta, q_0, \{q_0\})$ where $\delta(q_0, 0) = q_1$, $\delta(q_0, 1) = q_0$, $\delta(q_1, 0) = q_0$, $\delta(q_1, 1) = q_1$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Claim:** $\hat{\delta}(q_0, w) = q_0$ iff $|w|_0$ is even.
 
@@ -560,27 +560,28 @@ Prove that $L(M) = \{w \in \{0,1\}^* \mid w \text{ has even number of 0s}\}$ for
 **Case $a = 1$:** $\hat{\delta}(q_0, w') = \delta(\hat{\delta}(q_0, w), 1) = \hat{\delta}(q_0, w)$ (since $\delta(q_i, 1) = q_i$). The number of 0s doesn't change, and neither does the state. ✓
 
 **Case $a = 0$:** $\hat{\delta}(q_0, w') = \delta(\hat{\delta}(q_0, w), 0)$. By the IH:
+
 - If $|w|_0$ is even, then $\hat{\delta}(q_0, w) = q_0$, so $\hat{\delta}(q_0, w') = \delta(q_0, 0) = q_1$. And $|w'|_0 = |w|_0 + 1$ is odd. ✓
 - If $|w|_0$ is odd, then $\hat{\delta}(q_0, w) = q_1$, so $\hat{\delta}(q_0, w') = \delta(q_1, 0) = q_0$. And $|w'|_0 = |w|_0 + 1$ is even. ✓
 
 Therefore $\hat{\delta}(q_0, w) \in F = \{q_0\}$ iff $|w|_0$ is even. $\square$
 
-</details>
+:::
 
 ---
 
 ## Summary
 
-| Concept | Details |
-|---|---|
-| DFA Definition | $M = (Q, \Sigma, \delta, q_0, F)$ |
-| $\delta$ is total | Exactly one transition for each (state, symbol) pair |
-| Processing | Start at $q_0$, follow transitions, accept iff final state $\in F$ |
-| $\hat{\delta}$ | Extends $\delta$ to strings: $\hat{\delta}(q, wa) = \delta(\hat{\delta}(q, w), a)$ |
-| Language | $L(M) = \{w \mid \hat{\delta}(q_0, w) \in F\}$ |
-| Memory | Fixed and finite — only the current state |
-| Dead state | Non-accepting state with all self-loops |
-| Design key | States = distinct information needed about input history |
+| Concept           | Details                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| DFA Definition    | $M = (Q, \Sigma, \delta, q_0, F)$                                                  |
+| $\delta$ is total | Exactly one transition for each (state, symbol) pair                               |
+| Processing        | Start at $q_0$, follow transitions, accept iff final state $\in F$                 |
+| $\hat{\delta}$    | Extends $\delta$ to strings: $\hat{\delta}(q, wa) = \delta(\hat{\delta}(q, w), a)$ |
+| Language          | $L(M) = \{w \mid \hat{\delta}(q_0, w) \in F\}$                                     |
+| Memory            | Fixed and finite — only the current state                                          |
+| Dead state        | Non-accepting state with all self-loops                                            |
+| Design key        | States = distinct information needed about input history                           |
 
 ---
 

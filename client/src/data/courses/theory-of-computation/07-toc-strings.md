@@ -16,12 +16,12 @@ An **alphabet** is a finite, non-empty set of symbols. We denote it by $\Sigma$ 
 
 ### Examples
 
-| Alphabet | Description |
-|----------|-------------|
-| $\Sigma = \{0, 1\}$ | Binary alphabet |
-| $\Sigma = \{a, b, c\}$ | First three Latin letters |
-| $\Sigma = \{0, 1, 2, \ldots, 9\}$ | Decimal digits |
-| $\Sigma = \{a, b, c, \ldots, z\}$ | Lowercase English letters |
+| Alphabet                                                                              | Description                  |
+| ------------------------------------------------------------------------------------- | ---------------------------- |
+| $\Sigma = \{0, 1\}$                                                                   | Binary alphabet              |
+| $\Sigma = \{a, b, c\}$                                                                | First three Latin letters    |
+| $\Sigma = \{0, 1, 2, \ldots, 9\}$                                                     | Decimal digits               |
+| $\Sigma = \{a, b, c, \ldots, z\}$                                                     | Lowercase English letters    |
 | $\Sigma = \{\texttt{0}, \texttt{1}, \texttt{x}, \texttt{y}, \texttt{+}, \texttt{=}\}$ | Custom alphabet for encoding |
 
 ### Key Properties
@@ -52,10 +52,10 @@ $$|w| = |a_1 a_2 \cdots a_n| = n$$
 **Examples** (with $\Sigma = \{0, 1\}$):
 
 | String $w$ | Length $\|w\|$ |
-|---|---|
-| $01101$ | $5$ |
-| $0$ | $1$ |
-| $111$ | $3$ |
+| ---------- | -------------- |
+| $01101$    | $5$            |
+| $0$        | $1$            |
+| $111$      | $3$            |
 
 ### The Empty String
 
@@ -72,6 +72,7 @@ Think of $\varepsilon$ as the "blank page" — it exists, but contains nothing. 
 We write $|w|_a$ to denote the number of occurrences of symbol $a$ in string $w$.
 
 **Example:** If $w = 01001$ over $\Sigma = \{0, 1\}$:
+
 - $|w|_0 = 3$
 - $|w|_1 = 2$
 - $|w| = |w|_0 + |w|_1 = 5$
@@ -89,18 +90,19 @@ $$\text{If } w_1 = a_1 a_2 \cdots a_m \text{ and } w_2 = b_1 b_2 \cdots b_n$$
 $$\text{then } w_1 w_2 = a_1 a_2 \cdots a_m b_1 b_2 \cdots b_n$$
 
 **Examples:**
+
 - $\text{ab} \cdot \text{cd} = \text{abcd}$
 - $011 \cdot 10 = 01110$
 - $w \cdot \varepsilon = \varepsilon \cdot w = w$ (for any string $w$)
 
 ### Properties of Concatenation
 
-| Property | Statement | Meaning |
-|---|---|---|
-| Associativity | $(w_1 w_2) w_3 = w_1 (w_2 w_3)$ | Grouping doesn't matter |
-| Identity | $w \varepsilon = \varepsilon w = w$ | $\varepsilon$ is the identity element |
-| Length | $\|w_1 w_2\| = \|w_1\| + \|w_2\|$ | Lengths add up |
-| NOT commutative | $w_1 w_2 \neq w_2 w_1$ in general | Order matters! |
+| Property        | Statement                           | Meaning                               |
+| --------------- | ----------------------------------- | ------------------------------------- |
+| Associativity   | $(w_1 w_2) w_3 = w_1 (w_2 w_3)$     | Grouping doesn't matter               |
+| Identity        | $w \varepsilon = \varepsilon w = w$ | $\varepsilon$ is the identity element |
+| Length          | $\|w_1 w_2\| = \|w_1\| + \|w_2\|$   | Lengths add up                        |
+| NOT commutative | $w_1 w_2 \neq w_2 w_1$ in general   | Order matters!                        |
 
 **Non-commutativity example:** $\text{ab} \cdot \text{cd} = \text{abcd} \neq \text{cdab} = \text{cd} \cdot \text{ab}$
 
@@ -111,6 +113,7 @@ The **reversal** of $w = a_1 a_2 \cdots a_n$, written $w^R$, is:
 $$w^R = a_n a_{n-1} \cdots a_2 a_1$$
 
 **Examples:**
+
 - $(01101)^R = 10110$
 - $(abc)^R = cba$
 - $\varepsilon^R = \varepsilon$
@@ -134,6 +137,7 @@ $$w^1 = w$$
 $$w^{n+1} = w^n \cdot w = w \cdot w^n$$
 
 **Examples:**
+
 - $(ab)^0 = \varepsilon$
 - $(ab)^1 = ab$
 - $(ab)^2 = abab$
@@ -154,13 +158,13 @@ Let $w = a_1 a_2 \cdots a_n$.
 
 **Example:** Let $w = abcb$.
 
-| Prefixes | Suffixes | Some Substrings |
-|---|---|---|
-| $\varepsilon$ | $\varepsilon$ | $\varepsilon$ |
-| $a$ | $b$ | $a$, $b$, $c$ |
-| $ab$ | $cb$ | $ab$, $bc$, $cb$ |
-| $abc$ | $bcb$ | $abc$, $bcb$ |
-| $abcb$ | $abcb$ | $abcb$ |
+| Prefixes      | Suffixes      | Some Substrings  |
+| ------------- | ------------- | ---------------- |
+| $\varepsilon$ | $\varepsilon$ | $\varepsilon$    |
+| $a$           | $b$           | $a$, $b$, $c$    |
+| $ab$          | $cb$          | $ab$, $bc$, $cb$ |
+| $abc$         | $bcb$         | $abc$, $bcb$     |
+| $abcb$        | $abcb$        | $abcb$           |
 
 ---
 
@@ -175,10 +179,11 @@ $$\Sigma^n = \{a_1 a_2 \cdots a_n \mid a_i \in \Sigma \text{ for all } i\}$$
 $$|\Sigma^n| = |\Sigma|^n$$
 
 **Example** with $\Sigma = \{0, 1\}$:
+
 - $\Sigma^0 = \{\varepsilon\}$ (1 string)
 - $\Sigma^1 = \{0, 1\}$ (2 strings)
 - $\Sigma^2 = \{00, 01, 10, 11\}$ (4 strings)
-- $\Sigma^3 = \{000, 001, 010, 011, 100, 101, 110, 111\}$ (8 strings)
+- $\Sigma^3 = \{000, 001, 010, 011, \allowbreak 100, 101, 110, 111\}$ (8 strings)
 
 ### $\Sigma^*$: The Kleene Star
 
@@ -216,24 +221,24 @@ A language is simply a set of strings. It can be finite or infinite, but each st
 
 Over $\Sigma = \{0, 1\}$:
 
-| Language | Description |
-|---|---|
+| Language                                                      | Description                                |
+| ------------------------------------------------------------- | ------------------------------------------ |
 | $L_1 = \{0, 01, 011, 0111, \ldots\} = \{01^n \mid n \geq 0\}$ | Strings starting with $0$ followed by $1$s |
-| $L_2 = \{w \in \Sigma^* \mid \|w\|_0 = \|w\|_1\}$ | Equal number of $0$s and $1$s |
-| $L_3 = \{w \in \Sigma^* \mid w = w^R\}$ | Palindromes |
-| $L_4 = \Sigma^*$ | All strings (the universal language) |
-| $L_5 = \emptyset$ | No strings (the empty language) |
-| $L_6 = \{\varepsilon\}$ | Only the empty string |
+| $L_2 = \{w \in \Sigma^* \mid \|w\|_0 = \|w\|_1\}$             | Equal number of $0$s and $1$s              |
+| $L_3 = \{w \in \Sigma^* \mid w = w^R\}$                       | Palindromes                                |
+| $L_4 = \Sigma^*$                                              | All strings (the universal language)       |
+| $L_5 = \emptyset$                                             | No strings (the empty language)            |
+| $L_6 = \{\varepsilon\}$                                       | Only the empty string                      |
 
 ### Important Distinction: $\emptyset$ vs $\{\varepsilon\}$
 
 These two languages look similar but are **completely different**:
 
-| | $\emptyset$ | $\{\varepsilon\}$ |
-|---|---|---|
-| Number of strings | $0$ | $1$ |
-| Contains $\varepsilon$? | No | Yes |
-| Description | No string is accepted | Only the empty string is accepted |
+|                         | $\emptyset$           | $\{\varepsilon\}$                 |
+| ----------------------- | --------------------- | --------------------------------- |
+| Number of strings       | $0$                   | $1$                               |
+| Contains $\varepsilon$? | No                    | Yes                               |
+| Description             | No string is accepted | Only the empty string is accepted |
 
 This distinction matters enormously when building automata!
 
@@ -276,6 +281,7 @@ $$L_1 = \{a, ab\}, \quad L_2 = \{b, ba\}$$
 $$L_1 \cdot L_2 = \{ab, aba, abb, abba\}$$
 
 Breakdown:
+
 - $a \cdot b = ab$
 - $a \cdot ba = aba$
 - $ab \cdot b = abb$
@@ -297,10 +303,11 @@ $$L^{n+1} = L^n \cdot L$$
 $L^n$ is the set of all strings formed by concatenating $n$ strings from $L$.
 
 **Example:** If $L = \{ab, c\}$:
+
 - $L^0 = \{\varepsilon\}$
 - $L^1 = \{ab, c\}$
 - $L^2 = \{abab, abc, cab, cc\}$
-- $L^3 = \{ababab, ababc, abcab, abcc, cabab, cabc, ccab, ccc\}$
+- $L^3$ has 8 strings: $ababab$, $ababc$, $abcab$, $abcc$, $cabab$, $cabc$, $ccab$ and $ccc$
 
 ### Kleene Star of a Language
 
@@ -344,11 +351,11 @@ This is equivalent to asking: **is $w \in L(M)$?** where $L(M)$ is the language 
 
 Every computational problem can be reframed as a language membership question:
 
-| Problem | Language |
-|---|---|
-| Is $n$ prime? | $L = \{w \in \{0,1\}^* \mid w$ is binary encoding of a prime$\}$ |
-| Is graph $G$ connected? | $L = \{\langle G \rangle \mid G$ is a connected graph$\}$ |
-| Does program $P$ halt? | $L = \{\langle P \rangle \mid P$ halts on empty input$\}$ |
+| Problem                 | Language                                                         |
+| ----------------------- | ---------------------------------------------------------------- |
+| Is $n$ prime?           | $L = \{w \in \{0,1\}^* \mid w$ is binary encoding of a prime$\}$ |
+| Is graph $G$ connected? | $L = \{\langle G \rangle \mid G$ is a connected graph$\}$        |
+| Does program $P$ halt?  | $L = \{\langle P \rangle \mid P$ halts on empty input$\}$        |
 
 The Chomsky hierarchy classifies languages by the computational power needed to decide membership:
 
@@ -358,20 +365,20 @@ $$\text{Regular} \subset \text{Context-Free} \subset \text{Context-Sensitive} \s
 
 ## Summary Table
 
-| Concept | Notation | Definition |
-|---|---|---|
-| Alphabet | $\Sigma$ | Finite, non-empty set of symbols |
-| String | $w$ | Finite sequence of symbols from $\Sigma$ |
-| Empty string | $\varepsilon$ | Unique string of length $0$ |
-| Length | $\|w\|$ | Number of symbols in $w$ |
-| Concatenation | $w_1 w_2$ | $w_1$ followed by $w_2$ |
-| Reversal | $w^R$ | $w$ written backwards |
-| Power | $w^n$ | $w$ concatenated $n$ times |
-| All strings | $\Sigma^*$ | Set of all finite strings over $\Sigma$ |
-| Language | $L \subseteq \Sigma^*$ | Any set of strings |
-| Language concat | $L_1 \cdot L_2$ | $\{xy \mid x \in L_1, y \in L_2\}$ |
-| Kleene star | $L^*$ | Zero or more concatenations from $L$ |
-| Complement | $\bar{L}$ | $\Sigma^* - L$ |
+| Concept         | Notation               | Definition                               |
+| --------------- | ---------------------- | ---------------------------------------- |
+| Alphabet        | $\Sigma$               | Finite, non-empty set of symbols         |
+| String          | $w$                    | Finite sequence of symbols from $\Sigma$ |
+| Empty string    | $\varepsilon$          | Unique string of length $0$              |
+| Length          | $\|w\|$                | Number of symbols in $w$                 |
+| Concatenation   | $w_1 w_2$              | $w_1$ followed by $w_2$                  |
+| Reversal        | $w^R$                  | $w$ written backwards                    |
+| Power           | $w^n$                  | $w$ concatenated $n$ times               |
+| All strings     | $\Sigma^*$             | Set of all finite strings over $\Sigma$  |
+| Language        | $L \subseteq \Sigma^*$ | Any set of strings                       |
+| Language concat | $L_1 \cdot L_2$        | $\{xy \mid x \in L_1, y \in L_2\}$       |
+| Kleene star     | $L^*$                  | Zero or more concatenations from $L$     |
+| Complement      | $\bar{L}$              | $\Sigma^* - L$                           |
 
 ---
 
@@ -381,8 +388,7 @@ $$\text{Regular} \subset \text{Context-Free} \subset \text{Context-Sensitive} \s
 
 Let $\Sigma = \{a, b\}$. List all strings in $\Sigma^*$ of length $\leq 3$ in canonical order.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 Length 0: $\varepsilon$
 
@@ -394,31 +400,30 @@ Length 3: $aaa, aab, aba, abb, baa, bab, bba, bbb$
 
 Total: $1 + 2 + 4 + 8 = 15$ strings.
 
-</details>
+:::
 
 ### Exercise 2
 
 Let $L_1 = \{a, bb\}$ and $L_2 = \{b, ab\}$. Compute $L_1 \cdot L_2$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 $$L_1 \cdot L_2 = \{ab, aab, bbb, bbab\}$$
 
 Breakdown:
+
 - $a \cdot b = ab$
 - $a \cdot ab = aab$
 - $bb \cdot b = bbb$
 - $bb \cdot ab = bbab$
 
-</details>
+:::
 
 ### Exercise 3
 
 Let $L = \{a, b\}$. What is $L^3$?
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 $L^3$ = all strings of length 3 over $\{a, b\}$:
 
@@ -426,14 +431,13 @@ $$L^3 = \{aaa, aab, aba, abb, baa, bab, bba, bbb\}$$
 
 In general, $\{a, b\}^n = \{a, b\}^n$ (all strings of length $n$ over $\{a, b\}$) since every element of $L$ has length 1.
 
-</details>
+:::
 
 ### Exercise 4
 
 Prove: For any language $L$, $L^* = L^* \cdot L^*$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **($\subseteq$):** If $w \in L^*$, then $w = w \cdot \varepsilon$ where $w \in L^*$ and $\varepsilon \in L^*$ (since $\varepsilon \in L^0 \subseteq L^*$). So $w \in L^* \cdot L^*$.
 
@@ -441,14 +445,13 @@ Prove: For any language $L$, $L^* = L^* \cdot L^*$.
 
 Therefore $L^* = L^* \cdot L^*$. $\square$
 
-</details>
+:::
 
 ### Exercise 5
 
 Is the following true or false? $\emptyset^+ = \emptyset$
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **True.** $\emptyset^+ = \emptyset^1 \cup \emptyset^2 \cup \emptyset^3 \cup \cdots$
 
@@ -458,20 +461,19 @@ So $\emptyset^+ = \emptyset \cup \emptyset \cup \cdots = \emptyset$.
 
 Note the contrast: $\emptyset^* = \{\varepsilon\}$ but $\emptyset^+ = \emptyset$.
 
-</details>
+:::
 
 ### Exercise 6
 
 Let $\Sigma = \{0, 1\}$ and $L = \{w \in \Sigma^* \mid |w| \text{ is even}\}$. Describe $\bar{L}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 $\bar{L} = \Sigma^* - L = \{w \in \Sigma^* \mid |w| \text{ is odd}\}$
 
 This is the set of all binary strings with odd length.
 
-</details>
+:::
 
 ---
 

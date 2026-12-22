@@ -486,21 +486,14 @@ if (fork() == 0) {
 ```
 
 :::details Solution
-Let's trace step by step:
-
-- After first `fork()`: 2 processes
-- After second `fork()`: 4 processes
-- After third `fork()`: 8 processes, but only 4 of them (the children where `fork() == 0`) execute the inner `fork()`
-- After inner `fork()`: 4 children create 4 more = 8 + 4 = **12 total processes**
-
-Wait — let's recount carefully:
 
 1. Start: 1 process
-2. `fork()` → 2 processes
-3. `fork()` → 4 processes
-4. `fork()` → 8 processes (4 parents + 4 children)
-5. Only 4 children (where return == 0) call `fork()` → 4 + 4 = 8, plus the 4 parents = **12 total processes**
-   :::
+2. First `fork()`: 2 processes
+3. Second `fork()`: 4 processes
+4. Third `fork()`: 8 processes. The 4 that called it get the child's PID, and the 4 new children get 0.
+5. Only those 4 children enter the `if` and call the inner `fork()`, which adds 4 more: 8 + 4 = **12 total processes**
+
+:::
 
 **Exercise 3:** Use the `/proc` filesystem (or `ps`) to find the PID, parent PID, and state of your current shell process. What is the chain of ancestors back to PID 1?
 

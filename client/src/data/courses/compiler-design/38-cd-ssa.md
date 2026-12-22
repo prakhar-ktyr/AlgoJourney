@@ -34,10 +34,10 @@ x3 = x2 * 2
 
 SSA makes def-use chains explicit:
 
-| Without SSA | With SSA |
-|-------------|----------|
-| Hard to tell which definition reaches which use | Each use refers to exactly one definition |
-| Need separate data-flow analysis | Relationships are immediate from variable names |
+| Without SSA                                     | With SSA                                        |
+| ----------------------------------------------- | ----------------------------------------------- |
+| Hard to tell which definition reaches which use | Each use refers to exactly one definition       |
+| Need separate data-flow analysis                | Relationships are immediate from variable names |
 
 ### Benefits for Optimization
 
@@ -63,6 +63,7 @@ y = x + 3;
 ```
 
 In SSA:
+
 ```
 if condition goto L1 else L2
 
@@ -103,6 +104,7 @@ Phi functions are **not real instructions** — they are a notational device. Th
 Add version numbers (subscripts) to each definition and its uses:
 
 **Original:**
+
 ```c
 a = 5;
 b = a + 1;
@@ -111,6 +113,7 @@ c = a + b;
 ```
 
 **SSA (straight-line code — no phi needed):**
+
 ```
 a1 = 5
 b1 = a1 + 1
@@ -123,6 +126,7 @@ c1 = a2 + b1
 For code with branches:
 
 **Original:**
+
 ```c
 a = 0;
 if (flag) {
@@ -135,6 +139,7 @@ c = a + b;
 ```
 
 **SSA:**
+
 ```
 a1 = 0
 if flag goto L1 else L2
@@ -151,7 +156,7 @@ L3: a3 = φ(a2, a1)
     c1 = a3 + b3
 ```
 
-Wait — in the else branch, `a` wasn't assigned, so we use the version from before the if: $a_1$. The phi function selects correctly.
+The else branch doesn't assign `a`, so the version that arrives from there is still the one from before the `if`: $a_1$. That's why the phi function for `a` chooses between $a_2$ and $a_1$.
 
 ---
 
@@ -194,6 +199,7 @@ $$DF(A) = \{B \mid A \text{ dominates a predecessor of } B, \text{ but } A \text
 ### Placing Phi Functions
 
 For each variable $v$ defined in block $B$:
+
 1. For each block $D$ in $DF(B)$: insert $\phi$ for $v$ at the start of $D$
 2. Since the $\phi$ itself is a new definition of $v$ in $D$, repeat for $DF(D)$
 3. Continue until no new phi functions are needed (fixed point)
@@ -206,7 +212,7 @@ Use a stack for each variable to track the current version:
 def rename(block):
     for phi in block.phi_functions:
         phi.target = new_version(phi.variable)
-    
+
     for instr in block.instructions:
         # Replace uses with current version
         for use in instr.uses:
@@ -214,16 +220,16 @@ def rename(block):
         # Replace definition with new version
         if instr.defines:
             instr.target = new_version(instr.variable)
-    
+
     # Fill in phi arguments in successor blocks
     for succ in block.successors:
         for phi in succ.phi_functions:
             phi.add_argument(current_version(phi.variable), block)
-    
+
     # Recurse into children in dominance tree
     for child in dominator_tree_children(block):
         rename(child)
-    
+
     # Pop versions added in this block
     pop_versions(block)
 ```
@@ -233,6 +239,7 @@ def rename(block):
 ## Complete Example
 
 **Original code:**
+
 ```c
 int x = 1;
 int y = 2;
@@ -244,6 +251,7 @@ while (x < 10) {
 ```
 
 **Control Flow Graph:**
+
 ```
 B1: x = 1        →  B2
     y = 2
@@ -257,18 +265,21 @@ B4: (use y)
 ```
 
 **Dominance tree:**
+
 ```
 B1 → B2 → B3
          → B4
 ```
 
 **Dominance frontiers:**
+
 - $DF(B3) = \{B2\}$ (B3 doesn't dominate B2, but B3's successor is B2)
 - $DF(B1) = \emptyset$
 
 Variables `x` and `y` are defined in B1 and B3, so phi functions needed at $DF(B3) = \{B2\}$.
 
 **SSA form:**
+
 ```
 B1: x1 = 1
     y1 = 2
@@ -286,6 +297,7 @@ B4: (use y3)
 ```
 
 Note how the phi functions in B2 merge values from:
+
 - B1 (initial values $x_1$, $y_1$)
 - B3 (updated values $x_2$, $y_2$)
 
@@ -316,6 +328,7 @@ After `x2 = x1`, replace all uses of `x2` with `x1`, then remove the copy.
 Before generating machine code, we must eliminate phi functions. The standard approach inserts **copy instructions** along predecessor edges:
 
 **SSA:**
+
 ```
 B1: ... goto B3
 B2: ... goto B3
@@ -323,6 +336,7 @@ B3: x3 = φ(x1, x2)
 ```
 
 **After phi elimination:**
+
 ```
 B1: ...
     x3 = x1      ← copy inserted
@@ -343,7 +357,7 @@ A **critical edge** goes from a block with multiple successors to a block with m
 Before:          After splitting:
 B1 → B3          B1 → B1' → B3
 B2 → B3          B2 → B2' → B3
-(B1 has 2 succs) 
+(B1 has 2 succs)
 ```
 
 ---
@@ -376,19 +390,20 @@ Notice the explicit phi instruction with labeled predecessors.
 
 ## Summary
 
-| Concept | Description |
-|---------|-------------|
-| SSA | Each variable assigned exactly once |
-| Phi function | Merges values at join points: $\phi(v_1, v_2, \ldots)$ |
-| Dominance | Block A dominates B if all paths to B go through A |
-| Dominance frontier | Where to insert phi functions |
-| Phi elimination | Replace phi with copies on predecessor edges |
+| Concept            | Description                                            |
+| ------------------ | ------------------------------------------------------ |
+| SSA                | Each variable assigned exactly once                    |
+| Phi function       | Merges values at join points: $\phi(v_1, v_2, \ldots)$ |
+| Dominance          | Block A dominates B if all paths to B go through A     |
+| Dominance frontier | Where to insert phi functions                          |
+| Phi elimination    | Replace phi with copies on predecessor edges           |
 
 ---
 
 ## Exercises
 
 1. **Convert to SSA form:**
+
    ```c
    x = 5;
    y = x + 1;
@@ -397,17 +412,21 @@ Notice the explicit phi instruction with labeled predecessors.
    }
    z = x + y;
    ```
+
    Show the phi functions and variable versions.
 
 2. **Draw the dominance tree** for this CFG:
+
    ```
    Entry → B1 → B2 → B4
                 B2 → B3 → B4
    B1 → B3
    ```
+
    Compute $DF(B1)$, $DF(B2)$, $DF(B3)$.
 
 3. **Perform constant propagation** on this SSA code:
+
    ```
    x1 = 3
    y1 = 5
@@ -416,12 +435,14 @@ Notice the explicit phi instruction with labeled predecessors.
    ```
 
 4. **Eliminate phi functions** from:
+
    ```
    B1: a1 = 10, goto B3
    B2: a2 = 20, goto B3
    B3: a3 = φ(a1, a2)
        b1 = a3 + 1
    ```
+
    Show the copies inserted on each edge.
 
 5. **Explain** why SSA makes dead code elimination trivial compared to non-SSA code.

@@ -23,6 +23,7 @@ Each string has one $a$ on the left and one $b$ on the right of a smaller string
 $$S \to aSb \mid ab$$
 
 **Verification:**
+
 - $S \Rightarrow ab$ ✓ ($n=1$)
 - $S \Rightarrow aSb \Rightarrow aabb$ ✓ ($n=2$)
 - $S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaabbb$ ✓ ($n=3$)
@@ -34,6 +35,7 @@ Each application adds one $a$ and two $b$'s:
 $$S \to aSbb \mid \varepsilon$$
 
 **Verification:**
+
 - $S \Rightarrow \varepsilon$ ✓ ($n=0$)
 - $S \Rightarrow aSbb \Rightarrow abb$ ✓ ($n=1$)
 - $S \Rightarrow aSbb \Rightarrow aaSbbbb \Rightarrow aabbbb$ ✓ ($n=2$)
@@ -77,6 +79,7 @@ $$S_2 \to S_2 b \mid Bb$$
 $$B \to aBb \mid \varepsilon$$
 
 **Explanation:**
+
 - $A$ generates $\{a^k b^k \mid k \geq 0\}$
 - $S_1 \to aS_1 \mid aA$ ensures at least one extra $a$ before the matched portion
 - Similarly, $S_2$ ensures at least one extra $b$ after the matched portion
@@ -114,46 +117,26 @@ $$B \to bBc \mid \varepsilon$$
 
 ### Example: $L = \{a^i b^j c^k d^l \mid i + l = j + k\}$
 
-Rewrite: $i - j = k - l$, meaning the difference between $a$'s and $b$'s equals the difference between $c$'s and $d$'s.
+Compare the number of $a$'s with the number of $b$'s. Either way, the string splits into two independent segments.
 
-Case 1: $i \geq j$ and $k \geq l$ (both differences positive, say $= m$):
+**Case 1: $i \geq j$.** Let $m = i - j$. Then $k = l + m$, and the string is
 
-Strings look like: $a^j \cdot a^m \cdot b^j \cdot c^l \cdot c^m \cdot d^l$
+$$\underbrace{a^m \, a^j b^j \, c^m}_{P} \; \underbrace{c^l d^l}_{Q}$$
 
-Case 2: $i \leq j$ and $k \leq l$ (both differences negative):
+**Case 2: $i \leq j$.** Let $m = j - i$. Then $l = k + m$, and the string is
 
-A simpler approach — rewrite as $i + k = j + l - 2m$... Actually, let's use a cleaner construction:
+$$\underbrace{a^i b^i}_{R} \; \underbrace{b^m \, c^k d^k \, d^m}_{T}$$
 
-$$S \to XY$$
-$$X \to aXd \mid Z$$
-$$Z \to aZc \mid W$$
-$$W \to bWc \mid \varepsilon$$
-$$Y \to bYd \mid \varepsilon$$
+One grammar covers both cases:
 
-Hmm, this gets complex. Let's use a different factoring:
+$$S \to PQ \mid RT$$
+$$P \to aPc \mid R$$
+$$T \to bTd \mid Q$$
+$$R \to aRb \mid \varepsilon$$
+$$Q \to cQd \mid \varepsilon$$
 
-Since $i + l = j + k$, rearrange as $i - j = k - l$. Let $m = i - j$:
-
-- If $m \geq 0$: $i = j + m$ and $k = l + m$, giving strings $a^{j+m} b^j c^{l+m} d^l$
-- If $m < 0$: let $m' = -m$, giving $a^j b^{j+m'} c^l d^{l+m'}$... this is getting complicated.
-
-Better approach: $i + l = j + k$ means total "outside" equals total "inside":
-
-$$S \to aSd \mid T$$
-$$T \to aTc \mid U$$
-$$U \to bUc \mid V$$
-$$V \to bVd \mid \varepsilon$$
-
-Wait — this doesn't handle all orderings. For languages with complex constraints, sometimes we need multiple variables tracking different "debts."
-
-**Simpler verified construction:**
-
-$$S \to AB$$
-$$A \to aAb \mid C$$
-$$C \to aC \mid D$$
-$$D \to Db \mid \varepsilon$$
-
-Actually, let's move on to cleaner examples and return to this pattern.
+- $R$ generates $a^n b^n$, and $Q$ generates $c^n d^n$
+- $P$ wraps $R$ in matching $a$'s and $c$'s, and $T$ wraps $Q$ in matching $b$'s and $d$'s
 
 ---
 
@@ -171,6 +154,7 @@ Actually, let's move on to cleaner examples and return to this pattern.
 The DFA has states: $q_0$ (haven't seen 0), $q_1$ (seen 0, haven't seen 01), $q_2$ (seen 01, accept).
 
 Transitions:
+
 - $\delta(q_0, 0) = q_1, \quad \delta(q_0, 1) = q_0$
 - $\delta(q_1, 0) = q_1, \quad \delta(q_1, 1) = q_2$
 - $\delta(q_2, 0) = q_2, \quad \delta(q_2, 1) = q_2$
@@ -194,6 +178,7 @@ $$R_0 \Rightarrow 0R_1 \Rightarrow 00R_1 \Rightarrow 001R_2 \Rightarrow 001$$
 Sometimes it's easier to design a grammar for the complement and then work backwards. However, note that CFLs are **not** closed under complement, so this doesn't always work.
 
 For regular languages (which are CFLs), you can:
+
 1. Build a DFA for the complement
 2. Convert that DFA to a CFG
 
@@ -229,10 +214,12 @@ Strings with at least as many $a$'s as $b$'s.
 
 $$S \to aS \mid aSbS \mid bSaS \mid \varepsilon$$
 
-Or more cleanly, define $E$ for equal counts and build on it:
+Another way is to define $E$ for equal counts and build on it:
 
-$$S \to aS \mid E$$
+$$S \to EaS \mid E$$
 $$E \to aEbE \mid bEaE \mid \varepsilon$$
+
+Each use of $S \to EaS$ adds one extra $a$, with a balanced stretch in front of it. (Using $S \to aS$ instead would miss strings such as $baa$, where the extra $a$ comes last.)
 
 ---
 
@@ -243,6 +230,7 @@ Each $a$ corresponds to 2 or 3 $b$'s:
 $$S \to aSbb \mid aSbbb \mid \varepsilon$$
 
 **Verification:**
+
 - $n$ applications give $a^n b^k$ where each step adds 2 or 3 $b$'s
 - Minimum $b$'s: $2n$ (always choose $bb$)
 - Maximum $b$'s: $3n$ (always choose $bbb$)
@@ -264,50 +252,22 @@ This generates $a^i b^i b^k c^k = a^i b^{i+k} c^k$ where $j = i + k$. ✓
 
 ### Worked Example 4: $L = \{w \in \{a,b\}^* \mid w \neq w^R\}$ (Non-palindromes)
 
-A string is a non-palindrome if there exists some position where the character differs from its mirror position. If the string has length $n$ and position $k$ (from start) differs from position $k$ (from end):
-
-$$S \to aXb \mid bXa \mid aSa \mid bSb$$
-
-Wait — this isn't quite right because $S$ should ensure at least one mismatch exists.
-
-**Correct grammar:**
-
-$$S \to AB \mid BA$$
-$$A \to aAa \mid aAb \mid bAa \mid bAb \mid a$$
-$$B \to aAa \mid aAb \mid bAa \mid bAb \mid b$$
-
-Hmm, this is getting convoluted. Cleaner approach:
-
-$$S \to aMb \mid bMa$$
-$$M \to aMa \mid aMb \mid bMa \mid bMb \mid a \mid b \mid \varepsilon$$
-
-**Explanation:**
-- $S$ ensures the outermost characters mismatch (one is $a$, other is $b$)
-- $M$ generates any string (acts as $\Sigma^*$)
-
-**Verification:** Any non-palindrome $w$ of length $\geq 2$ has some pair of mirror positions that differ. Repeatedly peel off matching outer characters until you reach a mismatch. The outer matched characters are handled by extending $M$, and the mismatch is captured by $S$.
-
-Actually, the grammar should be:
-
-$$S \to aXb \mid bXa$$
-$$X \to aXa \mid aXb \mid bXa \mid bXb \mid a \mid b \mid \varepsilon$$
-
-This generates strings of the form $a \cdot (\text{anything}) \cdot b$ or $b \cdot (\text{anything}) \cdot a$. But this only catches mismatches at the outermost position!
-
-**Correct grammar (handling any mirror position):**
-
-$$S \to aAb \mid bAa$$
-$$A \to aAa \mid bAb \mid aAb \mid bAa \mid a \mid b \mid \varepsilon$$
-
-No wait — we need the outer context to match until the mismatch:
+A string is a non-palindrome if some symbol differs from the one in the mirror position. So compare the string from the outside in: some outer pairs match, then comes a pair that differs, and after that anything is allowed.
 
 $$S \to aSa \mid bSb \mid aAb \mid bAa$$
-$$A \to aA \mid bA \mid a \mid b \mid \varepsilon$$
+$$A \to aA \mid bA \mid \varepsilon$$
 
-**This works!**
-- $S \to aSa \mid bSb$: match outer characters (they're the same in mirror)
-- $S \to aAb \mid bAa$: at this position, the mirror characters differ
-- $A$: anything of any length fills the remaining middle
+- $S \to aSa \mid bSb$: this pair matches, so keep looking further in
+- $S \to aAb \mid bAa$: this pair differs, so the string can't be a palindrome
+- $A$: generates any string at all for the middle
+
+$S$ has no $\varepsilon$-rule, so every derivation has to use a pair that differs.
+
+**Derivation of** $aaba$ (the outer pair matches, the inner pair doesn't):
+
+$$S \Rightarrow aSa \Rightarrow aaAba \Rightarrow aaba$$
+
+**Common mistake:** using only $S \to aAb \mid bAa$. That generates just the strings whose first and last symbols differ, so it misses $aaba$.
 
 ---
 
@@ -342,65 +302,7 @@ $$B_2 \to bbB_2 \mid \varepsilon$$
 
 Strings over $\{0, 1, \#\}$ with exactly one $\#$ separating two binary strings of different lengths.
 
-$$S \to S_1 \mid S_2$$
-
-**Case 1:** $|x| > |y|$ — more bits before the $\#$:
-
-$$S_1 \to D S_1 D \mid D T$$
-$$T \to DT \mid D\#$$
-
-Hmm, let me think more carefully.
-
-**Better approach:**
-
-$$S \to S_1 \mid S_2$$
-$$S_1 \to AS_1 \mid A\#B$$
-
-No — let's use a matched-length core and add extras.
-
-$$S \to S_1 \mid S_2$$
-$$S_1 \to DS_1D \mid D\#E \mid DE\#$$
-
-Let me restart with a cleaner formulation:
-
-$$S \to L \mid R$$
-
-$L$ generates strings where left side is longer:
-
-$$L \to DL D \mid D M \#$$
-$$M \to DM D \mid D$$
-
-$R$ generates strings where right side is longer:
-
-$$R \to DR D \mid \# N D$$
-$$N \to DN D \mid D$$
-
-Where $D \to 0 \mid 1$ (a digit).
-
-Actually the cleanest:
-
-$$S \to S_1 \mid S_2$$
-$$S_1 \to DS_1 \mid A\#B \quad \text{(extra on left)}$$
-$$S_2 \to S_2D \mid A\#B \quad \text{(extra on right)}$$
-
-Hmm, this allows multiple $\#$'s. Let me be more careful:
-
-$$S \to XD \mid DY$$
-$$X \to DXD \mid \#$$
-$$Y \to DYD \mid \#$$
-$$D \to 0 \mid 1$$
-
-**Verification:**
-- $X$ matches one symbol on each side of $\#$, so $X \Rightarrow^* d_1 d_2 \cdots d_k \# d_1' \cdots d_k'$ with equal length sides
-- $XD$ adds one extra on the right: right side longer
-- $DY$ adds one extra on the left: left side longer
-
-Wait, $XD$ would put an extra $D$ after the entire thing. Let me fix:
-
-$$S \to S_1 \mid S_2$$
-$$S_1 \to DS_1D \mid D\# \mid DD\# \mid D\#\varepsilon$$
-
-This is getting unwieldy. Here's a cleaner standard construction:
+One side has to be longer, which gives two cases. In each, first generate one symbol on both sides at a time, then add the extra symbols on the longer side:
 
 $$S \to S_1 \mid S_2$$
 $$S_1 \to DS_1D \mid T_1$$
@@ -410,14 +312,15 @@ $$T_2 \to T_2D \mid \#D$$
 $$D \to 0 \mid 1$$
 
 **Explanation:**
-- $S_1$: generates matched-length prefixes on both sides, then $T_1$ adds extra on left
-- $S_2$: generates matched-length prefixes on both sides, then $T_2$ adds extra on right
+
+- $S_1$ ($|x| > |y|$): generates equally many symbols on both sides, then $T_1$ adds at least one extra on the left
+- $S_2$ ($|x| < |y|$): generates equally many symbols on both sides, then $T_2$ adds at least one extra on the right
 
 ---
 
 ### Worked Example 7: $L = \{a^i b^j c^k \mid i \neq j \text{ and } j \neq k\}$
 
-This is actually **not** context-free! It can be shown using closure properties and the pumping lemma that this language is not a CFL.
+This one is **not** context-free! It can be shown using closure properties and the pumping lemma that this language is not a CFL.
 
 However, $\{a^i b^j c^k \mid i \neq j \text{ or } j \neq k\}$ **is** context-free (union of two CFLs). Don't confuse AND with OR in these constraints!
 
@@ -472,6 +375,7 @@ Design a CFG for $L = \{w \in \{a,b,c\}^* \mid |w|_a = |w|_b + |w|_c\}$.
 ### Problem 5
 
 Convert the following NFA to a CFG. The NFA over $\{0, 1\}$:
+
 - States: $\{q_0, q_1, q_2\}$, start: $q_0$, accept: $\{q_2\}$
 - $\delta(q_0, 0) = \{q_0, q_1\}$, $\delta(q_0, 1) = \{q_0\}$
 - $\delta(q_1, 1) = \{q_2\}$
@@ -481,9 +385,9 @@ Convert the following NFA to a CFG. The NFA over $\{0, 1\}$:
 
 ### Problem 6
 
-Design a CFG for $L = \{a^i b^j c^k d^l \mid i + l = j + k\}$.
+Design a CFG for $L = \{a^i b^j c^k d^l \mid i + j = k + l\}$.
 
-**Hint:** Rearrange as $i - j = k - l$. Consider cases based on sign.
+**Hint:** The first $a$ pairs with the last $d$. What happens when the $a$'s run out before the $d$'s, or the other way round?
 
 ---
 
@@ -517,13 +421,13 @@ Design a CFG for the language of all regular expressions over alphabet $\{a, b\}
 
 ## Summary
 
-| Technique | Pattern | Use When |
-|-----------|---------|----------|
-| Recursive | $S \to aSb$ | Matched nesting |
-| Union | $S \to S_1 \mid S_2$ | Language splits into cases |
-| Concatenation | $S \to AB$ | Independent segments |
-| DFA → CFG | $R_i \to aR_j$ | Language is regular |
-| Marker | Balance tracking | Counting constraints |
+| Technique     | Pattern              | Use When                   |
+| ------------- | -------------------- | -------------------------- |
+| Recursive     | $S \to aSb$          | Matched nesting            |
+| Union         | $S \to S_1 \mid S_2$ | Language splits into cases |
+| Concatenation | $S \to AB$           | Independent segments       |
+| DFA → CFG     | $R_i \to aR_j$       | Language is regular        |
+| Marker        | Balance tracking     | Counting constraints       |
 
 ---
 

@@ -307,11 +307,11 @@ New transition: $\delta(10, \varepsilon) = \{11\}$
 Start: 7, accept: 12.
 New transition: $\delta(8, \varepsilon) = \{9\}$
 
-Wait — but Property 3 says the accept state has no outgoing transitions. Actually, when we concatenate, state 8 is **no longer** the accept state. We connect it to the next part, and only state 12 is the final accept.
+State 8 now has an outgoing transition. That doesn't break Property 3 (the accept state has no outgoing transitions), because after the concatenation state 8 is **no longer** the accept state. Only state 12 is.
 
 ### Final NFA Summary
 
-The complete NFA has **12 states** (and $|R| = 7$ symbols/operators, so $2 \times 7 = 14$ is the upper bound — we're under it).
+The complete NFA has **12 states**. The regex has $|R| = 8$ symbols and operators (four letters, a union, a star and two concatenations), so the upper bound is $2 \times 8 = 16$, and we're under it.
 
 **Verification:** Let's trace the string "aba":
 

@@ -185,13 +185,19 @@ Let's walk through it concretely with $P$ = "is non-empty":
 6. If $M$ accepts $w$: $L(M') = \Sigma^* \neq \emptyset$ → $\langle M' \rangle \in L_P$ ✓
 7. If $M$ doesn't accept $w$: $L(M') = \emptyset$ → $\langle M' \rangle \notin L_P$ ✓
 
-Now with $P$ = "is regular":
+Now with $P$ = "is regular", a property that the empty language does have:
 
-1. $P = \{L \mid L \text{ is regular}\}$
-2. $\emptyset \notin P$? Actually $\emptyset$ IS regular! So we use $\overline{P}$ = "is not regular"
-3. Or WLOG assume $\emptyset \in P$ and adjust: since some r.e. language is NOT regular (like $\{0^n1^n\}$), some r.e. language NOT in $P$ exists too. Either way, the proof works.
+1. $P = \{L \mid L \text{ is regular}\}$, and $\emptyset \in P$, so we work with the complement $\overline{P}$ = "is not regular"
+2. $\emptyset \notin \overline{P}$ ✓
+3. Choose $L_0 = \{0^n1^n \mid n \geq 0\}$ (which is in $\overline{P}$), with $M_0$ recognizing it
+4. Given $\langle M, w \rangle$, build $M'$:
+   - $M'(x)$: simulate $M$ on $w$; if it accepts, simulate $M_0$ on $x$ and accept if $M_0$ does
+5. If $M$ accepts $w$: $L(M') = L_0$, which is not regular → $\langle M' \rangle \in L_{\overline{P}}$ ✓
+6. If $M$ doesn't accept $w$: $L(M') = \emptyset$, which is regular → $\langle M' \rangle \notin L_{\overline{P}}$ ✓
 
-The proof is flexible — just pick $L_0 \in P$ and ensure $\emptyset \notin P$ (or flip).
+So $L_{\overline{P}}$ is undecidable, and therefore $L_P$ is too.
+
+The recipe is always the same: make sure the property you work with doesn't hold for $\emptyset$ (switch to the complement if it does), then pick any $L_0$ that has it.
 
 ---
 

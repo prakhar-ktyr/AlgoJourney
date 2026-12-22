@@ -266,11 +266,7 @@ $k=1$: $T[1][1] = \{B\}$, $T[2][4] = \{B\}$
 
 $k=2$: $T[1][2] = \{S, A\}$, $T[3][4] = \{S, C\}$
 
-- $B \to CC$? Need $C \in T[1][2]$ — no.
-- $S \to BC$? Need $B \in T[1][2]$ — no.
-- Hmm... Let me check: $A \to BA$? No, need $B$ and $A$.
-
-Actually wait — no matches from this split.
+- The possible pairs are $SS$, $SC$, $AS$ and $AC$, and no rule produces any of them.
 
 $k=3$: $T[1][3] = \emptyset$, $T[4][4] = \{B\}$
 
@@ -466,8 +462,7 @@ $$C \to AB \mid b$$
 
 Parse the string $w = abab$ using CYK. Is $w \in L(G)$?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Base case:**
 
@@ -515,20 +510,19 @@ $T[2][4]$:
 $T[1][4]$:
 
 - $k=1$: $T[1][1]=\{A\}$, $T[2][4]=\{B\}$ — $S \to AB$ ✓ → $S$; $C \to AB$ ✓ → $C$
-- $k=2$: $T[1][2]=\{S,C\}$, $T[3][4]=\{S,C\}$ — no rules $? \to SS$, $? \to SC$, $? \to CS$, $? \to CC$? Hmm, none match.
+- $k=2$: $T[1][2]=\{S,C\}$, $T[3][4]=\{S,C\}$ — the possible pairs are $SS$, $SC$, $CS$ and $CC$, and no rule produces any of them
 - $k=3$: $T[1][3]=\{S\}$, $T[4][4]=\{B,C\}$ — no rules $? \to SB$ or $? \to SC$
 - → $T[1][4] = \{S, C\}$
 
 Since $S \in T[1][4]$, yes, $w = abab \in L(G)$. ✓
 
-</details>
+:::
 
 ### Exercise 2
 
 Using the grammar from Example 1, determine if $w = aab$ is in $L(G)$.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **Base case:**
 
@@ -561,20 +555,19 @@ $T[1][3]$:
 
 $S \notin T[1][3]$, so $aab \notin L(G)$. ✗
 
-</details>
+:::
 
 ### Exercise 3
 
 What is the time complexity of CYK for a string of length 100 with a grammar having 50 rules?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 Time = $O(n^3 \cdot |R|) = O(100^3 \cdot 50) = O(1{,}000{,}000 \cdot 50) = O(50{,}000{,}000)$
 
 That's 50 million operations — easily feasible for a modern computer (runs in well under a second).
 
-</details>
+:::
 
 ---
 

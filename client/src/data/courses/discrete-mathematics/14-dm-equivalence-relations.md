@@ -21,6 +21,7 @@ We often use the symbol $\sim$ for equivalence relations, writing $a \sim b$ to 
 ### Real-World Analogy
 
 Think of sorting laundry by color:
+
 - **Reflexive:** Every shirt is the same color as itself.
 - **Symmetric:** If shirt A is the same color as shirt B, then shirt B is the same color as shirt A.
 - **Transitive:** If shirt A matches shirt B's color, and shirt B matches shirt C's color, then shirt A matches shirt C's color.
@@ -40,11 +41,13 @@ $$a \equiv b \pmod{n} \iff n \mid (a - b)$$
 This means $a$ and $b$ have the same remainder when divided by $n$.
 
 **Verification for $n = 3$:**
+
 - **Reflexive:** $a - a = 0$, and $3 \mid 0$ ✓
 - **Symmetric:** If $3 \mid (a - b)$, then $3 \mid (-(a-b)) = (b - a)$ ✓
 - **Transitive:** If $3 \mid (a-b)$ and $3 \mid (b-c)$, then $3 \mid ((a-b) + (b-c)) = (a-c)$ ✓
 
 The equivalence classes are:
+
 - $[0] = \{\ldots, -6, -3, 0, 3, 6, 9, \ldots\}$ (remainder 0)
 - $[1] = \{\ldots, -5, -2, 1, 4, 7, 10, \ldots\}$ (remainder 1)
 - $[2] = \{\ldots, -4, -1, 2, 5, 8, 11, \ldots\}$ (remainder 2)
@@ -88,6 +91,7 @@ This groups lines by their slope/direction.
 ### Non-Example: "Is Friends With"
 
 On a set of people, "is friends with" is typically:
+
 - **Reflexive:** Debatable (are you friends with yourself?)
 - **Symmetric:** Usually yes (on social media, at least)
 - **Transitive:** NO! Your friend's friend isn't necessarily your friend.
@@ -147,6 +151,7 @@ Each subset $A_i$ is called a **block** or **cell** of the partition.
 ### Real-World Analogy
 
 Think of dividing students into study groups:
+
 - Every student must be in exactly one group (no one left out, no one in two groups).
 - The groups together account for everyone.
 - That's a partition of the class.
@@ -156,12 +161,14 @@ Think of dividing students into study groups:
 **Set:** $A = \{1, 2, 3, 4, 5, 6\}$
 
 **Valid partitions:**
+
 - $\{\{1, 2\}, \{3, 4\}, \{5, 6\}\}$ — pairs
 - $\{\{1, 3, 5\}, \{2, 4, 6\}\}$ — odd/even
 - $\{\{1\}, \{2\}, \{3\}, \{4\}, \{5\}, \{6\}\}$ — singletons (finest partition)
 - $\{\{1, 2, 3, 4, 5, 6\}\}$ — one block (coarsest partition)
 
 **Invalid partitions:**
+
 - $\{\{1, 2\}, \{3, 4\}\}$ — missing 5 and 6
 - $\{\{1, 2, 3\}, \{3, 4, 5, 6\}\}$ — element 3 appears in two blocks
 - $\{\{1, 2\}, \emptyset, \{3, 4, 5, 6\}\}$ — contains an empty set
@@ -175,6 +182,7 @@ This is one of the most elegant results in discrete mathematics:
 > **Theorem:** There is a one-to-one correspondence between equivalence relations on a set $A$ and partitions of $A$.
 
 This means:
+
 1. **Every equivalence relation induces a partition:** The equivalence classes form a partition.
 2. **Every partition induces an equivalence relation:** Define $a \sim b$ iff $a$ and $b$ are in the same block.
 
@@ -183,6 +191,7 @@ This means:
 Given an equivalence relation $\sim$ on $A$, the collection of all distinct equivalence classes $\{[a] : a \in A\}$ is a partition of $A$.
 
 **Why?**
+
 - Each class is non-empty (reflexivity ensures $a \in [a]$).
 - Classes cover $A$ (every element is in its own class).
 - Classes are disjoint (we proved this above).
@@ -194,6 +203,7 @@ Given a partition $\mathcal{P} = \{A_1, A_2, \ldots\}$ of $A$, define:
 $$a \sim b \iff a \text{ and } b \text{ are in the same block of } \mathcal{P}$$
 
 **Verification:**
+
 - **Reflexive:** $a$ is in the same block as itself ✓
 - **Symmetric:** If $a$ and $b$ are in the same block, so are $b$ and $a$ ✓
 - **Transitive:** If $a, b$ are in block $A_i$ and $b, c$ are in the same block as $b$ (which is $A_i$), then $a, c$ are both in $A_i$ ✓
@@ -242,13 +252,13 @@ $$|A/{\sim}| = m \quad \text{and} \quad k_1 + k_2 + \cdots + k_m = n$$
 
 How many equivalence relations exist on a set of size $n$? This equals the number of partitions of an $n$-element set, given by the **Bell number** $B_n$:
 
-| $n$ | $B_n$ | Partitions |
-|-----|--------|------------|
-| 1 | 1 | $\{\{1\}\}$ |
-| 2 | 2 | $\{\{1,2\}\}$, $\{\{1\},\{2\}\}$ |
-| 3 | 5 | $\{\{1,2,3\}\}$, $\{\{1,2\},\{3\}\}$, $\{\{1,3\},\{2\}\}$, $\{\{2,3\},\{1\}\}$, $\{\{1\},\{2\},\{3\}\}$ |
-| 4 | 15 | |
-| 5 | 52 | |
+| $n$ | $B_n$ | Partitions                                                                                              |
+| --- | ----- | ------------------------------------------------------------------------------------------------------- |
+| 1   | 1     | $\{\{1\}\}$                                                                                             |
+| 2   | 2     | $\{\{1,2\}\}$, $\{\{1\},\{2\}\}$                                                                        |
+| 3   | 5     | $\{\{1,2,3\}\}$, $\{\{1,2\},\{3\}\}$, $\{\{1,3\},\{2\}\}$, $\{\{2,3\},\{1\}\}$, $\{\{1\},\{2\},\{3\}\}$ |
+| 4   | 15    |                                                                                                         |
+| 5   | 52    |                                                                                                         |
 
 Bell numbers grow rapidly — there's no simple closed form, but they satisfy the recurrence:
 
@@ -462,9 +472,8 @@ class UnionFind {
 
 // Example: Congruence mod 4 on {0, 1, ..., 15}
 const A = Array.from({ length: 16 }, (_, i) => i);
-const mod4 = (a, b) => (a - b) % 4 === 0 && (a - b) % 4 === 0
-  ? true
-  : (((a - b) % 4) + 4) % 4 === 0;
+const mod4 = (a, b) =>
+  (a - b) % 4 === 0 && (a - b) % 4 === 0 ? true : (((a - b) % 4) + 4) % 4 === 0;
 
 const uf = new UnionFind(A);
 for (let i = 0; i < A.length; i++) {
@@ -653,10 +662,11 @@ Let's trace through a concrete example in both directions.
 
 **Given:** On $A = \{1, 2, 3, 4, 5, 6\}$, define $a \sim b \iff a \equiv b \pmod{3}$.
 
-**Step 1:** Identify the relation pairs (partial list):
-$(1,1), (1,4), (4,1), (4,4), (2,2), (2,5), (5,2), (5,5), (3,3), (3,6), (6,3), (6,6)$
+**Step 1:** Identify the relation pairs:
+$(1,1), (1,4), (4,1), (4,4)$, $(2,2), (2,5), (5,2), (5,5)$, $(3,3), (3,6), (6,3), (6,6)$
 
 **Step 2:** Find equivalence classes:
+
 - $[1] = \{1, 4\}$ (remainder 1 when divided by 3)
 - $[2] = \{2, 5\}$ (remainder 2)
 - $[3] = \{3, 6\}$ (remainder 0)
@@ -668,6 +678,7 @@ $(1,1), (1,4), (4,1), (4,4), (2,2), (2,5), (5,2), (5,5), (3,3), (3,6), (6,3), (6
 **Given:** The partition $\{\{a, b, c\}, \{d, e\}, \{f\}\}$ of set $\{a, b, c, d, e, f\}$.
 
 **The induced relation:** Two elements are equivalent iff they share a block:
+
 - $a \sim b, a \sim c, b \sim c$ (all in first block)
 - $d \sim e$ (both in second block)
 - $f \sim f$ (alone in third block)
@@ -706,6 +717,7 @@ Partitions can be compared by how finely they divide a set.
 **Refinement:** Partition $\mathcal{P}_1$ **refines** $\mathcal{P}_2$ if every block of $\mathcal{P}_1$ is contained in some block of $\mathcal{P}_2$.
 
 **Example on $\{1,2,3,4,5,6\}$:**
+
 - $\mathcal{P}_1 = \{\{1,2\}, \{3\}, \{4,5\}, \{6\}\}$ refines
 - $\mathcal{P}_2 = \{\{1,2,3\}, \{4,5,6\}\}$
 

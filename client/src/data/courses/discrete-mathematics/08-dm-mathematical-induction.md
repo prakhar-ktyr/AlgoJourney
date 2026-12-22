@@ -301,7 +301,7 @@ Therefore $F_{k+1} < 2^{k+1}$. ✓ $\blacksquare$
 
 ### Mistake 1: Forgetting the Base Case
 
-Without the base case, the inductive step alone proves nothing. Consider the false claim "$n = n + 1$ for all $n$." The inductive step would be: "Assume $k = k + 1$. Then $k + 1 = (k + 1) + 1$... wait, that doesn't even work." But even if a flawed inductive step "works," without checking the base case, you have no starting truth.
+Without the base case, the inductive step alone proves nothing. Consider the false claim "$n = n + 1$ for all $n$." Its inductive step is perfectly valid: assume $k = k + 1$ and add 1 to both sides, which gives $k + 1 = k + 2$, exactly what $P(k + 1)$ says. But the base case, $1 = 2$, is false. The chain of implications has nothing to start from, so nothing is proved.
 
 ### Mistake 2: Assuming What You Want to Prove
 

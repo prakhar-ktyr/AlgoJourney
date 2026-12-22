@@ -11,12 +11,14 @@ Writing a lexer by hand gives you full control, but for many languages and tools
 ## What Is Lex/Flex?
 
 **Lex** (1975, AT&T Bell Labs) was the first widely-used lexer generator. You provide:
+
 1. A set of regular expression patterns
 2. An action (C code) for each pattern
 
 Lex converts this into a C source file containing a complete, optimized DFA-based scanner.
 
 **Flex** ("Fast Lex", 1987) is the open-source replacement:
+
 - 100% compatible with Lex specifications
 - Generates faster scanners (direct-coded instead of table-driven)
 - Better error handling and debugging options
@@ -197,18 +199,19 @@ The heart of a Lex specification. Each rule is a regex pattern followed by a C a
 
 ### Key Variables in Actions
 
-| Variable | Type | Description |
-|----------|------|-------------|
-| `yytext` | `char*` | Pointer to matched text |
-| `yyleng` | `int` | Length of matched text |
-| `yylineno` | `int` | Current line number (with `%option yylineno`) |
-| `yyin` | `FILE*` | Input file (default: stdin) |
-| `yyout` | `FILE*` | Output file (default: stdout) |
-| `yylval` | union | Semantic value (used with Yacc/Bison) |
+| Variable   | Type    | Description                                   |
+| ---------- | ------- | --------------------------------------------- |
+| `yytext`   | `char*` | Pointer to matched text                       |
+| `yyleng`   | `int`   | Length of matched text                        |
+| `yylineno` | `int`   | Current line number (with `%option yylineno`) |
+| `yyin`     | `FILE*` | Input file (default: stdin)                   |
+| `yyout`    | `FILE*` | Output file (default: stdout)                 |
+| `yylval`   | union   | Semantic value (used with Yacc/Bison)         |
 
 ### Rule Ordering and Priority
 
 Lex applies two rules for disambiguation:
+
 1. **Longest match**: the pattern matching the most characters wins
 2. **First match**: for equal-length matches, the first rule listed wins
 
@@ -292,6 +295,7 @@ echo "3.14 + 2 * (1 - 5)" | ./calc
 ```
 
 **Output:**
+
 ```
 Calculator lexer. Enter expressions:
   NUMBER(3.14)
@@ -335,6 +339,7 @@ Reduce states while preserving token distinctions.
 ### 6. Generate C Code
 
 Output either:
+
 - **Table-driven** (classic Lex): transition tables + interpreter loop
 - **Direct-coded** (Flex): generated `switch`/`goto` statements
 
@@ -348,24 +353,24 @@ int yylex(void) {
         int state = START_STATE;
         char *last_accept_pos = NULL;
         int last_accept_rule = -1;
-        
+
         yytext = yy_current_pos;
-        
+
         /* Scan until no transition */
         while (state != DEAD_STATE) {
             char c = *yy_current_pos++;
             state = yy_transition[state][c];
-            
+
             if (yy_accept[state]) {
                 last_accept_pos = yy_current_pos;
                 last_accept_rule = yy_accept[state];
             }
         }
-        
+
         /* Back up to last accepting position */
         yy_current_pos = last_accept_pos;
         yyleng = last_accept_pos - yytext;
-        
+
         /* Execute the action for the matching rule */
         switch (last_accept_rule) {
             case 1: /* first pattern action */ break;
@@ -425,7 +430,7 @@ int main(int argc, char *argv[]) {
     for (int i = 1; i < argc; i++) {
         FILE *f = fopen(argv[i], "r");
         if (!f) { perror(argv[i]); continue; }
-        
+
         yyin = f;          /* Set input file */
         yyrestart(f);      /* Reset scanner state */
         yylex();           /* Scan the file */
@@ -439,16 +444,16 @@ int main(int argc, char *argv[]) {
 
 ## Flex Improvements Over Lex
 
-| Feature | Lex | Flex |
-|---------|-----|------|
-| Speed | Table-driven | Direct-coded (2-3× faster) |
-| Table compression | Basic | Multiple compression methods |
-| Reentrant scanners | No | Yes (`%option reentrant`) |
-| C++ class output | No | Yes (`%option c++`) |
-| Start condition stacks | No | Yes (`yy_push_state()`) |
-| Debug mode | No | Yes (`%option debug`) |
-| POSIX compliance | Partial | Full |
-| Interactive mode | No | Yes (`%option interactive`) |
+| Feature                | Lex          | Flex                         |
+| ---------------------- | ------------ | ---------------------------- |
+| Speed                  | Table-driven | Direct-coded (2-3× faster)   |
+| Table compression      | Basic        | Multiple compression methods |
+| Reentrant scanners     | No           | Yes (`%option reentrant`)    |
+| C++ class output       | No           | Yes (`%option c++`)          |
+| Start condition stacks | No           | Yes (`yy_push_state()`)      |
+| Debug mode             | No           | Yes (`%option debug`)        |
+| POSIX compliance       | Partial      | Full                         |
+| Interactive mode       | No           | Yes (`%option interactive`)  |
 
 ---
 
@@ -456,18 +461,18 @@ int main(int argc, char *argv[]) {
 
 While Flex is still widely used, newer tools offer advantages:
 
-| Tool | Approach | Used By |
-|------|----------|---------|
-| **re2c** | Direct code generation (no tables) | PHP lexer |
+| Tool      | Approach                                  | Used By            |
+| --------- | ----------------------------------------- | ------------------ |
+| **re2c**  | Direct code generation (no tables)        | PHP lexer          |
 | **Ragel** | State machines, multiple output languages | Networking parsers |
-| **ANTLR** | Target-language independent lexer+parser | Many IDEs, tools |
+| **ANTLR** | Target-language independent lexer+parser  | Many IDEs, tools   |
 
 ```c
 /* re2c example — embeds directly in C code */
 /*!re2c
     re2c:define:YYCTYPE = char;
     re2c:yyfill:enable = 0;
-    
+
     [0-9]+      { return TOK_NUMBER; }
     [a-zA-Z_]+  { return TOK_IDENT; }
     [ \t\n]     { goto start; }
@@ -519,6 +524,7 @@ The parser calls `yylex()` each time it needs the next token. We'll cover this i
 ### 1. Missing `noyywrap`
 
 Without `%option noyywrap`, Flex calls `yywrap()` at EOF. You must either:
+
 - Define `int yywrap(void) { return 1; }`, or
 - Add `%option noyywrap`
 
@@ -529,12 +535,12 @@ Without `%option noyywrap`, Flex calls `yywrap()` at EOF. You must either:
 [a-z]+      { return IDENT; }
 "if"        { return IF; }     /* Never reached! */
 
-/* RIGHT: keywords first, or use longest-match */
+/* RIGHT: keywords first */
 "if"        { return IF; }
 [a-z]+      { return IDENT; }
 ```
 
-Actually, Lex's longest-match rule handles `"if"` vs `[a-z]+` correctly when both match 2 characters (first-listed wins). But clarity demands putting keywords first.
+Both patterns match the input `if` with 2 characters. When matches are equally long, Flex picks the rule that's listed first, so the keyword has to come first. Longer names such as `iffy` still become identifiers, because the longest match always wins before the order matters.
 
 ### 3. Greedy Dot-Star
 
@@ -549,6 +555,7 @@ Actually, Lex's longest-match rule handles `"if"` vs `[a-z]+` correctly when bot
 ### 4. Unmatched Input
 
 Always include a catch-all rule at the end:
+
 ```c
 .           { fprintf(stderr, "Unexpected: '%c'\n", yytext[0]); }
 ```
@@ -592,16 +599,16 @@ The `-lfl` flag links the Flex library (provides default `main()` and `yywrap()`
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Lex/Flex purpose | Auto-generate scanner from regex specs |
-| File structure | Declarations `%%` Rules `%%` User code |
-| Pattern matching | Longest match + first-listed priority |
-| Key variables | `yytext`, `yyleng`, `yylineno` |
-| Start conditions | Scanner states for context-dependent tokens |
-| Internal mechanism | Regex → NFA → DFA → C code |
-| Modern alternatives | re2c, Ragel, ANTLR |
-| Integration | Designed to work with Yacc/Bison parsers |
+| Concept             | Key Point                                   |
+| ------------------- | ------------------------------------------- |
+| Lex/Flex purpose    | Auto-generate scanner from regex specs      |
+| File structure      | Declarations `%%` Rules `%%` User code      |
+| Pattern matching    | Longest match + first-listed priority       |
+| Key variables       | `yytext`, `yyleng`, `yylineno`              |
+| Start conditions    | Scanner states for context-dependent tokens |
+| Internal mechanism  | Regex → NFA → DFA → C code                  |
+| Modern alternatives | re2c, Ragel, ANTLR                          |
+| Integration         | Designed to work with Yacc/Bison parsers    |
 
 ---
 

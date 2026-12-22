@@ -87,7 +87,9 @@ Maintain a queue of pages in the order they were loaded. When a replacement is n
 
 ### Worked Example (3 frames)
 
-Reference string: $7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$
+Reference string:
+
+$$7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$$
 
 | Ref | Frame 0 | Frame 1 | Frame 2 | Fault?      |
 | --- | ------- | ------- | ------- | ----------- |
@@ -154,7 +156,9 @@ This gives the **minimum possible** number of page faults — it is the theoreti
 
 ### Worked Example (3 frames)
 
-Same reference string: $7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$
+Same reference string:
+
+$$7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$$
 
 | Ref | Frame 0 | Frame 1 | Frame 2 | Fault? | Eviction Reason                             |
 | --- | ------- | ------- | ------- | ------ | ------------------------------------------- |
@@ -195,7 +199,9 @@ LRU approximates OPT by using the **recent past** as a predictor of the **near f
 
 ### Worked Example (3 frames)
 
-Reference string: $7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$
+Reference string:
+
+$$7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1$$
 
 | Ref | Frame 0 | Frame 1 | Frame 2 | Fault? | Eviction Reason             |
 | --- | ------- | ------- | ------- | ------ | --------------------------- |
@@ -395,22 +401,21 @@ print(f"LRU  (3 frames): {lru_replacement(ref, 3)} faults")
 :::details Solution
 **3 frames (FIFO):**
 
-| Ref | F0  | F1  | F2  | Fault?                                            |
-| --- | --- | --- | --- | ------------------------------------------------- |
-| 1   | 1   |     |     | F                                                 |
-| 2   | 1   | 2   |     | F                                                 |
-| 3   | 1   | 2   | 3   | F                                                 |
-| 4   | 4   | 2   | 3   | F                                                 |
-| 1   | 4   | 1   | 3   | F                                                 |
-| 2   | 4   | 1   | 2   | F                                                 |
-| 5   | 5   | 1   | 2   | F                                                 |
-| 1   | 5   | 1   | 2   | —                                                 |
-| 2   | 5   | 1   | 2   | —                                                 |
-| 3   | 3   | 1   | 2   | F                                                 |
-| 4   | 3   | 4   | 2   | F                                                 |
-| 5   | 3   | 4   | 5   | F — **but actually, let me redo this carefully.** |
+| Ref | F0  | F1  | F2  | Fault? |
+| --- | --- | --- | --- | ------ |
+| 1   | 1   |     |     | F      |
+| 2   | 1   | 2   |     | F      |
+| 3   | 1   | 2   | 3   | F      |
+| 4   | 4   | 2   | 3   | F      |
+| 1   | 4   | 1   | 3   | F      |
+| 2   | 4   | 1   | 2   | F      |
+| 5   | 5   | 1   | 2   | F      |
+| 1   | 5   | 1   | 2   | —      |
+| 2   | 5   | 1   | 2   | —      |
+| 3   | 5   | 3   | 2   | F      |
+| 4   | 5   | 3   | 4   | F      |
+| 5   | 5   | 3   | 4   | —      |
 
-Re-doing with proper FIFO queue order:
 3 frames = **9 faults**.
 
 **4 frames (FIFO):** Following the same process with 4 frames yields **10 faults**.
@@ -426,12 +431,11 @@ This confirms Bélády's Anomaly: 4 frames > 3 frames in faults!
 | 1 | 1 | | | F | |
 | 2 | 1 | 2 | | F | |
 | 3 | 1 | 2 | 3 | F | |
-| 4 | 1 | 2 | 4 | F | Evict 3 (next use: never in remaining) |
-| 5 | 1 | 5 | 4 | F | Evict 2 (next use: position 6, vs 1 at pos 5, 4 at never). Actually: 1 next at pos 5, 2 next at pos 6, 4 next at never. Evict 4 (farthest). Wait, let me reconsider: pages in frames are {1,2,4}. 1 next used at index 5, 2 next used at index 6, 4 never used again. Evict 4. |
-| | 1 | 2 | 5 | | Correcting: evict 4 |
+| 4 | 1 | 2 | 4 | F | Evict 3 (its next use is the furthest away: position 8, against 6 for page 1 and 7 for page 2) |
+| 5 | 1 | 2 | 5 | F | Evict 4 (never used again) |
 | 1 | 1 | 2 | 5 | — | |
 | 2 | 1 | 2 | 5 | — | |
-| 3 | 1 | 2 | 3 | F | Evict 5 (never used again) |
+| 3 | 1 | 2 | 3 | F | Evict 5 (no page is used again, so any choice is fine) |
 
 **Total: 6 page faults.**
 :::

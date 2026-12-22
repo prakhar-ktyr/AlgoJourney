@@ -134,13 +134,11 @@ Let's trace a complete scenario with processes $P_0$, $P_1$, and $P_2$:
 ```
 Time →
 
-P0: [1,0,0] --send→ [2,0,0] --------recv----→ [3,2,2]
-                        |                          ↑
-                        ↓                          |
-P1:         [0,1,0] --recv→ [2,2,0] --send→ [2,3,0]
-                                |
-                                ↓
-P2:                   [0,0,1]--recv→ [2,2,2] --send→ [2,2,3]
+P0:  [1,0,0] → send [2,0,0] ─┐                                                         ┌→ recv [3,3,3]
+                             ↓                                                         │
+P1:                [0,1,0] → recv [2,2,0] → send [2,3,0] ─┐                            │
+                                                          ↓                            │
+P2:                                             [0,0,1] → recv [2,3,2] → send [2,3,3] ─┘
 ```
 
 **Step-by-step breakdown:**
@@ -153,14 +151,9 @@ P2:                   [0,0,1]--recv→ [2,2,2] --send→ [2,2,3]
 | 4    | $P_1$   | Recv from $P_0$ | $[2,2,0]$    | $\max([0,1,0],[2,0,0]) = [2,1,0]$, then $P_1$++ → $[2,2,0]$ |
 | 5    | $P_2$   | Local event     | $[0,0,1]$    | $P_2$ increments its own entry                              |
 | 6    | $P_1$   | Send to $P_2$   | $[2,3,0]$    | Increment $P_1$'s entry                                     |
-| 7    | $P_2$   | Recv from $P_1$ | $[2,2,2]$    | $\max([0,0,1],[2,3,0]) = [2,3,1]$, then $P_2$++ → $[2,3,2]$ |
-
-Wait — let me re-trace step 7 more carefully:
-
-$P_2$ has $[0,0,1]$, receives message with $[2,3,0]$:
-
-- $\max(0,2) = 2$, $\max(0,3) = 3$, $\max(1,0) = 1$ → merged = $[2,3,1]$
-- Increment $P_2$'s entry: $[2,3,2]$
+| 7    | $P_2$   | Recv from $P_1$ | $[2,3,2]$    | $\max([0,0,1],[2,3,0]) = [2,3,1]$, then $P_2$++ → $[2,3,2]$ |
+| 8    | $P_2$   | Send to $P_0$   | $[2,3,3]$    | Increment $P_2$'s entry                                     |
+| 9    | $P_0$   | Recv from $P_2$ | $[3,3,3]$    | $\max([2,0,0],[2,3,3]) = [2,3,3]$, then $P_0$++ → $[3,3,3]$ |
 
 Now let's check relationships:
 
@@ -552,8 +545,7 @@ Three processes execute the following events in order:
 
 Compute the vector clock after each event. Then determine whether step 2 and step 4 are concurrent or causally related.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 | Step | Process | Event        | Vector Clock |
 | ---- | ------- | ------------ | ------------ |
@@ -572,7 +564,7 @@ $[2, 0, 1] \leq [0, 1, 0]$? → $2 \leq 0$ ✗ → No.
 
 They are **concurrent**. ✓
 
-</details>
+:::
 
 ---
 
@@ -582,8 +574,7 @@ Write a function that takes a list of vector timestamps and returns the **least 
 
 $$LUB(V_1, V_2, \ldots, V_k)[i] = \max(V_1[i], V_2[i], \ldots, V_k[i])$$
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 ```python
 def least_upper_bound(timestamps):
@@ -601,7 +592,7 @@ t3 = [1, 1, 2]
 print(least_upper_bound([t1, t2, t3]))  # [2, 3, 2]
 ```
 
-</details>
+:::
 
 ---
 
@@ -617,8 +608,7 @@ A distributed key-value store has three replicas. The following writes arrive:
 2. Which versions should the system keep?
 3. If a client reads and reconciles all surviving versions into value `"XYZ"`, what should the new vector clock be?
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 **1. Comparisons:**
 
@@ -632,7 +622,7 @@ C ($[3,2,2]$) dominates both A and B. Only **"Z"** survives. No conflict!
 
 **3.** Since only one version survives, the reconciled value is simply "Z" with $VC = [3,2,2]$. The client would increment its own coordinator's entry on the next write.
 
-</details>
+:::
 
 ---
 
@@ -644,8 +634,7 @@ A microservices system has 500 services, each exchanging messages. Each message 
 2. If each integer is 4 bytes, what is the overhead per message?
 3. Propose two strategies to reduce this overhead.
 
-<details>
-<summary>Solution</summary>
+:::details Solution
 
 1. 500 integers per vector clock
 2. $500 \times 4 = 2000$ bytes = ~2 KB per message
@@ -654,4 +643,4 @@ A microservices system has 500 services, each exchanging messages. Each message 
    - **Sparse representation**: only transmit non-zero entries as `(index, value)` pairs — if most entries are 0, this drastically reduces size
    - **Hierarchical clocks**: group services into clusters, use two-level vector clocks (inter-cluster + intra-cluster)
 
-</details>
+:::

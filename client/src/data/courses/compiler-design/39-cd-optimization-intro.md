@@ -12,7 +12,7 @@ Code optimization transforms the intermediate representation to produce faster o
 
 **Optimization** = transforming code to improve performance (speed, memory, power) without changing its observable behavior.
 
-> "Optimization" is a misnomer — we rarely find the *optimal* solution. A better term is **code improvement**.
+> "Optimization" is a misnomer — we rarely find the _optimal_ solution. A better term is **code improvement**.
 
 ### The Golden Rule
 
@@ -24,12 +24,12 @@ The optimized code must produce the **exact same results** for all valid inputs.
 
 ## Why Optimize?
 
-| Concern | Example |
-|---------|---------|
-| Execution speed | Loop runs 10x faster |
-| Memory usage | Fewer temporaries allocated |
-| Code size | Smaller binary (embedded systems) |
-| Power consumption | Fewer instructions = less energy |
+| Concern           | Example                           |
+| ----------------- | --------------------------------- |
+| Execution speed   | Loop runs 10x faster              |
+| Memory usage      | Fewer temporaries allocated       |
+| Code size         | Smaller binary (embedded systems) |
+| Power consumption | Fewer instructions = less energy  |
 
 Programmers write code for **readability**. The compiler optimizes for **performance**:
 
@@ -89,6 +89,7 @@ Source → IR → [Local Opt] → [Global Opt] → [Machine Opt] → Assembly
 ## Basic Blocks
 
 A **basic block** is a maximal sequence of consecutive instructions with:
+
 - **No branches** except possibly at the **end**
 - **No branch targets** except possibly at the **beginning**
 
@@ -97,6 +98,7 @@ Once execution enters a basic block, every instruction executes exactly once, in
 ### Identifying Basic Blocks
 
 **Leaders** (first instruction of a block):
+
 1. The first instruction of the program
 2. Any instruction that is a **target** of a jump
 3. Any instruction immediately **after** a jump
@@ -114,16 +116,15 @@ Once execution enters a basic block, every instruction executes exactly once, in
 8: return a
 ```
 
-**Leaders**: 1 (first), 4 (after conditional jump), 7 (target of jump at 3), and implicitly 3 (target of goto 6).
+**Leaders:**
 
-Wait — let's redo this carefully:
-
-- Instruction 1: first instruction → leader
-- Instruction 3: target of `goto 3` (instruction 6) → leader
-- Instruction 4: follows conditional jump (instruction 3) → leader
-- Instruction 7: target of jump at instruction 3 → leader
+- Instruction 1: the first instruction
+- Instruction 3: target of `goto 3` (instruction 6)
+- Instruction 4: follows the conditional jump (instruction 3)
+- Instruction 7: target of the conditional jump (instruction 3), and it also follows the jump at instruction 6
 
 **Basic blocks:**
+
 - B1: {1, 2}
 - B2: {3}
 - B3: {4, 5, 6}
@@ -134,6 +135,7 @@ Wait — let's redo this carefully:
 ## Control Flow Graph (CFG)
 
 A **Control Flow Graph** is a directed graph where:
+
 - **Nodes** = basic blocks
 - **Edges** = possible flow of control between blocks
 
@@ -165,14 +167,14 @@ def build_cfg(instructions):
             leaders.add(instr.target)
             if i + 1 < len(instructions):
                 leaders.add(i + 1)
-    
+
     # Step 2: Create basic blocks
     blocks = []
     sorted_leaders = sorted(leaders)
     for i, start in enumerate(sorted_leaders):
         end = sorted_leaders[i+1] if i+1 < len(sorted_leaders) else len(instructions)
         blocks.append(Block(instructions[start:end]))
-    
+
     # Step 3: Add edges
     for block in blocks:
         last = block.last_instruction()
@@ -189,14 +191,14 @@ def build_cfg(instructions):
 
 ## Common Optimization Categories
 
-| Category | Optimizations |
-|----------|--------------|
-| **Redundancy elimination** | CSE, copy propagation, value numbering |
-| **Constant optimizations** | Constant folding, constant propagation |
-| **Dead code** | Dead code elimination, unreachable code removal |
-| **Loop optimizations** | Loop-invariant code motion, strength reduction, unrolling |
-| **Control flow** | Branch elimination, tail merging, jump threading |
-| **Procedure** | Inlining, tail call optimization |
+| Category                   | Optimizations                                             |
+| -------------------------- | --------------------------------------------------------- |
+| **Redundancy elimination** | CSE, copy propagation, value numbering                    |
+| **Constant optimizations** | Constant folding, constant propagation                    |
+| **Dead code**              | Dead code elimination, unreachable code removal           |
+| **Loop optimizations**     | Loop-invariant code motion, strength reduction, unrolling |
+| **Control flow**           | Branch elimination, tail merging, jump threading          |
+| **Procedure**              | Inlining, tail call optimization                          |
 
 ---
 
@@ -215,6 +217,7 @@ x = a / b;  // What if b == 0? Exception at different point!
 ```
 
 Optimizations must respect:
+
 - **Side effects** (I/O, exceptions, volatile access)
 - **Aliasing** (two pointers to the same memory)
 - **Concurrency** (other threads may observe order)
@@ -226,16 +229,17 @@ Optimizations must respect:
 
 Most compilers offer different optimization levels:
 
-| Flag | Level | Description |
-|------|-------|-------------|
-| `-O0` | None | No optimization (fast compile, easy debug) |
-| `-O1` | Basic | Safe, fast optimizations |
-| `-O2` | Standard | Most optimizations (default for release) |
-| `-O3` | Aggressive | All of -O2 plus vectorization, inlining |
-| `-Os` | Size | Optimize for code size |
-| `-Ofast` | Unsafe | May violate language standards |
+| Flag     | Level      | Description                                |
+| -------- | ---------- | ------------------------------------------ |
+| `-O0`    | None       | No optimization (fast compile, easy debug) |
+| `-O1`    | Basic      | Safe, fast optimizations                   |
+| `-O2`    | Standard   | Most optimizations (default for release)   |
+| `-O3`    | Aggressive | All of -O2 plus vectorization, inlining    |
+| `-Os`    | Size       | Optimize for code size                     |
+| `-Ofast` | Unsafe     | May violate language standards             |
 
 ### What -O2 typically includes:
+
 - Constant folding and propagation
 - Dead code elimination
 - Common subexpression elimination
@@ -256,10 +260,12 @@ int sum_array(int* arr, int n) {
 ```
 
 **At -O0** (unoptimized):
+
 - `sum`, `i` stored in memory, loaded/stored every iteration
 - Bounds check every iteration
 
 **At -O2**:
+
 - `sum`, `i` kept in registers
 - Loop unrolling possible
 - Memory access patterns optimized
@@ -281,15 +287,16 @@ t6 = t3 + t5
 
 ### After Optimization
 
-| Optimization | Result |
-|-------------|--------|
-| Constant folding | `t1 = 4` and `t4 = 4` are constants |
-| Common subexpression | `a * 4` computed twice → reuse |
-| Copy propagation | Replace `t4` with `4` |
-| Dead code elimination | Remove unused `t4` |
-| Strength reduction | `a * 4` → `a << 2` |
+| Optimization          | Result                              |
+| --------------------- | ----------------------------------- |
+| Constant folding      | `t1 = 4` and `t4 = 4` are constants |
+| Common subexpression  | `a * 4` computed twice → reuse      |
+| Copy propagation      | Replace `t4` with `4`               |
+| Dead code elimination | Remove unused `t4`                  |
+| Strength reduction    | `a * 4` → `a << 2`                  |
 
 **Optimized:**
+
 ```
 t1 = a << 2
 t2 = b + t1
@@ -326,6 +333,7 @@ There is **no universally best order**. Compilers use carefully tuned sequences,
 ## Exercises
 
 1. **Identify basic blocks and draw the CFG** for:
+
    ```
    1: i = 1
    2: j = 1
@@ -349,6 +357,7 @@ There is **no universally best order**. Compilers use carefully tuned sequences,
 3. **Explain** why `-O3` is not always better than `-O2`. Give a scenario where aggressive optimization hurts.
 
 4. **Given this CFG**, identify all back edges (edges from a block to a dominator, indicating loops):
+
    ```
    Entry → A → B → C → D
                 B → D

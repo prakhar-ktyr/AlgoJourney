@@ -212,7 +212,9 @@ The minimized DFA has **4 states** (down from 6)!
 
 ### Interpretation
 
-This DFA accepts strings of length exactly 2 — it counts: 0 symbols ($A$), 1 symbol ($B$), 2 symbols ($C$, accept), 3+ symbols ($D$, dead). Wait, let's verify: from the original, $q_0 \xrightarrow{a} q_1 \xrightarrow{a} q_3$ (accept), and $q_0 \xrightarrow{b} q_2 \xrightarrow{a} q_4$ (accept). Yes — any string of length 2 is accepted.
+This DFA accepts the strings of length exactly 2. It simply counts: 0 symbols ($A$), 1 symbol ($B$), 2 symbols ($C$, accept), 3 or more ($D$, dead).
+
+The original DFA does the same. For example, $q_0 \xrightarrow{a} q_1 \xrightarrow{a} q_3$ and $q_0 \xrightarrow{b} q_2 \xrightarrow{a} q_4$ both end in an accept state.
 
 ---
 
@@ -280,18 +282,14 @@ So $a^i \not\equiv_L a^j$ for all $i \neq j$. This gives infinitely many equival
 
 ### Example: $L = \{ww \mid w \in \{a, b\}^*\}$ Is Not Regular
 
-Consider strings $a^n$ for all $n \geq 0$. For $i \neq j$, take $z = a^i$:
+Consider the strings $b, ab, a^2b, a^3b, \ldots$
 
-- $a^i \cdot a^i = a^{2i} \in L$ ✓
-- $a^j \cdot a^i = a^{i+j}$: this is in $L$ iff $i + j$ is even.
+For any $i \neq j$, take $z = a^i b$:
 
-Hmm, that doesn't quite work for all pairs. Let's use $z = b a^i$:
+- $a^i b \cdot a^i b \in L$ ✓ (it is $ww$ with $w = a^i b$)
+- $a^j b \cdot a^i b \notin L$ ✗. The string ends in $b$ and has exactly two $b$'s, so to be $ww$, each half would need exactly one $b$, at its end. The halves would then be $a^j b$ and $a^i b$, which are different.
 
-- $a^i \cdot b a^i$: is this in $L$? We need $a^i b a^i = ww$ for some $w$. This requires $w = a^{i/2} b a^{i/2}$... only if structured correctly.
-
-Actually, a simpler approach: take $z = b^i a^i$:
-
-- Not quite right either. The Myhill-Nerode approach works best for simpler languages. For $\{ww\}$, the pumping lemma or direct arguments work better.
+So $a^i b \not\equiv_L a^j b$ for all $i \neq j$. This gives infinitely many equivalence classes, and $L$ is not regular. $\blacksquare$
 
 ---
 
@@ -356,7 +354,7 @@ All states are reachable. ✓
 
 Accept: $\{C, D, E\}$. Non-accept: $\{A, B, F\}$.
 
-Mark: $(A,C), (A,D), (A,E), (B,C), (B,D), (B,E), (F,C), (F,D), (F,E)$
+Mark: $(A,C), (A,D), (A,E)$, $(B,C), (B,D), (B,E)$, $(F,C), (F,D), (F,E)$
 
 ### Step 2: Propagate
 
@@ -365,10 +363,7 @@ Unmarked pairs among accept: $(C,D), (C,E), (D,E)$
 
 **Check $(A, B)$:**
 
-- On 0: $\delta(A,0)=B$, $\delta(B,0)=A$. Is $(A,B)$ marked? That's the pair itself — skip (need a different pair).
-
-  Actually, $(B,A)$ is the same as $(A,B)$. Since we're checking if the successor pair is marked, and it's the same pair (unmarked), this doesn't help.
-
+- On 0: $\delta(A,0)=B$, $\delta(B,0)=A$. This leads back to the same pair, which isn't marked.
 - On 1: $\delta(A,1)=C$, $\delta(B,1)=D$. Is $(C,D)$ marked? Not yet.
 - Can't mark.
 
@@ -428,11 +423,12 @@ Rename: $P = \{A,B\}$, $Q = \{C,D,E\}$, $R = \{F\}$
 | $Q$         | $Q$ | $R$ | **Yes** |
 | $R$         | $R$ | $R$ | No      |
 
-3 states (down from 6)! This DFA accepts strings containing at least one 1, with no 1 after the first block of 1's... actually let's trace: any string with at least one 1 that doesn't have two "groups" of 1's separated by 0's — hmm, let me trace more carefully.
+3 states (down from 6)!
 
-$P \xrightarrow{1} Q$ (accept). $P \xrightarrow{0} P \xrightarrow{1} Q$ (accept). $Q \xrightarrow{1} R$ (reject-trap). So from $Q$, reading 1 goes to the dead state. From $Q$, reading 0 goes to $Q$ (still accepting).
+This DFA accepts the strings with **exactly one 1**, which is the language $0^*10^*$. In $P$ no 1 has been read yet, in $Q$ exactly one, and $R$ is the dead state for two or more. Two checks:
 
-The language: strings where once you see a 1, all remaining symbols must be 0. Equivalently: $0^* 1 0^*$ — strings with exactly one 1... No: $Q$ loops on 0, so after seeing one 1, any number of 0's is fine, but another 1 kills it. So: strings with **exactly one** 1. Let's verify: "01010" → $P \xrightarrow{0} P \xrightarrow{1} Q \xrightarrow{0} Q \xrightarrow{1} R \xrightarrow{0} R$ — reject ✓ (two 1's). "010" → $P \to P \to Q \to Q$ — accept ✓ (one 1).
+- "010": $P \xrightarrow{0} P \xrightarrow{1} Q \xrightarrow{0} Q$ → accept ✓ (one 1)
+- "01010": $P \xrightarrow{0} P \xrightarrow{1} Q \xrightarrow{0} Q \xrightarrow{1} R \xrightarrow{0} R$ → reject ✓ (two 1's)
 
 ---
 

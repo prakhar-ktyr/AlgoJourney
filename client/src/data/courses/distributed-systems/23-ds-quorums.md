@@ -47,22 +47,22 @@ At least one node in the read quorum participated in the most recent write — i
 
 ## Quorum Configurations
 
-| Configuration | $W$ | $R$ | Property | Use Case |
-|---|---|---|---|---|
-| Majority | $\lceil(N+1)/2\rceil$ | $\lceil(N+1)/2\rceil$ | Balanced | General purpose |
-| Read-heavy | $N$ | $1$ | Fast reads | Read-dominated workloads |
-| Write-heavy | $1$ | $N$ | Fast writes | Write-dominated workloads |
-| Read-one-write-all | $N$ | $1$ | Strongest read | Caching layers |
-| Flexible | $2$ | $N-1$ | Tunable | Mixed workloads |
+| Configuration      | $W$                   | $R$                   | Property       | Use Case                  |
+| ------------------ | --------------------- | --------------------- | -------------- | ------------------------- |
+| Majority           | $\lceil(N+1)/2\rceil$ | $\lceil(N+1)/2\rceil$ | Balanced       | General purpose           |
+| Read-heavy         | $N$                   | $1$                   | Fast reads     | Read-dominated workloads  |
+| Write-heavy        | $1$                   | $N$                   | Fast writes    | Write-dominated workloads |
+| Read-one-write-all | $N$                   | $1$                   | Strongest read | Caching layers            |
+| Flexible           | $2$                   | $N-1$                 | Tunable        | Mixed workloads           |
 
 ### Example: $N = 3$
 
-| Config | $W$ | $R$ | $W + R$ | Overlap |
-|---|---|---|---|---|
-| Majority | 2 | 2 | 4 > 3 | ✓ |
-| Read-optimized | 3 | 1 | 4 > 3 | ✓ |
-| Write-optimized | 1 | 3 | 4 > 3 | ✓ |
-| **Invalid** | 1 | 2 | 3 = 3 | ✗ |
+| Config          | $W$ | $R$ | $W + R$ | Overlap |
+| --------------- | --- | --- | ------- | ------- |
+| Majority        | 2   | 2   | 4 > 3   | ✓       |
+| Read-optimized  | 3   | 1   | 4 > 3   | ✓       |
+| Write-optimized | 1   | 3   | 4 > 3   | ✓       |
+| **Invalid**     | 1   | 2   | 3 = 3   | ✗       |
 
 ---
 
@@ -113,12 +113,12 @@ Network partition (sloppy):
 
 ### Trade-off
 
-| Aspect | Strict Quorum | Sloppy Quorum |
-|---|---|---|
-| Consistency | Strong (overlap guaranteed) | Weaker (overlap not guaranteed) |
-| Availability | Lower during partitions | Higher during partitions |
-| Durability | Guaranteed on home nodes | Temporarily on non-home nodes |
-| Complexity | Simpler | Requires hinted handoff |
+| Aspect       | Strict Quorum               | Sloppy Quorum                   |
+| ------------ | --------------------------- | ------------------------------- |
+| Consistency  | Strong (overlap guaranteed) | Weaker (overlap not guaranteed) |
+| Availability | Lower during partitions     | Higher during partitions        |
+| Durability   | Guaranteed on home nodes    | Temporarily on non-home nodes   |
+| Complexity   | Simpler                     | Requires hinted handoff         |
 
 ---
 
@@ -211,25 +211,23 @@ Quorums alone do **not** guarantee linearizability. Additional mechanisms are ne
 
 ### Achieving Strong Consistency
 
-| Mechanism | Purpose |
-|---|---|
-| Version vectors | Detect concurrent writes |
-| Timestamps (Lamport/vector) | Order writes |
-| Read repair | Fix stale replicas during reads |
-| Anti-entropy | Background synchronization |
-| Last-writer-wins (LWW) | Simple conflict resolution |
+| Mechanism                   | Purpose                         |
+| --------------------------- | ------------------------------- |
+| Version vectors             | Detect concurrent writes        |
+| Timestamps (Lamport/vector) | Order writes                    |
+| Read repair                 | Fix stale replicas during reads |
+| Anti-entropy                | Background synchronization      |
+| Last-writer-wins (LWW)      | Simple conflict resolution      |
 
 ### Read Repair
 
 ```javascript
 async function quorumRead(key, R, N) {
   const responses = await queryNodes(key, N);
-  const quorum = responses.slice(0, R);  // first R responses
+  const quorum = responses.slice(0, R); // first R responses
 
   // Find the newest version
-  const newest = quorum.reduce((a, b) =>
-    a.version > b.version ? a : b
-  );
+  const newest = quorum.reduce((a, b) => (a.version > b.version ? a : b));
 
   // Repair stale nodes (background)
   for (const resp of responses) {
@@ -306,12 +304,12 @@ This means writes always intersect with other writes — ensuring a total order 
 
 ### Comparison
 
-| Property | Classic Quorum | Flexible Quorum |
-|---|---|---|
-| Write-write overlap | $W + W > N$ (if $W > N/2$) | $W + W > N$ (enforced) |
-| Write-read overlap | $W + R > N$ (enforced) | Not required |
-| Read latency | Depends on $R$ | Can be $R = 1$ |
-| Consistency model | Per-operation | Requires additional protocol |
+| Property            | Classic Quorum             | Flexible Quorum              |
+| ------------------- | -------------------------- | ---------------------------- |
+| Write-write overlap | $W + W > N$ (if $W > N/2$) | $W + W > N$ (enforced)       |
+| Write-read overlap  | $W + R > N$ (enforced)     | Not required                 |
+| Read latency        | Depends on $R$             | Can be $R = 1$               |
+| Consistency model   | Per-operation              | Requires additional protocol |
 
 ---
 
@@ -327,11 +325,11 @@ Row1 [ A ] [ B ] [ C ]
 Row2 [ D ] [ E ] [ F ]
 Row3 [ G ] [ H ] [ I ]
 
-Write quorum: 1 full column + 1 node from each other row
-  Example: {A, D, G} (col1) + {E} + {I} = 5 nodes
+Write quorum: 1 full column + 1 full row
+  Example: {A, D, G} (col1) + {A, B, C} (row1) = 5 nodes, since A is in both
 
 Read quorum: 1 full row
-  Example: {A, B, C} = 3 nodes
+  Example: {D, E, F} = 3 nodes
 ```
 
 ### Grid Quorum Sizes
@@ -342,27 +340,18 @@ $$
 W = 2n - 1, \quad R = n
 $$
 
-$$
-W + R = 3n - 1 > n^2 = N \quad \text{(for } n \geq 3\text{)}
-$$
+For $n = 3$, that gives $W + R = 8$, which is less than $N = 9$. So these quorums don't overlap because of their size, as in the $W + R > N$ rule. They overlap because of their **shape**: every column crosses every row in exactly one node.
 
-Wait — that's not quite right. Let's verify:
+- **Read and write:** the full column of the write crosses the row of the read, so the read always sees the latest write.
+- **Write and write:** the full column of one write crosses the full row of the other, so two writes can't miss each other.
 
-For $n = 3$: $W = 5$, $R = 3$, $W + R = 8 > 9$? No, $8 < 9$.
+Both sizes grow with $\sqrt{N}$, which is more efficient than majority quorums for large $N$:
 
-The correct grid quorum: write = full column ($n$ nodes), read = full row ($n$ nodes). Overlap is guaranteed because any column intersects any row at exactly one node:
-
-$$
-|W_{col} \cap R_{row}| = 1 \geq 1
-$$
-
-So $W = R = \sqrt{N}$, which is more efficient than majority quorums for large $N$:
-
-| $N$ | Majority $W = R$ | Grid $W = R$ |
-|---|---|---|
-| 9 | 5 | 3 |
-| 25 | 13 | 5 |
-| 100 | 51 | 10 |
+| $N$ | Majority $W = R$ | Grid $W$ | Grid $R$ |
+| --- | ---------------- | -------- | -------- |
+| 9   | 5                | 5        | 3        |
+| 25  | 13               | 9        | 5        |
+| 100 | 51               | 19       | 10       |
 
 ---
 
@@ -372,7 +361,8 @@ So $W = R = \sqrt{N}$, which is more efficient than majority quorums for large $
 
 ```yaml
 # cassandra.yaml (per keyspace)
-replication_factor: 3    # N = 3
+replication_factor: 3 # N = 3
+
 
 # Per-query consistency levels:
 # ONE        → R=1 or W=1
@@ -403,11 +393,11 @@ USING CONSISTENCY ONE;
 
 DynamoDB uses quorums internally but abstracts them away:
 
-| DynamoDB Mode | Equivalent | Guarantee |
-|---|---|---|
-| Eventually consistent read | $R = 1$ | May return stale data |
-| Strongly consistent read | $R = 2$ (majority) | Returns latest write |
-| Standard write | $W = 2$ (majority) | Durable on quorum |
+| DynamoDB Mode              | Equivalent         | Guarantee             |
+| -------------------------- | ------------------ | --------------------- |
+| Eventually consistent read | $R = 1$            | May return stale data |
+| Strongly consistent read   | $R = 2$ (majority) | Returns latest write  |
+| Standard write             | $W = 2$ (majority) | Durable on quorum     |
 
 ### Riak
 
@@ -514,14 +504,14 @@ function selectQuorumConfig(workload) {
 
 ## Summary
 
-| Concept | Key Point |
-|---|---|
-| Quorum rule | $W + R > N$ ensures read/write overlap |
-| Strict quorum | Operations fail if quorum unmet |
-| Sloppy quorum | Use non-home nodes for availability |
-| Hinted handoff | Temporary storage for unavailable nodes |
-| Read repair | Fix stale replicas opportunistically |
-| Grid quorum | $O(\sqrt{N})$ quorum size |
+| Concept         | Key Point                                  |
+| --------------- | ------------------------------------------ |
+| Quorum rule     | $W + R > N$ ensures read/write overlap     |
+| Strict quorum   | Operations fail if quorum unmet            |
+| Sloppy quorum   | Use non-home nodes for availability        |
+| Hinted handoff  | Temporary storage for unavailable nodes    |
+| Read repair     | Fix stale replicas opportunistically       |
+| Grid quorum     | $O(\sqrt{N})$ quorum size                  |
 | Flexible quorum | Relax $W + R > N$ with write-write overlap |
 
 ---

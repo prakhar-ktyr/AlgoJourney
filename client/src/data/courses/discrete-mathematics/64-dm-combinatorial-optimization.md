@@ -11,6 +11,7 @@ Combinatorial optimization is the study of finding the best solution from a fini
 ### What Makes It Different?
 
 In continuous optimization, we can use gradients to "slide" toward the optimum. In combinatorial optimization:
+
 - The solution space is discrete (no derivatives)
 - The number of feasible solutions is often exponential: $O(2^n)$ or $O(n!)$
 - Exhaustive search is usually infeasible
@@ -18,17 +19,18 @@ In continuous optimization, we can use gradients to "slide" toward the optimum. 
 
 ### Common Problem Types
 
-| Problem | Decision | Solution Space |
-|---------|----------|---------------|
-| Knapsack | Which items to take? | $2^n$ subsets |
-| Traveling Salesman | Which order to visit cities? | $n!$ permutations |
-| Graph Coloring | Which color per vertex? | $k^n$ colorings |
-| Scheduling | Which job at which time? | Complex combinations |
-| Minimum Spanning Tree | Which edges to include? | All spanning trees |
+| Problem               | Decision                     | Solution Space       |
+| --------------------- | ---------------------------- | -------------------- |
+| Knapsack              | Which items to take?         | $2^n$ subsets        |
+| Traveling Salesman    | Which order to visit cities? | $n!$ permutations    |
+| Graph Coloring        | Which color per vertex?      | $k^n$ colorings      |
+| Scheduling            | Which job at which time?     | Complex combinations |
+| Minimum Spanning Tree | Which edges to include?      | All spanning trees   |
 
 ### Objective Function and Constraints
 
 Every optimization problem has:
+
 - **Decision variables**: what we control (e.g., include item $i$ or not)
 - **Objective function**: what we want to optimize (maximize profit, minimize cost)
 - **Constraints**: rules the solution must satisfy (weight limit, time limit)
@@ -47,6 +49,7 @@ where $S$ is the set of feasible solutions.
 A **greedy algorithm** builds a solution step by step, making the locally optimal choice at each step, hoping this leads to a globally optimal solution.
 
 **When greedy works:**
+
 - The problem has the **greedy choice property**: a locally optimal choice leads to a globally optimal solution
 - The problem has **optimal substructure**: an optimal solution contains optimal solutions to subproblems
 
@@ -59,6 +62,7 @@ A **greedy algorithm** builds a solution step by step, making the locally optima
 **Why it works**: By finishing early, we leave the most room for remaining activities.
 
 **Algorithm**:
+
 1. Sort activities by finish time
 2. Select the first activity
 3. For each subsequent activity, select it if its start time $\geq$ the finish time of the last selected activity
@@ -74,14 +78,7 @@ A **greedy algorithm** builds a solution step by step, making the locally optima
 **Why it works**: Taking the highest value-per-weight first maximizes the rate at which we fill value into the knapsack.
 
 **Note**: This does NOT work for 0-1 knapsack (where you must take whole items). Example:
-- Capacity $W = 10$
-- Item A: weight 6, value 6 (ratio 1.0)
-- Item B: weight 5, value 5 (ratio 1.0)
-- Item C: weight 5, value 5 (ratio 1.0)
-- Greedy takes A first → can only fit one of B or C → value 11
-- Optimal: take B + C → value 10... actually greedy is right here
 
-Better counterexample:
 - Capacity $W = 10$
 - Item A: weight 6, value 7 (ratio 1.17)
 - Item B: weight 5, value 5 (ratio 1.0)
@@ -94,11 +91,13 @@ Better counterexample:
 ### The DP Approach
 
 **Dynamic programming** solves optimization problems by:
+
 1. Breaking the problem into overlapping subproblems
 2. Solving each subproblem once and storing the result
 3. Combining subproblem solutions to build the optimal solution
 
 **Two key properties**:
+
 - **Optimal substructure**: optimal solution contains optimal solutions to subproblems
 - **Overlapping subproblems**: the same subproblems are solved multiple times in a naive recursive approach
 
@@ -138,19 +137,20 @@ $$dp[i][j] = \begin{cases} dp[i-1][j-1] + 1 & \text{if } x_i = y_j \\ \max(dp[i-
 
 **Time complexity**: $O(mn)$
 
-**Example**: $X = $ "ABCBDAB", $Y = $ "BDCAB"
+**Example**: $X =$ "ABCBDAB", $Y =$ "BDCAB"
+
 - LCS = "BCAB" (length 4)
 
 ## Greedy vs Dynamic Programming
 
-| Aspect | Greedy | Dynamic Programming |
-|--------|--------|-------------------|
-| **Approach** | Make locally optimal choice | Consider all subproblem solutions |
-| **Optimality** | Not always optimal | Always optimal (if applicable) |
-| **Time** | Usually faster | Usually slower |
-| **Space** | Usually $O(1)$ extra | Often $O(n \times W)$ or similar |
-| **When to use** | Greedy choice property holds | Overlapping subproblems + optimal substructure |
-| **Proof needed** | Must prove greedy works | Correctness follows from recurrence |
+| Aspect           | Greedy                       | Dynamic Programming                            |
+| ---------------- | ---------------------------- | ---------------------------------------------- |
+| **Approach**     | Make locally optimal choice  | Consider all subproblem solutions              |
+| **Optimality**   | Not always optimal           | Always optimal (if applicable)                 |
+| **Time**         | Usually faster               | Usually slower                                 |
+| **Space**        | Usually $O(1)$ extra         | Often $O(n \times W)$ or similar               |
+| **When to use**  | Greedy choice property holds | Overlapping subproblems + optimal substructure |
+| **Proof needed** | Must prove greedy works      | Correctness follows from recurrence            |
 
 ### Decision Guide
 
@@ -166,6 +166,7 @@ $$dp[i][j] = \begin{cases} dp[i-1][j-1] + 1 & \text{if } x_i = y_j \\ \max(dp[i-
 **Branch and bound** is a systematic enumeration technique for solving combinatorial optimization problems exactly.
 
 **Key ideas**:
+
 1. **Branch**: divide the problem into smaller subproblems (like a decision tree)
 2. **Bound**: compute bounds on the best possible solution in each branch
 3. **Prune**: if a branch's bound is worse than the best known solution, skip it entirely
@@ -182,6 +183,7 @@ $$dp[i][j] = \begin{cases} dp[i-1][j-1] + 1 & \text{if } x_i = y_j \\ \max(dp[i-
 ### Example: 0-1 Knapsack
 
 For knapsack, we can use the fractional knapsack solution as an upper bound:
+
 - The fractional solution $\geq$ the 0-1 solution (fractions only help)
 - If the fractional bound for a branch is worse than our current best integer solution, prune
 
@@ -203,6 +205,7 @@ $$x_i \in \mathbb{Z}$$
 ### Why ILP Matters
 
 Many combinatorial problems can be formulated as ILPs:
+
 - **Knapsack**: $x_i \in \{0, 1\}$, maximize $\sum v_i x_i$, subject to $\sum w_i x_i \leq W$
 - **TSP**: binary variables for edge inclusion
 - **Scheduling**: binary assignment variables
@@ -210,6 +213,7 @@ Many combinatorial problems can be formulated as ILPs:
 ### LP Relaxation
 
 Solving the LP relaxation (allowing fractional values) gives a bound on the ILP solution:
+
 - For maximization: LP optimum $\geq$ ILP optimum
 - This bound is used in branch and bound
 
@@ -231,12 +235,12 @@ $$\frac{\text{ALG}}{\text{OPT}} \leq \alpha \quad \text{(for minimization, } \al
 
 ### Examples
 
-| Problem | Algorithm | Ratio |
-|---------|-----------|-------|
-| Vertex Cover | Take both endpoints of any edge | 2-approximation |
-| TSP (triangle ineq.) | Christofides' algorithm | 1.5-approximation |
-| Set Cover | Greedy (pick largest set) | $O(\ln n)$-approximation |
-| MAX-SAT | Random assignment | 0.5-approximation |
+| Problem              | Algorithm                       | Ratio                    |
+| -------------------- | ------------------------------- | ------------------------ |
+| Vertex Cover         | Take both endpoints of any edge | 2-approximation          |
+| TSP (triangle ineq.) | Christofides' algorithm         | 1.5-approximation        |
+| Set Cover            | Greedy (pick largest set)       | $O(\ln n)$-approximation |
+| MAX-SAT              | Random assignment               | 0.5-approximation        |
 
 ### Polynomial-Time Approximation Scheme (PTAS)
 
@@ -466,17 +470,14 @@ print(f"Total weight used: {total_weight}/{capacity}")
 function knapsack(weights, values, names, capacity) {
   const n = weights.length;
   // dp[i][w] = max value using first i items with capacity w
-  const dp = Array.from({ length: n + 1 }, () =>
-    new Array(capacity + 1).fill(0)
-  );
+  const dp = Array.from({ length: n + 1 }, () => new Array(capacity + 1).fill(0));
 
   // Fill DP table
   for (let i = 1; i <= n; i++) {
     for (let w = 0; w <= capacity; w++) {
       dp[i][w] = dp[i - 1][w]; // Don't take item i
       if (weights[i - 1] <= w) {
-        dp[i][w] = Math.max(dp[i][w],
-          dp[i - 1][w - weights[i - 1]] + values[i - 1]);
+        dp[i][w] = Math.max(dp[i][w], dp[i - 1][w - weights[i - 1]] + values[i - 1]);
       }
     }
   }

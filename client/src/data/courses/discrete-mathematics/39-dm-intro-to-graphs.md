@@ -59,6 +59,7 @@ $$|E| = m$$
 In an **undirected graph**, edges have no direction. The edge $\{u, v\}$ is the same as $\{v, u\}$. If $A$ is friends with $B$, then $B$ is also friends with $A$.
 
 **Real-world examples:**
+
 - Facebook friendships (mutual)
 - Road networks with two-way streets
 - Chemical bonds between atoms
@@ -68,6 +69,7 @@ In an **undirected graph**, edges have no direction. The edge $\{u, v\}$ is the 
 In a **directed graph** (or **digraph**), each edge has a direction. The edge $(u, v)$ goes **from** $u$ **to** $v$, and is different from $(v, u)$. We often draw directed edges as arrows.
 
 **Real-world examples:**
+
 - Twitter follows (A follows B doesn't mean B follows A)
 - Web page hyperlinks
 - Prerequisites in a course schedule
@@ -75,12 +77,12 @@ In a **directed graph** (or **digraph**), each edge has a direction. The edge $(
 
 ### Key Difference
 
-| Property | Undirected | Directed |
-|----------|-----------|----------|
-| Edge notation | $\{u, v\}$ | $(u, v)$ |
-| Symmetry | $\{u, v\} = \{v, u\}$ | $(u, v) \neq (v, u)$ |
-| Max edges (simple) | $\frac{n(n-1)}{2}$ | $n(n-1)$ |
-| Visual | Lines | Arrows |
+| Property           | Undirected            | Directed             |
+| ------------------ | --------------------- | -------------------- |
+| Edge notation      | $\{u, v\}$            | $(u, v)$             |
+| Symmetry           | $\{u, v\} = \{v, u\}$ | $(u, v) \neq (v, u)$ |
+| Max edges (simple) | $\frac{n(n-1)}{2}$    | $n(n-1)$             |
+| Visual             | Lines                 | Arrows               |
 
 ---
 
@@ -105,6 +107,7 @@ Formally, a weighted graph is a triple $G = (V, E, w)$ where $w: E \to \mathbb{R
 ### Example
 
 In a road network:
+
 - Vertices = cities
 - Edges = roads connecting cities
 - Weights = distances in kilometers
@@ -118,6 +121,7 @@ The edge from City A to City B might have weight 150, meaning they are 150 km ap
 ### Simple Graphs
 
 A **simple graph** has:
+
 - No **self-loops** (an edge from a vertex to itself)
 - No **multiple edges** (at most one edge between any pair of vertices)
 
@@ -126,6 +130,7 @@ Most theoretical discussions assume simple graphs unless stated otherwise.
 ### Multigraphs
 
 A **multigraph** allows:
+
 - **Multiple edges** (also called **parallel edges**) between the same pair of vertices
 
 For example, two cities might be connected by multiple different roads (highway, local road, etc.).
@@ -133,16 +138,17 @@ For example, two cities might be connected by multiple different roads (highway,
 ### Pseudographs
 
 A **pseudograph** allows both:
+
 - Multiple edges
 - Self-loops
 
 ### Summary Table
 
-| Type | Self-loops | Multiple edges |
-|------|-----------|----------------|
-| Simple graph | No | No |
-| Multigraph | No | Yes |
-| Pseudograph | Yes | Yes |
+| Type         | Self-loops | Multiple edges |
+| ------------ | ---------- | -------------- |
+| Simple graph | No         | No             |
+| Multigraph   | No         | Yes            |
+| Pseudograph  | Yes        | Yes            |
 
 ---
 
@@ -206,12 +212,12 @@ Every directed edge contributes 1 to the out-degree of its source and 1 to the i
 
 Consider a directed graph with edges: $(A, B), (A, C), (B, C), (C, A)$
 
-| Vertex | In-degree | Out-degree |
-|--------|-----------|------------|
-| $A$ | 1 | 2 |
-| $B$ | 1 | 1 |
-| $C$ | 2 | 1 |
-| **Sum** | **4** | **4** |
+| Vertex  | In-degree | Out-degree |
+| ------- | --------- | ---------- |
+| $A$     | 1         | 2          |
+| $B$     | 1         | 1          |
+| $C$     | 2         | 1          |
+| **Sum** | **4**     | **4**      |
 
 Both sums equal $|E| = 4$ ✓
 
@@ -326,14 +332,14 @@ A graph is **bipartite** if its vertices can be divided into two disjoint sets $
 
 ## Special Named Graphs
 
-| Graph | Notation | Description |
-|-------|----------|-------------|
-| Complete graph | $K_n$ | All pairs connected |
-| Cycle | $C_n$ | Single cycle of $n$ vertices |
-| Path graph | $P_n$ | Single path of $n$ vertices |
-| Complete bipartite | $K_{m,n}$ | All cross-connections between two sets |
-| Petersen graph | — | Famous 3-regular graph with 10 vertices |
-| Star graph | $S_n$ | One center connected to $n$ leaves |
+| Graph              | Notation  | Description                             |
+| ------------------ | --------- | --------------------------------------- |
+| Complete graph     | $K_n$     | All pairs connected                     |
+| Cycle              | $C_n$     | Single cycle of $n$ vertices            |
+| Path graph         | $P_n$     | Single path of $n$ vertices             |
+| Complete bipartite | $K_{m,n}$ | All cross-connections between two sets  |
+| Petersen graph     | —         | Famous 3-regular graph with 10 vertices |
+| Star graph         | $S_n$     | One center connected to $n$ leaves      |
 
 ---
 
@@ -347,7 +353,7 @@ $$|E| = 12$$
 
 **Question 2:** Can a graph with 5 vertices have all vertices with odd degree?
 
-Yes! The number of odd-degree vertices must be even, and 0 is even (none) or we could have 2 or 4 odd-degree vertices. But wait — can all 5 have odd degree? No! 5 is odd, so we can't have all 5 with odd degree (since the count of odd-degree vertices must be even).
+No. By the Handshaking Lemma, the number of odd-degree vertices is always even, and 5 is odd. At most 4 of the 5 vertices can have odd degree.
 
 **Question 3:** In a directed graph with 7 edges, what is the sum of all in-degrees?
 

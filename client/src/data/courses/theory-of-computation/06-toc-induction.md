@@ -153,6 +153,7 @@ $$2^0 = 1 \quad \checkmark$$
 **Inductive Step:** Let $S$ be a set with $k + 1$ elements. Pick any element $a \in S$ and let $S' = S - \{a\}$, which has $k$ elements.
 
 Every subset of $S$ either:
+
 - **Does not contain $a$:** This is a subset of $S'$. By the inductive hypothesis, there are $2^k$ such subsets.
 - **Contains $a$:** This is a subset of $S'$ with $a$ added. There are also $2^k$ such subsets.
 
@@ -227,16 +228,19 @@ When dealing with **recursively defined structures** (trees, strings, formulas),
 ### The Principle
 
 If a set $S$ is defined recursively:
+
 1. **Base elements** are in $S$
 2. **Recursive rules** build new elements from existing ones
 
 Then to prove $P(x)$ for all $x \in S$:
+
 1. **Base Case:** Prove $P(x)$ for each base element
 2. **Inductive Step:** For each recursive rule, assume $P$ holds for the sub-parts and prove $P$ holds for the newly constructed element
 
 ### Example: Binary Trees
 
 **Definition (recursive):**
+
 - A single node is a binary tree (base case)
 - If $T_1$ and $T_2$ are binary trees, then the tree with a new root whose left subtree is $T_1$ and right subtree is $T_2$ is also a binary tree
 
@@ -262,6 +266,7 @@ Check: $(n_1 + n_2 + 1) + 1 = n_1 + n_2 + 2$ ✓
 ### Example: Well-Formed Formulas
 
 **Definition (recursive):** The set of propositional logic formulas:
+
 - Base: Any variable $p, q, r, \ldots$ is a formula
 - If $\varphi$ is a formula, then $(\neg \varphi)$ is a formula
 - If $\varphi$ and $\psi$ are formulas, then $(\varphi \land \psi)$, $(\varphi \lor \psi)$, $(\varphi \to \psi)$ are formulas
@@ -275,6 +280,7 @@ Check: $(n_1 + n_2 + 1) + 1 = n_1 + n_2 + 2$ ✓
 **Inductive Hypothesis:** Assume $\varphi$ has equal left/right parentheses (say $k$ each), and $\psi$ has equal left/right parentheses (say $m$ each).
 
 **Inductive Step:**
+
 - $(\neg \varphi)$ has $k + 1$ left and $k + 1$ right parentheses. ✓
 - $(\varphi \land \psi)$ has $k + m + 1$ left and $k + m + 1$ right parentheses. ✓
 - Similar for $\lor$ and $\to$.
@@ -319,8 +325,7 @@ If the recursive step has multiple cases (like prime factorization: prime or com
 
 **Prove:** For all $n \geq 1$, $\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}$
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Base Case ($n = 1$):**
 
@@ -342,14 +347,13 @@ $$= \frac{(k+1)(k+2)(2k+3)}{6}$$
 
 $$= \frac{(k+1)((k+1)+1)(2(k+1)+1)}{6} \quad \checkmark$$
 
-</details>
+:::
 
 ### Exercise 2
 
 **Prove:** For all $n \geq 0$, $7^n - 1$ is divisible by $6$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Base Case ($n = 0$):** $7^0 - 1 = 0 = 6 \cdot 0$. ✓
 
@@ -361,38 +365,35 @@ $$7^{k+1} - 1 = 7 \cdot 7^k - 1 = 7(7^k - 1) + 7 - 1 = 7(6m) + 6 = 6(7m + 1)$$
 
 Since $7m + 1$ is an integer, $6 \mid (7^{k+1} - 1)$. ✓
 
-</details>
+:::
 
 ### Exercise 3
 
 **Prove:** A complete binary tree of height $h$ has $2^{h+1} - 1$ nodes.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Base Case ($h = 0$):** A tree of height $0$ is a single root node. $2^{0+1} - 1 = 2 - 1 = 1$. ✓
 
 **Inductive Hypothesis:** Assume a complete binary tree of height $k$ has $2^{k+1} - 1$ nodes.
 
 **Inductive Step:** A complete binary tree of height $k + 1$ has:
+
 - A root node (1 node)
 - A left subtree of height $k$ ($2^{k+1} - 1$ nodes, by IH)
 - A right subtree of height $k$ ($2^{k+1} - 1$ nodes, by IH)
 
 Total: $1 + (2^{k+1} - 1) + (2^{k+1} - 1) = 2 \cdot 2^{k+1} - 1 = 2^{k+2} - 1$. ✓
 
-</details>
+:::
 
 ### Exercise 4
 
-**Prove using strong induction:** Every integer $n \geq 2$ can be written as a sum of distinct powers of $2$ (binary representation).
+**Prove using strong induction:** Every integer $n \geq 1$ can be written as a sum of distinct powers of $2$ (binary representation).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
-**Base Case ($n = 2$):** $2 = 2^1$, a single power of $2$. ✓
-
-Actually, let's start from $n = 1$: $1 = 2^0$. ✓
+**Base Case ($n = 1$):** $1 = 2^0$, a single power of $2$. ✓
 
 **Inductive Hypothesis:** Assume every integer $m$ with $1 \leq m \leq k$ has a binary representation.
 
@@ -400,35 +401,34 @@ Actually, let's start from $n = 1$: $1 = 2^0$. ✓
 
 **Case 1:** $k + 1$ is even. Then $k + 1 = 2j$ where $1 \leq j \leq k$. By IH, $j = 2^{a_1} + 2^{a_2} + \cdots + 2^{a_r}$. So $k + 1 = 2^{a_1+1} + 2^{a_2+1} + \cdots + 2^{a_r+1}$, which uses distinct powers.
 
-**Case 2:** $k + 1$ is odd. Then $k$ is even and $k + 1 = k + 1 = 1 + k$. Since $k < k + 1$ and $k \geq 1$, by IH $k$ has a binary representation. Since $k$ is even, $2^0$ is not used in $k$'s representation, so $k + 1 = 2^0 + (\text{representation of } k)$ uses distinct powers. ✓
+**Case 2:** $k + 1$ is odd. Then $k$ is even, and by IH $k$ has a binary representation. Since $k$ is even, that representation doesn't use $2^0$, so $k + 1 = 2^0 + (\text{representation of } k)$ uses distinct powers. ✓
 
-</details>
+:::
 
 ### Exercise 5
 
 **Prove by structural induction:** If a propositional formula $\varphi$ has $n$ binary connectives ($\land, \lor, \to$), then $\varphi$ has at most $n + 1$ variables (counting multiplicities in the parse tree).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Base Case:** A formula with $0$ connectives is just a variable: $1 = 0 + 1$. ✓
 
 **Inductive Hypothesis:** Assume formulas $\varphi$ (with $n_1$ connectives, at most $n_1 + 1$ variables) and $\psi$ (with $n_2$ connectives, at most $n_2 + 1$ variables).
 
 **Inductive Step:** The formula $(\varphi \circ \psi)$ where $\circ \in \{\land, \lor, \to\}$ has:
+
 - Connectives: $n_1 + n_2 + 1$
 - Variables: at most $(n_1 + 1) + (n_2 + 1) = n_1 + n_2 + 2 = (n_1 + n_2 + 1) + 1$ ✓
 
 For negation $(\neg \varphi)$: $n_1$ connectives (no binary connective added), at most $n_1 + 1$ variables. ✓
 
-</details>
+:::
 
 ### Exercise 6
 
 **Prove:** For all $n \geq 1$, $\sum_{i=0}^{n-1} 2^i = 2^n - 1$ (geometric series).
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 **Base Case ($n = 1$):** $\sum_{i=0}^{0} 2^i = 2^0 = 1 = 2^1 - 1$. ✓
 
@@ -438,7 +438,7 @@ For negation $(\neg \varphi)$: $n_1$ connectives (no binary connective added), a
 
 $$\sum_{i=0}^{k} 2^i = \left(\sum_{i=0}^{k-1} 2^i\right) + 2^k = (2^k - 1) + 2^k = 2 \cdot 2^k - 1 = 2^{k+1} - 1 \quad \checkmark$$
 
-</details>
+:::
 
 ---
 
@@ -480,11 +480,11 @@ These applications make induction one of the most-used tools in the entire Theor
 
 ## Summary
 
-| Induction Type | Hypothesis | Best For |
-|---|---|---|
-| Ordinary | Assume $P(k)$ | Simple numeric sequences |
-| Strong | Assume $P(1), \ldots, P(k)$ | Divisibility, factorization, recursion |
-| Structural | Assume $P$ for sub-structures | Trees, formulas, strings, grammars |
+| Induction Type | Hypothesis                    | Best For                               |
+| -------------- | ----------------------------- | -------------------------------------- |
+| Ordinary       | Assume $P(k)$                 | Simple numeric sequences               |
+| Strong         | Assume $P(1), \ldots, P(k)$   | Divisibility, factorization, recursion |
+| Structural     | Assume $P$ for sub-structures | Trees, formulas, strings, grammars     |
 
 **Key Takeaway:** Induction is not just a proof technique — it mirrors how recursive definitions work. In ToC, grammars generate strings recursively, automata process inputs step by step, and Turing machines execute one transition at a time. Induction lets us reason about all possible executions with a finite proof.
 

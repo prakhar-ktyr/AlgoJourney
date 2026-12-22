@@ -27,6 +27,7 @@ $$S \to aSb$$
 $$S \to \varepsilon$$
 
 Starting from $S$, we can derive:
+
 - $S \Rightarrow \varepsilon$ (the empty string)
 - $S \Rightarrow aSb \Rightarrow a\varepsilon b = ab$
 - $S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aa\varepsilon bb = aabb$
@@ -44,12 +45,12 @@ $$G = (V, \Sigma, R, S)$$
 
 where:
 
-| Component | Name | Description |
-|---|---|---|
-| $V$ | Variables (non-terminals) | Finite set of symbols used during derivation |
-| $\Sigma$ | Terminals (alphabet) | Finite set of symbols in the generated strings |
-| $R$ | Production rules | Finite set of replacement rules |
-| $S$ | Start symbol | A distinguished variable in $V$ where derivation begins |
+| Component | Name                      | Description                                             |
+| --------- | ------------------------- | ------------------------------------------------------- |
+| $V$       | Variables (non-terminals) | Finite set of symbols used during derivation            |
+| $\Sigma$  | Terminals (alphabet)      | Finite set of symbols in the generated strings          |
+| $R$       | Production rules          | Finite set of replacement rules                         |
+| $S$       | Start symbol              | A distinguished variable in $V$ where derivation begins |
 
 ### Constraints
 
@@ -221,16 +222,17 @@ where $\alpha$ contains at least one variable. No restrictions on $\beta$ (it ca
 
 $$\text{Type 3} \subset \text{Type 2} \subset \text{Type 1} \subset \text{Type 0}$$
 
-| Type | Grammar | Automaton | Language Class |
-|---|---|---|---|
-| 3 | Regular | Finite Automaton | Regular Languages |
-| 2 | Context-Free | Pushdown Automaton | Context-Free Languages |
-| 1 | Context-Sensitive | Linear Bounded Automaton | Context-Sensitive Languages |
-| 0 | Unrestricted | Turing Machine | Recursively Enumerable |
+| Type | Grammar           | Automaton                | Language Class              |
+| ---- | ----------------- | ------------------------ | --------------------------- |
+| 3    | Regular           | Finite Automaton         | Regular Languages           |
+| 2    | Context-Free      | Pushdown Automaton       | Context-Free Languages      |
+| 1    | Context-Sensitive | Linear Bounded Automaton | Context-Sensitive Languages |
+| 0    | Unrestricted      | Turing Machine           | Recursively Enumerable      |
 
 Each inclusion is **strict** — there exist languages in each class that are NOT in the class below it.
 
 **Separating examples:**
+
 - $\{a^n b^n \mid n \geq 0\}$ is context-free but not regular
 - $\{a^n b^n c^n \mid n \geq 0\}$ is context-sensitive but not context-free
 - The halting problem language is r.e. but not context-sensitive
@@ -304,6 +306,7 @@ Grammar: $E \to E + E \mid E \times E \mid \textbf{id}$
 The string $\textbf{id} + \textbf{id} \times \textbf{id}$ has two parse trees:
 
 **Tree 1** (multiplication first):
+
 ```
       E
      /|\
@@ -315,6 +318,7 @@ The string $\textbf{id} + \textbf{id} \times \textbf{id}$ has two parse trees:
 ```
 
 **Tree 2** (addition first):
+
 ```
       E
      /|\
@@ -369,8 +373,7 @@ JSON, XML, HTML, and other structured data formats are defined by context-free g
 
 Write a context-free grammar for $L = \{a^m b^n \mid m > n \geq 0\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 $$S \to aS \mid aB$$
 $$B \to aBb \mid \varepsilon$$
@@ -389,24 +392,19 @@ $$S \to aSb \mid aS \mid a$$
 - $S \to aS$: generate extra $a$
 - $S \to a$: base case (at least one extra $a$)
 
-</details>
+:::
 
 ### Exercise 2
 
 Give a grammar for the language of all strings over $\{a, b\}$ with twice as many $a$'s as $b$'s.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
-$$S \to \varepsilon \mid SaaSb \mid SaSab \mid SbSaa \mid SaSba \mid SbaSa \mid SbaaSS$$
+$$S \to aSaSbS \mid aSbSaS \mid bSaSaS \mid \varepsilon$$
 
-A cleaner approach — think of it as: every $b$ must be "balanced" by two $a$'s:
+The key idea: every $b$ has to be balanced by two $a$'s. The first symbol of a non-empty string in the language belongs to such a group, so the group is spread over the string in one of the orders $aab$, $aba$ or $baa$. It can always be chosen so that the stretches between and after its symbols are balanced too, and each $S$ generates one of those stretches.
 
-$$S \to SS \mid aaSb \mid aSab \mid Saab \mid abSa \mid aSba \mid bSaa \mid \varepsilon$$
-
-The key idea: any string with $|w|_a = 2|w|_b$ can be built by interleaving two $a$'s with each $b$ in all possible relative positions.
-
-</details>
+:::
 
 ### Exercise 3
 
@@ -418,8 +416,7 @@ Classify each grammar by its Chomsky hierarchy type:
 
 (c) $aS \to aabS$, $S \to \varepsilon$
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 (a) **Type 3 (Regular):** All rules have a single variable on the left and are right-linear ($A \to aB$ or $A \to a$).
 
@@ -427,41 +424,31 @@ Classify each grammar by its Chomsky hierarchy type:
 
 (c) **Type 1 (Context-Sensitive):** The rule $aS \to aabS$ has context on the left side ($a$ is the left context). Also, $|aS| = 2 \leq 4 = |aabS|$, so the string doesn't shrink. (Exception: $S \to \varepsilon$ technically violates CSG form, but is allowed if $S$ doesn't appear on any right side.)
 
-</details>
+:::
 
 ### Exercise 4
 
 Show that the grammar $S \to SS \mid (S) \mid \varepsilon$ is ambiguous.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
-Consider the string `()()`. It has two leftmost derivations:
+The string `()()()` has two different leftmost derivations, so the grammar is ambiguous.
 
-**Derivation 1:**
-$$S \Rightarrow SS \Rightarrow (S)S \Rightarrow ()S \Rightarrow ()(S) \Rightarrow ()()$$
+**Derivation 1:** after $S \Rightarrow SS$, the first $S$ produces one pair and the second produces two.
+$$S \Rightarrow SS \Rightarrow (S)S \Rightarrow ()S \Rightarrow ()SS \Rightarrow ()(S)S \Rightarrow ()()S \Rightarrow ()()(S) \Rightarrow ()()()$$
 
-**Derivation 2:**
-$$S \Rightarrow SS \Rightarrow SSS \Rightarrow (S)SS \Rightarrow ()SS \Rightarrow ()(S)S \Rightarrow ()()S \Rightarrow ()()$$
+**Derivation 2:** after $S \Rightarrow SS$, the first $S$ produces two pairs and the second produces one.
+$$S \Rightarrow SS \Rightarrow SSS \Rightarrow (S)SS \Rightarrow ()SS \Rightarrow ()(S)S \Rightarrow ()()S \Rightarrow ()()(S) \Rightarrow ()()()$$
 
-Wait — let's be more careful. Two different **parse trees**:
+The two derivations have different parse trees: the first splits the string as $[()][()()]$, the second as $[()()][()]$. $\square$
 
-**Tree 1:** $S \to SS$ where first $S \to (S) \to ()$ and second $S \to (S) \to ()$.
-
-**Tree 2:** $S \to SS$ where first $S \to SS \to (S)(S) \to ()()$ and second $S \to \varepsilon$... 
-
-Actually the clearest example: $S \Rightarrow SS$, and the split point of $()()$ into two parts is ambiguous: it could be $()()|_\varepsilon$ via $S \to SS$ where first $S$ derives $()()$ differently.
-
-The simplest proof: The string $()()()$ has two parse trees (splitting as $[()][()()]$ vs $[()()][()]$). $\square$
-
-</details>
+:::
 
 ### Exercise 5
 
 Write a regular (Type 3) grammar for the language of binary strings ending in $01$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 $$S \to 0S \mid 1S \mid 0A$$
 $$A \to 1$$
@@ -472,14 +459,13 @@ $$A \to 1$$
 
 This is right-linear (Type 3). $\square$
 
-</details>
+:::
 
 ### Exercise 6
 
 Construct a grammar for $L = \{a^i b^j c^k \mid i = j \text{ or } j = k\}$.
 
-<details>
-<summary><strong>Solution</strong></summary>
+:::details Solution
 
 Since $L = L_1 \cup L_2$ where $L_1 = \{a^n b^n c^k\}$ and $L_2 = \{a^i b^n c^n\}$:
 
@@ -495,7 +481,7 @@ $$S_2 \to CD$$
 $$C \to aC \mid \varepsilon$$
 $$D \to bDc \mid \varepsilon$$
 
-</details>
+:::
 
 ---
 

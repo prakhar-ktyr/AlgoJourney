@@ -71,18 +71,18 @@ A **rooted tree** is a tree with one designated vertex called the **root**. This
 
 ### Terminology
 
-| Term | Definition |
-|------|-----------|
-| **Root** | The designated top vertex |
-| **Parent** | The vertex directly above (closer to root) on the unique path to root |
-| **Child** | A vertex directly below (farther from root) |
-| **Leaf** | A vertex with no children |
-| **Internal node** | A vertex that is not a leaf |
-| **Siblings** | Vertices sharing the same parent |
-| **Depth** of $v$ | Length of the path from root to $v$ |
-| **Height** of tree | Maximum depth of any vertex |
-| **Subtree** rooted at $v$ | The tree consisting of $v$ and all its descendants |
-| **Level $k$** | Set of all vertices at depth $k$ |
+| Term                      | Definition                                                            |
+| ------------------------- | --------------------------------------------------------------------- |
+| **Root**                  | The designated top vertex                                             |
+| **Parent**                | The vertex directly above (closer to root) on the unique path to root |
+| **Child**                 | A vertex directly below (farther from root)                           |
+| **Leaf**                  | A vertex with no children                                             |
+| **Internal node**         | A vertex that is not a leaf                                           |
+| **Siblings**              | Vertices sharing the same parent                                      |
+| **Depth** of $v$          | Length of the path from root to $v$                                   |
+| **Height** of tree        | Maximum depth of any vertex                                           |
+| **Subtree** rooted at $v$ | The tree consisting of $v$ and all its descendants                    |
+| **Level $k$**             | Set of all vertices at depth $k$                                      |
 
 ### Example
 
@@ -114,6 +114,7 @@ Each node has at most 2 children (left and right).
 - **Perfect binary tree**: All internal nodes have 2 children and all leaves are at the same depth.
 
 A perfect binary tree of height $h$ has:
+
 - $2^{h+1} - 1$ total vertices
 - $2^h$ leaves
 - $2^h - 1$ internal nodes
@@ -127,6 +128,7 @@ Each node has at most $m$ children. Binary trees are the special case $m = 2$.
 ## Spanning Trees
 
 A **spanning tree** of a graph $G = (V, E)$ is a subgraph $T = (V, E')$ such that:
+
 - $T$ contains ALL vertices of $G$
 - $T$ is a tree (connected and acyclic)
 - $E' \subseteq E$
@@ -148,28 +150,29 @@ A graph has a spanning tree if and only if it is **connected**. (If disconnected
 ### Example
 
 Consider the graph:
+
 ```
     1---2
     |\ /|
-    | X  |
+    | X |
     |/ \|
     3---4
 ```
 
-One spanning tree (of many possible):
+Its edges are (1,2), (1,3), (1,4), (2,3), (2,4) and (3,4).
+
+One spanning tree (of many possible) keeps (1,2), (1,3) and (2,4):
+
 ```
     1---2
-    |    |
+    |   |
     3   4
-    (with edge 1-3 and 2-4)
 ```
 
-Wait — that's not connected. Let's be precise:
+Two others:
 
-Graph edges: (1,2), (1,3), (1,4), (2,3), (2,4), (3,4).
-
-One spanning tree: {(1,2), (1,3), (1,4)} — a star centered at 1.
-Another: {(1,2), (2,3), (3,4)} — a path.
+- {(1,2), (1,3), (1,4)}: a star centered at 1
+- {(1,2), (2,3), (3,4)}: a path
 
 ---
 
@@ -180,6 +183,7 @@ Another: {(1,2), (2,3), (3,4)} — a path.
 Run Depth-First Search from any vertex. The edges used to discover new vertices form a spanning tree.
 
 **Properties of DFS tree**:
+
 - Non-tree edges connect ancestors to descendants (called **back edges**).
 - No **cross edges** in undirected graphs.
 - Useful for finding bridges, articulation points, and strongly connected components.
@@ -189,6 +193,7 @@ Run Depth-First Search from any vertex. The edges used to discover new vertices 
 Run Breadth-First Search from any vertex. The edges used to discover new vertices form a spanning tree.
 
 **Properties of BFS tree**:
+
 - Gives shortest paths (in terms of number of edges) from the source.
 - Non-tree edges connect vertices on the same level or adjacent levels.
 - Useful for shortest-path problems.
@@ -203,14 +208,14 @@ $$\tau(K_n) = n^{n-2}$$
 
 ### Examples
 
-| $n$ | $n^{n-2}$ | Description |
-|-----|-----------|-------------|
-| 1 | 1 | Single vertex |
-| 2 | 1 | One edge |
-| 3 | 3 | Three possible labeled trees on 3 vertices |
-| 4 | 16 | Sixteen labeled trees on 4 vertices |
-| 5 | 125 | |
-| 6 | 1296 | |
+| $n$ | $n^{n-2}$ | Description                                |
+| --- | --------- | ------------------------------------------ |
+| 1   | 1         | Single vertex                              |
+| 2   | 1         | One edge                                   |
+| 3   | 3         | Three possible labeled trees on 3 vertices |
+| 4   | 16        | Sixteen labeled trees on 4 vertices        |
+| 5   | 125       |                                            |
+| 6   | 1296      |                                            |
 
 ### Prüfer Sequence (Proof Method)
 
@@ -227,6 +232,7 @@ Cayley's formula can be proved by establishing a bijection between labeled trees
 For a general graph $G$ (not just $K_n$), the number of spanning trees can be computed using the **Laplacian matrix**.
 
 The **Laplacian** $L = D - A$ where:
+
 - $D$ = degree matrix (diagonal, $D_{ii} = \deg(i)$)
 - $A$ = adjacency matrix
 
@@ -464,7 +470,16 @@ function addEdge(u, v) {
   adj[v].push(u);
 }
 
-const edges = [[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[3,5],[4,5]];
+const edges = [
+  [0, 1],
+  [0, 2],
+  [1, 2],
+  [1, 3],
+  [2, 4],
+  [3, 4],
+  [3, 5],
+  [4, 5],
+];
 edges.forEach(([u, v]) => addEdge(u, v));
 
 const tree = findSpanningTreeDFS(n, adj);
@@ -480,27 +495,27 @@ console.log(`Verified: n-1 = ${n - 1}`);
 
 ## Comparison: DFS Tree vs BFS Tree
 
-| Property | DFS Tree | BFS Tree |
-|----------|----------|----------|
-| Discovery order | Deep first | Level by level |
-| Non-tree edges | Back edges only | Same/adjacent level |
-| Path to root | Not necessarily shortest | Shortest path (unweighted) |
-| Use cases | Cycle detection, SCC, bridges | Shortest path, level-order |
+| Property        | DFS Tree                      | BFS Tree                   |
+| --------------- | ----------------------------- | -------------------------- |
+| Discovery order | Deep first                    | Level by level             |
+| Non-tree edges  | Back edges only               | Same/adjacent level        |
+| Path to root    | Not necessarily shortest      | Shortest path (unweighted) |
+| Use cases       | Cycle detection, SCC, bridges | Shortest path, level-order |
 
 ---
 
 ## Applications of Trees
 
-| Application | How Trees Are Used |
-|-------------|-------------------|
-| File systems | Directory hierarchy |
-| HTML/XML | Document Object Model (DOM) |
-| Databases | B-trees, B+ trees for indexing |
-| Compilers | Abstract Syntax Trees (AST) |
-| Networks | Spanning trees for broadcast |
-| AI/Games | Decision trees, game trees |
-| Biology | Phylogenetic trees |
-| Compression | Huffman coding trees |
+| Application  | How Trees Are Used             |
+| ------------ | ------------------------------ |
+| File systems | Directory hierarchy            |
+| HTML/XML     | Document Object Model (DOM)    |
+| Databases    | B-trees, B+ trees for indexing |
+| Compilers    | Abstract Syntax Trees (AST)    |
+| Networks     | Spanning trees for broadcast   |
+| AI/Games     | Decision trees, game trees     |
+| Biology      | Phylogenetic trees             |
+| Compression  | Huffman coding trees           |
 
 ---
 

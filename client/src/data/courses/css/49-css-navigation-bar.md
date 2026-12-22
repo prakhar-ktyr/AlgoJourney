@@ -58,7 +58,9 @@ Always wrap top-level navigation in a `<nav>` with an `aria-label`, and use a `<
   text-decoration: none;
   color: #374151;
   border-radius: 6px;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .nav-links a:hover {
@@ -109,12 +111,31 @@ Sticks at the top of the viewport as the user scrolls. The `backdrop-filter` blu
 
 ## Responsive — Mobile Menu
 
-For narrow screens, hide the links and show a hamburger button:
+For narrow screens, hide the links and show a hamburger button. A hidden checkbox remembers whether the menu is open, and its label is the button:
+
+```html
+<nav class="navbar">
+  <a class="brand" href="/">Logo</a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+  <label for="nav-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links">
+    ...
+  </ul>
+</nav>
+```
 
 ```css
-.menu-toggle { display: none; }
+.nav-toggle,
+.hamburger {
+  display: none;
+}
 
 @media (max-width: 640px) {
+  .hamburger {
+    display: block;
+    cursor: pointer;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -125,31 +146,13 @@ For narrow screens, hide the links and show a hamburger button:
     border-bottom: 1px solid #e5e7eb;
   }
 
-  .menu-toggle { display: block; }
-  .navbar:has(.menu-toggle:checked) .nav-links { display: flex; }
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+  }
 }
 ```
 
-Wait — `:checked` requires a real input. The classic CSS-only hamburger uses a hidden checkbox:
-
-```html
-<nav class="navbar">
-  <a class="brand" href="/">Logo</a>
-  <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <label for="nav-toggle" class="hamburger" aria-label="Menu">☰</label>
-  <ul class="nav-links">...</ul>
-</nav>
-```
-
-```css
-.nav-toggle, .hamburger { display: none; }
-
-@media (max-width: 640px) {
-  .hamburger { display: block; cursor: pointer; }
-  .nav-links { display: none; }
-  .nav-toggle:checked ~ .nav-links { display: flex; flex-direction: column; }
-}
-```
+Clicking the label checks the checkbox, and `:checked ~ .nav-links` then shows the list that comes after it. The list opens right below the bar, which only works if `.navbar` is positioned: the sticky bar above already is, and any other bar needs `position: relative`.
 
 Pure CSS responsive nav. JavaScript is optional.
 
@@ -174,7 +177,9 @@ Same pattern, different `flex-direction`:
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
 }
-.sidebar a:hover { background: #eef2ff; }
+.sidebar a:hover {
+  background: #eef2ff;
+}
 ```
 
 ---
@@ -195,7 +200,11 @@ Same pattern, different `flex-direction`:
   border-bottom: 1px solid #e5e7eb;
 }
 
-.brand { font-weight: 700; text-decoration: none; color: #111; }
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: #111;
+}
 
 .nav-links {
   display: flex;
@@ -214,7 +223,9 @@ Same pattern, different `flex-direction`:
   transition: background 0.15s;
 }
 
-.nav-links a:hover { background: #f3f4f6; }
+.nav-links a:hover {
+  background: #f3f4f6;
+}
 
 .nav-links a[aria-current="page"] {
   background: #eef2ff;

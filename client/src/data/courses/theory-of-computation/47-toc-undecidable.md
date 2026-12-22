@@ -25,6 +25,7 @@ We'll use $A_{TM}$ as our "starting undecidable problem" to prove others undecid
 ### The Reduction Strategy
 
 To prove a new problem $B$ is undecidable:
+
 1. Pick a known undecidable problem (usually $A_{TM}$)
 2. Show how to transform any instance of $A_{TM}$ into an instance of $B$
 3. The transformation must be computable and preserve yes/no answers
@@ -47,6 +48,7 @@ Remember: "halts" means either accepts OR rejects — the machine reaches a fina
 Assume $R$ decides $HALT_{TM}$. We build a decider $S$ for $A_{TM}$:
 
 **$S$ on input $\langle M, w \rangle$:**
+
 1. Construct $M'$ from $M$: $M'$ behaves exactly like $M$ except that if $M$ rejects, $M'$ goes into an infinite loop instead.
 
    Formally, $M'$ on input $x$:
@@ -59,6 +61,7 @@ Assume $R$ decides $HALT_{TM}$. We build a decider $S$ for $A_{TM}$:
 4. If $R$ rejects → $M'$ doesn't halt on $w$ → $M$ rejects $w$ → reject
 
 **Why this works:**
+
 - $M'$ halts on $w$ $\iff$ $M$ accepts $w$ (since rejections become loops)
 - So $R$ deciding $HALT_{TM}$ lets $S$ decide $A_{TM}$
 - But $A_{TM}$ is undecidable!
@@ -66,11 +69,11 @@ Assume $R$ decides $HALT_{TM}$. We build a decider $S$ for $A_{TM}$:
 
 ### Properties of $HALT_{TM}$
 
-| Property | Value |
-|----------|-------|
-| Decidable? | No |
-| Recognizable? | Yes (simulate and wait) |
-| Co-recognizable? | No |
+| Property         | Value                   |
+| ---------------- | ----------------------- |
+| Decidable?       | No                      |
+| Recognizable?    | Yes (simulate and wait) |
+| Co-recognizable? | No                      |
 
 ---
 
@@ -84,17 +87,17 @@ This asks: "Does the TM $M$ accept nothing at all?"
 
 **Proof:** We reduce $A_{TM}$ to $\overline{E_{TM}}$ (the complement of $E_{TM}$).
 
-Actually, let's reduce $A_{TM}$ to $\overline{E_{TM}}$ directly:
-
 Given $\langle M, w \rangle$ (an instance of $A_{TM}$), construct $M_1$:
 
 **$M_1$ on input $x$:**
+
 1. Ignore $x$ completely
 2. Simulate $M$ on $w$
 3. If $M$ accepts $w$ → accept $x$
 4. (If $M$ rejects or loops, $M_1$ never accepts $x$)
 
 **Analysis:**
+
 - If $M$ accepts $w$: $M_1$ accepts everything → $L(M_1) = \Sigma^* \neq \emptyset$ → $\langle M_1 \rangle \notin E_{TM}$
 - If $M$ does not accept $w$: $M_1$ accepts nothing → $L(M_1) = \emptyset$ → $\langle M_1 \rangle \in E_{TM}$
 
@@ -124,6 +127,7 @@ This asks: "Do two TMs recognize the same language?"
 **Proof:** Reduce $E_{TM}$ to $EQ_{TM}$.
 
 Given $\langle M \rangle$ (an instance of $E_{TM}$), construct:
+
 - Let $M_{\emptyset}$ be a TM that rejects all inputs (so $L(M_{\emptyset}) = \emptyset$)
 - Map $\langle M \rangle$ to $\langle M, M_{\emptyset} \rangle$
 
@@ -136,12 +140,14 @@ Since $E_{TM}$ is undecidable, $EQ_{TM}$ is undecidable. ∎
 This is a stronger result:
 
 **$EQ_{TM}$ is not recognizable:**
+
 - Reduce $\overline{A_{TM}}$ to $EQ_{TM}$
 - Given $\langle M, w \rangle$, construct $M_1$ (ignores input, simulates $M$ on $w$, accepts if $M$ accepts) and $M_2 = M_{\emptyset}$
 - $\langle M, w \rangle \in \overline{A_{TM}} \iff L(M_1) = \emptyset = L(M_2) \iff \langle M_1, M_2 \rangle \in EQ_{TM}$
 - Since $\overline{A_{TM}}$ is not recognizable, $EQ_{TM}$ is not recognizable
 
 **$EQ_{TM}$ is not co-recognizable:**
+
 - Reduce $A_{TM}$ to $EQ_{TM}$
 - Given $\langle M, w \rangle$, construct $M_1$ (same as above) and $M_{\Sigma^*}$ (accepts everything)
 - $\langle M, w \rangle \in A_{TM} \iff L(M_1) = \Sigma^* = L(M_{\Sigma^*}) \iff \langle M_1, M_{\Sigma^*} \rangle \in EQ_{TM}$
@@ -166,11 +172,13 @@ This follows immediately from **Rice's Theorem** (next lesson). But let's prove 
 Given $\langle M, w \rangle$, construct $M_2$:
 
 **$M_2$ on input $x$:**
+
 1. If $x$ has the form $0^n 1^n$ for some $n \geq 0$, accept
 2. Otherwise, simulate $M$ on $w$
 3. If $M$ accepts $w$, accept $x$
 
 **Analysis:**
+
 - If $M$ accepts $w$: $M_2$ accepts everything (step 2 always succeeds) → $L(M_2) = \Sigma^*$, which is regular
 - If $M$ doesn't accept $w$: $M_2$ only accepts $\{0^n 1^n \mid n \geq 0\}$, which is NOT regular
 
@@ -186,33 +194,43 @@ $$ALL_{TM} = \{\langle M \rangle \mid L(M) = \Sigma^*\}$$
 
 This asks: "Does $M$ accept every possible string?"
 
-### Theorem: $ALL_{TM}$ Is Undecidable and Not Recognizable
+### Theorem: $ALL_{TM}$ Is Neither Recognizable Nor Co-Recognizable
 
-**$ALL_{TM}$ is not recognizable** (but it IS co-recognizable):
+**$ALL_{TM}$ is not co-recognizable:**
 
-**Proof:** Reduce $\overline{A_{TM}}$ to $ALL_{TM}$.
+**Proof:** Reduce $A_{TM}$ to $ALL_{TM}$.
 
 Given $\langle M, w \rangle$, construct $M'$:
 
 **$M'$ on input $x$:**
+
 1. Simulate $M$ on $w$
 2. If $M$ accepts $w$ → accept $x$
-3. (Otherwise loop)
+3. (Otherwise reject or loop)
 
-Wait — this makes $L(M') = \Sigma^*$ when $M$ accepts $w$, and $L(M') = \emptyset$ when $M$ doesn't. That's a reduction from $A_{TM}$ to $ALL_{TM}$, showing $ALL_{TM}$ is not co-recognizable.
+- If $M$ accepts $w$: $L(M') = \Sigma^*$ → $\langle M' \rangle \in ALL_{TM}$
+- If $M$ doesn't accept $w$: $L(M') = \emptyset$ → $\langle M' \rangle \notin ALL_{TM}$
 
-For not recognizable, we use a different construction. We reduce $\overline{A_{TM}}$ to $ALL_{TM}$:
+So $A_{TM} \leq_m ALL_{TM}$, which also means $\overline{A_{TM}} \leq_m \overline{ALL_{TM}}$. Since $\overline{A_{TM}}$ is not recognizable, $\overline{ALL_{TM}}$ is not recognizable. ∎
+
+**$ALL_{TM}$ is not recognizable:**
+
+**Proof:** Reduce $\overline{A_{TM}}$ to $ALL_{TM}$. This needs a different construction, because now $M'$ has to accept everything when $M$ **doesn't** accept $w$.
 
 Given $\langle M, w \rangle$, construct $M'$:
-- $M'$ on input $x$: run $M$ on $w$ for $|x|$ steps. If $M$ hasn't accepted yet, accept $x$. If $M$ accepted, reject $x$.
 
-Then:
+**$M'$ on input $x$:**
+
+1. Simulate $M$ on $w$ for $|x|$ steps
+2. If $M$ hasn't accepted yet → accept $x$
+3. If $M$ has accepted → reject $x$
+
 - If $M$ doesn't accept $w$: $M'$ accepts everything → $\langle M' \rangle \in ALL_{TM}$
 - If $M$ accepts $w$ (say in $k$ steps): $M'$ rejects strings of length $\geq k$ → $\langle M' \rangle \notin ALL_{TM}$
 
 So $\overline{A_{TM}} \leq_m ALL_{TM}$. Since $\overline{A_{TM}}$ is not recognizable, $ALL_{TM}$ is not recognizable. ∎
 
-$ALL_{TM}$ is co-recognizable: enumerate strings, simulate $M$ on each; if $M$ rejects any, we know $\langle M \rangle \notin ALL_{TM}$.
+> **Common mistake:** "To recognize $\overline{ALL_{TM}}$, simulate $M$ on every string until it fails to accept one." That doesn't work, because $M$ can also fail to accept a string by looping on it, and a simulation never finds that out.
 
 ---
 
@@ -224,37 +242,37 @@ Here's the full picture of decidability for language problems:
 
 These are the "easy" ones — they all involve DFAs or CFGs:
 
-| Problem | Definition | Why Decidable |
-|---------|-----------|--------------|
-| $A_{DFA}$ | Does DFA $D$ accept $w$? | Simulate $D$ on $w$ |
-| $E_{DFA}$ | Is $L(D) = \emptyset$? | Mark reachable states |
-| $EQ_{DFA}$ | Is $L(D_1) = L(D_2)$? | Minimize and compare |
-| $A_{CFG}$ | Does CFG $G$ generate $w$? | CYK algorithm |
-| $E_{CFG}$ | Is $L(G) = \emptyset$? | Mark productive variables |
+| Problem    | Definition                 | Why Decidable             |
+| ---------- | -------------------------- | ------------------------- |
+| $A_{DFA}$  | Does DFA $D$ accept $w$?   | Simulate $D$ on $w$       |
+| $E_{DFA}$  | Is $L(D) = \emptyset$?     | Mark reachable states     |
+| $EQ_{DFA}$ | Is $L(D_1) = L(D_2)$?      | Minimize and compare      |
+| $A_{CFG}$  | Does CFG $G$ generate $w$? | CYK algorithm             |
+| $E_{CFG}$  | Is $L(G) = \emptyset$?     | Mark productive variables |
 
 ### Recognizable But Not Decidable
 
-| Problem | Definition |
-|---------|-----------|
-| $A_{TM}$ | Does $M$ accept $w$? |
-| $HALT_{TM}$ | Does $M$ halt on $w$? |
+| Problem             | Definition                |
+| ------------------- | ------------------------- |
+| $A_{TM}$            | Does $M$ accept $w$?      |
+| $HALT_{TM}$         | Does $M$ halt on $w$?     |
 | $\overline{E_{TM}}$ | Is $L(M) \neq \emptyset$? |
 
 ### Co-Recognizable But Not Recognizable
 
-| Problem | Definition |
-|---------|-----------|
-| $\overline{A_{TM}}$ | Does $M$ not accept $w$? |
-| $\overline{HALT_{TM}}$ | Does $M$ loop on $w$? |
-| $E_{TM}$ | Is $L(M) = \emptyset$? |
-| $ALL_{TM}$ | Is $L(M) = \Sigma^*$? |
+| Problem                | Definition               |
+| ---------------------- | ------------------------ |
+| $\overline{A_{TM}}$    | Does $M$ not accept $w$? |
+| $\overline{HALT_{TM}}$ | Does $M$ loop on $w$?    |
+| $E_{TM}$               | Is $L(M) = \emptyset$?   |
 
 ### Neither Recognizable Nor Co-Recognizable
 
-| Problem | Definition |
-|---------|-----------|
-| $EQ_{TM}$ | Is $L(M_1) = L(M_2)$? |
-| $REGULAR_{TM}$ | Is $L(M)$ regular? |
+| Problem        | Definition            |
+| -------------- | --------------------- |
+| $EQ_{TM}$      | Is $L(M_1) = L(M_2)$? |
+| $ALL_{TM}$     | Is $L(M) = \Sigma^*$? |
+| $REGULAR_{TM}$ | Is $L(M)$ regular?    |
 
 ---
 
@@ -269,6 +287,7 @@ Why? DFAs and CFGs are restricted enough that we can analyze them completely. Tu
 ### Exceptions
 
 Some TM questions ARE decidable:
+
 - "Does $M$ have exactly 5 states?" (syntactic property of the description)
 - "Does $M$'s transition function use the blank symbol?" (syntactic)
 
@@ -295,6 +314,7 @@ Most reductions from $A_{TM}$ follow this pattern:
 Given $\langle M, w \rangle$, construct $M'$:
 
 **$M'$ on input $x$:**
+
 1. [Maybe check some property of $x$]
 2. Simulate $M$ on $w$
 3. If $M$ accepts $w$, do something based on what we want $L(M')$ to be
@@ -308,14 +328,14 @@ The key idea: **embed the question "does $M$ accept $w$?" into the behavior of $
 
 Some problems from other areas of mathematics and computer science are also undecidable:
 
-| Problem | Domain | Year Proved |
-|---------|--------|-------------|
-| Hilbert's 10th problem | Diophantine equations | 1970 |
-| Word problem for groups | Group theory | 1955 |
-| Post Correspondence Problem | String combinatorics | 1946 |
-| Wang tiling | Geometry/tilings | 1966 |
-| Mortality problem | Matrix theory | 1970 |
-| Reachability in Petri nets | Concurrency theory | 1976 |
+| Problem                                 | Domain                | Year Proved |
+| --------------------------------------- | --------------------- | ----------- |
+| Hilbert's 10th problem                  | Diophantine equations | 1970        |
+| Word problem for groups                 | Group theory          | 1955        |
+| Post Correspondence Problem             | String combinatorics  | 1946        |
+| Wang tiling                             | Geometry/tilings      | 1966        |
+| Mortality problem                       | Matrix theory         | 1970        |
+| Equality of Petri net reachability sets | Concurrency theory    | 1976        |
 
 These connections show that undecidability is not just a "computer science thing" — it's a fundamental mathematical phenomenon that appears throughout all of mathematics.
 
@@ -330,12 +350,14 @@ Many recognizability results use **dovetailing** — running multiple computatio
 ### Why Dovetailing Is Needed
 
 To recognize $\overline{E_{TM}}$, we want to find SOME string accepted by $M$. But if we try strings one by one:
+
 - Run $M$ on $\epsilon$... might loop forever!
 - We'd never get to try the next string.
 
 ### The Solution: Dovetailing
 
 Instead, interleave computations:
+
 - Step 1: Run $M$ on $s_1$ for 1 step
 - Step 2: Run $M$ on $s_1$ for 2 steps, $M$ on $s_2$ for 1 step
 - Step 3: Run $M$ on $s_1$ for 3 steps, $M$ on $s_2$ for 2 steps, $M$ on $s_3$ for 1 step
@@ -369,7 +391,7 @@ Prove that the following is undecidable:
 
 $$INFINITE_{TM} = \{\langle M \rangle \mid L(M) \text{ is infinite}\}$$
 
-*Hint: Reduce from $A_{TM}$. Construct $M'$ so that $L(M')$ is infinite iff $M$ accepts $w$.*
+_Hint:_ Reduce from $A_{TM}$. Construct $M'$ so that $L(M')$ is infinite iff $M$ accepts $w$.
 
 ### Exercise 2: Classify
 
@@ -389,11 +411,11 @@ Here's a "proof" that $E_{DFA}$ is undecidable. Find the error:
 
 "Reduce $E_{TM}$ to $E_{DFA}$. Given $\langle M \rangle$, convert $M$ to a DFA $D$ with $L(D) = L(M)$. Then $L(M) = \emptyset$ iff $L(D) = \emptyset$."
 
-### Exercise 4: The Accept-Everything Problem
+### Exercise 4: A Bounded Question
 
-Prove: $\{\langle M \rangle \mid M \text{ accepts } w \text{ for some } w \text{ with } |w| \leq 100\}$ is decidable.
+Prove: $\{\langle M \rangle \mid M \text{ accepts some } w \text{ with } |w| \leq 100 \text{ within } 1000 \text{ steps}\}$ is decidable.
 
-*Hint: How many strings of length $\leq 100$ are there over a finite alphabet?*
+_Hint:_ How many strings of length $\leq 100$ are there over a finite alphabet? Why does the limit on the number of steps matter?
 
 ### Exercise 5: Reduction Direction
 
@@ -403,7 +425,7 @@ Why can't we prove $A_{DFA}$ undecidable by reducing it TO $A_{TM}$? (After all,
 
 Prove that $E_{TM}$ is co-recognizable by describing a TM that recognizes $\overline{E_{TM}}$.
 
-*Hint: Dovetail simulation of $M$ on all possible inputs.*
+_Hint:_ Dovetail simulation of $M$ on all possible inputs.
 
 ### Exercise 7: Intersection
 
@@ -411,7 +433,7 @@ Prove that the following is undecidable:
 
 $$\{\langle M_1, M_2 \rangle \mid L(M_1) \cap L(M_2) \neq \emptyset\}$$
 
-*Hint: Reduce from $A_{TM}$. Let one of the TMs be simple.*
+_Hint:_ Reduce from $A_{TM}$. Let one of the TMs be simple.
 
 ### Exercise 8: True or False?
 
@@ -446,10 +468,12 @@ e) There exists a language that is neither recognizable nor co-recognizable.
 **Reduction from $A_{TM}$:**
 
 Given $\langle M, w \rangle$, construct $M'$:
+
 - $M'$ on input $x$: ignore $x$, simulate $M$ on $w$
 - If $M$ accepts $w$ → accept
 
 Analysis:
+
 - $M$ accepts $w$ → $L(M') = \Sigma^*$, so $101 \in L(M')$ → $\langle M' \rangle \in L_P$ ✓
 - $M$ doesn't accept $w$ → $L(M') = \emptyset$, so $101 \notin L(M')$ → $\langle M' \rangle \notin L_P$ ✓
 
@@ -459,14 +483,14 @@ Therefore undecidable. ∎
 
 ## Summary
 
-| Problem | Decidable | Recognizable | Co-Recognizable |
-|---------|-----------|-------------|----------------|
-| $A_{DFA}$, $E_{DFA}$ | ✓ | ✓ | ✓ |
-| $A_{TM}$, $HALT_{TM}$ | ✗ | ✓ | ✗ |
-| $E_{TM}$, $ALL_{TM}$ | ✗ | ✗ | ✓ |
-| $EQ_{TM}$ | ✗ | ✗ | ✗ |
+| Problem               | Decidable | Recognizable | Co-Recognizable |
+| --------------------- | --------- | ------------ | --------------- |
+| $A_{DFA}$, $E_{DFA}$  | ✓         | ✓            | ✓               |
+| $A_{TM}$, $HALT_{TM}$ | ✗         | ✓            | ✗               |
+| $E_{TM}$              | ✗         | ✗            | ✓               |
+| $EQ_{TM}$, $ALL_{TM}$ | ✗         | ✗            | ✗               |
 
-Key insight: undecidability is not one category — there are *degrees* of undecidability.
+Key insight: undecidability is not one category — there are _degrees_ of undecidability.
 
 ---
 
@@ -476,12 +500,12 @@ Key insight: undecidability is not one category — there are *degrees* of undec
 
 Understanding where a problem falls tells you what approaches are possible:
 
-| Category | What You Can Do |
-|----------|----------------|
-| Decidable | Build a complete algorithm |
-| Recognizable | Build a semi-algorithm (finds solutions, may not detect non-solutions) |
+| Category        | What You Can Do                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| Decidable       | Build a complete algorithm                                                                |
+| Recognizable    | Build a semi-algorithm (finds solutions, may not detect non-solutions)                    |
 | Co-recognizable | Build a semi-algorithm for the complement (detects non-solutions, may not find solutions) |
-| Neither | No algorithmic approach of any kind |
+| Neither         | No algorithmic approach of any kind                                                       |
 
 ### Software Engineering Implications
 
