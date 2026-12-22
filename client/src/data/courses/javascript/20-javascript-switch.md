@@ -36,7 +36,7 @@ Forgetting `break` is the #1 `switch` bug:
 switch (level) {
   case "warn":
     console.warn("warning!");
-    // no break — falls through!
+  // no break — falls through!
   case "error":
     console.error("error!");
     break;
@@ -110,10 +110,14 @@ Inside a function, `return` ends the switch and the function in one shot — no 
 ```javascript
 function colorFor(level) {
   switch (level) {
-    case "info":  return "blue";
-    case "warn":  return "yellow";
-    case "error": return "red";
-    default:      return "gray";
+    case "info":
+      return "blue";
+    case "warn":
+      return "yellow";
+    case "error":
+      return "red";
+    default:
+      return "gray";
   }
 }
 ```
@@ -129,7 +133,7 @@ Because `switch` uses `===`, type matters:
 ```javascript
 const code = "1";
 switch (code) {
-  case 1:  // never matches "1"
+  case 1: // never matches "1"
     console.log("one");
     break;
   default:
@@ -141,7 +145,9 @@ Coerce up front:
 
 ```javascript
 switch (Number(code)) {
-  case 1: console.log("one"); break;
+  case 1:
+    console.log("one");
+    break;
 }
 ```
 
@@ -151,8 +157,8 @@ For many lookups, an object map is shorter and faster:
 
 ```javascript
 const COLORS = {
-  info:  "blue",
-  warn:  "yellow",
+  info: "blue",
+  warn: "yellow",
   error: "red",
 };
 
@@ -169,10 +175,17 @@ You can dispatch on conditions by switching on `true`:
 
 ```javascript
 switch (true) {
-  case score >= 90: grade = "A"; break;
-  case score >= 80: grade = "B"; break;
-  case score >= 70: grade = "C"; break;
-  default:          grade = "F";
+  case score >= 90:
+    grade = "A";
+    break;
+  case score >= 80:
+    grade = "B";
+    break;
+  case score >= 70:
+    grade = "C";
+    break;
+  default:
+    grade = "F";
 }
 ```
 
@@ -180,7 +193,7 @@ Some teams find this elegant; others find it confusing. A regular `if/else if` c
 
 ## Modern alternative: pattern-style dispatch
 
-JavaScript doesn't yet have pattern matching like Rust or Python — there's a stage-3 proposal. Until it ships, the idiomatic alternatives are:
+JavaScript doesn't yet have pattern matching like Rust or Python. There's a proposal for it, but it's still at stage 1 of 4. The idiomatic alternatives are:
 
 ```javascript
 // Lookup table
@@ -200,9 +213,12 @@ const handlers = {
 ```javascript
 function calc(op, a, b) {
   switch (op) {
-    case "+": return a + b;
-    case "-": return a - b;
-    case "*": return a * b;
+    case "+":
+      return a + b;
+    case "-":
+      return a - b;
+    case "*":
+      return a * b;
     case "/":
       if (b === 0) throw new Error("Divide by zero");
       return a / b;
@@ -211,189 +227,10 @@ function calc(op, a, b) {
   }
 }
 
-calc("+", 2, 3);  // 5
+calc("+", 2, 3); // 5
 calc("/", 10, 0); // throws
 ```
 
 ## Next step
 
-`if` and `switch` decide *whether* to run code. Loops decide *how many times*.
----
-title: JavaScript Switch
----
-
-# JavaScript Switch
-
-`switch` compares a value against several `case` labels. It is best suited for testing one expression against many fixed values — typically strings or small integers.
-
-## Basic syntax
-
-```javascript
-switch (day) {
-  case "Mon":
-  case "Tue":
-  case "Wed":
-  case "Thu":
-  case "Fri":
-    console.log("weekday");
-    break;
-  case "Sat":
-  case "Sun":
-    console.log("weekend");
-    break;
-  default:
-    console.log("unknown day");
-}
-```
-
-The flow:
-
-1. Evaluate the expression in `switch (...)`.
-2. Compare against each `case` using **strict equality (`===`)** — no coercion.
-3. From the first matching `case`, run statements until a `break`, `return`, or `throw`.
-4. If no case matches, run `default` (if present).
-
-## `break` is required
-
-Without `break`, execution **falls through** to the next case:
-
-```javascript
-switch (status) {
-  case "draft":
-    console.log("Saving");   // runs
-  case "review":
-    console.log("Notifying"); // also runs!
-    break;
-  case "published":
-    console.log("Publishing");
-    break;
-}
-```
-
-When `status === "draft"`, both messages print. Fall-through is sometimes useful (see the weekday example above) but is most often a bug. ESLint's `no-fallthrough` rule catches accidental cases.
-
-If you intentionally want to fall through, leave a comment so reviewers know you meant it:
-
-```javascript
-case "view":
-  log("viewed");
-  // falls through
-case "edit":
-  log("edited");
-  break;
-```
-
-## `default` doesn't have to be last
-
-`default` runs when no case matches. Its position is up to you, but conventionally it's at the end and uses `break` (even though there's nothing after it) to make moving the case safe:
-
-```javascript
-switch (...) {
-  case "a": ...; break;
-  default: ...; break;
-  case "b": ...; break; // legal, but confusing
-}
-```
-
-## Strict equality means watch your types
-
-```javascript
-const code = "1";
-switch (code) {
-  case 1:    console.log("number"); break;  // never matches "1"
-  case "1":  console.log("string"); break;  // matches
-}
-```
-
-If you've parsed a string from input, convert before switching:
-
-```javascript
-switch (Number(code)) {
-  case 1: ...
-}
-```
-
-## Block-scoped variables in cases
-
-Cases share one big block, so two cases declaring the same variable name collide. Wrap each case body in `{ ... }` to isolate them:
-
-```javascript
-switch (action) {
-  case "login": {
-    const user = getUser();
-    return user;
-  }
-  case "logout": {
-    const user = currentUser();   // OK — different block
-    user.logout();
-    break;
-  }
-}
-```
-
-## Switching on ranges with `true`
-
-A handy trick for range checks: switch on `true` and put the comparison in each case.
-
-```javascript
-function gradeFor(score) {
-  switch (true) {
-    case score >= 90: return "A";
-    case score >= 80: return "B";
-    case score >= 70: return "C";
-    case score >= 60: return "D";
-    default:          return "F";
-  }
-}
-```
-
-Some style guides ban this idiom. It's compact, but a chain of `if`/`else if` is just as clear.
-
-## When NOT to use switch
-
-If you're picking one value from many keys, an **object literal** is shorter and faster:
-
-```javascript
-const labels = {
-  draft:     "Saving",
-  review:    "Awaiting review",
-  published: "Live",
-};
-
-const message = labels[status] ?? "Unknown";
-```
-
-For richer logic per branch, a map of functions:
-
-```javascript
-const handlers = {
-  add: (x, y) => x + y,
-  sub: (x, y) => x - y,
-  mul: (x, y) => x * y,
-};
-const result = (handlers[op] ?? (() => { throw new Error("unknown op"); }))(a, b);
-```
-
-These eliminate the cognitive overhead of `case` and `break` entirely.
-
-## A real example
-
-```javascript
-function httpStatusGroup(status) {
-  switch (Math.floor(status / 100)) {
-    case 1: return "informational";
-    case 2: return "success";
-    case 3: return "redirect";
-    case 4: return "client error";
-    case 5: return "server error";
-    default: return "unknown";
-  }
-}
-
-httpStatusGroup(200); // "success"
-httpStatusGroup(404); // "client error"
-```
-
-## Next step
-
-We've covered branching. Now let's repeat work with loops.
+`if` and `switch` decide _whether_ to run code. Loops decide _how many times_.
