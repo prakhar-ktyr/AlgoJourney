@@ -32,10 +32,15 @@ The `title` appears in the sidebar navigation, prev/next pagination buttons, and
 
 ```markdown
 # Heading 1
+
 ## Heading 2
+
 ### Heading 3
+
 #### Heading 4
+
 ##### Heading 5
+
 ###### Heading 6
 ```
 
@@ -55,6 +60,7 @@ def hello():
 ````
 
 Features:
+
 - **Syntax highlighting** via Shiki (dual-theme: dark + light, adapts to reader mode).
 - **Language header label** displaying the normalized language name (e.g. "C++", "Python").
 - **Copy button** with "Copied!" feedback.
@@ -76,6 +82,20 @@ Language aliases: `c++`/`cxx` → cpp, `c#`/`cs` → csharp, `js` → javascript
 
 Indented continuation lines join the same item.
 
+An item can also hold code blocks, tables and lists of its own. Indent them to the item's text: two spaces under `- `, three under `1. `.
+
+````markdown
+1. Read the length:
+   ```c
+   scanf("%d", &n);
+   ```
+2. Loop over the numbers:
+   - add each one to the sum
+   - stop at a negative one
+````
+
+A numbered list keeps counting across blank lines. If something that isn't indented interrupts it, the next item keeps the number you write.
+
 ### Task Lists
 
 ```markdown
@@ -90,10 +110,12 @@ Renders styled checkboxes (filled indigo for checked, gray bordered for unchecke
 ```markdown
 | Left | Center | Right |
 | :--- | :----: | ----: |
-| a    | b      | c     |
+| a    |   b    |     c |
 ```
 
 Supports column alignment via `:---`, `:---:`, `---:`. Inline formatting works in cells.
+
+A `|` ends the cell, even inside code or a formula. To show one, write `\|`, as in `` `a \|\| b` `` or `$\|x\|$`. For the double bar of a norm, which is `\|` in a formula elsewhere, write `\Vert`. A test checks that every row has as many cells as its header.
 
 ### Blockquotes
 
@@ -103,6 +125,8 @@ Supports column alignment via `:---`, `:---:`, `---:`. Inline formatting works i
 ```
 
 Styled with a left border, italic text, and subtle background. Supports lazy continuation (no `>` prefix on subsequent lines).
+
+Quotes, and the alerts below, can hold code blocks, tables and lists too. Start each of their lines with `>`.
 
 ### GFM Alerts
 
@@ -123,13 +147,13 @@ Styled with a left border, italic text, and subtle background. Supports lazy con
 > Dangerous action.
 ```
 
-| Type | Icon | Color | Use for |
-|------|------|-------|---------|
-| `NOTE` | ℹ️ | Blue | General information |
-| `TIP` | 💡 | Green | Helpful suggestions |
-| `IMPORTANT` | ✨ | Purple | Key information |
-| `WARNING` | ⚠️ | Yellow | Potential pitfalls |
-| `CAUTION` | 🛑 | Red | Dangerous actions |
+| Type        | Icon | Color  | Use for             |
+| ----------- | ---- | ------ | ------------------- |
+| `NOTE`      | ℹ️   | Blue   | General information |
+| `TIP`       | 💡   | Green  | Helpful suggestions |
+| `IMPORTANT` | ✨   | Purple | Key information     |
+| `WARNING`   | ⚠️   | Yellow | Potential pitfalls  |
+| `CAUTION`   | 🛑   | Red    | Dangerous actions   |
 
 ### Horizontal Rules
 
@@ -152,6 +176,7 @@ By the Master Theorem, this solves to $O(n \log n)$.
 ```
 
 Renders as a `<details>/<summary>` element with a chevron icon, collapsed by default. Use for:
+
 - Math derivations and proofs
 - Historical context or "why" explanations
 - Optional depth that would clutter the main flow
@@ -164,6 +189,7 @@ The main lesson should be understandable without expanding these blocks.
 
 ### Bold and Italic
 
+<!-- prettier-ignore -->
 ```markdown
 **bold text**
 *italic text* or _italic text_
@@ -208,6 +234,7 @@ Python is a {{high-level||Abstracts away hardware details like memory management
 Renders the term with a dotted underline. On hover (desktop) or tap (mobile), a popover shows the definition.
 
 Guidelines:
+
 - Keep definitions to 1-2 sentences
 - Use for jargon on first introduction only
 - 3-5 per lesson is plenty — don't overuse
@@ -219,6 +246,7 @@ Guidelines:
 Some courses show a language selector dropdown. When a language is selected, the lesson body is filtered to show only relevant content.
 
 **Courses with language support:**
+
 - `dsa`: C++, Java, Python, JavaScript
 - `oop`: C++, C#, Java, Python, JavaScript
 - `discrete-mathematics`: C++, C#, Java, Python, JavaScript

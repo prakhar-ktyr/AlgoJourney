@@ -65,7 +65,7 @@ The `title` appears in the sidebar navigation, prev/next buttons, and the browse
 | ------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Headings           | `# H1` through `###### H6`                                                | Distinct styling per level                                 |
 | Fenced code blocks | ` ```python `                                                             | Syntax highlighting via Shiki, copy button, language label |
-| Lists              | `- item` or `1. item`                                                     | Unordered and ordered                                      |
+| Lists              | `- item` or `1. item`                                                     | Items can hold code blocks, tables and nested lists        |
 | Task lists         | `- [x] Done` / `- [ ] Pending`                                            | Read-only styled checkboxes                                |
 | GFM tables         | `\| col \| col \|`                                                        | Column alignment via `:---`, `:---:`, `---:`               |
 | Blockquotes        | `> text`                                                                  | Styled with left border                                    |

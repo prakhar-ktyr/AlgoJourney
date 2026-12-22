@@ -111,6 +111,7 @@ cd client && npm run test:e2e:ui              # interactive UI (local dev)
 - `client/e2e/tooltip-term.spec.js` — tests hover/click popover behavior
 - `client/e2e/os-course.spec.js` — tests course navigation flow
 - `client/e2e/inline-code.spec.js` — tests that inline code keeps its spaces
+- `client/e2e/nested-blocks.spec.js` — tests code blocks and lists inside list items, quotes and note boxes
 
 ## Constraints
 

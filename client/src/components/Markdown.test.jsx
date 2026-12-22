@@ -88,6 +88,25 @@ describe("Markdown", () => {
     expect(container.textContent).not.toContain("| Flag |");
   });
 
+  it("renders a table whose separator has fewer than three dashes per cell", () => {
+    const { container } = renderMd(
+      ["|  | PCA | LDA |", "|--|:-:|----|", "| Goal | a | b |"].join("\n"),
+    );
+    expect(container.querySelectorAll("thead th")).toHaveLength(3);
+    expect(container.querySelectorAll("tbody td")).toHaveLength(3);
+    expect(container.textContent).not.toContain("|");
+  });
+
+  it("shows an escaped pipe in a table cell, in code and in maths too", () => {
+    const { container } = renderMd(
+      ["| Op | Length |", "| --- | --- |", "| `a \\|\\| b` | $\\|w\\|$ |"].join("\n"),
+    );
+    const cells = container.querySelectorAll("tbody td");
+    expect(cells).toHaveLength(2);
+    expect(cells[0].querySelector("code").textContent).toBe("a || b");
+    expect(cells[1].querySelector(".katex").textContent).toBe("∣w∣");
+  });
+
   it("renders relative links with react-router and external links with target=_blank", () => {
     const { container } = renderMd(
       [
@@ -147,6 +166,173 @@ describe("Markdown", () => {
     // Raw brackets should not appear
     expect(container.textContent).not.toContain("[x]");
     expect(container.textContent).not.toContain("[ ]");
+  });
+
+  describe("blocks inside list items", () => {
+    // What a list item shows of its own, without the lists nested in it.
+    const ownText = (li) => {
+      const copy = li.cloneNode(true);
+      copy.querySelectorAll("ol, ul").forEach((list) => list.remove());
+      return copy.textContent.trim();
+    };
+
+    it.each([
+      ["right after the text", ["1. First:", "   ```c", "   int *p;", "   ```", "2. Second"]],
+      ["after a blank line", ["1. First:", "", "   ```c", "   int *p;", "   ```", "", "2. Second"]],
+    ])("renders a code block %s", (_, lines) => {
+      const { container } = renderMd(lines.join("\n"));
+      const items = container.querySelectorAll("ol > li");
+      expect(items).toHaveLength(2);
+      expect(items[0].querySelector("p").textContent).toBe("First:");
+      expect(items[0].querySelector("pre").textContent).toBe("int *p;");
+      expect(items[1].textContent).toBe("Second");
+      expect(container.textContent).not.toContain("```");
+    });
+
+    it("keeps the code's own indentation, blank lines and list-like lines", () => {
+      const code = ["steps:", "  - run: build", "", "  - run: test", "- done"];
+      const { container } = renderMd(
+        [
+          "- Configure:",
+          "  ```yaml",
+          ...code.map((l) => l && `  ${l}`),
+          "  ```",
+          "  Then push.",
+          "- Next",
+        ].join("\n"),
+      );
+      expect(container.querySelector("pre").textContent).toBe(code.join("\n"));
+      const items = container.querySelectorAll("li");
+      expect(items).toHaveLength(2);
+      expect([...items[0].querySelectorAll("p")].map((p) => p.textContent)).toEqual([
+        "Configure:",
+        "Then push.",
+      ]);
+    });
+
+    it("nests indented lists", () => {
+      const { container } = renderMd(
+        [
+          "1. Pick a node:",
+          "   - the source",
+          "     1. only once",
+          "   - the closest",
+          "2. Relax its edges",
+        ].join("\n"),
+      );
+      const [outer, ...rest] = container.querySelectorAll("ol");
+      expect([...outer.children].map(ownText)).toEqual(["Pick a node:", "Relax its edges"]);
+      expect([...container.querySelector("ul").children].map(ownText)).toEqual([
+        "the source",
+        "the closest",
+      ]);
+      expect(rest).toHaveLength(1);
+      expect(rest[0].closest("ul > li").textContent).toContain("the source");
+    });
+
+    it("renders a table and a second paragraph", () => {
+      const { container } = renderMd(
+        [
+          "1. Given:",
+          "",
+          "   | a | b |",
+          "   | - | - |",
+          "   | 0 | 1 |",
+          "",
+          "   Minimize it.",
+          "",
+          "2. Next",
+        ].join("\n"),
+      );
+      const [first, second] = container.querySelectorAll("ol > li");
+      expect(first.querySelectorAll("tbody td")).toHaveLength(2);
+      expect([...first.querySelectorAll("p")].map((p) => p.textContent)).toEqual([
+        "Given:",
+        "Minimize it.",
+      ]);
+      expect(second.textContent).toBe("Next");
+    });
+
+    it("renders a code block in a task", () => {
+      const { container } = renderMd(
+        ["- [x] Install:", "  ```bash", "  npm i", "  ```", "- [ ] Run"].join("\n"),
+      );
+      const items = container.querySelectorAll("li");
+      expect(items).toHaveLength(2);
+      expect(items[0].querySelector(".bg-indigo-500")).not.toBeNull();
+      expect(items[0].querySelector("pre").textContent).toBe("npm i");
+      expect(container.textContent).not.toContain("[x]");
+    });
+
+    it("leaves an item that is only text without a wrapper", () => {
+      const { container } = renderMd(["- one `code`", "  wrapped", "- two"].join("\n"));
+      const [first] = container.querySelectorAll("li");
+      expect(first.textContent.replace(/\s+/g, " ")).toBe("one code wrapped");
+      expect(first.querySelector("p, div")).toBeNull();
+    });
+  });
+
+  describe("list numbering", () => {
+    it("keeps counting across blank lines", () => {
+      const { container } = renderMd(["1. One", "", "2. Two", "", "", "3. Three"].join("\n"));
+      expect(container.querySelectorAll("ol")).toHaveLength(1);
+      expect(container.querySelectorAll("ol > li")).toHaveLength(3);
+    });
+
+    it("continues with the written number after something interrupts the list", () => {
+      const { container } = renderMd(
+        ["1. One", "2. Two", "", "In between.", "", "3. Three"].join("\n"),
+      );
+      expect([...container.querySelectorAll("ol")].map((ol) => ol.start)).toEqual([1, 3]);
+    });
+
+    it("starts a new list where numbers change to bullets", () => {
+      const { container } = renderMd(["1. One", "- a", "- b", "2. Two"].join("\n"));
+      const lists = [...container.querySelectorAll("ol, ul")];
+      expect(lists.map((l) => [l.tagName, l.children.length, l.start])).toEqual([
+        ["OL", 1, 1],
+        ["UL", 2, undefined],
+        ["OL", 1, 2],
+      ]);
+    });
+
+    it("ends a list at an unindented paragraph and at a horizontal rule", () => {
+      const { container } = renderMd(["- One", "", "Text", "", "- Two", "", "* * *"].join("\n"));
+      expect(container.querySelectorAll("ul")).toHaveLength(2);
+      expect(container.querySelector("p").textContent).toBe("Text");
+      expect(container.querySelector("hr")).not.toBeNull();
+    });
+  });
+
+  it("renders blocks inside quotes and alerts", () => {
+    const code = ["```c", "while (empty)", "    wait();", "```"];
+    const quoted = (lines) => lines.map((l) => `> ${l}`.trimEnd()).join("\n");
+    const { container } = renderMd(
+      [
+        quoted(["Loop:", "", ...code, "", "Another thread may have run."]),
+        "",
+        quoted(["[!WARNING]", "Loop:", ...code, "1. Check", "2. Wait"]),
+      ].join("\n"),
+    );
+    const quote = container.querySelector("blockquote");
+    const alert = container.querySelector(".border-yellow-500");
+    for (const box of [quote, alert]) {
+      expect(box.querySelector("pre").textContent).toBe("while (empty)\n    wait();");
+      expect(box.querySelector("p").textContent).toBe("Loop:");
+      // Quotes are in italics. Code isn't.
+      expect(box.querySelector("pre").parentElement).toHaveClass("not-italic");
+    }
+    expect(quote.querySelectorAll("p")[1].textContent).toBe("Another thread may have run.");
+    expect(alert.querySelectorAll("ol > li")).toHaveLength(2);
+    expect(container.textContent).not.toContain("```");
+  });
+
+  it("shows a fence inside a longer fence as code", () => {
+    const example = ["Run it:", "", "```bash", "npm test", "```"].join("\n");
+    const { container } = renderMd(["````markdown", example, "````", "", "After."].join("\n"));
+    expect(container.querySelectorAll("pre")).toHaveLength(1);
+    expect(container.querySelector("pre").textContent).toBe(example);
+    expect(screen.getByText("After.")).toBeInTheDocument();
   });
 
   it("renders tooltip terms with {{term||definition}} syntax", () => {

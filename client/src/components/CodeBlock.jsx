@@ -27,7 +27,9 @@ export default function CodeBlock({ code, language, testId, showHeader = true, c
     highlightCode(code, language).then((html) => {
       if (!cancelled) setHighlightedHtml(html);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [code, language]);
 
   const handleCopy = async () => {
@@ -66,7 +68,7 @@ export default function CodeBlock({ code, language, testId, showHeader = true, c
 
   return (
     <div
-      className={`rounded-lg border border-gray-800 bg-[#0d1117] overflow-hidden shadow-sm ${className}`}
+      className={`rounded-lg border border-gray-800 bg-[#0d1117] overflow-hidden shadow-sm not-italic ${className}`}
     >
       {showHeader && (
         <div className="flex items-center justify-between px-4 py-2 bg-gray-900/80 border-b border-gray-800">

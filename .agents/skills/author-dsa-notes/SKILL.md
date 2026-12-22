@@ -172,7 +172,8 @@ The page uses its own Markdown renderer (`client/src/components/Markdown.jsx`), 
   - `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]` boxes
   - `:::details Title` … `:::` blocks
   - links, and `{{term||definition}}` tooltips
-- **Lists don't nest.** Indented items join the parent list, and a code block ends a list. Use a flat list, or a sentence between two lists.
+- **List items, quotes and boxes can hold code blocks, tables and lists.** In a list, indent them to the item's text: two spaces under `- `, three under `1. `.
+- **Write `\|` for a `|` in a table cell,** even inside code or a formula. An unescaped one ends the cell, and a test catches it.
 - **Use backticks for identifiers and expressions** and `$…$` for maths. In plain text, `max_sum` or `a*b*c` can turn into italics.
 - **Text before the first `##` heading is never shown,** and a test catches it.
 

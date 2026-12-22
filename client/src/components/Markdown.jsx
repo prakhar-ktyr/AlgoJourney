@@ -9,9 +9,9 @@ import TooltipTerm from "./TooltipTerm";
  * Lightweight markdown renderer for the small subset of markdown we author
  * inside problem resource files: paragraphs, unordered/ordered lists, inline
  * `code`, **bold**, *emphasis*, markdown headings, GitHub-style tables, and
- * fenced ```code blocks. Fenced blocks are rendered through the shared
- * CodeBlock component so they look consistent with the dedicated
- * reference-solution snippet.
+ * fenced ```code blocks. List items, quotes and alerts can hold these blocks
+ * too. Fenced blocks are rendered through the shared CodeBlock component so
+ * they look consistent with the dedicated reference-solution snippet.
  *
  * This is intentionally minimal — no link/image support — to keep the
  * bundle small and the parser predictable. If we need richer formatting
@@ -37,6 +37,9 @@ export function MarkdownInline({ source }) {
   return <>{renderInline(String(source))}</>;
 }
 
+/** Thematic break: ---, *** or ___, with or without spaces between the marks. */
+const HORIZONTAL_RULE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
+
 function parseBlocks(text) {
   const blocks = [];
   const lines = text.replace(/\r\n/g, "\n").split("\n");
@@ -44,14 +47,17 @@ function parseBlocks(text) {
   while (i < lines.length) {
     const line = lines[i];
 
-    // Fenced code block.
-    const fence = line.match(/^```([A-Za-z+]*)\s*$/);
+    // Fenced code block. It closes with at least as many backticks as it opened with, so a longer
+    // fence can show a shorter one. The fence's own indentation isn't part of the code.
+    const fence = line.match(/^( {0,3})(`{3,})([A-Za-z+]*)\s*$/);
     if (fence) {
-      const lang = fence[1] || "";
+      const [, indent, ticks, lang] = fence;
+      const closing = new RegExp(`^ {0,3}\`{${ticks.length},}\\s*$`);
+      const indentation = new RegExp(`^ {0,${indent.length}}`);
       const buf = [];
       i++;
-      while (i < lines.length && !/^```\s*$/.test(lines[i])) {
-        buf.push(lines[i]);
+      while (i < lines.length && !closing.test(lines[i])) {
+        buf.push(lines[i].replace(indentation, ""));
         i++;
       }
       i++; // skip closing ```
@@ -81,7 +87,7 @@ function parseBlocks(text) {
     }
 
     // Thematic break / horizontal rule (---, ***, ___).
-    if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) {
+    if (HORIZONTAL_RULE.test(line)) {
       blocks.push({ type: "hr" });
       i++;
       continue;
@@ -118,26 +124,11 @@ function parseBlocks(text) {
       continue;
     }
 
-    // List (- or * or 1.) — collect contiguous list items.
-    const listMarker = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
-    if (listMarker) {
-      const ordered = /\d+\./.test(listMarker[2]);
-      const items = [];
-      while (i < lines.length) {
-        const m = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
-        if (!m) {
-          // Continuation line (indented or non-blank, non-marker) belongs to current item.
-          if (items.length && lines[i].trim() && !/^```/.test(lines[i]) && /^\s+/.test(lines[i])) {
-            items[items.length - 1] += "\n" + lines[i].trim();
-            i++;
-            continue;
-          }
-          break;
-        }
-        items.push(m[3]);
-        i++;
-      }
-      blocks.push({ type: "list", ordered, items });
+    // List (- or * or 1.).
+    if (matchListItem(line)) {
+      const { list, end } = parseList(lines, i);
+      blocks.push(list);
+      i = end;
       continue;
     }
 
@@ -155,9 +146,9 @@ function parseBlocks(text) {
           buf.push(nextMatch[1]);
           i++;
         } else if (
-          /^```/.test(next) ||
+          /^ {0,3}```/.test(next) ||
           /^(#{1,6})\s+/.test(next) ||
-          /^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(next) ||
+          HORIZONTAL_RULE.test(next) ||
           /^(\s*)([-*]|\d+\.)\s+/.test(next) ||
           (next.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
         ) {
@@ -176,10 +167,10 @@ function parseBlocks(text) {
         blocks.push({
           type: "alert",
           alertType: alertMatch[1].toUpperCase(),
-          text: alertMatch[2].trim(),
+          blocks: parseBlocks(alertMatch[2]),
         });
       } else {
-        blocks.push({ type: "blockquote", text: bqText.trim() });
+        blocks.push({ type: "blockquote", blocks: parseBlocks(bqText) });
       }
       continue;
     }
@@ -191,9 +182,9 @@ function parseBlocks(text) {
       const next = lines[i];
       if (
         !next.trim() ||
-        /^```/.test(next) ||
+        /^ {0,3}```/.test(next) ||
         /^(#{1,6})\s+/.test(next) ||
-        /^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(next) ||
+        HORIZONTAL_RULE.test(next) ||
         /^(\s*)([-*]|\d+\.)\s+/.test(next) ||
         /^>/.test(next) ||
         (next.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
@@ -208,6 +199,52 @@ function parseBlocks(text) {
   return blocks;
 }
 
+/** Match a list item's first line as [line, indent, marker, gap, text]. Null if it isn't one. */
+function matchListItem(line) {
+  return HORIZONTAL_RULE.test(line) ? null : line.match(/^(\s*)([-*]|\d+\.)(\s+)(.*)$/);
+}
+
+/**
+ * Parse the list that starts at line `start`. An item owns the indented lines right below it and,
+ * after a blank line, the lines indented at least as far as its text. They're parsed as blocks, so
+ * an item can hold code, tables and lists of its own. Returns the list and `end`, the index of the
+ * line after it.
+ */
+function parseList(lines, start) {
+  const isOrdered = (item) => /\d/.test(item[2]);
+  const first = matchListItem(lines[start]);
+  const list = {
+    type: "list",
+    ordered: isOrdered(first),
+    start: isOrdered(first) ? parseInt(first[2], 10) : undefined,
+    loose: false, // true when blank lines separate the items
+    items: [],
+  };
+
+  let end = start;
+  let next = start;
+  while (next < lines.length) {
+    const item = matchListItem(lines[next]);
+    if (!item || isOrdered(item) !== list.ordered) break;
+    if (next > end) list.loose = true;
+
+    const [, indent, marker, gap, text] = item;
+    const textColumn = indent.length + marker.length + gap.length;
+    const own = [text];
+    end = next + 1;
+    for (next = end; next < lines.length; next++) {
+      const column = lines[next].search(/\S/);
+      if (column === -1) continue; // Blank: belongs to the item only if a line after it does.
+      const wrapped = next === end && column > 0 && !matchListItem(lines[next]);
+      if (column < textColumn && !wrapped) break;
+      own.push(...Array(next - end).fill(""), lines[next].slice(Math.min(column, textColumn)));
+      end = next + 1;
+    }
+    list.items.push(parseBlocks(own.join("\n")));
+  }
+  return { list, end };
+}
+
 function renderBlock(block, key) {
   if (block.type === "code") {
     return <CodeBlock key={key} code={block.code} language={normalizeFenceLang(block.lang)} />;
@@ -216,21 +253,28 @@ function renderBlock(block, key) {
     return <hr key={key} className="border-t border-gray-700 my-2" />;
   }
   if (block.type === "list") {
-    const hasTaskItems = block.items.some((item) => /^\[[ x]\]\s/i.test(item));
+    const matchTask = ([first]) =>
+      first?.type === "paragraph" ? first.text.match(/^\[([ x])\]\s([\s\S]*)$/i) : null;
+    // Below a code block or a table, the next item needs more space than the block has to its own text.
+    const isRoomy = block.loose || block.items.flat().some((b) => /^(code|table)$/.test(b.type));
     const Tag = block.ordered ? "ol" : "ul";
-    const listClass = hasTaskItems
-      ? "list-none ml-1 space-y-2"
+    const listClass = block.items.some(matchTask)
+      ? "list-none ml-1"
       : block.ordered
-        ? "list-decimal list-outside ml-6 space-y-2"
-        : "list-disc list-outside ml-6 space-y-2";
+        ? "list-decimal list-outside ml-6"
+        : "list-disc list-outside ml-6";
     return (
-      <Tag key={key} className={listClass}>
+      <Tag
+        key={key}
+        start={block.start}
+        className={`${listClass} ${isRoomy ? "space-y-4" : "space-y-2"}`}
+      >
         {block.items.map((item, idx) => {
-          const taskMatch = item.match(/^\[([ x])\]\s([\s\S]*)$/i);
+          const taskMatch = matchTask(item);
           if (taskMatch) {
             const checked = taskMatch[1].toLowerCase() === "x";
             return (
-              <li key={idx} className="text-gray-300 leading-relaxed flex items-start gap-2">
+              <li key={idx} className="leading-relaxed flex items-start gap-2">
                 <span
                   className={`inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded border flex-shrink-0 ${checked ? "bg-indigo-500 border-indigo-500 text-white" : "border-gray-600 text-transparent"}`}
                   aria-hidden="true"
@@ -247,13 +291,15 @@ function renderBlock(block, key) {
                     </svg>
                   )}
                 </span>
-                <span>{renderInline(taskMatch[2])}</span>
+                <div className="flex-1 min-w-0">
+                  {renderListItem([{ ...item[0], text: taskMatch[2] }, ...item.slice(1)])}
+                </div>
               </li>
             );
           }
           return (
-            <li key={idx} className="text-gray-300 leading-relaxed">
-              {renderInline(item)}
+            <li key={idx} className="leading-relaxed">
+              {renderListItem(item)}
             </li>
           );
         })}
@@ -316,9 +362,9 @@ function renderBlock(block, key) {
     return (
       <blockquote
         key={key}
-        className="border-l-4 border-gray-600 pl-4 py-2 italic text-gray-400 bg-gray-800/20 rounded-r-md"
+        className="border-l-4 border-gray-600 px-4 py-2 italic text-gray-400 bg-gray-800/20 rounded-r-md space-y-4"
       >
-        <p className="whitespace-pre-line">{renderInline(block.text)}</p>
+        {block.blocks.map((b, i) => renderBlock(b, i))}
       </blockquote>
     );
   }
@@ -349,7 +395,7 @@ function renderBlock(block, key) {
     return (
       <div
         key={key}
-        className={`border-l-4 pl-4 py-3 rounded-r-md ${ALERT_STYLES[block.alertType]}`}
+        className={`border-l-4 px-4 py-3 rounded-r-md ${ALERT_STYLES[block.alertType]}`}
       >
         <div
           className={`font-semibold mb-2 flex items-center gap-2 ${TITLE_COLORS[block.alertType]}`}
@@ -357,7 +403,9 @@ function renderBlock(block, key) {
           <span>{TITLE_ICONS[block.alertType]}</span>
           <span className="capitalize">{block.alertType.toLowerCase()}</span>
         </div>
-        <div className="text-gray-300 whitespace-pre-line">{renderInline(block.text)}</div>
+        <div className="text-gray-300 space-y-4">
+          {block.blocks.map((b, i) => renderBlock(b, i))}
+        </div>
       </div>
     );
   }
@@ -395,6 +443,18 @@ function renderBlock(block, key) {
   );
 }
 
+/** Render the blocks of a list item. Most items are only text, which needs no element of its own. */
+function renderListItem(blocks) {
+  if (blocks.length === 1 && blocks[0].type === "paragraph") return renderInline(blocks[0].text);
+  return (
+    <div className="space-y-2">
+      {blocks.map((b, i) =>
+        b.type === "paragraph" ? <p key={i}>{renderInline(b.text)}</p> : renderBlock(b, i),
+      )}
+    </div>
+  );
+}
+
 const FENCE_LANG_LABEL = {
   c: "C",
   cpp: "C++",
@@ -422,7 +482,7 @@ function isTableSeparator(line) {
   if (!line || !line.includes("|")) return false;
   const cells = splitTableRow(line);
   if (!cells.length) return false;
-  return cells.every((c) => /^:?-{3,}:?$/.test(c.trim()));
+  return cells.every((c) => /^:?-+:?$/.test(c.trim()));
 }
 
 /** Split a markdown table row into cell strings, ignoring optional outer pipes. */
