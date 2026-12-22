@@ -138,7 +138,7 @@ Returns the size in bytes of a type or expression at compile time:
 ```cpp
 std::cout << sizeof(int)     << '\n'; // typically 4
 std::cout << sizeof(double)  << '\n'; // typically 8
-std::cout << sizeof('A')     << '\n'; // 1 in C, 4 in C++ (a char literal is int in C, char in C++... actually char in C++)
+std::cout << sizeof('A')     << '\n'; // always 1: 'A' is a char in C++ (in C it's an int, typically 4)
 ```
 
 ## Putting it together
