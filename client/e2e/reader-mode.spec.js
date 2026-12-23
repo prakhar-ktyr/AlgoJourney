@@ -101,6 +101,7 @@ test.describe("Reader Mode — Theme Switching", () => {
     await page.getByRole("button", { name: "Light" }).click();
 
     // Check that paragraph text has dark color (not white/light gray)
+    await expect(page.getByText("Loading…")).toBeHidden();
     const paragraph = page.locator("article p").first();
     const color = await paragraph.evaluate((el) => getComputedStyle(el).color);
     // color should be something dark — not rgb(255,255,255) or similar

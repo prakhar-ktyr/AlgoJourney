@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest";
 import {
   SUPPORTED_LANGUAGES,
+  loadProblemResource,
+  resolveResource,
   __buildResource,
-  __parseFrontmatter,
   __parseHeading,
-  __resolveResource,
 } from "./problemResources";
 import { COURSES } from "./courses";
+import { parseFrontmatter } from "../lib/frontmatter";
 import { deadLinks } from "../test/deadLinks";
 import { markdownProblems } from "../test/markdownProblems";
 
@@ -83,11 +84,11 @@ describe("per-language sections", () => {
       md("## Approach", "", "Shared idea.", "", "## Approach (C++)", "", "C++ syntax."),
       "./resources/layered.md",
     );
-    expect(__resolveResource(resource, "C++").approach).toEqual({
+    expect(resolveResource(resource, "C++").approach).toEqual({
       shared: "Shared idea.",
       specific: "C++ syntax.",
     });
-    expect(__resolveResource(resource, "Python").approach).toEqual({
+    expect(resolveResource(resource, "Python").approach).toEqual({
       shared: "Shared idea.",
       specific: null,
     });
@@ -98,11 +99,11 @@ describe("per-language sections", () => {
       md("## Overview", "", "Multiply A and B.", "", "## Overview (Java, replace)", "", "Print S."),
       "./resources/replace.md",
     );
-    expect(__resolveResource(resource, "Java").intro).toEqual({
+    expect(resolveResource(resource, "Java").intro).toEqual({
       shared: null,
       specific: "Print S.",
     });
-    expect(__resolveResource(resource, "C++").intro).toEqual({
+    expect(resolveResource(resource, "C++").intro).toEqual({
       shared: "Multiply A and B.",
       specific: null,
     });
@@ -113,11 +114,11 @@ describe("per-language sections", () => {
       md("## Approach (Python)", "", "Python only."),
       "./resources/only.md",
     );
-    expect(__resolveResource(resource, "Python").approach).toEqual({
+    expect(resolveResource(resource, "Python").approach).toEqual({
       shared: null,
       specific: "Python only.",
     });
-    expect(__resolveResource(resource, "C++").approach).toEqual({ shared: null, specific: null });
+    expect(resolveResource(resource, "C++").approach).toEqual({ shared: null, specific: null });
   });
 
   it("lets a language's Time/Space take over and adds its explanation below", () => {
@@ -138,12 +139,12 @@ describe("per-language sections", () => {
       ),
       "./resources/complexity-layered.md",
     );
-    expect(__resolveResource(resource, "Python").complexity).toEqual({
+    expect(resolveResource(resource, "Python").complexity).toEqual({
       time: "O(n)",
       space: "O(n)",
       body: { shared: "One pass.", specific: "Slicing copies the list." },
     });
-    expect(__resolveResource(resource, "Java").complexity).toEqual({
+    expect(resolveResource(resource, "Java").complexity).toEqual({
       time: "O(n)",
       space: "O(1)",
       body: { shared: "One pass.", specific: null },
@@ -165,7 +166,7 @@ describe("per-language sections", () => {
       ),
       "./resources/complexity-replace.md",
     );
-    expect(__resolveResource(resource, "Java").complexity).toEqual({
+    expect(resolveResource(resource, "Java").complexity).toEqual({
       time: "O(1)",
       space: null,
       body: { shared: null, specific: null },
@@ -293,6 +294,16 @@ describe("authored notes", () => {
     .filter(({ resource }) => resource);
   const solutionName = (solution, index) => solution.title ?? `solution ${index + 1}`;
 
+  it("are what the problem pages load, while a blank note stays unloaded", async () => {
+    for (const [path, raw] of Object.entries(notes)) {
+      if (path.endsWith("AUTHORING.md")) continue;
+      const resource = __buildResource(raw, path);
+      const slug = resource?.slug ?? path.match(/([^/]+)\.md$/)[1];
+      expect(await loadProblemResource(slug), path).toEqual(resource);
+    }
+    expect(loadProblemResource("no-such-problem")).toBeNull();
+  });
+
   it("puts nothing under ## Solution except Time/Space lines and code", () => {
     const unshown = authored.flatMap(({ path, resource }) =>
       resource.solutions.flatMap((solution, index) =>
@@ -333,7 +344,7 @@ describe("authored notes", () => {
     // drop it from this list once those notes are brought up to the authoring standard.
     const known = new Set(["time", "space", "slug", "concepts", "tutorials", "id"]);
     const unknown = authored.flatMap(({ path, raw }) =>
-      Object.keys(__parseFrontmatter(raw).meta)
+      Object.keys(parseFrontmatter(raw).meta)
         .filter((key) => !known.has(key))
         .map((key) => `${path}: ${key}`),
     );
@@ -342,7 +353,7 @@ describe("authored notes", () => {
 
   it("links only to tutorial lessons that exist", () => {
     const broken = authored.flatMap(({ path, raw, resource }) => {
-      const listed = __parseFrontmatter(raw).meta.tutorials;
+      const listed = parseFrontmatter(raw).meta.tutorials;
       const unread = Array.isArray(listed) && listed.length !== resource.tutorials.length;
       const missing = resource.tutorials.filter(
         ({ courseSlug, lessonSlug }) =>
@@ -358,6 +369,21 @@ describe("authored notes", () => {
 });
 
 describe("buildResource", () => {
+  it("treats a file without sections as a note that isn't written yet", () => {
+    const frontmatter = md("---", "tutorials:", "  - dsa/dsa-home", "---");
+    for (const raw of ["", frontmatter, "Text without a heading."]) {
+      expect(__buildResource(raw, "./resources/blank.md")).toBeNull();
+    }
+    expect(__buildResource(md("## Overview", "", "Text."), "./resources/note.md")).not.toBeNull();
+  });
+
+  it("takes the slug from the filename, unless the frontmatter has one", () => {
+    const path = "./resources/01-learn-the-basics/while-loops.md";
+    expect(__buildResource(md("## Overview", "", "Text."), path).slug).toBe("while-loops");
+    const named = md("---", "slug: loops", "---", "## Overview", "", "Text.");
+    expect(__buildResource(named, path).slug).toBe("loops");
+  });
+
   it("collects multiple ## Solution sections into an ordered array", () => {
     const md = [
       "## Solution: Brute Force",

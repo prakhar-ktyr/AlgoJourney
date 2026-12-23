@@ -1,4 +1,9 @@
 import "@testing-library/jest-dom";
+import { configure } from "@testing-library/react";
+
+// How long `findBy…` and `waitFor` wait. A lesson's text can take over a second (the default) to load
+// while all test files run.
+configure({ asyncUtilTimeout: 4000 });
 
 Object.defineProperty(window, "scrollTo", {
   writable: true,

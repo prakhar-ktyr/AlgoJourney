@@ -76,6 +76,8 @@ describe("MyComponent", () => {
 });
 ```
 
+A lesson's or note's text loads when its page opens. Render such a page with `await act(async () => render(…))` and look for the text with `findBy…`. Without the `await`, React drops the rest of the render and the text never shows up.
+
 ### What to Test
 
 - Component renders without crashing
@@ -103,7 +105,13 @@ E2E tests are required when unit tests cannot verify the behavior:
 npx playwright install --with-deps chromium   # first time only
 cd client && npm run test:e2e                  # headless
 cd client && npm run test:e2e:ui              # interactive UI (local dev)
+cd client && npx playwright test --project=chromium  # only the tests that use the dev server
+cd client && npx playwright test --project=deployed  # only the tests of a GitHub Pages build
 ```
+
+### Waiting for the Text
+
+A lesson's text loads after its page, so wait for it before you count or measure something in it: `await expect(page.locator("table").first()).toBeVisible()`. To measure a code block, select `.shiki-wrapper pre`, because highlighting replaces the plain block that's there first.
 
 ### Reference Specs
 
@@ -114,6 +122,7 @@ cd client && npm run test:e2e:ui              # interactive UI (local dev)
 - `client/e2e/nested-blocks.spec.js` — tests code blocks and lists inside list items, quotes and note boxes
 - `client/e2e/collapsible-blocks.spec.js` — tests that exercise answers stay hidden until they're opened
 - `client/e2e/long-lines.spec.js` — tests that long formulas and code fit a phone screen
+- `client/e2e/deployed-site.spec.js` — tests the built site: links, navigation, and what happens after a deploy or without a connection
 
 ## Constraints
 

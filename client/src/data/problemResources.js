@@ -1,3 +1,7 @@
+import CONTENT_INDEX from "virtual:content-index";
+import { parseFrontmatter } from "../lib/frontmatter";
+import { once } from "../lib/once";
+
 /**
  * =============================================================================
  * PROBLEM RESOURCE FILE FORMAT
@@ -11,6 +15,14 @@
  *
  * FILES ARE PICKED UP AUTOMATICALLY from any subfolder — just drop the
  * file into the matching step folder.
+ *
+ * -----------------------------------------------------------------------------
+ * LOADING
+ * -----------------------------------------------------------------------------
+ *
+ * The main script only knows which notes have been written, and their slugs
+ * (from `virtual:content-index`, see `contentIndex.js` in the client folder).
+ * A note's text is a separate file that loads when the problem's page opens.
  *
  * -----------------------------------------------------------------------------
  * NAMING CONVENTION
@@ -298,42 +310,6 @@ function normalizeLanguage(tag) {
   return direct ?? null;
 }
 
-const rawModules = import.meta.glob("./resources/**/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-
-function parseFrontmatter(text) {
-  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!match) return { meta: {}, body: text };
-  const body = text.slice(match[0].length);
-  const meta = {};
-  let currentListKey = null;
-  for (const rawLine of match[1].split(/\r?\n/)) {
-    if (!rawLine.trim()) {
-      currentListKey = null;
-      continue;
-    }
-    const listItem = rawLine.match(/^\s+-\s+(.*)$/);
-    if (listItem && currentListKey) {
-      meta[currentListKey].push(listItem[1].trim());
-      continue;
-    }
-    const kv = rawLine.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-    if (!kv) continue;
-    const [, key, value] = kv;
-    if (value.trim() === "") {
-      meta[key] = [];
-      currentListKey = key;
-    } else {
-      meta[key] = value.trim();
-      currentListKey = null;
-    }
-  }
-  return { meta, body };
-}
-
 /**
  * Read the text of a `## ` heading: its title without the language suffix,
  * its lowercase section name, and the language and `replace` flag from a
@@ -533,31 +509,29 @@ function extractSolutionComplexity(text) {
 }
 
 // Exported for unit tests. Not part of the public API.
-export function __parseFrontmatter(text) {
-  return parseFrontmatter(text);
-}
-
-// Exported for unit tests. Not part of the public API.
 export function __buildResource(raw, path) {
   return buildResource(raw, path);
+}
+
+/** The slug a note is looked up by: its frontmatter `slug`, or else its filename. */
+function noteSlug(path, meta) {
+  return meta.slug || path.match(/\/([^/]+)\.md$/)?.[1];
 }
 
 function buildResource(raw, path) {
   const { meta, body } = parseFrontmatter(raw);
   const { generic, byLang, solutionSections } = parseSections(body);
-  const slugFromPath = path.match(/\/([^/]+)\.md$/)?.[1] ?? null;
-  const slug = (typeof meta.slug === "string" && meta.slug.trim()) || slugFromPath;
+  const slug = noteSlug(path, meta);
   if (!slug) return null;
 
-  // Treat empty placeholder files (no frontmatter, no sections) as if no
+  // Treat files without sections (empty, or with only frontmatter) as if no
   // resource has been authored yet — the UI then shows the "coming soon"
   // state instead of a blank page.
-  const hasMeta = Object.keys(meta).length > 0;
   const hasSections =
     Object.keys(generic).length > 0 ||
     Object.keys(byLang).length > 0 ||
     solutionSections.length > 0;
-  if (!hasMeta && !hasSections) return null;
+  if (!hasSections) return null;
 
   const fallbackComplexity = parseComplexitySection(generic.complexity) || {};
   const complexity = {
@@ -636,18 +610,21 @@ function buildResource(raw, path) {
   };
 }
 
-export const PROBLEM_RESOURCES = (() => {
-  const out = {};
-  for (const [path, raw] of Object.entries(rawModules)) {
-    const entry = buildResource(raw, path);
-    if (entry) out[entry.slug] = entry;
-  }
-  return out;
-})();
+const noteFiles = import.meta.glob("./resources/*/*.md", { query: "?raw", import: "default" });
 
-/** Look up the raw resource entry for a given problem slug (or `null`). */
-export function getProblemResource(slug) {
-  return PROBLEM_RESOURCES[slug] ?? null;
+/** The notes that have been written: for each slug, a function that loads and parses the note. */
+const NOTES = new Map(
+  Object.entries(noteFiles)
+    .filter(([path]) => CONTENT_INDEX[path])
+    .map(([path, load]) => [
+      noteSlug(path, CONTENT_INDEX[path]),
+      once(async () => buildResource(await load(), path)),
+    ]),
+);
+
+/** Load a problem's note. Returns a promise, or `null` when it hasn't been written yet. */
+export function loadProblemResource(slug) {
+  return NOTES.get(slug)?.() ?? null;
 }
 
 /**
@@ -672,23 +649,13 @@ function layerComplexity(shared, own) {
   };
 }
 
-// Exported for unit tests. Not part of the public API.
-export function __resolveResource(resource, language) {
-  return resolveResource(resource, language);
-}
-
 /**
- * Resolve a problem's content for a specific language. Overview, Concepts,
- * Approach and the Complexity explanation come back as `{ shared, specific }`
- * (see `layerSection`); everything else is flat, so the UI never has to
- * reason about fallbacks.
+ * Resolve a loaded note for a specific language. Overview, Concepts, Approach and
+ * the Complexity explanation come back as `{ shared, specific }` (see
+ * `layerSection`); everything else is flat, so the UI never has to reason about
+ * fallbacks.
  */
-export function resolveProblemResource(slug, language) {
-  const resource = getProblemResource(slug);
-  return resource ? resolveResource(resource, language) : null;
-}
-
-function resolveResource(resource, language) {
+export function resolveResource(resource, language) {
   const own = resource.languages?.[language] ?? {};
   const solutions = (resource.solutions ?? []).map((entry) => ({
     title: entry.title,

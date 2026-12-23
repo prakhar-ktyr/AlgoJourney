@@ -99,3 +99,15 @@ This project has over 120 tests covering both the Express API and the React SPA.
 | `can check a problem as completed`                 | Checkbox toggles completion, progress updates to 1/455     |
 | `shows difficulty labels with color`               | Easy/Medium/Hard labels rendered                           |
 | `clicking a subtopic again collapses the problems` | Problems disappear after second click on the same subtopic |
+
+## Content Loading Tests
+
+The text of a lesson or note is a separate file that loads when its page opens.
+
+| File                                       | What it verifies                                                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `client/src/data/courses.test.js`          | Every lesson file is listed in its course, and its text loads and has only what the page can show         |
+| `client/src/data/problemResources.test.js` | Every written note loads, and files without sections count as not written yet                             |
+| `client/src/lib/frontmatter.test.js`       | Fields, quotes, lists and Windows line endings are read correctly                                         |
+| `client/src/components/Loaded.test.jsx`    | The text before stays for a moment, then "Loading…" shows; a text that can't be loaded offers another try |
+| `client/e2e/deployed-site.spec.js`         | The built site under `/AlgoJourney/`: links, navigation, and what happens after a deploy or offline       |

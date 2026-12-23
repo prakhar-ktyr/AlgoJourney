@@ -1,12 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import contentIndex from "./contentIndex.js";
 
 const base = process.env.GITHUB_PAGES === "true" ? "/AlgoJourney/" : "/";
 
 export default defineConfig({
   base,
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), contentIndex()],
   server: {
     port: 3000,
     proxy: {

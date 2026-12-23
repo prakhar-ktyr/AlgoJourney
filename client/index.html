@@ -18,16 +18,53 @@
               params[kv[0]] = kv[1];
             });
           var path = params["p"] ? params["p"].replace(/~and~/g, "&") : "";
-          var search = params["q"]
-            ? "?" + params["q"].replace(/~and~/g, "&")
-            : "";
+          var search = params["q"] ? "?" + params["q"].replace(/~and~/g, "&") : "";
           var base = window.location.pathname.replace(/\/$/, "");
-          window.history.replaceState(
-            null,
-            "",
-            base + "/" + path + search + window.location.hash,
-          );
+          window.history.replaceState(null, "", base + "/" + path + search + window.location.hash);
         }
+      })();
+    </script>
+    <!-- A deploy deletes the site's previous files, but a page that the browser saved or a tab that
+         stayed open still asks for them. This loads the site's current version then, but only once. -->
+    <script>
+      (function () {
+        var page = window.location;
+
+        // `fresh` makes an address that the browser has no saved page for, and tells the page that it
+        // is already the second try.
+        var secondTry = /[?&]fresh\b/.test(page.search);
+        if (secondTry) window.history.replaceState(null, "", page.pathname + page.hash);
+
+        function loadCurrentVersion() {
+          if (secondTry) return giveUp();
+          // Without a connection, this page is better than the browser's error page.
+          fetch("%BASE_URL%", { method: "HEAD", cache: "no-store" }).then(function (response) {
+            if (!response.ok) return giveUp();
+            page.replace(page.pathname + "?fresh=" + Date.now() + page.hash);
+          }, giveUp);
+        }
+
+        // The app has its own message for a text that's missing. This one is for when there's no app.
+        function giveUp() {
+          var root = document.getElementById("root");
+          if (!root || root.hasChildNodes()) return;
+          root.innerHTML =
+            '<p class="p-4">This page could not be loaded. <a class="underline" href="">Try again</a>, ' +
+            "or come back in a few minutes.</p>";
+        }
+
+        // The text of a lesson or note, or another file that's loaded when it's needed.
+        window.addEventListener("vite:preloadError", loadCurrentVersion);
+
+        // The main script or the stylesheet.
+        var files = 'script[src^="%BASE_URL%assets/"], link[href^="%BASE_URL%assets/"]';
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (event.target !== window && event.target.matches(files)) loadCurrentVersion();
+          },
+          true,
+        );
       })();
     </script>
   </head>

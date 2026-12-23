@@ -3,12 +3,13 @@ import { Link, useParams } from "react-router-dom";
 import STRIVERS_SHEET from "../data/striversSheet";
 import {
   SUPPORTED_LANGUAGES,
-  getProblemResource,
-  resolveProblemResource,
+  loadProblemResource,
+  resolveResource,
 } from "../data/problemResources";
 import { COURSES } from "../data/courses";
 import { problemSlug } from "../lib/slugify";
 import CodeBlock from "../components/CodeBlock";
+import Loaded from "../components/Loaded";
 import Markdown, { MarkdownInline } from "../components/Markdown";
 import ReaderModeToggle from "../components/ReaderModeToggle";
 import { useReaderMode } from "../context/ReaderModeContext";
@@ -110,19 +111,16 @@ export default function ProblemResourcePage() {
   }
 
   const { problem, step, sub } = match;
-  const resource = getProblemResource(slug);
-  const resolved = resolveProblemResource(slug, language);
-  const solutions = resolved?.solutions ?? [];
-  const hasAnySolution = solutions.length > 0 && (resolved?.availableLanguages?.length ?? 0) > 0;
-  const showSolutionTitles = solutions.length > 1;
-  // If every solution declares its own complexity, the top-level Complexity
-  // section becomes redundant — hide it to avoid duplication.
-  const everySolutionHasComplexity = solutions.length > 0 && solutions.every((s) => s.complexity);
-  const hasGlobalComplexitySummary = !!(resolved?.complexity?.time || resolved?.complexity?.space);
-  const hasGlobalComplexityBody = hasText(resolved?.complexity?.body);
-  const showGlobalComplexity =
-    (hasGlobalComplexitySummary || hasGlobalComplexityBody) &&
-    (!everySolutionHasComplexity || hasGlobalComplexityBody);
+  const note = loadProblemResource(slug);
+  const comingSoon = (
+    <div className="rounded-xl border border-gray-800 bg-gray-900/60 p-8">
+      <p className="text-gray-300 leading-relaxed">
+        Course material for <strong>{problem.title}</strong> is coming soon. This page will contain
+        the conceptual breakdown, intuition, and reference solutions in your selected language (
+        {language}).
+      </p>
+    </div>
+  );
 
   return (
     <div
@@ -186,145 +184,162 @@ export default function ProblemResourcePage() {
           {!readerActive && <ReaderModeToggle />}
         </div>
 
-        {resource ? (
-          <article className="space-y-10">
-            {hasText(resolved.intro) && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Overview</h2>
-                <LayeredMarkdown content={resolved.intro} language={language} />
-              </section>
-            )}
-
-            {resolved.tutorials?.length > 0 && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Related Tutorials</h2>
-                <p className="text-gray-400 text-sm mb-3">
-                  Study these lessons for a deeper understanding of the concepts covered here:
-                </p>
-                <ul className="space-y-2">
-                  {resolved.tutorials.map((tut) => {
-                    const course = COURSES[tut.courseSlug];
-                    const lesson = course?.lessons?.find((l) => l.slug === tut.lessonSlug);
-                    const title = tut.label || lesson?.title || tut.lessonSlug;
-                    return (
-                      <li key={`${tut.courseSlug}/${tut.lessonSlug}`}>
-                        <Link
-                          to={`/tutorials/${tut.courseSlug}/${tut.lessonSlug}`}
-                          className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 transition"
-                        >
-                          <span className="text-lg">📖</span>
-                          <span className="underline">{title}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
-
-            {hasText(resolved.concepts) && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Concepts to Review</h2>
-                <LayeredMarkdown content={resolved.concepts} language={language} />
-              </section>
-            )}
-
-            {hasText(resolved.approach) && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Approach</h2>
-                <LayeredMarkdown content={resolved.approach} language={language} />
-              </section>
-            )}
-
-            {showGlobalComplexity && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Complexity</h2>
-                {hasGlobalComplexitySummary && (
-                  <ul className="text-gray-300 space-y-1">
-                    {resolved.complexity.time && (
-                      <li>
-                        <span className="text-gray-500">Time:</span>{" "}
-                        <MarkdownInline source={resolved.complexity.time} />
-                      </li>
-                    )}
-                    {resolved.complexity.space && (
-                      <li>
-                        <span className="text-gray-500">Space:</span>{" "}
-                        <MarkdownInline source={resolved.complexity.space} />
-                      </li>
-                    )}
-                  </ul>
-                )}
-                {hasGlobalComplexityBody && (
-                  <LayeredMarkdown
-                    content={resolved.complexity.body}
-                    language={language}
-                    className={hasGlobalComplexitySummary ? "mt-4" : ""}
-                  />
-                )}
-              </section>
-            )}
-
-            {hasAnySolution && (
-              <section>
-                <h2 className="text-xl font-semibold text-white mb-3">Solution</h2>
-                <div className="space-y-6">
-                  {solutions.map((entry, index) => {
-                    const heading =
-                      entry.title || (showSolutionTitles ? `Approach ${index + 1}` : null);
-                    const testId = index === 0 ? "solution-code" : `solution-code-${index}`;
-                    const complexity = entry.complexity;
-                    return (
-                      <div key={index}>
-                        {heading && (
-                          <h3 className="text-lg font-semibold text-gray-100 mb-2">{heading}</h3>
-                        )}
-                        {complexity && (complexity.time || complexity.space) && (
-                          <p
-                            className="text-sm text-gray-300 mb-3 flex flex-wrap gap-x-5 gap-y-1"
-                            data-testid={
-                              index === 0 ? "solution-complexity" : `solution-complexity-${index}`
-                            }
-                          >
-                            {complexity.time && (
-                              <span>
-                                <span className="text-gray-500">Time:</span>{" "}
-                                <MarkdownInline source={complexity.time} />
-                              </span>
-                            )}
-                            {complexity.space && (
-                              <span>
-                                <span className="text-gray-500">Space:</span>{" "}
-                                <MarkdownInline source={complexity.space} />
-                              </span>
-                            )}
-                          </p>
-                        )}
-                        {entry.code ? (
-                          <CodeBlock code={entry.code} language={language} testId={testId} />
-                        ) : (
-                          <p className="text-gray-400 italic">
-                            A {language} version of this approach hasn&apos;t been written yet. Try
-                            another language above.
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-          </article>
+        {note ? (
+          <Loaded promise={note}>
+            {(resource) =>
+              resource ? <Note resource={resource} language={language} /> : comingSoon
+            }
+          </Loaded>
         ) : (
-          <div className="rounded-xl border border-gray-800 bg-gray-900/60 p-8">
-            <p className="text-gray-300 leading-relaxed">
-              Course material for <strong>{problem.title}</strong> is coming soon. This page will
-              contain the conceptual breakdown, intuition, and reference solutions in your selected
-              language ({language}).
-            </p>
-          </div>
+          comingSoon
         )}
       </div>
     </div>
+  );
+}
+
+/** A problem's note, in the selected language. */
+function Note({ resource, language }) {
+  const resolved = resolveResource(resource, language);
+  const solutions = resolved.solutions;
+  const hasAnySolution = solutions.length > 0 && resolved.availableLanguages.length > 0;
+  const showSolutionTitles = solutions.length > 1;
+  // If every solution declares its own complexity, the top-level Complexity
+  // section becomes redundant — hide it to avoid duplication.
+  const everySolutionHasComplexity = solutions.length > 0 && solutions.every((s) => s.complexity);
+  const hasGlobalComplexitySummary = !!(resolved.complexity.time || resolved.complexity.space);
+  const hasGlobalComplexityBody = hasText(resolved.complexity.body);
+  const showGlobalComplexity =
+    (hasGlobalComplexitySummary || hasGlobalComplexityBody) &&
+    (!everySolutionHasComplexity || hasGlobalComplexityBody);
+
+  return (
+    <article className="space-y-10">
+      {hasText(resolved.intro) && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Overview</h2>
+          <LayeredMarkdown content={resolved.intro} language={language} />
+        </section>
+      )}
+
+      {resolved.tutorials?.length > 0 && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Related Tutorials</h2>
+          <p className="text-gray-400 text-sm mb-3">
+            Study these lessons for a deeper understanding of the concepts covered here:
+          </p>
+          <ul className="space-y-2">
+            {resolved.tutorials.map((tut) => {
+              const course = COURSES[tut.courseSlug];
+              const lesson = course?.lessons?.find((l) => l.slug === tut.lessonSlug);
+              const title = tut.label || lesson?.title || tut.lessonSlug;
+              return (
+                <li key={`${tut.courseSlug}/${tut.lessonSlug}`}>
+                  <Link
+                    to={`/tutorials/${tut.courseSlug}/${tut.lessonSlug}`}
+                    className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 transition"
+                  >
+                    <span className="text-lg">📖</span>
+                    <span className="underline">{title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {hasText(resolved.concepts) && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Concepts to Review</h2>
+          <LayeredMarkdown content={resolved.concepts} language={language} />
+        </section>
+      )}
+
+      {hasText(resolved.approach) && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Approach</h2>
+          <LayeredMarkdown content={resolved.approach} language={language} />
+        </section>
+      )}
+
+      {showGlobalComplexity && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Complexity</h2>
+          {hasGlobalComplexitySummary && (
+            <ul className="text-gray-300 space-y-1">
+              {resolved.complexity.time && (
+                <li>
+                  <span className="text-gray-500">Time:</span>{" "}
+                  <MarkdownInline source={resolved.complexity.time} />
+                </li>
+              )}
+              {resolved.complexity.space && (
+                <li>
+                  <span className="text-gray-500">Space:</span>{" "}
+                  <MarkdownInline source={resolved.complexity.space} />
+                </li>
+              )}
+            </ul>
+          )}
+          {hasGlobalComplexityBody && (
+            <LayeredMarkdown
+              content={resolved.complexity.body}
+              language={language}
+              className={hasGlobalComplexitySummary ? "mt-4" : ""}
+            />
+          )}
+        </section>
+      )}
+
+      {hasAnySolution && (
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">Solution</h2>
+          <div className="space-y-6">
+            {solutions.map((entry, index) => {
+              const heading = entry.title || (showSolutionTitles ? `Approach ${index + 1}` : null);
+              const testId = index === 0 ? "solution-code" : `solution-code-${index}`;
+              const complexity = entry.complexity;
+              return (
+                <div key={index}>
+                  {heading && (
+                    <h3 className="text-lg font-semibold text-gray-100 mb-2">{heading}</h3>
+                  )}
+                  {complexity && (complexity.time || complexity.space) && (
+                    <p
+                      className="text-sm text-gray-300 mb-3 flex flex-wrap gap-x-5 gap-y-1"
+                      data-testid={
+                        index === 0 ? "solution-complexity" : `solution-complexity-${index}`
+                      }
+                    >
+                      {complexity.time && (
+                        <span>
+                          <span className="text-gray-500">Time:</span>{" "}
+                          <MarkdownInline source={complexity.time} />
+                        </span>
+                      )}
+                      {complexity.space && (
+                        <span>
+                          <span className="text-gray-500">Space:</span>{" "}
+                          <MarkdownInline source={complexity.space} />
+                        </span>
+                      )}
+                    </p>
+                  )}
+                  {entry.code ? (
+                    <CodeBlock code={entry.code} language={language} testId={testId} />
+                  ) : (
+                    <p className="text-gray-400 italic">
+                      A {language} version of this approach hasn&apos;t been written yet. Try
+                      another language above.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </article>
   );
 }

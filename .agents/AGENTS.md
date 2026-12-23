@@ -15,17 +15,21 @@ server/
 ├── middleware/            # Express middleware (auth, etc.)
 └── __tests__/            # Server tests (supertest + vitest)
 
+client/
+├── contentIndex.js       # Vite plugin: title, section and slug of every lesson and note
+└── index.html            # HTML entry; loads the new version when a deploy deleted a file
+
 client/src/
 ├── App.jsx               # All routes registered here (React Router)
 ├── main.jsx              # React DOM render entry
 ├── pages/                # Route-level page components
 ├── components/           # Shared UI components
 ├── context/              # React Context providers (ReaderModeContext)
-├── lib/                  # Utilities — api.js, slugify.js, highlight.js
+├── lib/                  # Utilities — api.js, frontmatter.js, highlight.js, once.js, slugify.js
 ├── data/                 # Static content and data registries
-│   ├── courses.js        # Course registry (auto-discovers lessons via import.meta.glob)
+│   ├── courses.js        # Course registry (auto-discovers lessons, loads their text on demand)
 │   ├── courses/          # Markdown lessons organized by topic
-│   ├── problemResources.js # DSA notes registry (auto-discovers via import.meta.glob)
+│   ├── problemResources.js # DSA notes registry (auto-discovers notes, loads them on demand)
 │   ├── resources/        # Markdown problem notes organized by step
 │   ├── striversSheet.js  # DSA sheet data (475 problems, fixed dataset)
 │   └── topics.js         # Topic/category registry (mirrors server enums)
@@ -43,6 +47,7 @@ client/src/
 ### Data Flow Patterns
 
 - **Content auto-discovery**: `courses.js` and `problemResources.js` use Vite's `import.meta.glob` to auto-discover `.md` files. New content files are picked up automatically — never import them manually. The folder structure must match the expected pattern. Every sheet problem has a notes file (empty until written), and tests fail when the sheet and the files don't match or a note contains text the page would never show. Tests also fail when a lesson or note contains Markdown its page can't show: an HTML tag, an incomplete `:::details` block, or a table row with more or fewer cells than the header. A link to a page that doesn't exist fails them too.
+- **Content loading**: The main script holds only what lists and links need: each lesson's title, section, order and slugs, and which notes are written. `client/contentIndex.js` reads this from the files and provides it as `virtual:content-index`. The text loads when its page opens: `lesson.loadBody()` and `loadProblemResource(slug)` return a promise, and `components/Loaded.jsx` shows its value. Never load all texts at once in client code (`eager: true`), because that puts them back into the main script.
 - **Client–server enum mirroring**: `data/topics.js` defines `TUTORIAL_CATEGORIES` and `ALL_TOPICS` on the client; `models/Tutorial.js` and `models/DSAQuestion.js` define matching enums on the server. These must stay in sync when modified.
 - **State management**: React Context for shared UI state (`ReaderModeContext`). No Redux or Zustand. Keep it this way unless a clear need emerges.
 - **Persistence via localStorage**: Used for DSA progress (`dsa-progress`), language preference (`preferred-language`), and reader mode settings (`reader-mode-prefs`). Follow this pattern for new user preferences.
@@ -69,7 +74,7 @@ Step-by-step guides for common tasks live in `.agents/skills/<name>/SKILL.md`. R
 - **ESLint**: `no-unused-vars` with `varsIgnorePattern: '^[A-Z_]'` — prefix intentionally-unused identifiers with uppercase or underscore.
 - **Client tests**: Co-located as `*.test.jsx` next to the component. Uses `@testing-library/react` + `jest-dom` + `jsdom` environment.
 - **Server tests**: Centralized in `server/__tests__/` as `*.test.js`. Uses `supertest` against the exported `app` with `NODE_ENV=test`.
-- **E2E tests**: `client/e2e/` using Playwright (Chromium). For visual/interactive behavior that unit tests cannot catch.
+- **E2E tests**: `client/e2e/` using Playwright (Chromium). For visual/interactive behavior that unit tests cannot catch. `deployed-site.spec.js` tests a GitHub Pages build, the others use the dev server.
 
 ## Constraints
 
@@ -104,6 +109,7 @@ cd client && npm run test:e2e   # Playwright E2E (headless Chromium)
 ## Gotchas
 
 - Deploy workflow (`.github/workflows/deploy-pages.yml`) sets `GITHUB_PAGES=true`; verify new asset paths resolve under `/AlgoJourney/` base.
+- A deploy deletes the site's previous files, but browsers keep a page for 10 minutes and tabs stay open. A script in `client/index.html` loads the new version when a file is gone, once and never in a loop. If you change it, run `client/e2e/deployed-site.spec.js`.
 - CORS origin in `server/index.js` is hard-switched on `NODE_ENV`; extend `cors()` config rather than disabling it.
 - Prettier auto-runs on commit via Husky — do not disable or skip the pre-commit hook.
 - Detailed docs live in `docs/` (database schemas, API endpoints, test coverage) and `CONTRIBUTING.md` — keep them in sync when making structural changes.

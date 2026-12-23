@@ -4,13 +4,16 @@ test.describe("Blocks Inside Lists and Quotes", () => {
   // A numbered list in which every item explains a mistake and shows it in a code block.
   const mistakes = (page) => page.locator("ol", { hasText: "Dangling pointer" }).locator("> li");
 
+  // Code blocks with their highlighting, which takes the place of the plain code that's there first.
+  const CODE = ".shiki-wrapper pre";
+
   test("numbered items keep their code, line by line", async ({ page }) => {
     await page.goto("/tutorials/c/c-pointers");
     await expect(mistakes(page)).toHaveCount(4);
-    await expect(mistakes(page).locator("pre")).toHaveCount(4);
+    await expect(mistakes(page).locator(CODE)).toHaveCount(4, { timeout: 15000 });
 
     // innerText is the text as displayed, so a lost line break or indentation would be missing from it.
-    const code = await mistakes(page).nth(1).locator("pre").innerText();
+    const code = await mistakes(page).nth(1).locator(CODE).innerText();
     expect(code.split("\n").slice(0, 5)).toEqual([
       "int *p;",
       "{",
@@ -23,8 +26,8 @@ test.describe("Blocks Inside Lists and Quotes", () => {
   test("code in a list item scrolls inside its block on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/tutorials/c/c-pointers");
-    const pre = mistakes(page).first().locator("pre");
-    await expect(pre).toBeVisible();
+    const pre = mistakes(page).first().locator(CODE);
+    await expect(pre).toBeVisible({ timeout: 15000 });
 
     const { blockEnd, hiddenWidth } = await pre.evaluate((el) => {
       const block = el.closest(".overflow-x-auto");
@@ -62,8 +65,8 @@ test.describe("Blocks Inside Lists and Quotes", () => {
     await page.goto("/tutorials/operating-systems/os-monitors");
     const pre = page
       .locator(".border-l-4", { hasText: "In Mesa semantics" })
-      .locator("pre", { hasText: "while (buffer_is_empty)" });
-    await expect(pre).toBeVisible();
+      .locator(CODE, { hasText: "while (buffer_is_empty)" });
+    await expect(pre).toBeVisible({ timeout: 15000 });
 
     const gap = await pre.evaluate((el) => {
       const right = (selector) => el.closest(selector).getBoundingClientRect().right;

@@ -14,6 +14,14 @@ import {
 import { deadLinks } from "../test/deadLinks";
 import { markdownProblems } from "../test/markdownProblems";
 
+const LESSONS = Object.values(COURSES).flatMap((course) => course.lessons);
+
+// A page loads a lesson's text when it opens. The tests here check every text, so all are loaded, but
+// one by one: asking for all of them at once would hold up the test files that run at the same time.
+const bodies = new Map();
+for (const lesson of LESSONS) bodies.set(lesson, await lesson.loadBody());
+const bodyOf = (lesson) => bodies.get(lesson);
+
 describe("courses loader", () => {
   it("registers the C course", () => {
     expect(hasCourse("c")).toBe(true);
@@ -38,7 +46,7 @@ describe("courses loader", () => {
     const lesson = getLesson("c", "c-pointers");
     expect(lesson).not.toBeNull();
     expect(lesson.title.toLowerCase()).toContain("pointer");
-    expect(lesson.body.length).toBeGreaterThan(50);
+    expect(bodyOf(lesson).length).toBeGreaterThan(50);
   });
 
   it("returns null for an unknown course or lesson", () => {
@@ -47,20 +55,24 @@ describe("courses loader", () => {
     expect(hasCourse("not-a-real-course-xyz")).toBe(false);
   });
 
+  it("lists every lesson file, so a misnamed one cannot go unseen", () => {
+    const unseen = Object.keys(import.meta.glob("./courses/**/*.md")).filter((path) => {
+      const [, course, slug] = path.match(/^\.\/courses\/([^/]+)\/\d+-([^/]+)\.md$/) ?? [];
+      return !getLesson(course, slug);
+    });
+    expect(unseen).toEqual(["./courses/AUTHORING.md"]);
+  });
+
   it("contains only Markdown that the page can show", () => {
-    const problems = Object.values(COURSES).flatMap((course) =>
-      course.lessons.flatMap((lesson) =>
-        markdownProblems(lesson.body).map((problem) => `${lesson.slug}: ${problem}`),
-      ),
+    const problems = LESSONS.flatMap((lesson) =>
+      markdownProblems(bodyOf(lesson)).map((problem) => `${lesson.slug}: ${problem}`),
     );
     expect(problems).toEqual([]);
   });
 
   it("links only to pages that exist", () => {
-    const dead = Object.values(COURSES).flatMap((course) =>
-      course.lessons.flatMap((lesson) =>
-        deadLinks(lesson.body).map((href) => `${lesson.slug}: ${href}`),
-      ),
+    const dead = LESSONS.flatMap((lesson) =>
+      deadLinks(bodyOf(lesson)).map((href) => `${lesson.slug}: ${href}`),
     );
     expect(dead).toEqual([]);
   });
@@ -110,11 +122,11 @@ describe("courses loader", () => {
 
     const home = getLesson("python");
     expect(home.title.toLowerCase()).toContain("python");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const oop = getLesson("python", "python-classes-objects");
     expect(oop).not.toBeNull();
-    expect(oop.body.toLowerCase()).toContain("class");
+    expect(bodyOf(oop).toLowerCase()).toContain("class");
   });
 
   it("Python course has consecutive lesson numbering with no gaps", () => {
@@ -135,11 +147,11 @@ describe("courses loader", () => {
 
     const home = getLesson("java");
     expect(home.title.toLowerCase()).toContain("java");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const oop = getLesson("java", "java-classes-objects");
     expect(oop).not.toBeNull();
-    expect(oop.body.toLowerCase()).toContain("class");
+    expect(bodyOf(oop).toLowerCase()).toContain("class");
   });
 
   it("registers the TypeScript course with substantive content", () => {
@@ -153,12 +165,12 @@ describe("courses loader", () => {
 
     const home = getLesson("typescript");
     expect(home.title.toLowerCase()).toContain("typescript");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     // Check a file we know exists:
     const syntax = getLesson("typescript", "typescript-syntax");
     expect(syntax).not.toBeNull();
-    expect(syntax.body.toLowerCase()).toContain("syntax");
+    expect(bodyOf(syntax).toLowerCase()).toContain("syntax");
   });
 
   it("registers the Rust course with substantive content", () => {
@@ -172,11 +184,11 @@ describe("courses loader", () => {
 
     const home = getLesson("rust");
     expect(home.title.toLowerCase()).toContain("rust");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const ownership = getLesson("rust", "rust-ownership");
     expect(ownership).not.toBeNull();
-    expect(ownership.body.toLowerCase()).toContain("ownership");
+    expect(bodyOf(ownership).toLowerCase()).toContain("ownership");
   });
 
   it("registers the HTML course with substantive content", () => {
@@ -190,11 +202,11 @@ describe("courses loader", () => {
 
     const home = getLesson("html");
     expect(home.title.toLowerCase()).toContain("html");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const forms = getLesson("html", "html-forms");
     expect(forms).not.toBeNull();
-    expect(forms.body.toLowerCase()).toContain("form");
+    expect(bodyOf(forms).toLowerCase()).toContain("form");
   });
 
   it("registers the React course with substantive content", () => {
@@ -208,11 +220,11 @@ describe("courses loader", () => {
 
     const home = getLesson("react");
     expect(home.title.toLowerCase()).toContain("react");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const hooks = getLesson("react", "react-hooks");
     expect(hooks).not.toBeNull();
-    expect(hooks.body.toLowerCase()).toContain("hook");
+    expect(bodyOf(hooks).toLowerCase()).toContain("hook");
   });
 
   it("registers the Node.js course with substantive content", () => {
@@ -226,11 +238,11 @@ describe("courses loader", () => {
 
     const home = getLesson("nodejs");
     expect(home.title.toLowerCase()).toContain("node");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const modules = getLesson("nodejs", "nodejs-modules");
     expect(modules).not.toBeNull();
-    expect(modules.body.toLowerCase()).toContain("module");
+    expect(bodyOf(modules).toLowerCase()).toContain("module");
   });
 
   it("registers the Next.js course with substantive content", () => {
@@ -244,11 +256,11 @@ describe("courses loader", () => {
 
     const home = getLesson("nextjs");
     expect(home.title.toLowerCase()).toContain("next");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const routing = getLesson("nextjs", "nextjs-pages-routing");
     expect(routing).not.toBeNull();
-    expect(routing.body.toLowerCase()).toContain("route");
+    expect(bodyOf(routing).toLowerCase()).toContain("route");
   });
 
   it("registers the Web APIs & REST course with substantive content", () => {
@@ -262,11 +274,11 @@ describe("courses loader", () => {
 
     const home = getLesson("web-apis-rest");
     expect(home.title.toLowerCase()).toContain("api");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const rest = getLesson("web-apis-rest", "web-apis-rest-what-is-rest");
     expect(rest).not.toBeNull();
-    expect(rest.body.toLowerCase()).toContain("rest");
+    expect(bodyOf(rest).toLowerCase()).toContain("rest");
   });
 
   it("registers the GraphQL course with substantive content", () => {
@@ -280,11 +292,11 @@ describe("courses loader", () => {
 
     const home = getLesson("graphql");
     expect(home.title.toLowerCase()).toContain("graphql");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const resolvers = getLesson("graphql", "graphql-resolvers");
     expect(resolvers).not.toBeNull();
-    expect(resolvers.body.toLowerCase()).toContain("resolver");
+    expect(bodyOf(resolvers).toLowerCase()).toContain("resolver");
   });
 
   it("registers the Cybersecurity course with substantive content", () => {
@@ -298,11 +310,11 @@ describe("courses loader", () => {
 
     const home = getLesson("cybersecurity");
     expect(home.title.toLowerCase()).toContain("cybersecurity");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const xss = getLesson("cybersecurity", "cybersecurity-xss");
     expect(xss).not.toBeNull();
-    expect(xss.body.toLowerCase()).toContain("xss");
+    expect(bodyOf(xss).toLowerCase()).toContain("xss");
   });
 
   it("registers the Blockchain course with substantive content", () => {
@@ -316,11 +328,11 @@ describe("courses loader", () => {
 
     const home = getLesson("blockchain");
     expect(home.title.toLowerCase()).toContain("blockchain");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const solidity = getLesson("blockchain", "blockchain-solidity-basics");
     expect(solidity).not.toBeNull();
-    expect(solidity.body.toLowerCase()).toContain("solidity");
+    expect(bodyOf(solidity).toLowerCase()).toContain("solidity");
   });
 
   it("registers the Quantum Computing course with substantive content", () => {
@@ -334,11 +346,11 @@ describe("courses loader", () => {
 
     const home = getLesson("quantum-computing");
     expect(home.title.toLowerCase()).toContain("quantum");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const grovers = getLesson("quantum-computing", "qc-grovers-algorithm");
     expect(grovers).not.toBeNull();
-    expect(grovers.body.toLowerCase()).toContain("grover");
+    expect(bodyOf(grovers).toLowerCase()).toContain("grover");
   });
 
   it("registers the OOP course with substantive content", () => {
@@ -352,11 +364,11 @@ describe("courses loader", () => {
 
     const home = getLesson("oop");
     expect(home.title.toLowerCase()).toContain("oop");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const encapsulation = getLesson("oop", "oop-encapsulation");
     expect(encapsulation).not.toBeNull();
-    expect(encapsulation.body.toLowerCase()).toContain("encapsulation");
+    expect(bodyOf(encapsulation).toLowerCase()).toContain("encapsulation");
   });
 
   it("registers the Discrete Mathematics course with substantive content", () => {
@@ -370,15 +382,15 @@ describe("courses loader", () => {
 
     const home = getLesson("discrete-mathematics");
     expect(home.title.toLowerCase()).toContain("discrete");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const induction = getLesson("discrete-mathematics", "dm-mathematical-induction");
     expect(induction).not.toBeNull();
-    expect(induction.body.toLowerCase()).toContain("induction");
+    expect(bodyOf(induction).toLowerCase()).toContain("induction");
 
     const graphs = getLesson("discrete-mathematics", "dm-intro-to-graphs");
     expect(graphs).not.toBeNull();
-    expect(graphs.body.toLowerCase()).toContain("graph");
+    expect(bodyOf(graphs).toLowerCase()).toContain("graph");
   });
 
   it("registers the DSA course with substantive content", () => {
@@ -392,15 +404,15 @@ describe("courses loader", () => {
 
     const home = getLesson("dsa");
     expect(home.title.toLowerCase()).toContain("dsa");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const bigO = getLesson("dsa", "dsa-big-o-notation");
     expect(bigO).not.toBeNull();
-    expect(bigO.body.toLowerCase()).toContain("big o");
+    expect(bodyOf(bigO).toLowerCase()).toContain("big o");
 
     const mergeSort = getLesson("dsa", "dsa-merge-sort");
     expect(mergeSort).not.toBeNull();
-    expect(mergeSort.body.toLowerCase()).toContain("merge");
+    expect(bodyOf(mergeSort).toLowerCase()).toContain("merge");
   });
 
   it("registers the Testing & QA course with substantive content", () => {
@@ -414,15 +426,15 @@ describe("courses loader", () => {
 
     const home = getLesson("testing-qa");
     expect(home.title.toLowerCase()).toContain("testing");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const unitTest = getLesson("testing-qa", "tqa-unit-testing");
     expect(unitTest).not.toBeNull();
-    expect(unitTest.body.toLowerCase()).toContain("unit");
+    expect(bodyOf(unitTest).toLowerCase()).toContain("unit");
 
     const integration = getLesson("testing-qa", "tqa-integration-testing");
     expect(integration).not.toBeNull();
-    expect(integration.body.toLowerCase()).toContain("integration");
+    expect(bodyOf(integration).toLowerCase()).toContain("integration");
   });
 
   it("registers the Linux & Shell Scripting course with substantive content", () => {
@@ -436,15 +448,15 @@ describe("courses loader", () => {
 
     const home = getLesson("linux-shell");
     expect(home.title.toLowerCase()).toContain("linux");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const grep = getLesson("linux-shell", "ls-grep");
     expect(grep).not.toBeNull();
-    expect(grep.body.toLowerCase()).toContain("grep");
+    expect(bodyOf(grep).toLowerCase()).toContain("grep");
 
     const scripting = getLesson("linux-shell", "ls-intro-scripting");
     expect(scripting).not.toBeNull();
-    expect(scripting.body.toLowerCase()).toContain("script");
+    expect(bodyOf(scripting).toLowerCase()).toContain("script");
   });
 
   it("registers the NLP course with substantive content", () => {
@@ -458,15 +470,15 @@ describe("courses loader", () => {
 
     const home = getLesson("nlp");
     expect(home.title.toLowerCase()).toContain("natural language");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const tokenization = getLesson("nlp", "nlp-tokenization");
     expect(tokenization).not.toBeNull();
-    expect(tokenization.body.toLowerCase()).toContain("token");
+    expect(bodyOf(tokenization).toLowerCase()).toContain("token");
 
     const transformers = getLesson("nlp", "nlp-transformers");
     expect(transformers).not.toBeNull();
-    expect(transformers.body.toLowerCase()).toContain("attention");
+    expect(bodyOf(transformers).toLowerCase()).toContain("attention");
   });
 
   it("registers the Deep Learning course with substantive content", () => {
@@ -480,15 +492,15 @@ describe("courses loader", () => {
 
     const home = getLesson("deep-learning");
     expect(home.title.toLowerCase()).toContain("deep learning");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const gradientDescent = getLesson("deep-learning", "dl-gradient-descent");
     expect(gradientDescent).not.toBeNull();
-    expect(gradientDescent.body.toLowerCase()).toContain("gradient");
+    expect(bodyOf(gradientDescent).toLowerCase()).toContain("gradient");
 
     const transformers = getLesson("deep-learning", "dl-transformers");
     expect(transformers).not.toBeNull();
-    expect(transformers.body.toLowerCase()).toContain("attention");
+    expect(bodyOf(transformers).toLowerCase()).toContain("attention");
   });
 
   it("registers the Computer Vision course with substantive content", () => {
@@ -502,15 +514,15 @@ describe("courses loader", () => {
 
     const home = getLesson("computer-vision");
     expect(home.title.toLowerCase()).toContain("computer vision");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const edges = getLesson("computer-vision", "cv-gradients");
     expect(edges).not.toBeNull();
-    expect(edges.body.toLowerCase()).toContain("edge");
+    expect(bodyOf(edges).toLowerCase()).toContain("edge");
 
     const detection = getLesson("computer-vision", "cv-object-detection");
     expect(detection).not.toBeNull();
-    expect(detection.body.toLowerCase()).toContain("yolo");
+    expect(bodyOf(detection).toLowerCase()).toContain("yolo");
   });
 
   it("registers the Data Science course with substantive content", () => {
@@ -524,15 +536,15 @@ describe("courses loader", () => {
 
     const home = getLesson("data-science");
     expect(home.title.toLowerCase()).toContain("data science");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const pandas = getLesson("data-science", "ds-pandas-dataframes");
     expect(pandas).not.toBeNull();
-    expect(pandas.body.toLowerCase()).toContain("dataframe");
+    expect(bodyOf(pandas).toLowerCase()).toContain("dataframe");
 
     const regression = getLesson("data-science", "ds-linear-regression");
     expect(regression).not.toBeNull();
-    expect(regression.body.toLowerCase()).toContain("regression");
+    expect(bodyOf(regression).toLowerCase()).toContain("regression");
   });
 
   it("registers the Theory of Computation course with substantive content", () => {
@@ -546,15 +558,15 @@ describe("courses loader", () => {
 
     const home = getLesson("theory-of-computation");
     expect(home.title.toLowerCase()).toContain("theory of computation");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const dfa = getLesson("theory-of-computation", "toc-dfa");
     expect(dfa).not.toBeNull();
-    expect(dfa.body.toLowerCase()).toContain("transition");
+    expect(bodyOf(dfa).toLowerCase()).toContain("transition");
 
     const halting = getLesson("theory-of-computation", "toc-halting");
     expect(halting).not.toBeNull();
-    expect(halting.body.toLowerCase()).toContain("undecidable");
+    expect(bodyOf(halting).toLowerCase()).toContain("undecidable");
   });
 
   it("registers the Compiler Design course with substantive content", () => {
@@ -568,15 +580,15 @@ describe("courses loader", () => {
 
     const home = getLesson("compiler-design");
     expect(home.title.toLowerCase()).toContain("compiler");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const lexer = getLesson("compiler-design", "cd-hand-lexer");
     expect(lexer).not.toBeNull();
-    expect(lexer.body.toLowerCase()).toContain("token");
+    expect(bodyOf(lexer).toLowerCase()).toContain("token");
 
     const lr0 = getLesson("compiler-design", "cd-lr0");
     expect(lr0).not.toBeNull();
-    expect(lr0.body.toLowerCase()).toContain("item");
+    expect(bodyOf(lr0).toLowerCase()).toContain("item");
   });
 
   it("registers the Cloud Computing course with substantive content", () => {
@@ -590,15 +602,15 @@ describe("courses loader", () => {
 
     const home = getLesson("cloud-computing");
     expect(home.title.toLowerCase()).toContain("cloud");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const vpc = getLesson("cloud-computing", "cc-vpc-subnets");
     expect(vpc).not.toBeNull();
-    expect(vpc.body.toLowerCase()).toContain("subnet");
+    expect(bodyOf(vpc).toLowerCase()).toContain("subnet");
 
     const iam = getLesson("cloud-computing", "cc-iam");
     expect(iam).not.toBeNull();
-    expect(iam.body.toLowerCase()).toContain("identity");
+    expect(bodyOf(iam).toLowerCase()).toContain("identity");
   });
 
   it("registers the Distributed Systems course with substantive content", () => {
@@ -612,15 +624,15 @@ describe("courses loader", () => {
 
     const home = getLesson("distributed-systems");
     expect(home.title.toLowerCase()).toContain("distributed");
-    expect(home.body.length).toBeGreaterThan(50);
+    expect(bodyOf(home).length).toBeGreaterThan(50);
 
     const raft = getLesson("distributed-systems", "ds-raft");
     expect(raft).not.toBeNull();
-    expect(raft.body.toLowerCase()).toContain("leader");
+    expect(bodyOf(raft).toLowerCase()).toContain("leader");
 
     const cap = getLesson("distributed-systems", "ds-cap");
     expect(cap).not.toBeNull();
-    expect(cap.body.toLowerCase()).toContain("partition");
+    expect(bodyOf(cap).toLowerCase()).toContain("partition");
   });
 
   it("marks DSA, OOP, Discrete Math, and Testing & QA as language-supported courses", () => {

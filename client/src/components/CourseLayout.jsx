@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import Loaded from "./Loaded";
 import Markdown from "./Markdown";
 import TopicLogo from "./TopicLogo";
 import ReaderModeToggle from "./ReaderModeToggle";
@@ -16,6 +17,12 @@ function readStoredLanguage(validLanguages) {
     /* ignore */
   }
   return validLanguages[0];
+}
+
+/** A lesson's text, with only the selected language's code and sections if the course has a choice. */
+function LessonText({ body, language }) {
+  const source = useMemo(() => filterLessonBody(body, language), [body, language]);
+  return <Markdown source={source} />;
 }
 
 /**
@@ -49,11 +56,6 @@ export default function CourseLayout({
     }
   }, [language]);
 
-  const filteredBody = useMemo(
-    () => (languages ? filterLessonBody(lesson.body, language) : lesson.body),
-    [lesson.body, language, languages],
-  );
-
   const groupedLessons = useMemo(() => {
     const groups = [];
     let currentGroup = { section: null, lessons: [] };
@@ -70,6 +72,12 @@ export default function CourseLayout({
 
   const lessonHref = (l) =>
     l.order === course.lessons[0].order ? basePath : `${basePath}/${l.slug}`;
+
+  const lessonText = (
+    <Loaded promise={lesson.loadBody()}>
+      {(body) => <LessonText body={body} language={languages && language} />}
+    </Loaded>
+  );
 
   // --- Reader Mode view ---
   if (readerActive) {
@@ -145,9 +153,7 @@ export default function CourseLayout({
         <div
           className={`max-w-3xl mx-auto px-6 sm:px-8 py-12 ${fontFamily.className} ${fontSize.className}`}
         >
-          <article className="leading-relaxed">
-            <Markdown source={filteredBody} />
-          </article>
+          <article className="leading-relaxed">{lessonText}</article>
 
           {/* Prev / Next navigation */}
           <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-current/10 pt-6 pb-16 opacity-70">
@@ -271,7 +277,7 @@ export default function CourseLayout({
         </aside>
 
         <article className="min-w-0 rounded-xl border border-gray-800 bg-gray-900/60 p-6 sm:p-8">
-          <Markdown source={filteredBody} />
+          {lessonText}
 
           <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:justify-between border-t border-gray-800 pt-6">
             {prev ? (

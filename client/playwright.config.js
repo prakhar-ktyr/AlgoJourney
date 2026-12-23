@@ -15,6 +15,15 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: "deployed-site.spec.js",
+      use: { browserName: "chromium" },
+    },
+    // The site as it's deployed, for what the dev server can't show.
+    { name: "build", testMatch: "build.setup.js" },
+    {
+      name: "deployed",
+      testMatch: "deployed-site.spec.js",
+      dependencies: ["build"],
       use: { browserName: "chromium" },
     },
   ],

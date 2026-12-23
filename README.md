@@ -27,6 +27,7 @@ AlgoJourney/
 └── client/                      # React SPA (Vite + Tailwind CSS)
     ├── package.json
     ├── vite.config.js           # Vite + Tailwind + test config
+    ├── contentIndex.js          # Vite plugin: titles and slugs of all lessons and notes
     ├── index.html               # HTML entry point
     └── src/
         ├── main.jsx             # React DOM render entry
@@ -119,6 +120,8 @@ npm run deploy        # Builds with /AlgoJourney/ base path and deploys via gh-p
 
 Your site will be live at `https://prakhar-ktyr.github.io/AlgoJourney/`.
 
+A deploy deletes the site's previous files, but browsers keep a page for up to 10 minutes and tabs stay open. A script in `client/index.html` handles that: when a file is gone, it loads the new version, but only once.
+
 > **Note:** Locally, `npm run dev` runs without the base path. The `/AlgoJourney/` prefix is only applied when `GITHUB_PAGES=true` (set automatically by the CI workflow and `build:ghpages` script).
 
 ## Running Tests
@@ -152,6 +155,8 @@ End-to-end tests run in a real headless Chromium browser and validate visual ren
 cd client && npm run test:e2e      # headless (CI-friendly)
 cd client && npm run test:e2e:ui   # interactive UI runner (requires display)
 ```
+
+`deployed-site.spec.js` builds the site for GitHub Pages and tests that build (`npx playwright test --project=deployed`). The other tests use the dev server (`--project=chromium`).
 
 E2E tests live in `client/e2e/` and require system browser dependencies. Install them with:
 
@@ -206,7 +211,7 @@ npx playwright install --with-deps chromium
 - **Overall progress bar** — Tracks completion across all 455 problems
 - **Completion persistence** — Checked problems are saved to localStorage
 - **Problem links** — LeetCode and GeeksforGeeks links where available
-- **Resource column** — Per-problem "📘 Notes" link to an in-app course material page (`/dsa-sheet/problem/:slug`) with overview, concepts, approach, complexity, and a reference solution. The page has a language selector at the top (C++ / Java / Python / JavaScript) that swaps every code snippet; the choice persists in `localStorage` under `preferred-language`. Each code snippet has a one-click **Copy** button. Course content lives as Markdown files under [client/src/data/resources/](client/src/data/resources/) — one `<id>-<slug>.md` per problem with YAML frontmatter (`id`, `time`, `space`, `concepts`) and `## Overview` / `## Approach` / `## Solution` sections; solutions are authored as fenced code blocks tagged ` ```cpp `, ` ```java `, ` ```python `, ` ```javascript ` and loaded via Vite's `import.meta.glob`.
+- **Resource column** — Per-problem "📘 Notes" link to an in-app course material page (`/dsa-sheet/problem/:slug`) with overview, concepts, approach, complexity, and a reference solution. The page has a language selector at the top (C++ / Java / Python / JavaScript) that swaps every code snippet; the choice persists in `localStorage` under `preferred-language`. Each code snippet has a one-click **Copy** button. Course content lives as Markdown files under [client/src/data/resources/](client/src/data/resources/) — one `<id>-<slug>.md` per problem with YAML frontmatter (`id`, `time`, `space`, `concepts`) and `## Overview` / `## Approach` / `## Solution` sections; solutions are authored as fenced code blocks tagged ` ```cpp `, ` ```java `, ` ```python `, ` ```javascript `. New files are found automatically (Vite's `import.meta.glob`), and a note's text loads when its page opens.
 - **Difficulty indicators** — Color-coded Easy / Medium / Hard labels
 
 ### Reader Mode (Client)

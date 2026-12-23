@@ -22,7 +22,7 @@ resources/03-solve-problems-on-arrays-easy-medium-hard/trapping-rain-water.md
 - The **folder** mirrors the sheet's logical step grouping (purely for human navigation — lookup is by slug only).
 - The **filename** (without `.md`) is the slug. It must match `slugify(problem.title)` from `lib/slugify.js`, which is also what the routing layer uses.
 - A frontmatter `slug:` field can override the filename-derived slug if a title ever needs to change without renaming the file.
-- **Empty placeholder files** (no frontmatter, no sections) are treated as "not yet authored" — the UI shows a "coming soon" state rather than a blank page.
+- **Files without sections** (empty, or with only frontmatter) are treated as "not yet authored" — the UI shows a "coming soon" state rather than a blank page.
 - **Every problem on the sheet has a file**, empty until its note is written. Tests fail if a problem has no file, if a file matches no problem, or if two problems share a title (they would share one page).
 
 ---

@@ -1,3 +1,7 @@
+import CONTENT_INDEX from "virtual:content-index";
+import { parseFrontmatter } from "../lib/frontmatter";
+import { once } from "../lib/once";
+
 /**
  * =============================================================================
  * COURSE FILE FORMAT
@@ -5,7 +9,13 @@
  *
  * Each tutorial topic that has full course content lives under
  * `./courses/<topic-slug>/`. Inside that folder, every Markdown file is a
- * single lesson. Files are loaded automatically (Vite's `import.meta.glob`).
+ * single lesson. Files are found automatically (Vite's `import.meta.glob`).
+ *
+ * LOADING
+ * -------
+ *   The main script holds only each lesson's title, order, section and slugs
+ *   (from `virtual:content-index`, see `contentIndex.js` in the client folder).
+ *   The text is a separate file that loads when the lesson's page opens.
  *
  * NAMING
  * ------
@@ -33,51 +43,28 @@
  * =============================================================================
  */
 
-const rawModules = import.meta.glob("./courses/**/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+const lessonFiles = import.meta.glob("./courses/*/*.md", { query: "?raw", import: "default" });
 
-function parseFrontmatter(text) {
-  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!match) return { meta: {}, body: text };
-  const body = text.slice(match[0].length);
-  const meta = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const kv = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-    if (!kv) continue;
-    let val = kv[2].trim();
-    // Strip surrounding quotes (YAML allows "..." or '...' for strings)
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    meta[kv[1]] = val;
-  }
-  return { meta, body };
-}
-
-function buildLesson(raw, path) {
+function buildLesson(path) {
   // path looks like: ./courses/c/02-c-intro.md
   const m = path.match(/\.\/courses\/([^/]+)\/(\d+)-(.+)\.md$/);
-  if (!m) return null;
+  const meta = CONTENT_INDEX[path];
+  if (!m || !meta) return null;
   const [, courseSlug, orderStr, lessonSlug] = m;
-  const { meta, body } = parseFrontmatter(raw);
-  if (!body.trim()) return null;
   return {
     courseSlug,
     slug: lessonSlug,
     order: parseInt(orderStr, 10),
     title: meta.title || lessonSlug,
     section: meta.section || null,
-    body: body.trim(),
+    loadBody: once(async () => parseFrontmatter(await lessonFiles[path]()).body.trim()),
   };
 }
 
 function buildCourses() {
   const byCourse = {};
-  for (const [path, raw] of Object.entries(rawModules)) {
-    const lesson = buildLesson(raw, path);
+  for (const path of Object.keys(lessonFiles)) {
+    const lesson = buildLesson(path);
     if (!lesson) continue;
     if (!byCourse[lesson.courseSlug]) {
       byCourse[lesson.courseSlug] = { slug: lesson.courseSlug, lessons: [] };

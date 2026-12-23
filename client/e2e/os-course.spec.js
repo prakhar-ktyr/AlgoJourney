@@ -95,9 +95,7 @@ test.describe("Operating Systems Course — E2E", () => {
     await page.waitForLoadState("networkidle");
 
     // Tables should be present and rendered
-    const tables = page.locator("table");
-    const tableCount = await tables.count();
-    expect(tableCount).toBeGreaterThan(0);
+    await expect(page.locator("table").first()).toBeVisible();
 
     // Table should have headers
     const tableHeaders = page.locator("th");
@@ -109,14 +107,8 @@ test.describe("Operating Systems Course — E2E", () => {
     await page.goto("/tutorials/operating-systems/os-system-calls");
     await page.waitForLoadState("networkidle");
 
-    // Code blocks should be present
-    const codeBlocks = page.locator("pre");
-    const count = await codeBlocks.count();
-    expect(count).toBeGreaterThan(0);
-
     // Code should be inside a pre element (Shiki renders code in pre > code > span)
-    const firstCode = codeBlocks.first();
-    await expect(firstCode).toBeVisible();
+    await expect(page.locator("pre").first()).toBeVisible();
   });
 
   test("last lesson (summary) loads correctly", async ({ page }) => {
