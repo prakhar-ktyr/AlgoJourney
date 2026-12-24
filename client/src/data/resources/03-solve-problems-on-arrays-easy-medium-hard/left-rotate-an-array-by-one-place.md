@@ -66,7 +66,7 @@ Dry run on `[1, 2, 3, 4, 5]`, with `last = 5`:
 ### Pitfalls
 
 > [!WARNING]
-> Don't move the numbers from left to right. `arr[1] = arr[0]` destroys the old `arr[1]` before it has moved, and the same happens in every later step. `[1, 2, 3, 4, 5]` turns into `[1, 1, 1, 1, 1]`.
+> Don't move the numbers from left to right. `arr[1] = arr[0]` destroys the old `arr[1]` before it has moved, and the same happens in every later step. For `[1, 2, 3, 4, 5]`, you'd get `[5, 1, 1, 1, 1]`.
 
 - **Not saving the last number:** the first step of the loop overwrites it, so save it before the loop.
 - **Letting `i` go down to 0:** `arr[i - 1]` is then `arr[-1]`, which is outside the array in C++ and Java. The loop ends at index 1.
