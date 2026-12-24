@@ -235,22 +235,6 @@ describe("DSASheetPage", () => {
       scrollSpy.mockRestore();
     });
 
-    it("switches history.scrollRestoration to manual to prevent the browser from snapping to top", () => {
-      const original = window.history.scrollRestoration;
-      window.history.scrollRestoration = "auto";
-      renderPage();
-      expect(window.history.scrollRestoration).toBe("manual");
-      window.history.scrollRestoration = original;
-    });
-
-    it("gives scroll restoration back to the browser when the page is left", () => {
-      const original = window.history.scrollRestoration;
-      window.history.scrollRestoration = "auto";
-      renderPage().unmount();
-      expect(window.history.scrollRestoration).toBe("auto");
-      window.history.scrollRestoration = original;
-    });
-
     it("doesn't save the position of the page that comes next", async () => {
       vi.spyOn(window, "scrollTo").mockImplementation((x, y) => {
         vi.stubGlobal("scrollY", y);

@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <title>AlgoJourney</title>
     <script>
-      // GitHub Pages SPA redirect: preserves the path for client-side routing
+      // GitHub Pages SPA redirect: preserves the path for client-side routing, and after a reload or
+      // Back also the key of the history entry, for the scroll position
       var pathSegmentsToKeep = 1; // '/AlgoJourney' = 1 segment
       var l = window.location;
       l.replace(
@@ -24,6 +25,9 @@
             .join("/")
             .replace(/&/g, "~and~") +
           (l.search ? "&q=" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+          (window.history.state && window.history.state.key
+            ? "&key=" + window.history.state.key
+            : "") +
           l.hash,
       );
     </script>

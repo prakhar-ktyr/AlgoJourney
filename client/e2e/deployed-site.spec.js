@@ -26,6 +26,26 @@ test.describe("The Deployed Site — Pages", () => {
     await expect(lesson(page, "C Pointers")).toBeVisible();
   });
 
+  test("a reload and Back return to the old position, although 404.html comes first", async ({
+    page,
+  }) => {
+    const position = () => page.evaluate(() => window.scrollY);
+    await page.goto(`${site.url}tutorials/c/c-pointers`);
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await lessonLink(page, "C Functions").click();
+    await expect(lesson(page, "C Functions")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 700));
+
+    await page.reload();
+    await expect(lesson(page, "C Functions")).toBeVisible();
+    await expect(page).toHaveURL(`${site.url}tutorials/c/c-functions`);
+    await expect.poll(position).toBe(700);
+    await page.goBack();
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await expect.poll(position).toBe(1500);
+  });
+
   test("a note opens by link and from the sheet", async ({ page }) => {
     await page.goto(`${site.url}dsa-sheet/problem/user-input-output`);
     await expect(page.getByTestId("solution-code")).toBeVisible();
@@ -59,15 +79,19 @@ test.describe("The Deployed Site — After a Deploy", () => {
   });
 
   for (const path of ["tutorials", "tutorials/c/c-variables"]) {
-    test(`a saved page whose script is gone loads the new version: ${path}`, async ({ page }) => {
-      const heading = page.getByRole("heading", { name: /^(All Tutorials|C Variables)$/ });
+    test(`a saved page whose script is gone loads the new version: ${path}`, async ({
+      page,
+      context,
+    }) => {
+      const heading = { name: /^(All Tutorials|C Variables)$/ };
       await page.goto(site.url + path);
-      await expect(heading).toBeVisible();
+      await expect(page.getByRole("heading", heading)).toBeVisible();
       site.deploy();
 
-      await page.goto(site.url + path);
-      await expect(heading).toBeVisible();
-      await expect(page).toHaveURL(site.url + path);
+      const newTab = await context.newPage();
+      await newTab.goto(site.url + path);
+      await expect(newTab.getByRole("heading", heading)).toBeVisible();
+      await expect(newTab).toHaveURL(site.url + path);
       // The browser did use its saved page: that one asked for the old script.
       expect(site.requests).toContainEqual({
         url: expect.stringMatching(/\/assets\/1\/index-.+\.js$/),

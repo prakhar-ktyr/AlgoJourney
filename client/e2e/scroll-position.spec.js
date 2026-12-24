@@ -111,3 +111,34 @@ test.describe("Scroll Position — Back Returns to the Old Position", () => {
     await expect.poll(() => position(page)).toBe(inSheet);
   });
 });
+
+test.describe("Scroll Position — When the Site Is Loaded Again", () => {
+  test("a reload returns to the old position, and so does Back after it", async ({ page }) => {
+    await page.goto("/tutorials/c/c-pointers");
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await scrollTo(page, 1500);
+    await page.getByRole("link", { name: "AlgoJourney" }).first().click();
+    await expect(page.getByLabel("Search tutorials")).toBeVisible();
+    await scrollTo(page, 400);
+
+    await page.reload();
+    await expect(page.getByLabel("Search tutorials")).toBeVisible();
+    await expect.poll(() => position(page)).toBe(400);
+    await page.goBack();
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await expect.poll(() => position(page)).toBe(1500);
+  });
+
+  test("a page that's opened by its address starts at its top", async ({ page }) => {
+    await page.goto("/tutorials/c/c-pointers");
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await scrollTo(page, 1500);
+    await page.goto("/tutorials/c/c-functions");
+    await expect(lesson(page, "C Functions")).toBeVisible();
+    expect(await position(page)).toBe(0);
+
+    await page.goBack();
+    await expect(lesson(page, "C Pointers")).toBeVisible();
+    await expect.poll(() => position(page)).toBe(1500);
+  });
+});

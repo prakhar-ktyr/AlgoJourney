@@ -27,11 +27,15 @@ function recordOf(promise) {
 /**
  * Shows what `children` returns for a promise's value: the text of a lesson or note, which is a file
  * of its own. Until it's there, the page before it stays for a moment, then "Loading…" shows up. If it
- * can't be loaded, a message says so.
+ * can't be loaded, a message says so. `data-incomplete` tells `ScrollPosition.jsx` about both.
  */
 export default function Loaded({ promise, children }) {
   const { id, outcome, outcomeOrMoment } = recordOf(promise);
-  const loading = <p className="min-h-screen text-gray-500">Loading…</p>;
+  const loading = (
+    <p data-incomplete className="min-h-screen text-gray-500">
+      Loading…
+    </p>
+  );
   return (
     <Suspense fallback={loading}>
       <WaitFor promise={outcomeOrMoment}>
@@ -56,7 +60,7 @@ function Outcome({ promise, children }) {
 /** A browser remembers that a file failed to load for as long as the page is open, hence the reload. */
 function LoadError() {
   return (
-    <div role="alert" className="min-h-screen">
+    <div role="alert" data-incomplete className="min-h-screen">
       <p className="mb-4">This page couldn&apos;t be loaded. Check your internet connection.</p>
       <button
         type="button"

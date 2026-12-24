@@ -110,12 +110,12 @@ The text of a lesson or note is a separate file that loads when its page opens.
 | `client/src/data/problemResources.test.js` | Every written note loads, and files without sections count as not written yet                             |
 | `client/src/lib/frontmatter.test.js`       | Fields, quotes, lists and Windows line endings are read correctly                                         |
 | `client/src/components/Loaded.test.jsx`    | The text before stays for a moment, then "Loading…" shows; a text that can't be loaded offers another try |
-| `client/e2e/deployed-site.spec.js`         | The built site under `/AlgoJourney/`: links, navigation, and what happens after a deploy or offline       |
+| `client/e2e/deployed-site.spec.js`         | The built site at `/AlgoJourney/`: links, navigation, reloads, and what happens after a deploy or offline |
 
 ## Scroll Position Tests
 
-| File                                            | What it verifies                                                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `client/src/components/ScrollPosition.test.jsx` | A page opened through a link starts at its top once it shows up; Back returns to the old position            |
-| `client/src/pages/DSASheetPage.test.jsx`        | The sheet returns to its own position, and doesn't save the next page's                                      |
-| `client/e2e/scroll-position.spec.js`            | The same in a browser: "Next", the sidebar, reader mode, the tutorials page, and Back from lessons and notes |
+| File                                            | What it verifies                                                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `client/src/components/ScrollPosition.test.jsx` | A link opens a page at its top; Back and a reload return to the old position, once the text is there        |
+| `client/src/pages/DSASheetPage.test.jsx`        | The sheet returns to its own position, and doesn't save the next page's                                     |
+| `client/e2e/scroll-position.spec.js`            | The same in a browser: "Next", the sidebar, reader mode, the tutorials page, Back, reloads, typed addresses |

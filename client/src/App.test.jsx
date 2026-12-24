@@ -53,11 +53,13 @@ describe("App routing & layout", () => {
   });
 
   it("starts a page at its top when it's opened through a link", async () => {
-    const scrollTo = vi.spyOn(window, "scrollTo");
+    vi.spyOn(window, "scrollTo").mockImplementation((x, y) => vi.stubGlobal("scrollY", y));
     renderApp("/tutorials");
+    window.scrollTo(0, 500);
     await userEvent.click(screen.getByRole("link", { name: "About" }));
     expect(screen.getByText("About AlgoJourney")).toBeInTheDocument();
-    expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
-    scrollTo.mockRestore();
+    expect(window.scrollY).toBe(0);
+    window.scrollTo.mockRestore();
+    vi.unstubAllGlobals();
   });
 });
