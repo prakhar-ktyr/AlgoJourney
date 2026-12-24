@@ -22,6 +22,7 @@
 .reader-mode-light h2,
 .reader-mode-light h3,
 .reader-mode-light h4,
+.reader-mode-light th,
 .reader-mode-light strong,
 .reader-mode-light b {
   color: #111827 !important;
@@ -31,8 +32,7 @@
 .reader-mode-light li,
 .reader-mode-light span:not(pre span):not(code span):not(.shiki-wrapper span),
 .reader-mode-light td,
-.reader-mode-light label,
-.reader-mode-light a:not(pre a) {
+.reader-mode-light label {
   color: #374151 !important;
 }
 
@@ -40,6 +40,7 @@
 .reader-mode-sepia h2,
 .reader-mode-sepia h3,
 .reader-mode-sepia h4,
+.reader-mode-sepia th,
 .reader-mode-sepia strong,
 .reader-mode-sepia b {
   color: #451a03 !important;
@@ -49,17 +50,16 @@
 .reader-mode-sepia li,
 .reader-mode-sepia span:not(pre span):not(code span):not(.shiki-wrapper span),
 .reader-mode-sepia td,
-.reader-mode-sepia label,
-.reader-mode-sepia a:not(pre a) {
+.reader-mode-sepia label {
   color: #78350f !important;
 }
 
-/* Ensure links remain distinguishable */
-.reader-mode-light a:not(pre a) {
+/* Ensure links remain distinguishable. The current lesson in the lesson menu is white on indigo. */
+.reader-mode-light a:not(pre a, [aria-current]) {
   color: #4338ca !important;
 }
 
-.reader-mode-sepia a:not(pre a) {
+.reader-mode-sepia a:not(pre a, [aria-current]) {
   color: #92400e !important;
 }
 

@@ -92,6 +92,8 @@ export default function ReaderModeToolbar() {
     );
   }
 
+  const selectedOption = `border-indigo-500 bg-indigo-500/20 font-medium ${prefs.theme === "light" || prefs.theme === "sepia" ? "text-indigo-700" : "text-indigo-300"}`;
+
   return (
     <div
       ref={toolbarRef}
@@ -159,7 +161,7 @@ export default function ReaderModeToolbar() {
                   onClick={() => setTheme(key)}
                   className={`px-2 py-1.5 text-xs rounded-md border transition ${
                     prefs.theme === key
-                      ? "border-indigo-500 bg-indigo-500/20 text-indigo-300 font-medium"
+                      ? selectedOption
                       : `${prefs.theme === "light" || prefs.theme === "sepia" ? "border-gray-300 text-gray-600 hover:border-gray-400" : "border-gray-700 text-gray-400 hover:border-gray-500"}`
                   }`}
                   aria-pressed={prefs.theme === key}
@@ -185,7 +187,7 @@ export default function ReaderModeToolbar() {
                   onClick={() => setFontFamily(key)}
                   className={`px-2 py-1.5 text-xs rounded-md border transition ${f.className} ${
                     prefs.fontFamily === key
-                      ? "border-indigo-500 bg-indigo-500/20 text-indigo-300 font-medium"
+                      ? selectedOption
                       : `${prefs.theme === "light" || prefs.theme === "sepia" ? "border-gray-300 text-gray-600 hover:border-gray-400" : "border-gray-700 text-gray-400 hover:border-gray-500"}`
                   }`}
                   aria-pressed={prefs.fontFamily === key}
@@ -211,7 +213,7 @@ export default function ReaderModeToolbar() {
                   onClick={() => setFontSize(key)}
                   className={`px-2 py-1.5 text-xs rounded-md border transition ${
                     prefs.fontSize === key
-                      ? "border-indigo-500 bg-indigo-500/20 text-indigo-300 font-medium"
+                      ? selectedOption
                       : `${prefs.theme === "light" || prefs.theme === "sepia" ? "border-gray-300 text-gray-600 hover:border-gray-400" : "border-gray-700 text-gray-400 hover:border-gray-500"}`
                   }`}
                   aria-pressed={prefs.fontSize === key}

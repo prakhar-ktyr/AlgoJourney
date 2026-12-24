@@ -133,6 +133,54 @@ test.describe("Reader Mode — Theme Switching", () => {
   });
 });
 
+test.describe("Reader Mode — Readable Text", () => {
+  /** The contrast between a text and what's behind it, from 1 (can't be seen) to 21. */
+  const contrast = (text) =>
+    text.evaluate((element) => {
+      const canvas = document.createElement("canvas").getContext("2d");
+      // Paints the colors over each other, as the browser does, because some are see-through.
+      const brightness = (colors) => {
+        for (const color of colors) {
+          canvas.fillStyle = color;
+          canvas.fillRect(0, 0, 1, 1);
+        }
+        const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((value) =>
+          value <= 10 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4,
+        );
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const backgrounds = [];
+      for (let e = element; e; e = e.parentElement) {
+        backgrounds.unshift(getComputedStyle(e).backgroundColor);
+      }
+      const behind = brightness(backgrounds);
+      const own = brightness([getComputedStyle(element).color]);
+      return (Math.max(behind, own) + 0.05) / (Math.min(behind, own) + 0.05);
+    });
+
+  for (const theme of ["dark", "light", "sepia", "night"]) {
+    test(`selected settings, the current lesson and table headers: ${theme}`, async ({ page }) => {
+      await page.addInitScript(
+        (theme) => localStorage.setItem("reader-mode-prefs", JSON.stringify({ theme })),
+        theme,
+      );
+      await page.goto("/tutorials/c/c-functions");
+      const header = page.getByRole("columnheader", { name: "Function" });
+      await expect(header).toBeVisible();
+      await page.getByRole("button", { name: "Enter reader mode" }).click();
+      await page.getByRole("button", { name: "Toggle lesson navigation" }).click();
+      await page.getByRole("button", { name: "Expand reader settings" }).click();
+
+      const selected = page.getByRole("toolbar").getByRole("button", { pressed: true });
+      await expect(selected).toHaveText([new RegExp(theme, "i"), "Sans", "M"]);
+      const current = page.getByRole("link", { name: "C Functions", exact: true });
+      for (const text of [...(await selected.all()), current, header]) {
+        expect.soft(await contrast(text), await text.textContent()).toBeGreaterThan(4.5);
+      }
+    });
+  }
+});
+
 test.describe("Reader Mode — Font Controls", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/tutorials/rust");
