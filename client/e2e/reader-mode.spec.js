@@ -111,19 +111,24 @@ test.describe("Reader Mode — Theme Switching", () => {
   });
 
   test("code blocks adapt to light theme (not dark background)", async ({ page }) => {
+    await page.getByRole("button", { name: /toggle lesson navigation/i }).click();
+    await page.getByRole("link", { name: "Rust Syntax" }).click();
     await page.getByRole("button", { name: /reader settings/i }).click();
     await page.getByRole("button", { name: "Light" }).click();
 
-    // Code blocks should have light background in light theme
-    const codeBlock = page.locator("pre").first();
-    if ((await codeBlock.count()) > 0) {
-      const color = await codeBlock.evaluate((el) => getComputedStyle(el).color);
-      // Text should be dark (readable on light bg)
-      const match = color.match(/rgb\((\d+), (\d+), (\d+)\)/);
-      if (match) {
-        const [, r, g, b] = match.map(Number);
-        expect(r + g + b).toBeLessThan(400); // Dark text
-      }
+    const code = page.locator(".shiki-wrapper pre").first();
+    await expect(code).toBeVisible({ timeout: 15000 });
+    const block = page.locator("div:has(> .shiki-wrapper)").first();
+    await expect(block).toHaveCSS("background-color", "rgb(246, 248, 250)");
+
+    // Every part of the code should be dark enough to read on that background
+    const colors = await code
+      .locator("span")
+      .evaluateAll((spans) => spans.map((span) => getComputedStyle(span).color));
+    expect(new Set(colors).size).toBeGreaterThan(1);
+    for (const color of colors) {
+      const [, r, g, b] = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/).map(Number);
+      expect(r + g + b, color).toBeLessThan(400);
     }
   });
 });
