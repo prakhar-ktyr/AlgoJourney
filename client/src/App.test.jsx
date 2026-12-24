@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App.jsx";
 
@@ -49,5 +50,14 @@ describe("App routing & layout", () => {
   it("renders NotFoundPage for unknown routes", () => {
     renderApp("/xyz-unknown");
     expect(screen.getByText("404")).toBeInTheDocument();
+  });
+
+  it("starts a page at its top when it's opened through a link", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo");
+    renderApp("/tutorials");
+    await userEvent.click(screen.getByRole("link", { name: "About" }));
+    expect(screen.getByText("About AlgoJourney")).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
+    scrollTo.mockRestore();
   });
 });

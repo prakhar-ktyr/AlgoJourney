@@ -111,3 +111,11 @@ The text of a lesson or note is a separate file that loads when its page opens.
 | `client/src/lib/frontmatter.test.js`       | Fields, quotes, lists and Windows line endings are read correctly                                         |
 | `client/src/components/Loaded.test.jsx`    | The text before stays for a moment, then "Loading…" shows; a text that can't be loaded offers another try |
 | `client/e2e/deployed-site.spec.js`         | The built site under `/AlgoJourney/`: links, navigation, and what happens after a deploy or offline       |
+
+## Scroll Position Tests
+
+| File                                            | What it verifies                                                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `client/src/components/ScrollPosition.test.jsx` | A page opened through a link starts at its top once it shows up; Back returns to the old position            |
+| `client/src/pages/DSASheetPage.test.jsx`        | The sheet returns to its own position, and doesn't save the next page's                                      |
+| `client/e2e/scroll-position.spec.js`            | The same in a browser: "Next", the sidebar, reader mode, the tutorials page, and Back from lessons and notes |

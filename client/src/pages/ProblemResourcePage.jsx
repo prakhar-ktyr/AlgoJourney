@@ -78,13 +78,6 @@ export default function ProblemResourcePage() {
   const [language, setLanguage] = useState(readStoredLanguage);
   const { active: readerActive, theme, fontFamily, fontSize } = useReaderMode();
 
-  // Always start the resource page from the top when navigating in.
-  useEffect(() => {
-    if (typeof window.scrollTo === "function") {
-      window.scrollTo(0, 0);
-    }
-  }, [slug]);
-
   useEffect(() => {
     try {
       localStorage.setItem(LANG_STORAGE_KEY, language);

@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
+import App from "../App";
 import STRIVERS_SHEET from "../data/striversSheet";
 import DSASheetPage from "./DSASheetPage";
 
@@ -240,6 +241,33 @@ describe("DSASheetPage", () => {
       renderPage();
       expect(window.history.scrollRestoration).toBe("manual");
       window.history.scrollRestoration = original;
+    });
+
+    it("gives scroll restoration back to the browser when the page is left", () => {
+      const original = window.history.scrollRestoration;
+      window.history.scrollRestoration = "auto";
+      renderPage().unmount();
+      expect(window.history.scrollRestoration).toBe("auto");
+      window.history.scrollRestoration = original;
+    });
+
+    it("doesn't save the position of the page that comes next", async () => {
+      vi.spyOn(window, "scrollTo").mockImplementation((x, y) => {
+        vi.stubGlobal("scrollY", y);
+        window.dispatchEvent(new Event("scroll"));
+      });
+      render(
+        <MemoryRouter initialEntries={["/dsa-sheet"]}>
+          <App />
+        </MemoryRouter>,
+      );
+      window.scrollTo(0, 2000);
+
+      await userEvent.click(screen.getByRole("link", { name: "About" }));
+      expect(window.scrollY).toBe(0);
+      expect(JSON.parse(sessionStorage.getItem("dsa-sheet-view-state")).scrollY).toBe(2000);
+      window.scrollTo.mockRestore();
+      vi.unstubAllGlobals();
     });
 
     it("does not call scrollTo when no saved scroll position exists", () => {

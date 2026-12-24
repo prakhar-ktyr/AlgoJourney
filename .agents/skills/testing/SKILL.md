@@ -122,6 +122,7 @@ A lesson's text loads after its page, so wait for it before you count or measure
 - `client/e2e/nested-blocks.spec.js` — tests code blocks and lists inside list items, quotes and note boxes
 - `client/e2e/collapsible-blocks.spec.js` — tests that exercise answers stay hidden until they're opened
 - `client/e2e/long-lines.spec.js` — tests that long formulas and code fit a phone screen
+- `client/e2e/scroll-position.spec.js` — tests that links open a page at its top, and that Back returns to the old position
 - `client/e2e/deployed-site.spec.js` — tests the built site: links, navigation, and what happens after a deploy or without a connection
 
 ## Constraints

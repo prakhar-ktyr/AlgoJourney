@@ -195,7 +195,9 @@ export default function DSASheetPage() {
   }, [openSteps, openSubSteps]);
 
   // Save scroll position so we can restore it when returning to this page.
-  useEffect(() => {
+  // A layout effect, because the cleanup of an effect runs when the next page
+  // is already there, and would save that page's position.
+  useLayoutEffect(() => {
     const saveScroll = () => {
       try {
         const prev = loadViewState() ?? {};
@@ -216,16 +218,22 @@ export default function DSASheetPage() {
     };
   }, []);
 
-  // Restore scroll position after the accordion content has been rendered.
   // The browser's default `history.scrollRestoration = 'auto'` will otherwise
   // race with (and clobber) our manual scrollTo on back-nav, snapping the page
-  // to the top. Switch to manual restoration so our `scrollTo` sticks, and
+  // to the top. Switch to manual restoration so our `scrollTo` sticks, but only
+  // while this page is open, because the other pages need the default.
+  useLayoutEffect(() => {
+    if (typeof window === "undefined" || !("scrollRestoration" in window.history)) return;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = "auto";
+    };
+  }, []);
+
+  // Restore scroll position after the accordion content has been rendered, and
   // re-apply on the next animation frame to handle async layout shifts.
   useLayoutEffect(() => {
     if (typeof window === "undefined") return;
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
 
     const saved = loadViewState();
     if (!saved || typeof saved.scrollY !== "number") return;
